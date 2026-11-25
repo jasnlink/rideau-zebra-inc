@@ -796,3 +796,60 @@ Two intended changes:
   donation info and remove. These are steps 4–5.
 - The "$" prefix in the custom donation field. French should put the symbol after the amount (step 7, with the
   "chq." copy).
+
+### Done: step 4, one drawer (2026-11-26)
+
+**One build: `snippets/component.drawer.liquid` and `initDrawers()` in `src/js/main.js`**
+
+The cart, the two product guides and the mobile menu all use it. `initMobileMenu()` is gone.
+
+- **Markup:** `role="dialog"`, `aria-modal="true"`, an `aria-label` (`drawer_label`) and `side` (`right`, or `left`
+  for the menu).
+- **Openers:** any `[data-drawer-action="<id>"]`. The script gives them `aria-controls` and keeps `aria-expanded` up
+  to date.
+- **Closing:** any `[data-drawer-close]` button, a click on the dimmed backdrop (it used to close only the menu), or
+  Esc.
+- **Focus:**
+  - It moves into the drawer, onto its Close button, as soon as it opens.
+  - Tab and Shift+Tab stay inside.
+  - On close it goes back to the opener.
+- **Scrolling:** the page behind is locked and returns to the same scroll position.
+- **Motion:** a 300ms slide (it was 700ms). The positions are classes (`translate-x-full` / `translate-x-0`,
+  `opacity-0` / `opacity-40`), not inline styles. The panel tint is `bg-surface-white/85` instead of an inline rgba.
+
+**Visible changes**
+
+- Drawers open and close faster.
+- The mobile menu uses the same blurred dim backdrop as the cart.
+- The menu's Close button moved to the top right.
+
+**Fake buttons replaced**
+
+- **Close buttons:** cart drawer, both guides and the menu. Each is `<button data-drawer-close aria-label="Close">`.
+- **Quantity steppers:** `<button>`s labelled from `products.product.quantity.decrease` / `increase`. `lib.js` fills
+  in the product name ("Decrease quantity for Cordless Zebra Blinds… – Snow White"). An `after:` layer enlarges the
+  tap area without changing the look.
+- **Donation controls:** the "info" and "Remove" controls in the cart drawer and the product page's donation block.
+- **Popover Esc:** pressing Esc in the donation info popover closes only the popover, not the drawer around it.
+
+**Checked in the browser**
+
+- **Cart drawer:** opened from the header, focus on Close, `aria-expanded` true, Tab trapped both ways.
+- **Closing:** Esc returns focus to the cart button. A backdrop click closes it and restores the scroll (1200px).
+- **Steppers:** 1 → 2 → 1 gives $410.00 CAD → $205.00 CAD, now in the same format as the page load.
+- **Mount guide:** opens from its pill, by tap and by Enter. Focus goes to Close, and Esc returns it to the pill.
+- **Mobile menu at 390:** slides in from the left, focus on Close (keyboard), Tab trapped, Esc returns focus to the
+  menu button.
+- **Layout:** home sections unchanged at 1440, and no sideways overflow.
+- **Theme Check:** no new errors.
+
+Testing note: the browser pane was hidden, so the page ran as a background tab. That pauses animation frames and slows
+timers, so the drawer opens without either. A mouse click sent through the hidden pane did not show focus moving; the
+keyboard and a real tap did.
+
+**Not in this step**
+
+- The "SSL encrypted" badges (footer, cart) are still `div role="button"`. Their popover opens on hover only, so
+  making them buttons belongs with the popover work.
+- The product tabs and the gallery thumbnails (`product.v2`) are still `div role="button"` (step 5).
+- `icon-menu` is not used yet: the header keeps its three-bar span button, so the look stays the same.

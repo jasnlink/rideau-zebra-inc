@@ -645,7 +645,12 @@ function renderCartItems(items) {
         var minusBtn = clone.querySelector('[data-cart-action="minus"]');
         var plusBtn = clone.querySelector('[data-cart-action="plus"]');
         [minusBtn, plusBtn].forEach(function(b) {
-            if (b) { b.dataset.cartItemId = line; b.dataset.cartItemQuantity = item.quantity || 0; }
+            if (b) {
+                b.dataset.cartItemId = line;
+                b.dataset.cartItemQuantity = item.quantity || 0;
+                // "Decrease quantity for <product>" from the translated pattern in data-label
+                if (b.dataset.label) b.setAttribute('aria-label', b.dataset.label.replace('__PRODUCT__', item.product_title || item.title || ''));
+            }
         });
 
         container.appendChild(clone);

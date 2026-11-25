@@ -2,10 +2,10 @@
     <div class="flex flex-col h-full">
         <div class="shrink border-b border-content/10">
             <div class="px-2 sm:px-8 flex justify-between items-center py-4 mx-auto">
-                <span class="rz-h2 text-content">{{ 'templates.cart.your_cart' | t }}</span>
-                <div role="button" data-drawer-close class="rz-icon-btn relative">
-                    <div>{% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}</div>
-                </div>
+                <h2 class="rz-h2 text-content">{{ 'templates.cart.your_cart' | t }}</h2>
+                <button type="button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" class="rz-icon-btn relative">
+                    {% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}
+                </button>
             </div>
         </div>
         <div id="cart-drawer-content" class="h-full shrink overflow-y-auto flex flex-col">
@@ -26,15 +26,15 @@
                                 <div class="mt-1 sm:mt-0 text-xs sm:text-lg text-content-secondary cart-item-variant" style="display:none"></div>
                                 <div class="cart-item-properties mt-1"></div>
                                 <div class="mt-1.5 flex justify-center items-center gap-2">
-                                    <div role="button" data-cart-action="minus" data-cart-item-id="" data-cart-item-quantity="" class="py-1 px-2 relative">
+                                    <button type="button" data-cart-action="minus" data-cart-item-id="" data-cart-item-quantity="" data-label="{{ 'products.product.quantity.decrease' | t: product: '__PRODUCT__' }}" aria-label="{{ 'products.product.quantity.decrease' | t: product: '' }}" class="py-1 px-2 relative after:absolute after:-inset-2 after:content-['']">
                                         <span class="rz-cart-btn-icon">{% render 'icon-minus', class: 'h-3 w-3 text-content' %}</span>
                                         <span class="rz-cart-btn-ring hidden absolute inset-0 flex items-center justify-center">{% render 'icon-processing', class: 'h-3 w-3 text-content' %}</span>
-                                    </div>
+                                    </button>
                                     <div class="select-none text-content font-medium" data-cart-line-qty></div>
-                                    <div role="button" data-cart-action="plus" data-cart-item-id="" data-cart-item-quantity="" class="py-1 px-2 relative">
+                                    <button type="button" data-cart-action="plus" data-cart-item-id="" data-cart-item-quantity="" data-label="{{ 'products.product.quantity.increase' | t: product: '__PRODUCT__' }}" aria-label="{{ 'products.product.quantity.increase' | t: product: '' }}" class="py-1 px-2 relative after:absolute after:-inset-2 after:content-['']">
                                         <span class="rz-cart-btn-icon">{% render 'icon-plus', class: 'h-3 w-3 text-content' %}</span>
                                         <span class="rz-cart-btn-ring hidden absolute inset-0 flex items-center justify-center">{% render 'icon-processing', class: 'h-3 w-3 text-content' %}</span>
-                                    </div>
+                                    </button>
                                 </div>
                             </div>
                         </div>
@@ -95,17 +95,17 @@
                                                 <span class="transition-all opacity-20 peer-checked:opacity-100 shrink-0 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 peer-focus-visible:rounded-full">{% render 'icon-success', class: 'h-2.5 w-auto fill-brand-500' %}</span>
                                                 <span class="text-[10px] text-content-secondary whitespace-nowrap group-hover:text-content transition-colors">{{ 'products.product.charity_donation.consent_label_short' | t }}</span>
                                             </label>
-                                            <span role="button" tabindex="0" data-charity-info-action
+                                            <button type="button" data-charity-info-action
                                                 class="flex-shrink-0 inline-flex items-center gap-1 whitespace-nowrap text-[10px] text-content-tertiary hover:text-content transition-colors rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
                                                 aria-label="{{ 'products.product.charity_donation.info_icon_aria' | t }}"
                                                 aria-describedby="charity-info-popover">
                                                 {% render 'icon-info', class: 'h-2.5 w-auto' %}
                                                 <span class="underline underline-offset-4">{{ 'products.product.charity_donation.info_icon_label' | t }}</span>
-                                            </span>
+                                            </button>
                                         </div>
                                         <div class="flex items-center gap-3 shrink-0">
                                             <span data-charity-donation-price class="font-light text-xs">{% if charity_item %}{% render 'price', cents: charity_item.final_line_price, short: true %}{% endif %}</span>
-                                            <span role="button" data-charity-remove-inline data-charity-variant-id="45690314653749" class="text-xs rz-link cursor-pointer whitespace-nowrap">{{ 'products.product.charity_donation.remove' | t }}</span>
+                                            <button type="button" data-charity-remove-inline data-charity-variant-id="45690314653749" class="text-xs rz-link cursor-pointer whitespace-nowrap">{{ 'products.product.charity_donation.remove' | t }}</button>
                                         </div>
                                     </div>
                                 </div>
@@ -161,7 +161,7 @@
                                         </div>
                                         <div class="flex items-center gap-3 shrink-0">
                                             <span data-charity-summary-price class="font-light text-xs"></span>
-                                            <span role="button" data-charity-remove-inline class="text-xs rz-link cursor-pointer whitespace-nowrap">{{ 'products.product.charity_donation.remove' | t }}</span>
+                                            <button type="button" data-charity-remove-inline class="text-xs rz-link cursor-pointer whitespace-nowrap">{{ 'products.product.charity_donation.remove' | t }}</button>
                                         </div>
                                     </div>
                                     {% comment %} Consent + info — always visible, right-aligned {% endcomment %}
@@ -171,13 +171,13 @@
                                             <span class="transition-all opacity-20 peer-checked:opacity-100 shrink-0 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 peer-focus-visible:rounded-full">{% render 'icon-success', class: 'h-2.5 w-auto fill-brand-500' %}</span>
                                             <span class="text-[10px] text-content-secondary whitespace-nowrap group-hover:text-content transition-colors">{{ 'products.product.charity_donation.consent_label_cart' | t }}</span>
                                         </label>
-                                        <span role="button" tabindex="0" data-charity-info-action
+                                        <button type="button" data-charity-info-action
                                             class="inline-flex items-center gap-1 text-[10px] text-content-tertiary hover:text-content transition-colors whitespace-nowrap rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
                                             aria-label="{{ 'products.product.charity_donation.info_icon_aria' | t }}"
                                             aria-describedby="charity-info-popover">
                                             {% render 'icon-info', class: 'h-2.5 w-auto' %}
                                             <span class="underline underline-offset-4">{{ 'products.product.charity_donation.info_icon_label' | t }}</span>
-                                        </span>
+                                        </button>
                                     </div>
                                     </div>
                                 </div>
@@ -211,4 +211,5 @@
         </div>
     </div>
 {% endcapture %}
-{% render 'component.drawer', drawer_id: 'cart-drawer', drawer_content: drawer_content %}
+{%- assign cart_drawer_label = 'templates.cart.your_cart' | t -%}
+{% render 'component.drawer', drawer_id: 'cart-drawer', drawer_label: cart_drawer_label, drawer_content: drawer_content %}

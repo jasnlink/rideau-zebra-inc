@@ -7,7 +7,6 @@ window.addEventListener('DOMContentLoaded', (event) => {
     initSecurePopover();
     initCharityInfoPopover();
     initCart();
-    initMobileMenu();
     initProductHover();
     initDrawers();
     initAddCartAction();
@@ -224,6 +223,8 @@ function initCharityInfoPopover() {
         });
         trigger.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
+                // Close only the popover, not the drawer it may sit in
+                e.stopPropagation();
                 hide();
                 return;
             }
@@ -257,142 +258,122 @@ function initCharityInfoPopover() {
     });
 }
 
-function initMobileMenu() {
-    let menuOpen = false;
-    const backdropOpacity = 0.4;
-
-    const menuCloseBtnElement = document.getElementById('mobile-menu-close-btn');
-    menuCloseBtnElement.addEventListener('click', handleMenuToggle);
-
-    const menuWrapperElement = document.getElementById('mobile-menu-overlay');
-    const menuDrawerElement = document.getElementById('mobile-menu');
-
-    menuWrapperElement.style.opacity = 0;
-    menuDrawerElement.style.transform = 'translateX(-100%)';
-    menuWrapperElement.addEventListener('click', handleMenuToggle);
-
-    const menuBtnElementList = document.querySelectorAll('[data-menu-open]');
-    menuBtnElementList.forEach((menuBtnElement) => {
-        menuBtnElement.addEventListener('click', handleMenuToggle);
-    })
-
-
-    function handleMenuToggle(event) {
-
-        event.preventDefault();
-
-        if(menuOpen === false) {
-            var scrollbarW = window.innerWidth - document.documentElement.clientWidth;
-            var scrollY = window.scrollY;
-            document.body.style.top = '-' + scrollY + 'px';
-            document.body.style.paddingRight = scrollbarW + 'px';
-            document.body.style.overflow = 'hidden';
-            document.body.style.position = 'fixed';
-            document.body.style.width = '100%';
-            menuWrapperElement.classList.remove('invisible', 'pointer-events-none');
-            menuDrawerElement.classList.remove('invisible', 'pointer-events-none');
-            setTimeout(() => {
-                menuWrapperElement.style.opacity = backdropOpacity;
-                menuDrawerElement.style.transform = 'translateX(0%)';
-            }, 20);
-            menuWrapperElement.addEventListener('transitionend', () => {
-            }, {once:true})
-            menuOpen = true
-            menuBtnElementList.forEach((element) => element.setAttribute('aria-expanded', 'true'))
-        } else if(menuOpen === true) {
-            menuBtnElementList.forEach((element) => element.setAttribute('aria-expanded', 'false'))
-            menuWrapperElement.style.opacity = 0;
-            menuDrawerElement.style.transform = 'translateX(-100%)';
-            menuWrapperElement.addEventListener('transitionend', () => {
-                menuWrapperElement.classList.add('invisible', 'pointer-events-none');
-                menuDrawerElement.classList.add('invisible', 'pointer-events-none');
-                var scrollY = parseInt(document.body.style.top || '0');
-                document.body.style.position = '';
-                document.body.style.top = '';
-                document.body.style.width = '';
-                document.body.style.overflow = '';
-                document.body.style.paddingRight = '';
-                window.scrollTo({ top: -scrollY, behavior: 'instant' });
-            }, {once:true})
-            menuOpen = false
-        }
-    }
-}
-
+// The one drawer behaviour (snippets/component.drawer.liquid): cart, guides, mobile menu.
+// Opens from [data-drawer-action="<id>"], closes from [data-drawer-close], the backdrop or Esc.
+// Focus moves in, Tab stays inside, focus returns to the opener; the page stops scrolling.
 function initDrawers() {
-    const backdropOpacity = 0.4
-    let currentTargetDrawer = null
+    const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
+    const CLOSED = { right: 'translate-x-full', left: '-translate-x-full' }
+    let current = null        // id of the open drawer
+    let opener = null         // element that opened it, to give focus back
+    let lockedScrollY = 0
 
-    document.querySelectorAll('[data-drawer]').forEach(element => {
-        document.querySelector(`#${element.id}-overlay`).style.opacity = 0
-        element.style.transform = 'translateX(100%)';
-    })
+    const panel = (id) => document.getElementById(id)
+    const overlay = (id) => document.getElementById(id + '-overlay')
+    const openers = (id) => document.querySelectorAll(`[data-drawer-action="${id}"]`)
 
-    const drawerActionElements = document.querySelectorAll('[data-drawer-action]')
-    drawerActionElements.forEach(element => {
-        element.addEventListener('click', event => {
-            event.preventDefault()
-            const actionTarget = event.currentTarget.getAttribute('data-drawer-action')
-            if (currentTargetDrawer !== null) {
-                toggleDrawer(currentTargetDrawer, false)
-            }
-            toggleDrawer(actionTarget, true)
-            currentTargetDrawer = actionTarget
-            if (actionTarget === 'cart-drawer') trackViewCart()
+    document.querySelectorAll('[data-drawer]').forEach((drawer) => {
+        openers(drawer.id).forEach((el) => {
+            el.setAttribute('aria-controls', drawer.id)
+            el.setAttribute('aria-expanded', 'false')
         })
     })
 
-    const drawerCloseElements = document.querySelectorAll('[data-drawer-close]')
-    drawerCloseElements.forEach(element => {
-        element.addEventListener('click', event => {
-            event.preventDefault()
-            if (currentTargetDrawer !== null) {
-                toggleDrawer(currentTargetDrawer, false)
-                currentTargetDrawer = null
-            }
+    function lockScroll() {
+        lockedScrollY = window.scrollY
+        const scrollbarW = window.innerWidth - document.documentElement.clientWidth
+        Object.assign(document.body.style, {
+            top: '-' + lockedScrollY + 'px', paddingRight: scrollbarW + 'px',
+            overflow: 'hidden', position: 'fixed', width: '100%',
         })
-    })
-
-    function toggleDrawer(target, open) {
-        const drawerWrapperElement = document.querySelector(`#${target}-overlay`)
-        const drawerElement = document.querySelector(`#${target}`)
-
-        if (open === true) {
-            // Lock scroll + compensate (Material UI pattern)
-            var scrollbarW = window.innerWidth - document.documentElement.clientWidth;
-            var scrollY = window.scrollY;
-            document.body.style.top = '-' + scrollY + 'px';
-            document.body.style.paddingRight = scrollbarW + 'px';
-            document.body.style.overflow = 'hidden';
-            document.body.style.position = 'fixed';
-            document.body.style.width = '100%';
-            drawerWrapperElement.classList.remove('invisible', 'pointer-events-none');
-            drawerElement.classList.remove('invisible', 'pointer-events-none');
-            setTimeout(() => {
-                drawerWrapperElement.style.opacity = backdropOpacity;
-                drawerElement.style.transform = 'translateX(0%)';
-            }, 20);
-            drawerWrapperElement.addEventListener('transitionend', () => {
-                drawerElement.setAttribute('data-drawer-state', 'open')
-            }, {once:true})
-        } else if (open === false) {
-            drawerWrapperElement.style.opacity = 0;
-            drawerElement.style.transform = 'translateX(100%)';
-            drawerWrapperElement.addEventListener('transitionend', () => {
-                drawerWrapperElement.classList.add('invisible', 'pointer-events-none');
-                drawerElement.classList.add('invisible', 'pointer-events-none');
-                drawerElement.setAttribute('data-drawer-state', 'closed')
-                // Restore scroll
-                var scrollY = parseInt(document.body.style.top || '0');
-                document.body.style.position = '';
-                document.body.style.top = '';
-                document.body.style.width = '';
-                document.body.style.overflow = '';
-                document.body.style.paddingRight = '';
-                window.scrollTo({ top: -scrollY, behavior: 'instant' });
-            }, {once:true})
-        }
     }
+
+    function unlockScroll() {
+        Object.assign(document.body.style, { position: '', top: '', width: '', overflow: '', paddingRight: '' })
+        window.scrollTo({ top: lockedScrollY, behavior: 'instant' })
+    }
+
+    function open(id, trigger) {
+        const drawer = panel(id)
+        const backdrop = overlay(id)
+        if (!drawer || !backdrop) return
+        if (current && current !== id) close(current, { restoreFocus: false, keepScrollLock: true })
+        if (current !== id && !document.body.style.position) lockScroll()
+        current = id
+        opener = trigger || document.activeElement
+        const side = drawer.getAttribute('data-drawer-side') || 'right'
+        backdrop.classList.remove('invisible', 'pointer-events-none')
+        drawer.classList.remove('invisible', 'pointer-events-none')
+        void drawer.offsetWidth // commit the closed position so the slide transition runs
+        backdrop.classList.replace('opacity-0', 'opacity-40')
+        drawer.classList.remove(CLOSED[side])
+        drawer.classList.add('translate-x-0')
+        drawer.setAttribute('data-drawer-state', 'open')
+        openers(id).forEach((el) => el.setAttribute('aria-expanded', 'true'))
+        const first = drawer.querySelector('[data-drawer-close]') || drawer.querySelector(FOCUSABLE)
+        ;(first || drawer).focus({ preventScroll: true }) // visible already, so focus right away
+        if (id === 'cart-drawer') trackViewCart()
+    }
+
+    function close(id, options) {
+        const opts = options || {}
+        const drawer = panel(id)
+        const backdrop = overlay(id)
+        if (!drawer || !backdrop) return
+        const side = drawer.getAttribute('data-drawer-side') || 'right'
+        backdrop.classList.replace('opacity-40', 'opacity-0')
+        drawer.classList.remove('translate-x-0')
+        drawer.classList.add(CLOSED[side])
+        drawer.setAttribute('data-drawer-state', 'closed')
+        openers(id).forEach((el) => el.setAttribute('aria-expanded', 'false'))
+        const finish = () => {
+            if (drawer.getAttribute('data-drawer-state') !== 'closed') return
+            backdrop.classList.add('invisible', 'pointer-events-none')
+            drawer.classList.add('invisible', 'pointer-events-none')
+        }
+        setTimeout(finish, 320)
+        if (current === id) current = null
+        if (!opts.keepScrollLock) unlockScroll()
+        if (opts.restoreFocus !== false && opener && document.contains(opener)) opener.focus({ preventScroll: true })
+    }
+
+    // Openers and closers, delegated so markup added later (cart lines) works too
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-drawer-action]')
+        if (trigger) {
+            event.preventDefault()
+            const id = trigger.getAttribute('data-drawer-action')
+            if (current === id) close(id)
+            else open(id, trigger)
+            return
+        }
+        const closer = event.target.closest('[data-drawer-close]')
+        if (closer && current) {
+            event.preventDefault()
+            close(current)
+            return
+        }
+        if (current && event.target === overlay(current)) close(current)
+    })
+
+    document.addEventListener('keydown', (event) => {
+        if (!current) return
+        if (event.key === 'Escape') {
+            event.preventDefault()
+            close(current)
+            return
+        }
+        if (event.key !== 'Tab') return
+        const items = [...panel(current).querySelectorAll(FOCUSABLE)].filter((el) => el.offsetParent !== null || el === document.activeElement)
+        if (!items.length) { event.preventDefault(); return }
+        const first = items[0]
+        const last = items[items.length - 1]
+        if (event.shiftKey && (document.activeElement === first || !panel(current).contains(document.activeElement))) {
+            event.preventDefault(); last.focus()
+        } else if (!event.shiftKey && (document.activeElement === last || !panel(current).contains(document.activeElement))) {
+            event.preventDefault(); first.focus()
+        }
+    })
 }
 
 function initCart() {

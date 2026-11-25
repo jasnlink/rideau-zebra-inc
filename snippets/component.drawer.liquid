@@ -1,4 +1,26 @@
-<div id="{{ drawer_id }}-overlay" class="invisible pointer-events-none transition-opacity ease-in-out duration-700 fixed top-0 left-0 right-0 bottom-0 bg-content/60 backdrop-blur-sm z-40"></div>
-<div id="{{ drawer_id }}" data-drawer data-drawer-state="closed" class="invisible pointer-events-none transition-transform ease-in-out duration-700 fixed top-0 right-0 z-50 backdrop-blur-md h-full w-full shadow-2xl overflow-y-auto {{ drawer_class }}" style="background-color: rgba(255,255,255,0.85)">
+{%- comment -%}
+  The one drawer: cart, product guides and the mobile menu. A real dialog.
+  Behaviour lives in initDrawers() (src/js/main.js):
+    - open:  any [data-drawer-action="<drawer_id>"] (gets aria-expanded and aria-controls)
+    - close: any [data-drawer-close] inside the drawer, the dimmed backdrop, or Esc
+    - focus moves into the drawer, Tab stays inside, and focus returns to the opener on close
+    - the page behind stops scrolling while it is open
+
+  Params:
+    drawer_id       (required) element id; openers point at it
+    drawer_content  (required) captured markup; put a <button data-drawer-close> in it
+    drawer_label    (required) accessible name, e.g. 'templates.cart.your_cart' | t
+    side            'right' (default) or 'left' (the mobile menu)
+    drawer_class    extra classes on the panel (width, background); default background is
+                    white at 85% with a blur
+
+  Usage:
+    {% capture drawer_content %}…{% endcapture %}
+    {% render 'component.drawer', drawer_id: 'cart-drawer', drawer_label: label, drawer_content: drawer_content %}
+{%- endcomment -%}
+{%- assign drawer_side = side | default: 'right' -%}
+{%- assign drawer_panel_class = drawer_class | default: 'bg-surface-white/85 backdrop-blur-md' -%}
+<div id="{{ drawer_id }}-overlay" data-drawer-overlay="{{ drawer_id }}" aria-hidden="true" class="invisible pointer-events-none opacity-0 transition-opacity ease-in-out duration-300 fixed inset-0 bg-content/60 backdrop-blur-sm z-40"></div>
+<div id="{{ drawer_id }}" data-drawer data-drawer-side="{{ drawer_side }}" data-drawer-state="closed" role="dialog" aria-modal="true" aria-label="{{ drawer_label | escape }}" tabindex="-1" class="invisible pointer-events-none {% if drawer_side == 'left' %}left-0 -translate-x-full{% else %}right-0 translate-x-full{% endif %} transition-transform ease-in-out duration-300 fixed top-0 z-50 h-full w-full shadow-2xl overflow-y-auto focus:outline-none {{ drawer_panel_class }}">
     {{ drawer_content }}
 </div>

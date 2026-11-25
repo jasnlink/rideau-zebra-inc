@@ -68,13 +68,13 @@
               <span class="transition-all opacity-20 peer-checked:opacity-100 shrink-0 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 peer-focus-visible:rounded-full">{% render 'icon-success', class: 'h-3.5 w-auto fill-brand-500' %}</span>
               <span class="text-xs text-content-secondary whitespace-nowrap group-hover:text-content transition-colors">{{ 'products.product.charity_donation.consent_label_short' | t }}</span>
             </label>
-            <span role="button" tabindex="0" data-charity-info-action
+            <button type="button" data-charity-info-action
               class="inline-flex items-center gap-1 text-[11px] text-content-tertiary hover:text-content transition-colors rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
               aria-label="{{ 'products.product.charity_donation.info_icon_aria' | t }}"
               aria-describedby="charity-info-popover">
               {% render 'icon-info', class: 'h-3 w-auto' %}
               <span class="underline underline-offset-4">{{ 'products.product.charity_donation.info_icon_label' | t }}</span>
-            </span>
+            </button>
           </div>
         </div>
         <button type="button" data-charity-remove-cart class="text-xs font-medium text-content-secondary hover:text-content underline underline-offset-4 transition-colors shrink-0">
@@ -141,7 +141,7 @@
         </div>
         <div class="flex items-center gap-3 shrink-0">
           <span data-charity-summary-price class="font-light text-xs"></span>
-          <span role="button" data-charity-remove-inline class="text-xs rz-link cursor-pointer whitespace-nowrap">{{ 'products.product.charity_donation.remove' | t }}</span>
+          <button type="button" data-charity-remove-inline class="text-xs rz-link cursor-pointer whitespace-nowrap">{{ 'products.product.charity_donation.remove' | t }}</button>
         </div>
       </div>
         {% comment %} Consent + info — always visible, right-aligned {% endcomment %}
@@ -151,13 +151,13 @@
             <span class="transition-all opacity-20 peer-checked:opacity-100 shrink-0 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 peer-focus-visible:rounded-full">{% render 'icon-success', class: 'h-3 w-auto fill-brand-500' %}</span>
             <span class="text-[11px] text-content-secondary whitespace-nowrap group-hover:text-content transition-colors">{{ 'products.product.charity_donation.consent_label_cart' | t }}</span>
           </label>
-          <span role="button" tabindex="0" data-charity-info-action
+          <button type="button" data-charity-info-action
             class="inline-flex items-center gap-1 text-[11px] text-content-tertiary hover:text-content transition-colors rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
             aria-label="{{ 'products.product.charity_donation.info_icon_aria' | t }}"
             aria-describedby="charity-info-popover">
             {% render 'icon-info', class: 'h-3 w-auto' %}
             <span class="underline underline-offset-4">{{ 'products.product.charity_donation.info_icon_label' | t }}</span>
-          </span>
+          </button>
         </div>
       </div>
 
@@ -229,13 +229,13 @@
           <span class="transition-all opacity-20 peer-checked:opacity-100 shrink-0 mt-0.5 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 peer-focus-visible:rounded-full">{% render 'icon-success', class: 'h-5 w-auto fill-brand-500' %}</span>
           <span class="text-xs text-content-secondary leading-snug group-hover:text-content transition-colors">
             {{ 'products.product.charity_donation.consent_label' | t }}
-            <span role="button" tabindex="0" data-charity-info-action
+            <button type="button" data-charity-info-action
               class="inline-flex items-center gap-1 align-middle ml-1 text-content-tertiary hover:text-content transition-colors rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500"
               aria-label="{{ 'products.product.charity_donation.info_icon_aria' | t }}"
               aria-describedby="charity-info-popover">
               {% render 'icon-info', class: 'h-3 w-auto' %}
               <span class="underline underline-offset-4">{{ 'products.product.charity_donation.info_icon_label' | t }}</span>
-            </span>
+            </button>
           </span>
         </label>
       </div>

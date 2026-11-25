@@ -638,9 +638,9 @@
 
 {% capture drawer_content %}
     <div class="relative w-full text-content">
-        <div role="button" data-drawer-close class="sticky z-10 top-5 left-full mr-2 sm:mr-8 flex items-center justify-center w-fit rz-icon-btn">
-            <div>{% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}</div>
-        </div>
+        <button type="button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" class="sticky z-10 top-5 left-full mr-2 sm:mr-8 flex items-center justify-center w-fit rz-icon-btn">
+            {% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}
+        </button>
         <div class="relative container text-center pt-8 pb-4 mx-auto">
             <h3 class="rz-h1">{{ 'products.product.cordless_zebra_blinds.guides.mount_type.title' | t }}</h3>
         </div>
@@ -681,13 +681,14 @@
         </div>
     </div>
 {% endcapture %}
-{% render 'component.drawer', drawer_id: 'mount-type', drawer_content: drawer_content %}
+{%- assign guide_label = 'products.product.cordless_zebra_blinds.guides.mount_type.title' | t -%}
+{% render 'component.drawer', drawer_id: 'mount-type', drawer_label: guide_label, drawer_content: drawer_content %}
 
 {% capture drawer_content %}
     <div class="relative w-full text-content">
-        <div role="button" data-drawer-close class="sticky z-10 top-5 left-full mr-2 sm:mr-8 flex items-center justify-center w-fit rz-icon-btn">
-            <div>{% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}</div>
-        </div>
+        <button type="button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" class="sticky z-10 top-5 left-full mr-2 sm:mr-8 flex items-center justify-center w-fit rz-icon-btn">
+            {% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}
+        </button>
         <div class="relative container text-center pt-8 pb-4 mx-auto">
             <h3 class="rz-h1">{{ 'products.product.cordless_zebra_blinds.guides.measuring.title' | t }}</h3>
         </div>
@@ -738,4 +739,5 @@
         </div>
     </div>
 {% endcapture %}
-{% render 'component.drawer', drawer_id: 'measuring-guide', drawer_content: drawer_content %}
+{%- assign guide_label = 'products.product.cordless_zebra_blinds.guides.measuring.title' | t -%}
+{% render 'component.drawer', drawer_id: 'measuring-guide', drawer_label: guide_label, drawer_content: drawer_content %}

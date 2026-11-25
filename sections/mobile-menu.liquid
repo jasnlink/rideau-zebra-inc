@@ -1,14 +1,14 @@
-<div id="mobile-menu-overlay" class="invisible pointer-events-none transition-opacity ease-in-out duration-700 fixed top-0 left-0 right-0 bottom-0 bg-content z-40"></div>
-<div id="mobile-menu" class="invisible pointer-events-none transition-transform ease-in-out duration-700 fixed top-0 right-0 z-50 bg-surface-white h-full w-full shadow-lg">
+{%- comment -%} The mobile menu is a left-side drawer (snippets/component.drawer.liquid); the header's menu button opens it. {%- endcomment -%}
+{% capture drawer_content %}
     <div class="flex flex-col h-full">
-        <div class="shrink bg-surface-white">
-            <div class="px-2 sm:px-8 py-4 mx-auto">
-                <button type="button" id="mobile-menu-close-btn" aria-label="{{ 'accessibility.close' | t }}" class="w-fit rz-icon-btn relative">
-                    <span class="block">{% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}</span>
+        <div class="shrink">
+            <div class="px-2 sm:px-8 py-4 mx-auto flex justify-end">
+                <button type="button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" class="w-fit rz-icon-btn relative">
+                    {% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}
                 </button>
             </div>
         </div>
-        <div>
+        <nav aria-label="{{ 'sections.header.menu' | t }}">
             <div class="flex flex-col font-light uppercase gap-6 items-center text-content">
                 <a class="rz-link-nav text-2xl" href="{{ routes['collections_url'] }}" title="{{ 'sections.header.catalog' | t }}">{{ 'sections.header.catalog' | t }}</a>
                 <a class="rz-link-nav text-2xl" href="{{ blogs['news'].url }}" title="{{ 'blogs.article.blog' | t }}">{{ 'blogs.article.blog' | t }}</a>
@@ -23,6 +23,8 @@
                 {% endunless %}
                 <a class="rz-link-nav text-2xl" href="{{ shop.url | remove: current_lang_url }}{{ parsed_request_path }}" title="{{ translate_lang }}">{{ translate_lang }}</a>
             </div>
-        </div>
+        </nav>
     </div>
-</div>
+{% endcapture %}
+{%- assign menu_label = 'sections.header.menu' | t -%}
+{% render 'component.drawer', drawer_id: 'mobile-menu', side: 'left', drawer_label: menu_label, drawer_class: 'bg-surface-white', drawer_content: drawer_content %}
