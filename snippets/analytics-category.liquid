@@ -1,0 +1,19 @@
+{%- comment -%}
+  Prints a product's analytics category: the product-type: tag (zebra-blinds,
+  opaque-blinds, curtains, ...), else the Shopify product type. Not the first
+  collection, which is usually "Home page".
+  Usage: {%- capture category -%}{%- render 'analytics-category', product: product -%}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign category = ''
+  for tag in product.tags
+    if tag contains 'product-type:'
+      assign category = tag | remove: 'product-type:'
+      break
+    endif
+  endfor
+  if category == ''
+    assign category = product.type
+  endif
+  echo category
+-%}

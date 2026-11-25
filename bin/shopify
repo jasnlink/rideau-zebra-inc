@@ -1,0 +1,23 @@
+#!/bin/sh
+# Runs this project's Shopify CLI with a login of its own.
+#
+# The CLI keeps its login in ~/Library/Preferences/shopify-cli-kit-nodejs, and it
+# finds that folder through $HOME. Pointing HOME at a separate folder for the CLI
+# process alone gives this project its own sign-in, so it never touches the global
+# CLI's login for other organizations. Nothing else sees the changed HOME.
+#
+#   bin/shopify auth login        sign in once for this project
+#   bin/shopify theme dev ...     any other CLI command
+#
+# Override the folder with RZ_SHOPIFY_HOME if needed.
+set -e
+root=$(cd "$(dirname "$0")/.." && pwd)
+cli="$root/node_modules/.bin/shopify"
+if [ ! -x "$cli" ]; then
+    echo "The project's Shopify CLI is not installed. Run npm ci first." >&2
+    exit 1
+fi
+HOME="${RZ_SHOPIFY_HOME:-$HOME/.shopify-cli-homes/rideau-zebra}"
+mkdir -p "$HOME"
+export HOME
+exec "$cli" "$@"

@@ -1,6 +1,7 @@
 {
     "scripts": {
-        "dev": "npx shopify theme dev --store rideau-zebra --ignore package.json --ignore package-lock.json",
+        "dev": "bin/shopify theme dev --store rideau-zebra --ignore package.json --ignore package-lock.json --ignore 'bin/*' --ignore 'docs/*'",
+        "shopify:login": "bin/shopify auth login",
         "tw": "npx tailwindcss -i ./input.css -o ./assets/output.css --watch",
         "build": "webpack --mode=production --node-env=production",
         "build:dev": "webpack --mode=development",

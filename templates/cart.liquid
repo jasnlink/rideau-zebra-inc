@@ -1,0 +1,94 @@
+{% comment %}
+  Full cart page at /cart. Shopify's checkout links back here, so it must exist.
+  Works without JavaScript: quantities post to /cart, the checkout button submits
+  name="checkout". The cart drawer stays the main cart surface while shopping.
+{% endcomment %}
+<div class="container mx-auto rz-page-gutter pt-10 pb-24 lg:pt-16 lg:pb-32 text-content">
+    <h1 class="rz-h1">{{ 'sections.cart.title' | t }}</h1>
+
+    {% if cart.empty? %}
+        <div class="mt-10 border-t border-content-tertiary pt-10 max-w-xl">
+            <p class="rz-h4">{{ 'templates.cart.empty_message.title' | t }}</p>
+            <p class="mt-4 text-content-secondary leading-relaxed">{{ 'templates.cart.empty_message.description' | t }}</p>
+            <a href="{{ routes.collections_url }}" class="inline-block mt-8 rz-btn-md rz-btn-primary">{{ 'templates.cart.empty_message.button' | t }}</a>
+        </div>
+    {% else %}
+        <form action="{{ routes.cart_url }}" method="post" class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+            {% comment %} First submit button, so Enter in a quantity field updates the cart instead of going to checkout. {% endcomment %}
+            <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">{{ 'sections.cart.update_cart' | t }}</button>
+            <ul class="lg:col-span-8 border-t border-content-tertiary" aria-label="{{ 'sections.cart.caption' | t }}">
+                {% for line_item in cart.items %}
+                    <li class="flex gap-4 sm:gap-8 py-8 border-b border-content-light">
+                        <a href="{{ line_item.url }}" class="block shrink-0 w-24 h-24 sm:w-36 sm:h-36 rounded-md bg-content-light overflow-hidden">
+                            {% if line_item.image %}
+                                <img
+                                    src="{{ line_item.image | image_url: width: 288 }}"
+                                    alt="{{ line_item.product.title | escape }}"
+                                    width="144" height="144"
+                                    loading="lazy"
+                                    class="h-full w-full object-cover"
+                                >
+                            {% endif %}
+                        </a>
+                        <div class="grow min-w-0">
+                            <div class="flex flex-col sm:flex-row sm:justify-between gap-x-8 gap-y-1">
+                                <a href="{{ line_item.url }}" class="font-serif font-bold sm:text-xl">{{ line_item.product.title }}</a>
+                                <span class="font-light sm:text-lg shrink-0">{{ line_item.final_line_price | money_with_currency }}</span>
+                            </div>
+                            {% comment %} The variant title is an internal size bucket; the measurements below say it in full. {% endcomment %}
+                            {% unless line_item.properties == empty %}
+                                <dl class="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm text-content-secondary">
+                                    {% for property in line_item.properties %}
+                                        {% assign first_char = property.first | slice: 0 %}
+                                        {% if property.last != blank and first_char != '_' %}
+                                            <dt>{{ property.first }}</dt>
+                                            <dd class="text-content">{{ property.last }}</dd>
+                                        {% endif %}
+                                    {% endfor %}
+                                </dl>
+                            {% endunless %}
+                            <div class="mt-4 flex items-center gap-6">
+                                <label class="flex items-center gap-2 text-sm">
+                                    <span class="text-content-secondary">{{ 'sections.cart.quantity' | t }}</span>
+                                    <input
+                                        type="number"
+                                        name="updates[]"
+                                        value="{{ line_item.quantity }}"
+                                        min="0"
+                                        class="rz-input w-20"
+                                    >
+                                </label>
+                                <a href="{{ line_item.url_to_remove }}" class="text-sm underline underline-offset-4 text-content-secondary hover:text-content">
+                                    {{ 'sections.cart.remove' | t }}<span class="sr-only"> {{ line_item.product.title }}</span>
+                                </a>
+                            </div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+
+            <div class="lg:col-span-4">
+                <div class="lg:sticky lg:top-32 border-t border-content-tertiary pt-6">
+                    <div class="flex justify-between">
+                        <span class="font-serif font-bold text-lg">{{ 'sections.cart.subtotal' | t }}</span>
+                        <span class="font-light text-lg">{{ cart.items_subtotal_price | money_with_currency }}</span>
+                    </div>
+                    <div class="mt-1 flex justify-between text-content-secondary">
+                        <span>{{ 'sections.cart.taxes_delivery' | t }}</span>
+                        <span class="italic">{{ 'sections.cart.calculated_checkout' | t }}</span>
+                    </div>
+                    <button type="submit" name="checkout" data-checkout-button class="mt-6 w-full rz-btn-md rz-btn-primary">{{ 'sections.cart.checkout_now' | t }}</button>
+                    <div class="mt-6 flex justify-center gap-6 text-sm">
+                        <button type="submit" class="underline underline-offset-4 text-content-secondary hover:text-content">{{ 'sections.cart.update_cart' | t }}</button>
+                        <a href="{{ routes.collections_url }}" class="underline underline-offset-4 text-content-secondary hover:text-content">{{ 'sections.cart.continue_shopping' | t }}</a>
+                    </div>
+                    <div class="mt-6 flex justify-center gap-1 flex-wrap">
+                        {% for type in shop.enabled_payment_types -%}
+                            {{ type | payment_type_svg_tag: class: 'h-6 w-auto' }}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </form>
+    {% endif %}
+</div>

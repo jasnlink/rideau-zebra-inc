@@ -195,7 +195,7 @@
                                     <div class="font-bold font-serif text-base">{{ 'sections.cart.taxes_delivery' | t }}</div>
                                     <div class="font-light italic text-base">{{ 'sections.cart.calculated_checkout' | t }}</div>
                                 </div>
-                                <a href="{{ shop.url | append: '/checkout' }}" id="checkout" class="block text-center w-full mt-3 rz-btn-md rz-btn-primary" title="{{ 'sections.cart.checkout_now' | t }}">{{ 'sections.cart.checkout_now' | t }}</a>
+                                <a href="{{ shop.url | append: '/checkout' }}" id="checkout" data-checkout-button class="block text-center w-full mt-3 rz-btn-md rz-btn-primary" title="{{ 'sections.cart.checkout_now' | t }}">{{ 'sections.cart.checkout_now' | t }}</a>
                             </div>
                         </div>
                         <div class="container mx-auto pt-1 pb-1 flex flex-col items-center justify-center gap-y-2 sm:flex-row sm:gap-x-4">

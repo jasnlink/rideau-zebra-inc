@@ -1,5 +1,6 @@
 import { initAddCartAction, initCharityDonation, formatMoney, syncCartUI, setBtnState } from "./lib";
 import { updateCartCount } from "./lib";
+import { initAnalytics, trackViewCart } from "./analytics";
 
 window.addEventListener('DOMContentLoaded', (event) => {
     initSecurePopover();
@@ -10,6 +11,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     initDrawers();
     initAddCartAction();
     initCharityDonation();
+    initAnalytics();
 });
 
 function initProductHover() {
@@ -284,7 +286,9 @@ function initMobileMenu() {
             menuWrapperElement.addEventListener('transitionend', () => {
             }, {once:true})
             menuOpen = true
+            menuBtnElementList.forEach((element) => element.setAttribute('aria-expanded', 'true'))
         } else if(menuOpen === true) {
+            menuBtnElementList.forEach((element) => element.setAttribute('aria-expanded', 'false'))
             menuWrapperElement.style.opacity = 0;
             menuDrawerElement.style.transform = 'translateX(-100%)';
             menuWrapperElement.addEventListener('transitionend', () => {
@@ -322,6 +326,7 @@ function initDrawers() {
             }
             toggleDrawer(actionTarget, true)
             currentTargetDrawer = actionTarget
+            if (actionTarget === 'cart-drawer') trackViewCart()
         })
     })
 

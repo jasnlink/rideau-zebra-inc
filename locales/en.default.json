@@ -891,7 +891,11 @@
       "catalog": "Catalog",
       "contact": "Contact",
       "custom_order": "Custom order",
-      "translate": "fr"
+      "translate": "fr",
+      "menu": "Menu",
+      "cart": "Cart",
+      "cart_item": "item",
+      "cart_items": "items"
     },
     "cart": {
       "title": "Your cart",
@@ -901,6 +905,10 @@
       "taxes_delivery": "Taxes & Delivery",
       "calculated_checkout": "Calculated at checkout",
       "checkout_now": "Checkout now",
+      "quantity": "Quantity",
+      "update_cart": "Update cart",
+      "remove": "Remove",
+      "continue_shopping": "Continue shopping",
       "new_subtotal": "New subtotal",
       "note": "Order special instructions",
       "checkout": "Check out",

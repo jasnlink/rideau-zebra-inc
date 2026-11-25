@@ -1,158 +1,184 @@
 <style>
     @font-face {
         font-family: "STIXTwoText";
-        src: url("{{ 'STIXTwoText-Regular.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'STIXTwoText-Regular.woff2' | asset_url }}") format('woff2');
         font-weight: 400;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "STIXTwoText";
-        src: url("{{ 'STIXTwoText-Medium.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'STIXTwoText-Medium.woff2' | asset_url }}") format('woff2');
         font-weight: 500;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "STIXTwoText";
-        src: url("{{ 'STIXTwoText-SemiBold.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'STIXTwoText-SemiBold.woff2' | asset_url }}") format('woff2');
         font-weight: 600;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "STIXTwoText";
-        src: url("{{ 'STIXTwoText-Bold.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'STIXTwoText-Bold.woff2' | asset_url }}") format('woff2');
         font-weight: 700;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "STIXTwoText";
-        src: url("{{ 'STIXTwoText-Italic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'STIXTwoText-Italic.woff2' | asset_url }}") format('woff2');
         font-weight: 400;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "STIXTwoText";
-        src: url("{{ 'STIXTwoText-MediumItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'STIXTwoText-MediumItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 500;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "STIXTwoText";
-        src: url("{{ 'STIXTwoText-SemiBoldItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'STIXTwoText-SemiBoldItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 600;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "STIXTwoText";
-        src: url("{{ 'STIXTwoText-BoldItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'STIXTwoText-BoldItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 700;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-Thin.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-Thin.woff2' | asset_url }}") format('woff2');
         font-weight: 100;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-ExtraLight.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-ExtraLight.woff2' | asset_url }}") format('woff2');
         font-weight: 200;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-Light.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-Light.woff2' | asset_url }}") format('woff2');
         font-weight: 300;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-Regular.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-Regular.woff2' | asset_url }}") format('woff2');
         font-weight: 400;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-Medium.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-Medium.woff2' | asset_url }}") format('woff2');
         font-weight: 500;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-SemiBold.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-SemiBold.woff2' | asset_url }}") format('woff2');
         font-weight: 600;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-Bold.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-Bold.woff2' | asset_url }}") format('woff2');
         font-weight: 700;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-ExtraBold.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-ExtraBold.woff2' | asset_url }}") format('woff2');
         font-weight: 800;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-Black.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-Black.woff2' | asset_url }}") format('woff2');
         font-weight: 900;
         font-style: normal;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-ThinItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-ThinItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 100;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-ExtraLightItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-ExtraLightItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 200;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-LightItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-LightItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 300;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-Italic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-Italic.woff2' | asset_url }}") format('woff2');
         font-weight: 400;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-MediumItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-MediumItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 500;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-SemiBoldItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-SemiBoldItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 600;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-BoldItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-BoldItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 700;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-ExtraBoldItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-ExtraBoldItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 800;
         font-style: italic;
+        font-display: swap;
     }
     @font-face {
         font-family: "Archivo";
-        src: url("{{ 'Archivo-BlackItalic.ttf' | asset_url }}") format('truetype');
+        src: url("{{ 'Archivo-BlackItalic.woff2' | asset_url }}") format('woff2');
         font-weight: 900;
         font-style: italic;
+        font-display: swap;
     }
 </style>

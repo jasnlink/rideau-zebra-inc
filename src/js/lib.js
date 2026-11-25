@@ -1,3 +1,4 @@
+import { rememberCart } from "./analytics";
 export function initAddCartAction() {
 
     const addCartActionElementList = document.querySelectorAll('[data-add-cart]');
@@ -340,6 +341,18 @@ export function initAddCartAction() {
 
 }
 
+/** Gives the header cart link a spoken name that includes the item count. */
+export function setCartLabel(count) {
+    document.querySelectorAll('[data-cart-label]').forEach(function(link) {
+        var label = link.getAttribute('data-cart-label');
+        if (count > 0) {
+            var unit = link.getAttribute(count === 1 ? 'data-cart-label-item' : 'data-cart-label-items');
+            label += ', ' + count + ' ' + unit;
+        }
+        link.setAttribute('aria-label', label);
+    });
+}
+
 /**
  * Centralized: sync ALL cart-derived UI from cart data.
  * Call this after ANY cart mutation. It reads the cart state
@@ -348,6 +361,7 @@ export function initAddCartAction() {
  */
 export function syncCartUI(cartData, recalcDonation, skipItems) {
     if (!cartData) return;
+    rememberCart(cartData);
     var subtotal = cartData.items_subtotal_price || 0;
     var items = cartData.items || [];
 
@@ -356,6 +370,7 @@ export function syncCartUI(cartData, recalcDonation, skipItems) {
     items.forEach(function(item) {
         if (item.variant_id !== 45690314653749) count += item.quantity || 0;
     });
+    setCartLabel(count);
     document.querySelectorAll('[data-cart-count]').forEach(function(el) {
         el.innerText = count;
         if (count <= 0) { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }
@@ -762,6 +777,7 @@ export function updateCartCount() {
         return res.json()
     })
     .then((data) => {
+        rememberCart(data);
         // Sum all item quantities, omit donation
         var totalQty = 0;
         if (data.items) {
@@ -804,6 +820,8 @@ export function updateCartCount() {
     }
 
     function handleCartCount(count) {
+
+        setCartLabel(count);
 
         const cartCountElementList = document.querySelectorAll('[data-cart-count]')
         cartCountElementList.forEach((cartCountElement) => {

@@ -899,7 +899,11 @@
       "catalog": "Catalogue",
       "contact": "Contact",
       "custom_order": "Commande sur mesure",
-      "translate": "en"
+      "translate": "en",
+      "menu": "Menu",
+      "cart": "Panier",
+      "cart_item": "article",
+      "cart_items": "articles"
     },
     "cart": {
       "title": "Votre panier",
@@ -909,6 +913,10 @@
       "taxes_delivery": "Taxes et livraison",
       "calculated_checkout": "Calculée à la caisse",
       "checkout_now": "Passer à la caisse",
+      "quantity": "Quantité",
+      "update_cart": "Mettre à jour le panier",
+      "remove": "Retirer",
+      "continue_shopping": "Continuer vos achats",
       "new_subtotal": "New subtotal",
       "note": "Instructions spéciales concernant la commande",
       "checkout": "Procéder au paiement",

@@ -3,9 +3,9 @@
     <div class="flex flex-col h-full">
         <div class="shrink bg-surface-white">
             <div class="px-2 sm:px-8 py-4 mx-auto">
-                <div role="button" id="mobile-menu-close-btn" class="w-fit rz-icon-btn relative">
-                    <div>{% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}</div>
-                </div>
+                <button type="button" id="mobile-menu-close-btn" aria-label="{{ 'accessibility.close' | t }}" class="w-fit rz-icon-btn relative">
+                    <span class="block">{% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}</span>
+                </button>
             </div>
         </div>
         <div>

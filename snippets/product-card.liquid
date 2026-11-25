@@ -119,7 +119,7 @@
                     data-info-product-id="{{ product.id }}"
                     data-info-product-title="{{ product.title | remove: "'" | remove: '"' }}"
                     data-info-product-vendor="{{ product.vendor | remove: "'" | remove: '"' }}"
-                    data-info-product-collection="{{ product.collections[0].title | remove: "'" | remove: '"' }}"
+                    data-info-product-collection="{% render 'analytics-category', product: product %}"
                     data-info-variant-id="{{ product.variants.first.id }}"
                     data-info-currency="{{ shop.currency }}"
                     data-info-variant-price="{{ product.variants.first.price | times: 0.01 }}"

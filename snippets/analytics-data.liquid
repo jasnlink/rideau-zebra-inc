@@ -1,0 +1,76 @@
+{%- comment -%}
+  Page data for GA4 ecommerce events (read by src/js/analytics.js).
+  Item fields match the add_to_cart event in src/js/lib.js:
+  item_id = product id, item_variant = variant id, price in dollars.
+  The charity donation is a pass-through gift, not merchandise, so it is left out.
+{%- endcomment -%}
+{%- liquid
+  assign donation_variant_id = 45690314653749
+  assign list_products = empty
+  assign list_name = ''
+  case request.page_type
+    when 'index'
+      assign list_products = collections['frontpage'].products
+      assign list_name = 'home'
+    when 'list-collections'
+      assign list_products = collections['all'].products
+      assign list_name = 'catalogue'
+    when 'collection'
+      assign list_products = collection.products
+      assign list_name = collection.handle
+  endcase
+-%}
+<script type="application/json" id="rz-analytics">
+{
+    "currency": {{ cart.currency.iso_code | json }},
+    "page": {{ request.page_type | json }}
+    {%- if request.page_type == 'product' -%},
+    {%- assign variant = product.selected_or_first_available_variant -%}
+    {%- capture item_category -%}{%- render 'analytics-category', product: product -%}{%- endcapture -%}
+    "item": {
+        "item_id": {{ product.id | json }},
+        "item_name": {{ product.title | json }},
+        "item_brand": {{ product.vendor | json }},
+        "item_category": {{ item_category | json }},
+        "item_variant": {{ variant.id | json }},
+        "price": {{ variant.price | divided_by: 100.0 | json }}
+    }
+    {%- endif -%}
+    {%- if list_name != '' -%},
+    "list": {
+        "item_list_id": {{ list_name | json }},
+        "item_list_name": {{ list_name | json }},
+        "items": [
+            {%- for p in list_products limit: 30 -%}
+            {
+                "item_id": {{ p.id | json }},
+                "item_name": {{ p.title | json }},
+                "item_brand": {{ p.vendor | json }},
+                "item_variant": {{ p.selected_or_first_available_variant.id | json }},
+                "price": {{ p.price | divided_by: 100.0 | json }},
+                "index": {{ forloop.index0 }}
+            }{%- unless forloop.last -%},{%- endunless -%}
+            {%- endfor -%}
+        ]
+    }
+    {%- endif -%},
+    "cart": {
+        "items": [
+            {%- assign first_item = true -%}
+            {%- for line_item in cart.items -%}
+            {%- if line_item.variant_id == donation_variant_id -%}{%- continue -%}{%- endif -%}
+            {%- unless first_item -%},{%- endunless -%}
+            {%- assign first_item = false -%}
+            {
+                "item_id": {{ line_item.product_id | json }},
+                "item_name": {{ line_item.product.title | json }},
+                "item_brand": {{ line_item.vendor | json }},
+                "item_variant": {{ line_item.variant_id | json }},
+                "price": {{ line_item.final_price | divided_by: 100.0 | json }},
+                "quantity": {{ line_item.quantity }}
+            }
+            {%- endfor -%}
+        ]
+    }
+}
+</script>
