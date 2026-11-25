@@ -1679,17 +1679,30 @@ select {
   margin-right: auto;
 }
 
-/* Section vertical spacing */
+/* Section vertical spacing: the only three. Lighter on top, heavier below (the theme's rhythm).
+       -sm: product groups and page headers · default: content sections · -lg: statement bands */
+
+.rz-section-gap-sm {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .rz-section-gap-sm {
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+  }
+}
 
 .rz-section-gap {
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: 4rem;
+  padding-bottom: 6rem;
 }
 
 @media (min-width: 1024px) {
   .rz-section-gap {
     padding-top: 6rem;
-    padding-bottom: 6rem;
+    padding-bottom: 8rem;
   }
 }
 
@@ -5697,11 +5710,6 @@ select {
     padding-right: 1.5rem;
   }
 
-  .lg\:py-24 {
-    padding-top: 6rem;
-    padding-bottom: 6rem;
-  }
-
   .lg\:py-32 {
     padding-top: 8rem;
     padding-bottom: 8rem;
@@ -5721,16 +5729,8 @@ select {
     padding-bottom: 4rem;
   }
 
-  .lg\:pb-20 {
-    padding-bottom: 5rem;
-  }
-
   .lg\:pb-24 {
     padding-bottom: 6rem;
-  }
-
-  .lg\:pb-28 {
-    padding-bottom: 7rem;
   }
 
   .lg\:pb-32 {
@@ -5741,20 +5741,12 @@ select {
     padding-bottom: 1rem;
   }
 
-  .lg\:pt-16 {
-    padding-top: 4rem;
-  }
-
   .lg\:pt-24 {
     padding-top: 6rem;
   }
 
   .lg\:pt-4 {
     padding-top: 1rem;
-  }
-
-  .lg\:pt-8 {
-    padding-top: 2rem;
   }
 
   .lg\:text-5xl {

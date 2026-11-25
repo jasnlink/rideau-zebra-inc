@@ -472,12 +472,13 @@
         @apply container mx-auto;
     }
 
-    /* Section vertical spacing */
-    .rz-section-gap {
-        @apply py-12 lg:py-24;
-    }
+    /* Section vertical spacing: the only three. Lighter on top, heavier below (the theme's rhythm).
+       -sm: product groups and page headers · default: content sections · -lg: statement bands */
     .rz-section-gap-sm {
-        @apply py-8 lg:py-12;
+        @apply pt-12 pb-16 lg:pt-16 lg:pb-20;
+    }
+    .rz-section-gap {
+        @apply pt-16 pb-24 lg:pt-24 lg:pb-32;
     }
     .rz-section-gap-lg {
         @apply py-16 lg:py-36;

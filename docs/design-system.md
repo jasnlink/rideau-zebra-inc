@@ -898,7 +898,7 @@ keyboard and a real tap did.
   At 1440 the block matches the baseline exactly. So the difference comes from how the first phone baseline was taken,
   not from these changes. It is noted here rather than explained away.
 
-### Proposed: three section spacings (needs a decision before applying)
+### Applied: three section spacings (approved 2026-11-26)
 
 Sections use about 20 vertical padding sets today. The three most common sets already carry the theme's rhythm:
 lighter on top, heavier below. The proposal makes them the only three:
@@ -921,3 +921,21 @@ What would change, at desktop:
 | Policy and content pages | 48 / 64 (no responsive step) | 64 / 96 → 96 / 128 | more air on desktop |
 
 Margins inside the product column, the guide drawers and the cart drawer are not section spacing and stay as they are.
+
+**Applied.** `rz-section-gap-sm`, `rz-section-gap` and `rz-section-gap-lg` now hold the values above in `input.css`.
+
+| Class | Sections (24) |
+|---|---|
+| `-sm` (8) | Home product groups (including the uncategorized one); collection and catalogue page headers and groups |
+| default (16) | How to order (home, product); featured project; reviews; FAQ; Orbis; what sets us apart; overview blog; cart page; content page; the five policy pages; blog |
+
+Checked at 1440: every one computes to 64/80 or 96/128. At 390 they are 48/64 and 64/96, with no sideways overflow.
+
+**Outside the scale on purpose**
+
+- The home hero and the press-logo bar. They are bands sized by their own content.
+- The product page's own layout, the tab panels and the guide drawers. They are spacing inside a component.
+- The overview's showcase rows, which use `mt-24 lg:mt-36` margins.
+- The statement bands: brand band, dark band and tagline. They are candidates for `rz-section-gap-lg` once you have
+  seen them.
+- The article page (`pt-4`, sitting close under its image).

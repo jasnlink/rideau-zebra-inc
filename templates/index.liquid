@@ -101,7 +101,7 @@
             {% assign pt_title_key = 'collections.groups.product_type.' | append: pt | append: '.title' %}
             {% assign pt_desc_key = 'collections.groups.product_type.' | append: pt | append: '.description' %}
 
-            <div class="rz-container pt-12 pb-16 lg:pt-16 lg:pb-20">
+            <div class="rz-container rz-section-gap-sm">
                 <div class="border-t border-content-tertiary pt-8">
                     <span class="rz-overline text-content-secondary">{{ pt_title_key | t }}</span>
                     <p class="mt-2 text-content-secondary leading-relaxed max-w-xl">{{ pt_desc_key | t }}</p>
@@ -141,7 +141,7 @@
     {% endfor %}
 
     {% if uncategorized_count > 0 %}
-        <div class="rz-container pt-8 pb-16 lg:pb-24">
+        <div class="rz-container rz-section-gap-sm">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8">
                 {% for product in homepage_collection.products %}
                     {% assign has_known_type = false %}
@@ -176,7 +176,7 @@
 
 {% comment %} ── 3. How to order — 3-step process ── {% endcomment %}
 <div class="bg-surface-100">
-    <div class="rz-container pt-16 pb-24 lg:pt-24 lg:pb-32 text-content">
+    <div class="rz-container rz-section-gap text-content">
         <h2 class="rz-h1 w-full text-center">{{ 'templates.homepage.how_to_order.title' | t }}</h2>
         <div class="mt-20 lg:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-12 lg:gap-16">
             <div class="border-t border-content-tertiary pt-8">
@@ -201,7 +201,7 @@
 {% comment %} ── 4. Featured project ── {% endcomment %}
 {% assign featured_article = articles['news/custom-zebra-blinds-installations-rideau-zebra-elevates-fm-103-3s-studios'] %}
 <div class="bg-surface-white">
-    <div class="rz-container py-16 lg:py-24">
+    <div class="rz-container rz-section-gap">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div class="overflow-hidden rounded-md">
                 <img

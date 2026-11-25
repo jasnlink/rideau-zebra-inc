@@ -3,7 +3,7 @@
   Works without JavaScript: quantities post to /cart, the checkout button submits
   name="checkout". The cart drawer stays the main cart surface while shopping.
 {% endcomment %}
-<div class="rz-container pt-10 pb-24 lg:pt-16 lg:pb-32 text-content">
+<div class="rz-container rz-section-gap text-content">
     <h1 class="rz-h1">{{ 'sections.cart.title' | t }}</h1>
 
     {% if cart.empty? %}
