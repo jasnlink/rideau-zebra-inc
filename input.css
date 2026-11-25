@@ -456,6 +456,16 @@
         @apply px-4 sm:px-8;
     }
 
+    /* Sticky elements sit just below the sticky header (height kept exact by main.js) */
+    .rz-sticky-top {
+        top: calc(var(--rz-header-h) + 1rem);
+    }
+    /* Full-height bands fill the screen below the sticky header (svh: no jump on phones) */
+    .rz-h-below-header {
+        height: calc(100vh - var(--rz-header-h));
+        height: calc(100svh - var(--rz-header-h));
+    }
+
     /* The one page container: centred, Tailwind's container widths, gutters from
        tailwind.config.js (16px, 32px from sm). Use instead of container + rz-page-gutter. */
     .rz-container {

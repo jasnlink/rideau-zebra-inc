@@ -1614,8 +1614,70 @@ select {
   }
 }
 
+/* Sticky elements sit just below the sticky header (height kept exact by main.js) */
+
+.rz-sticky-top {
+  top: calc(var(--rz-header-h) + 1rem);
+}
+
+/* Full-height bands fill the screen below the sticky header (svh: no jump on phones) */
+
+.rz-h-below-header {
+  height: calc(100vh - var(--rz-header-h));
+  height: calc(100svh - var(--rz-header-h));
+}
+
 /* The one page container: centred, Tailwind's container widths, gutters from
        tailwind.config.js (16px, 32px from sm). Use instead of container + rz-page-gutter. */
+
+.rz-container {
+  width: 100%;
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+@media (min-width: 640px) {
+  .rz-container {
+    max-width: 640px;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .rz-container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .rz-container {
+    max-width: 1024px;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .rz-container {
+    max-width: 1280px;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .rz-container {
+    max-width: 1536px;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+}
+
+.rz-container {
+  margin-left: auto;
+  margin-right: auto;
+}
 
 /* Section vertical spacing */
 
@@ -2229,10 +2291,6 @@ select {
 
 .h-8 {
   height: 2rem;
-}
-
-.h-\[calc\(100vh_-_89px\)\] {
-  height: calc(100vh - 89px);
 }
 
 .h-auto {
@@ -5422,10 +5480,6 @@ select {
 @media (min-width: 1024px) {
   .lg\:sticky {
     position: sticky;
-  }
-
-  .lg\:top-32 {
-    top: 8rem;
   }
 
   .lg\:order-first {

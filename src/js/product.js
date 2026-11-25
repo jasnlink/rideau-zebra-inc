@@ -425,6 +425,7 @@ function initProductTabAction() {
             }, {once: true})
             currentTabState[clickedTabgroupId].selectedTabActionElement.classList.toggle('font-semibold')
             currentTabState[clickedTabgroupId].selectedTabActionElement.classList.toggle('font-light')
+            currentTabState[clickedTabgroupId].selectedTabActionElement.setAttribute('aria-selected', 'false')
         } else {
             showNextElement()
         }
@@ -436,6 +437,7 @@ function initProductTabAction() {
             nextShownTabElement.classList.toggle('opacity-100');
             clickedTabActionElement.classList.toggle('font-light')
             clickedTabActionElement.classList.toggle('font-semibold')
+            clickedTabActionElement.setAttribute('aria-selected', 'true')
             currentTabState[clickedTabgroupId].shownTabElement = nextShownTabElement
             currentTabState[clickedTabgroupId].selectedTabId = clickedTabId
             currentTabState[clickedTabgroupId].selectedTabActionElement = clickedTabActionElement

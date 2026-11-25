@@ -7,7 +7,7 @@
 
 {% comment %} ── Page header ── {% endcomment %}
 <div>
-    <div class="container mx-auto rz-page-gutter pt-16 pb-12 lg:pt-24 lg:pb-16 text-center">
+    <div class="rz-container pt-16 pb-12 lg:pt-24 lg:pb-16 text-center">
         <h1 class="rz-h1">{{ 'collections.page.title' | t }}</h1>
         <p class="mt-4 text-content-secondary text-lg leading-relaxed max-w-2xl mx-auto">{{ 'collections.page.subtitle' | t }}</p>
     </div>
@@ -33,7 +33,7 @@
         {% assign pt_desc_key = 'collections.groups.product_type.' | append: pt | append: '.description' %}
 
         <div>
-            <div class="container mx-auto rz-page-gutter pt-16 pb-20 lg:pt-24 lg:pb-28" id="{{ pt }}">
+            <div class="rz-container pt-16 pb-20 lg:pt-24 lg:pb-28" id="{{ pt }}">
                 <div class="border-t border-content-tertiary pt-8">
                     <span class="rz-overline text-content-secondary">{{ pt_title_key | t }}</span>
                     <p class="mt-2 text-content-secondary leading-relaxed max-w-xl">{{ pt_desc_key | t }}</p>
@@ -75,7 +75,7 @@
 
 {% if uncategorized_count > 0 %}
     <div>
-        <div class="container mx-auto rz-page-gutter pt-16 pb-20 lg:pt-24 lg:pb-28">
+        <div class="rz-container pt-16 pb-20 lg:pt-24 lg:pb-28">
             <div class="border-t border-content-tertiary pt-8">
             </div>
 

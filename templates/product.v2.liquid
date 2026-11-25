@@ -98,7 +98,7 @@
         ]
     }
 </script>
-<div class="container 2xl:px-0 pt-6 pb-12 mx-auto">
+<div class="rz-container pt-6 pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-8 xl:gap-12">
         <div class="col-span-7">
             <div class="hidden lg:flex flex-col gap-2">
@@ -146,19 +146,19 @@
                 </div>
                 <div class="mt-2 grid grid-cols-6 gap-2" data-glide-el="controls">
                     {% for media in product.media %}
-                        <div role="button" data-glide-dir="={{ forloop.index0 }}">
-                            <div class="flex items-stretch justify-center bg-content-light aspect-square rounded-md">
+                        <button type="button" data-glide-dir="={{ forloop.index0 }}" aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}" class="block w-full rounded-md">
+                            <span class="flex items-stretch justify-center bg-content-light aspect-square rounded-md">
                                 <picture class="flex flex-grow">
                                     <img src="{{ media | image_url: width: 196 }}" alt="" height="120" width="120" loading="lazy" class="w-full h-full object-cover rounded" />
                                 </picture>
-                            </div>
-                        </div>
+                            </span>
+                        </button>
                     {% endfor %}
                 </div>
             </div>
         </div>
         <div class="col-span-5 text-content relative">
-            <div class="sticky top-24">
+            <div class="sticky rz-sticky-top">
                 <form data-rz-product-forms="form">
                     <div class="py-4 lg:py-6 mx-auto">
                         <h1 class="rz-h1 mt-4">{{ product.title }}</h1>
@@ -292,12 +292,12 @@
                 </form>
                 {% if has_product_type %}
                     <div data-product-tab-group="0">
-                        <div class="grid grid-cols-3 gap-x-4 text-center py-4 rz-divider lg:whitespace-nowrap">
-                            <div role="button" data-product-tab-action="0" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.highlights.tab_title' | t }}</div>
-                            <div role="button" data-product-tab-action="1" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.materials_care.tab_title' | t }}</div>
-                            <div role="button" data-product-tab-action="2" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.warranty_returns.tab_title' | t }}</div>
+                        <div role="tablist" class="grid grid-cols-3 gap-x-4 text-center py-4 rz-divider lg:whitespace-nowrap">
+                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="0" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.highlights.tab_title' | t }}</button>
+                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="1" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.materials_care.tab_title' | t }}</button>
+                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="2" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.warranty_returns.tab_title' | t }}</button>
                         </div>
-                        <div class="container mx-auto pt-6 pb-10">
+                        <div class="rz-container pt-6 pb-10">
                             {% if product_operation == 'motorized' %}
                                 <div data-product-tab="0" class="transition-all hidden opacity-0">
                                     <div class="mt-0 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
@@ -407,13 +407,13 @@
                         </div>
                     </div>
                     <div data-product-tab-group="1">
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 text-center py-4 rz-divider lg:whitespace-nowrap">
-                            <div role="button" data-product-tab-action="0" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.pickup_delivery.tab_title' | t }}</div>
-                            <div role="button" data-product-tab-action="1" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.included.tab_title' | t }}</div>
-                            <div role="button" data-product-tab-action="2" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.install.tab_title' | t }}</div>
-                            <div role="button" data-product-tab-action="3" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.specifications.tab_title' | t }}</div>
+                        <div role="tablist" class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 text-center py-4 rz-divider lg:whitespace-nowrap">
+                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="0" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.pickup_delivery.tab_title' | t }}</button>
+                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="1" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.included.tab_title' | t }}</button>
+                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="2" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.install.tab_title' | t }}</button>
+                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="3" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.specifications.tab_title' | t }}</button>
                         </div>
-                        <div class="container mx-auto pt-6 pb-10">
+                        <div class="rz-container pt-6 pb-10">
                             <div data-product-tab="0" class="transition-all hidden opacity-0">
                                 <div class="rz-h5">{{ 'products.product.cordless_zebra_blinds.pickup_delivery.pickup.title' | t }}</div>
                                 <ul class="mt-4 ml-4 list-disc leading-8">
@@ -611,7 +611,7 @@
 {% render 'product.section.info' %}
 {% comment %} ── 3-step ordering process ── {% endcomment %}
 <div class="bg-surface-100">
-    <div class="container mx-auto pt-16 pb-24 lg:pt-24 lg:pb-32 rz-page-gutter text-content">
+    <div class="rz-container pt-16 pb-24 lg:pt-24 lg:pb-32 text-content">
         <h2 class="rz-h1 w-full text-center">{{ 'templates.homepage.how_to_order.title' | t }}</h2>
         <div class="mt-20 lg:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-12 lg:gap-16">
             <div class="border-t border-content-tertiary pt-8">
@@ -641,10 +641,10 @@
         <button type="button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" class="sticky z-10 top-5 left-full mr-2 sm:mr-8 flex items-center justify-center w-fit rz-icon-btn">
             {% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}
         </button>
-        <div class="relative container text-center pt-8 pb-4 mx-auto">
+        <div class="rz-container relative text-center pt-8 pb-4">
             <h3 class="rz-h1">{{ 'products.product.cordless_zebra_blinds.guides.mount_type.title' | t }}</h3>
         </div>
-        <div class="relative pt-4 pb-16 container mx-auto flex justify-center">
+        <div class="rz-container relative pt-4 pb-16 flex justify-center">
             <div class="lg:w-1/2">
                 <p>{{ 'products.product.cordless_zebra_blinds.guides.mount_type.description' | t }}</p>
                 <div class="mt-20 aspect-square rounded-md overflow-hidden">
@@ -689,10 +689,10 @@
         <button type="button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" class="sticky z-10 top-5 left-full mr-2 sm:mr-8 flex items-center justify-center w-fit rz-icon-btn">
             {% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}
         </button>
-        <div class="relative container text-center pt-8 pb-4 mx-auto">
+        <div class="rz-container relative text-center pt-8 pb-4">
             <h3 class="rz-h1">{{ 'products.product.cordless_zebra_blinds.guides.measuring.title' | t }}</h3>
         </div>
-        <div class="relative pt-4 pb-16 container mx-auto flex justify-center">
+        <div class="rz-container relative pt-4 pb-16 flex justify-center">
             <div class="lg:w-1/2">
                 <p>{{ 'products.product.cordless_zebra_blinds.guides.measuring.description' | t }}</p>
                 <h4 class="rz-h4 mt-6 text-start">{{ 'products.product.cordless_zebra_blinds.guides.measuring.sections.before_you_start.title' | t }}</h4>

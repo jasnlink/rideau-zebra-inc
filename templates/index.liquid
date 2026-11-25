@@ -33,14 +33,14 @@
         <source src="{{ 'page-index-hero-main-v2-x720.mp4' | asset_url }}" type="video/mp4" />
     </video>
     <div class="absolute inset-0 bg-content/60"></div>
-    <div class="relative container mx-auto pt-16 lg:pt-24 pb-16 lg:pb-24 text-center text-content-inverse">
+    <div class="rz-container relative pt-16 lg:pt-24 pb-16 lg:pb-24 text-center text-content-inverse">
         <h1 class="rz-h1 text-content-inverse">{{ 'templates.homepage.showcase.title' | t }}</h1>
     </div>
 </div>
 
 <div class="bg-surface-100">
     {% comment %} Compact "mentioned by" logo bar {% endcomment %}
-    <div class="container mx-auto pt-8 pb-8">
+    <div class="rz-container pt-8 pb-8">
         <div class="rz-caption text-center uppercase tracking-wide font-medium text-content-secondary">{{ 'templates.homepage.partners.title' | t }}</div>
         {% comment %} Desktop: centered grid — Mobile: horizontal scroll {% endcomment %}
         <div class="mt-3 flex gap-6 lg:gap-4 items-center lg:justify-center overflow-x-auto lg:overflow-x-visible scrollbar-hide px-4 lg:px-0 snap-x snap-mandatory" data-rz-partner-scroll>
@@ -101,7 +101,7 @@
             {% assign pt_title_key = 'collections.groups.product_type.' | append: pt | append: '.title' %}
             {% assign pt_desc_key = 'collections.groups.product_type.' | append: pt | append: '.description' %}
 
-            <div class="container mx-auto rz-page-gutter pt-12 pb-16 lg:pt-16 lg:pb-20">
+            <div class="rz-container pt-12 pb-16 lg:pt-16 lg:pb-20">
                 <div class="border-t border-content-tertiary pt-8">
                     <span class="rz-overline text-content-secondary">{{ pt_title_key | t }}</span>
                     <p class="mt-2 text-content-secondary leading-relaxed max-w-xl">{{ pt_desc_key | t }}</p>
@@ -141,7 +141,7 @@
     {% endfor %}
 
     {% if uncategorized_count > 0 %}
-        <div class="container mx-auto rz-page-gutter pt-8 pb-16 lg:pb-24">
+        <div class="rz-container pt-8 pb-16 lg:pb-24">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8">
                 {% for product in homepage_collection.products %}
                     {% assign has_known_type = false %}
@@ -176,7 +176,7 @@
 
 {% comment %} ── 3. How to order — 3-step process ── {% endcomment %}
 <div class="bg-surface-100">
-    <div class="container mx-auto pt-16 pb-24 lg:pt-24 lg:pb-32 rz-page-gutter text-content">
+    <div class="rz-container pt-16 pb-24 lg:pt-24 lg:pb-32 text-content">
         <h2 class="rz-h1 w-full text-center">{{ 'templates.homepage.how_to_order.title' | t }}</h2>
         <div class="mt-20 lg:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-12 lg:gap-16">
             <div class="border-t border-content-tertiary pt-8">
@@ -201,7 +201,7 @@
 {% comment %} ── 4. Featured project ── {% endcomment %}
 {% assign featured_article = articles['news/custom-zebra-blinds-installations-rideau-zebra-elevates-fm-103-3s-studios'] %}
 <div class="bg-surface-white">
-    <div class="container mx-auto rz-page-gutter py-16 lg:py-24">
+    <div class="rz-container py-16 lg:py-24">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div class="overflow-hidden rounded-md">
                 <img
@@ -225,7 +225,7 @@
 </div>
 
 {% comment %} ── 5. Hero video CTA ── {% endcomment %}
-<div class="h-[calc(100vh_-_89px)] w-full bg-surface-100 relative">
+<div class="rz-h-below-header w-full bg-surface-100 relative">
     <video autoplay loop playsinline muted preload class="h-full w-full object-cover">
         <source src="{{ 'page-index-hero-main-v2-x720.mp4' | asset_url }}" type="video/mp4" />
     </video>
@@ -243,6 +243,6 @@
 {% section 'product-overview' %}
 
 {% comment %} ── 7. Questions / Scheduler section ── {% endcomment %}
-<div class="pb-24 lg:pb-32">
+<div class="rz-container pb-24 lg:pb-32">
 {% render 'component.questions-scheduler' %}
 </div>

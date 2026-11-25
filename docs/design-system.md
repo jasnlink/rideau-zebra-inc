@@ -853,3 +853,71 @@ keyboard and a real tap did.
   making them buttons belongs with the popover work.
 - The product tabs and the gallery thumbnails (`product.v2`) are still `div role="button"` (step 5).
 - `icon-menu` is not used yet: the header keeps its three-bar span button, so the look stays the same.
+
+### Done: step 5, page margins (2026-11-26)
+
+**Containers**
+
+- Every live template, section and snippet uses `rz-container`, about 50 places. `rz-page-gutter` is gone from the
+  live files.
+- `container mx-auto rz-page-gutter` and `container mx-auto` compile to the same box as `rz-container`. I checked
+  this by swapping the old classes back in the browser: the heights were identical.
+
+**Visible alignment fix**
+
+- The header bar, both footer rows, the product page's price bar and the blog page used to run full width with only a
+  gutter. Their backgrounds stay full width, and their content now sits in `rz-container`.
+- At 1440 the header logo, the page content and the footer logo all start at x = 105. The header and footer used to
+  start at 32.
+- The home page's "Not sure where to start?" card gets 16px side margins on phones. It used to touch the screen
+  edges.
+
+**Header-based heights**
+
+- `rz-sticky-top` puts sticky elements at the header height + 16px. The product buy column goes from 96px (under the
+  117px header) to 133px; the cart summary goes from 128px to 133px.
+- `rz-h-below-header` makes a band the screen height minus the header, using `svh`. It replaces
+  `h-[calc(100vh-89px)]` on the home video band, which ignored the announcement bar (911px → 883px at 1440), and
+  `h-screen` on the overview video band (1000px → 883px).
+
+**Real buttons**
+
+- The product tabs are `role="tablist"` rows of `<button role="tab">`. `product.js` keeps `aria-selected` in step.
+- The gallery thumbnails are labelled buttons ("Load image 2 in gallery view").
+- The only `div role="button"` left is the "SSL encrypted" badges (popover work).
+
+**Checked**
+
+- At 1440 the home sections are unchanged except for the two video bands. Nothing overflows sideways at 1440 or 390.
+- **Unexplained difference at 390.** The home product block measures 455px taller than the phone baseline from step
+  1. I checked three things:
+  - Swapping the old container classes back gives the same height.
+  - Waiting for every image to load gives the same height.
+  - Using the fallback heading font does not reproduce it.
+
+  At 1440 the block matches the baseline exactly. So the difference comes from how the first phone baseline was taken,
+  not from these changes. It is noted here rather than explained away.
+
+### Proposed: three section spacings (needs a decision before applying)
+
+Sections use about 20 vertical padding sets today. The three most common sets already carry the theme's rhythm:
+lighter on top, heavier below. The proposal makes them the only three:
+
+| Class | Padding (phone → desktop) | Used by today, unchanged |
+|---|---|---|
+| `rz-section-gap-sm` | `pt-12 pb-16 lg:pt-16 lg:pb-20` (48/64 → 64/80) | Home product groups |
+| `rz-section-gap` | `pt-16 pb-24 lg:pt-24 lg:pb-32` (64/96 → 96/128) | How to order, FAQ, cart |
+| `rz-section-gap-lg` | `py-16 lg:py-36` (64 → 144) | Statement bands |
+
+What would change, at desktop:
+
+| Section | Today (top / bottom) | Proposed | Difference |
+|---|---|---|---|
+| Collection and catalogue groups | 96 / 112 | 64 / 80 (`-sm`) | 32px less each side |
+| Collection and catalogue page header | 96 / 64 | 64 / 80 (`-sm`) | 32 less above, 16 more below |
+| Featured project, Orbis | 96 / 96 | 96 / 128 | 32 more below |
+| Reviews (`rz-section-gap` today) | 96 / 96 | 96 / 128 | 32 more below |
+| What sets us apart | 96 / 128 (`md:`) | 96 / 128 | breakpoint `md` → `lg` |
+| Policy and content pages | 48 / 64 (no responsive step) | 64 / 96 → 96 / 128 | more air on desktop |
+
+Margins inside the product column, the guide drawers and the cart drawer are not section spacing and stay as they are.

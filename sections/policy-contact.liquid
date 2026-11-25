@@ -8,9 +8,9 @@
 {% else %}
     {% assign content = page.content %}
 {% endif %}
-<div data-no-overlay class="container mx-auto pt-16 pb-20">
+<div data-no-overlay class="rz-container pt-16 pb-20">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-2 lg:gap-12">
-        <div class="container mx-auto">
+        <div class="rz-container">
             <h1 class="text-5xl font-bold font-serif">{{ title }}</h1>
             <div class="mt-6 text-lg">{{ content }}</div>
             <div class="mt-4 text-lg">
@@ -22,7 +22,7 @@
             <div class="mt-4 text-lg font-bold">{{ 'templates.contact.pickup_on_appointment' | t }}</div>
             <div class="text-lg">{{ 'templates.contact.address' | t }}</div>
         </div>
-        <div class="container mx-auto mt-8 lg:mt-0">
+        <div class="rz-container mt-8 lg:mt-0">
             {% form 'contact' %}
                 {{ form.errors | default_errors }}
                 <div class="flex gap-4 w-full">

@@ -3,7 +3,7 @@
   Works without JavaScript: quantities post to /cart, the checkout button submits
   name="checkout". The cart drawer stays the main cart surface while shopping.
 {% endcomment %}
-<div class="container mx-auto rz-page-gutter pt-10 pb-24 lg:pt-16 lg:pb-32 text-content">
+<div class="rz-container pt-10 pb-24 lg:pt-16 lg:pb-32 text-content">
     <h1 class="rz-h1">{{ 'sections.cart.title' | t }}</h1>
 
     {% if cart.empty? %}
@@ -68,7 +68,7 @@
             </ul>
 
             <div class="lg:col-span-4">
-                <div class="lg:sticky lg:top-32 border-t border-content-tertiary pt-6">
+                <div class="lg:sticky rz-sticky-top border-t border-content-tertiary pt-6">
                     <div class="flex justify-between">
                         <span class="font-serif font-bold text-lg">{{ 'sections.cart.subtotal' | t }}</span>
                         <span class="font-light text-lg">{% render 'price', cents: cart.items_subtotal_price %}</span>
