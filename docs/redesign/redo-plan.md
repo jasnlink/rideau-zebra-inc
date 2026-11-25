@@ -67,28 +67,15 @@ Conversion blockers first.
 
 ---
 
-## 4. Design direction: same aesthetic, higher standard
+## 4. Design direction: keep the current look
 
-Keep what makes it feel premium: large lifestyle photography, STIX Two Text serif headings, Archivo body, open
-spacing, hairline dividers, restrained colour.
+Decided 2026-11-25: the theme's look stays exactly as it is. That means the current `tailwind.config.js` tokens and
+`rz-*` components: cool grey page, white cards, indigo accents, black uppercase buttons, bold STIX headings, light
+Archivo body text, and the current header and footer. The redesign changes structure, copy and behaviour for
+conversion, not the visual style. Mockups and the list of changes: [phase-3-design.md](phase-3-design.md).
 
-Raise the standard:
-
-| Area | Today | Proposed |
-|---|---|---|
-| Neutrals | Cool grey (`#f5f5f5`) page with white cards and heavy `shadow-lg` | Warm linen/stone surface, white reserved for product cards, hairline borders instead of shadows |
-| Accent | Indigo `#4f46e5` on promo bar, CTAs, stars, mount diagrams | **Decision needed.** Recommended: deep ink (`#1c1917`) for primary buttons, a single warm accent (brass/sand) for highlights, indigo retired. Alternative: keep indigo for CTAs only |
-| Mount and measure diagrams | Solid indigo fills | Thin ink line drawings with one highlighted dimension |
-| Type | Serif used everywhere, long product titles as page headings | Serif for display only; a short display title ("Stores zébrés — Blanc neige") with the SEO title kept in `<title>` |
-| Swatches | Mixed; family tiles use text pills | Fabric-photo swatches everywhere colour is chosen, with the colour name beside the selected one |
-| Photography | Mixed crops | One ratio per context (4:5 cards, 3:2 lifestyle), room context in every family image |
-| Motion | Two autoplay videos on home | Still hero image (fast LCP); one short operation video on the product page, click to play |
-| Promo bar | Three lines on phones | One slim line; phone number moves to the help block and header icon |
-| Fonts | 26 TTFs | 4 subset WOFF2 files (STIX 400/600, Archivo 400/500), preloaded, `font-display: swap` |
-
-Deliverable before any template work: a token update in `tailwind.config.js` + `input.css` and three static
-mockups (home, collection, product at 1440 and 390) for owner approval. That is the plans' "approve the mock-ups"
-step.
+Performance work that does not change the look still applies: subset WOFF2 fonts (done in Phase 1), a still hero
+image instead of autoplay video where it helps LCP, and one ratio per image context.
 
 ---
 
@@ -131,10 +118,9 @@ collections, which the live theme never reads. The theme reads `rz_v2` first and
 and the old shape is removed only once the new theme has run cleanly. Full plan, findings and the stage 0 result:
 [phase-2-catalogue-data.md](phase-2-catalogue-data.md).
 
-### Phase 3 — Design system (after mockup approval)
+### Phase 3 — Mockups and shared snippets (after mockup approval)
 
-- Token update (colour, radius, shadow, type scale) in `tailwind.config.js` and the `rz-*` components in
-  `input.css`; rebuild `assets/output.css`.
+- No token changes: the current `tailwind.config.js` tokens and `rz-*` components stay as they are.
 - Shared snippets: `swatch-list`, `family-card`, `price`, `help-contacts`, `sheet` (accessible mobile drawer),
   `section-heading`. Every later page uses these.
 
@@ -236,7 +222,7 @@ Phase 2 (Shopify data) ─┘
 
 ## 7. Decisions needed now
 
-1. **Accent colour**: deep ink with a warm accent (recommended) or keep indigo?
+1. **Accent colour**: decided 2026-11-25: keep the current look, indigo included.
 2. **Reviews**: install a reviews app, or remove star ratings until real reviews exist?
 3. **Start**: archive `redesign-20261029`, discard the uncommitted harness change, branch `redesign-v2` from `main`,
    and begin Phase 1?

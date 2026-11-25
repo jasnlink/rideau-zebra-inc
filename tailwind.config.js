@@ -88,6 +88,14 @@ module.exports = {
           danger: {
             DEFAULT: '#ef4444',   // out-of-stock indicator
           },
+          // Gradient stops used by the rz-gradient-* utilities (input.css), named so no
+          // colour lives outside this file
+          gradient: {
+            'surface-top':    '#f7f7f7',   // rz-gradient-surface, top
+            'surface-bottom': '#f2f2f2',   // rz-gradient-surface, bottom
+            'card-top':       '#e8e8e8',   // rz-gradient-surface-card, top
+            'dark-bottom':    '#231f1d',   // rz-gradient-dark, bottom
+          },
         },
       },
       container: {

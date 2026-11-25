@@ -3,10 +3,33 @@
 @tailwind utilities;
 
 @layer base {
+    /* Height of the sticky header (announcement bar + nav). main.js keeps it exact;
+       these are the measured fallbacks. Use for sticky offsets and full-height bands. */
+    :root {
+        --rz-header-h: 113px;
+    }
+    @media (min-width: 1024px) {
+        :root {
+            --rz-header-h: 117px;
+        }
+    }
     html {
         scroll-behavior: smooth;
         font-family: Archivo,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Ubuntu,sans-serif;
         @apply text-content bg-surface-100;
+    }
+    /* One focus ring for every interactive element, shown for keyboard focus only
+       (and while typing in a field). Components never remove it without a replacement. */
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-brand-500;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
     }
     select {
         box-shadow:none;
@@ -63,10 +86,10 @@
     .rz-btn-primary {
         @apply bg-content text-content-inverse hover:bg-brand-500;
     }
-    /* Primary disabled */
+    /* Primary disabled: keeps its colours; opacity comes from the shared disabled rule below */
     .rz-btn-primary:disabled,
     .rz-btn-primary.disabled {
-        @apply opacity-75 bg-content text-content-inverse cursor-not-allowed;
+        @apply bg-content text-content-inverse cursor-not-allowed;
     }
 
     /* Secondary: brand bg, dark hover */
@@ -83,9 +106,10 @@
     .rz-btn-outline {
         @apply bg-surface-white border border-content text-content hover:bg-content hover:text-content-inverse;
     }
+    /* Outline disabled: stays an outline button (it used to invert to dark) */
     .rz-btn-outline:disabled,
     .rz-btn-outline.disabled {
-        @apply opacity-75 bg-content text-content-inverse cursor-not-allowed;
+        @apply bg-surface-white text-content cursor-not-allowed hover:bg-surface-white hover:text-content;
     }
 
     /* Icon button: circular, for cart/close/menu-close */
@@ -208,11 +232,15 @@
     .rz-cart-btn-error .rz-cart-btn-icon { display: block; }
     .rz-cart-btn-error { animation: rzBtnErrorShake 0.55s ease; }
 
-    /* ── Disabled: unified across all variants ── */
+    /* ── Disabled: unified across all variants (the one opacity rule) ── */
     .rz-btn-primary:disabled,
     .rz-btn-secondary:disabled,
     .rz-btn-ghost:disabled,
-    .rz-btn-outline:disabled {
+    .rz-btn-outline:disabled,
+    .rz-btn-primary.disabled,
+    .rz-btn-secondary.disabled,
+    .rz-btn-ghost.disabled,
+    .rz-btn-outline.disabled {
         opacity: 0.5;
         cursor: not-allowed;
         box-shadow: none;
@@ -266,6 +294,10 @@
     .rz-label {
         @apply text-sm font-medium text-content;
     }
+    /* Title of a card or form block ("Choose your color:", "Assign a room name:") */
+    .rz-title {
+        @apply text-lg font-medium text-content;
+    }
     .rz-caption {
         @apply text-xs text-content-secondary;
     }
@@ -304,6 +336,47 @@
     }
     .rz-select {
         @apply rz-input;
+    }
+
+    /* Option tile: one look for every "pick one" choice (mount, colour swatch, donation
+       amount). Selected = indigo border. Built on a real radio (sr-only), a link with
+       aria-current, or a button with aria-pressed. Add rz-option-tile-text when the tile
+       holds text, so the selected state also gets the light indigo fill. */
+    .rz-option-tile {
+        @apply relative block rounded-md border-2 border-content-light bg-surface-white shadow-sm transition-all cursor-pointer select-none hover:border-brand-300;
+    }
+    .rz-option-tile:has(input:checked),
+    .rz-option-tile[aria-pressed="true"],
+    .rz-option-tile[aria-current="true"],
+    .rz-option-tile[aria-current="page"] {
+        @apply border-brand-500 hover:border-brand-500;
+    }
+    .rz-option-tile-text:has(input:checked),
+    .rz-option-tile-text[aria-pressed="true"],
+    .rz-option-tile-text[aria-current="true"],
+    .rz-option-tile-text[aria-current="page"] {
+        @apply bg-brand-50;
+    }
+    .rz-option-tile:has(input:focus-visible) {
+        @apply outline outline-2 outline-offset-2 outline-brand-500;
+    }
+    .rz-option-tile:has(input:disabled),
+    .rz-option-tile[aria-disabled="true"] {
+        @apply opacity-50 cursor-not-allowed hover:border-content-light;
+    }
+
+    /* Two-way switch (Cordless / Motorized, cm / in): one outlined group, the selected
+       side filled. Options are buttons with aria-pressed, or links with aria-current. */
+    .rz-switch {
+        @apply inline-flex p-0.5 rounded-md border border-content bg-surface-white;
+    }
+    .rz-switch-option {
+        @apply flex-1 inline-flex items-center justify-center gap-1.5 min-h-10 px-4 rounded-sm text-sm font-medium uppercase text-content whitespace-nowrap transition-colors cursor-pointer hover:bg-surface-100;
+    }
+    .rz-switch-option[aria-pressed="true"],
+    .rz-switch-option[aria-current="true"],
+    .rz-switch-option[aria-current="page"] {
+        @apply bg-content text-content-inverse hover:bg-content;
     }
 
     /* ----------------------------------------------------------
@@ -378,6 +451,12 @@
         @apply px-4 sm:px-8;
     }
 
+    /* The one page container: centred, Tailwind's container widths, gutters from
+       tailwind.config.js (16px, 32px from sm). Use instead of container + rz-page-gutter. */
+    .rz-container {
+        @apply container mx-auto;
+    }
+
     /* Section vertical spacing */
     .rz-section-gap {
         @apply py-12 lg:py-24;
@@ -387,6 +466,11 @@
     }
     .rz-section-gap-lg {
         @apply py-16 lg:py-36;
+    }
+
+    /* Popover elevation (the value the secure and Orbis popovers use inline today) */
+    .rz-shadow-pop {
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
     }
 
     /* Security popover */
@@ -445,19 +529,19 @@
     }
     /* ── Subtle background gradients — depth without decoration ── */
     .rz-gradient-surface {
-        background: linear-gradient(180deg, #f7f7f7 0%, #f5f5f5 50%, #f2f2f2 100%);
+        background: linear-gradient(180deg, theme('colors.gradient.surface-top') 0%, theme('colors.surface.100') 50%, theme('colors.gradient.surface-bottom') 100%);
     }
     .rz-gradient-surface-white {
-        background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+        background: linear-gradient(180deg, theme('colors.surface.white') 0%, theme('colors.surface.50') 100%);
     }
     .rz-gradient-surface-card {
-        background: linear-gradient(180deg, #e8e8e8 0%, #e5e5e5 100%);
+        background: linear-gradient(180deg, theme('colors.gradient.card-top') 0%, theme('colors.surface.200') 100%);
     }
     .rz-gradient-dark {
-        background: linear-gradient(180deg, #1c1917 0%, #231f1d 100%);
+        background: linear-gradient(180deg, theme('colors.content.DEFAULT') 0%, theme('colors.gradient.dark-bottom') 100%);
     }
     .rz-gradient-brand {
-        background: linear-gradient(180deg, #4f46e5 0%, #4338ca 100%);
+        background: linear-gradient(180deg, theme('colors.brand.600') 0%, theme('colors.brand.700') 100%);
     }
     /* Minimum square aspect ratio — container is at least as tall as it is wide */
     .min-aspect-square {

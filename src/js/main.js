@@ -3,6 +3,7 @@ import { updateCartCount } from "./lib";
 import { initAnalytics, trackViewCart } from "./analytics";
 
 window.addEventListener('DOMContentLoaded', (event) => {
+    initHeaderHeight();
     initSecurePopover();
     initCharityInfoPopover();
     initCart();
@@ -13,6 +14,17 @@ window.addEventListener('DOMContentLoaded', (event) => {
     initCharityDonation();
     initAnalytics();
 });
+
+// Keeps the CSS variable --rz-header-h equal to the sticky header's real height
+// (announcement bar + nav), so sticky offsets and full-height bands use one value.
+function initHeaderHeight() {
+    const header = document.getElementById('main-header')
+    if (!header) return
+    const root = document.documentElement
+    const update = () => root.style.setProperty('--rz-header-h', Math.round(header.getBoundingClientRect().height) + 'px')
+    update()
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(header)
+}
 
 function initProductHover() {
     const hoverElements = document.querySelectorAll('[data-rz-product-hover]')

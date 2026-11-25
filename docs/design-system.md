@@ -1,0 +1,732 @@
+# Rideau Zebra — brand, voice and theme system
+
+This file is the reference for anything shown to shoppers: copy, mockups, Liquid, CSS and JS. It was written on
+2026-11-26 from a full read of the theme (`tailwind.config.js`, `input.css`, every live template, section and snippet,
+both locale files) and of the store's product data.
+
+How it is laid out:
+
+- Each part says what the theme **does today** and the one **standard** to keep.
+- **Proposed** marks a standard that needs your OK.
+- Section 11 is the clean-up list. Section 12 lists the questions for you and the owner.
+
+**Rules that hold everywhere:**
+
+- The look does not change. That means the current tokens and the `rz-*` components: cool grey page, white cards,
+  indigo accents, black uppercase buttons, bold STIX headings and light Archivo body text (decided 2026-11-25).
+- Every new page or mockup uses this file's components. A pattern that is not here gets added here first.
+
+---
+
+## 1. Brand
+
+**Name**
+
+- Always "Rideau Zebra": two words, both capitalised, no accent on Zebra in either language. The legal name is
+  "Rideau Zebra Inc.".
+- The product is lower case in running text ("zebra blinds", "stores zébrés") and Title Case only inside product
+  titles ("Cordless Zebra Blinds for Patios and Windows - Snow White").
+- Never use the name as a product line ("Rideau Zebra Blinds are…") or the domain as the brand ("Thank you for
+  choosing rideauzebra.ca").
+
+**Logo**
+
+- `snippets/logo-main.liquid`: inline SVG in #1A1A1A / #333, `h-12` on phones and `h-14` from `lg`.
+- `logo-inverse` on the dark footer, at `h-16`.
+- Proposed: give the SVG `role="img"` and an accessible name "Rideau Zebra".
+
+**What we sell.** Made-to-measure blinds, ordered online by width and fitted by the customer or by us. Colour is its
+own product; the size option is the width in inches.
+
+The families, with the owner's French "need" words:
+
+| Need (owner, FR) | Family (EN) | Famille (FR) |
+|---|---|---|
+| Lumière | Zebra blinds (standard) | Stores zébrés standards |
+| Obscurité | Blackout zebra blinds | Stores zébrés occultants |
+| Sobriété | Solid blackout shades | Toiles unies occultantes |
+| Raffinement | Premium zebra blinds | Stores zébrés Premium |
+
+Also sold:
+
+- Motorized zebra blinds (stores zébrés motorisés).
+- Curtains (rideaux).
+- Outdoor: currently one camping chair, which is off-brand and off-catalogue (see section 12).
+- An installation service.
+- An Orbis Canada donation.
+
+The need words have **no English equivalents yet**. "Sobriety" would read wrongly in English. Until the owner
+supplies English words, English pages use the family name plus a plain purpose line.
+
+**Promise, in the store's own best words**
+
+- "Made to measure. Delivered to your door." / "Fabriqués sur mesure. Livrés chez vous."
+- "3 Easy Steps. That's It." / "3 étapes faciles. C'est tout."
+
+**Audience**
+
+- Homeowners and condo owners in Greater Montreal: living rooms, bedrooms, home offices.
+- Families, given the child-safe cordless design.
+- Some offices and studios (FM 103.3).
+- 50+ shoppers through FADOQ.
+
+**Geography**
+
+- Local delivery and installation: Montreal, Laval, Longueuil and the North and South Shores.
+- Fixed-rate shipping to the rest of Canada and the US.
+- Pickup: 1915 rue Poupart, Montréal QC H2K 3H1, by appointment.
+- The owner's plan mentions a Longueuil showroom, which conflicts with the pickup address (section 12).
+
+**Proof we may use**
+
+| Proof | Status |
+|---|---|
+| Google reviews (5.0) | Real. The count is hard-coded as 10 in some places and 7 in others: use one source. |
+| Press: Le Courrier du Sud, Gravité Média, Ma vie ma région, FM 103,3 | Real. FADOQ is a member discount and Walmart needs confirming: neither is press. |
+| FM 103.3 studio project | Real. The "improving acoustics" claim needs the owner's OK. |
+| Orbis Canada donation | Real and opt-in. "Every order supports Orbis" is not accurate. |
+| Lead time 1–2 weeks, free pickup by appointment, $60 installation per blind | From the FAQ and products. The product description still says $50. |
+
+**Do not use until the owner confirms:**
+
+- **Warranty:** 1 year in the Terms, 2 years elsewhere.
+- **Returns:** free 30-day returns on made-to-measure goods.
+- **Delivery:** $25, or free.
+- **Delivery emissions:** "carbon-neutral" in English, "zéro émission" in French.
+- **Lifespan:** "10+ years".
+- **Sourcing:** "local suppliers".
+- **Support:** "respond within one business day".
+- **Payment timing:** "won't charge until shipped". This is probably false with Shopify checkout.
+- **The "85 %" figure.**
+
+## 2. Voice and tone
+
+The store has two voices.
+
+- **The newer copy is the one to keep:** how-to-order, help, FAQ, collection groups, Orbis. It is short, plain and
+  sure of itself.
+- **The older copy is to phase out:** homepage showcases, overview, product descriptions and meta. It is generic
+  marketing ("exquisite", "perfect", "elevate", "renowned", "look no further").
+
+**Voice: a capable local person telling you what happens next.**
+
+- **Short sentences, concrete facts.** Prefer "Made in 1 to 2 weeks." to "Experience superior craftsmanship."
+- **Speak as "we" to "you".** In French, use "vous", plus the conversational Québec "on" where the newer copy already
+  does ("On vous guide pour tout", "On s'occupe du reste"). Never "tu".
+- **No superlatives or vague praise:** no "perfect", "superior", "exquisite", "flawless", "renowned", "elevate", "look
+  no further", "why we're better".
+- **No exclamation marks** in UI or product copy.
+- **Say what something does,** not how it feels: "Line up the bands to let the day in, shift them to soften it."
+- **Help is human and named:** call or text, email, book a call. Use "No pressure. No commitment." / "Sans pression.
+  Sans engagement." as written.
+- **Customer quotes are quoted as written,** with the source ("Google Review"). Do not edit a customer's words.
+
+**Good examples, from the store:**
+
+- "Alternating sheer and opaque fabric bands. Adjust the light with a simple shift." / "Bandes alternées transparentes
+  et opaques. Ajustez la lumière d'un simple geste."
+- "We'll walk you through everything — colors, measurements, installation."
+- "Or keep it out. Your choice."
+
+**To rewrite:**
+
+- "Elevate your space with a contemporary new look." This is the current homepage h1; keep it until the owner approves
+  a replacement.
+- "Pourquoi sommes-nous meilleurs ?"
+- "Looking for a window treatment… Look no further."
+- "traitement de fenêtre" and other calques from English.
+
+**French is written for Québec, not translated.** Use "magasiner", "courriel", "blogue", "sécuritaire". Section 5 lists
+the known machine-translation errors to fix.
+
+## 3. Vocabulary
+
+| Concept | EN | FR | Avoid |
+|---|---|---|---|
+| The product | zebra blinds | stores zébrés | "store zebra", "stores alternés" |
+| No cord | cordless | **sans cordon** | "sans fil" (means wireless), "sans corde" |
+| With motor | motorized | motorisé(s) | "motorised" |
+| Blocks light (zebra) | blackout zebra blinds | stores zébrés occultants | "opaque blinds" for products |
+| Solid, no bands | solid blackout shades | toiles unies occultantes | "roller blinds", "stores opaques" |
+| Band types | sheer / opaque bands | bandes transparentes / opaques | — |
+| Premium line | premium zebra blinds | stores zébrés Premium | "Basic" / "Basique" (unused tier) |
+| Mount | inside mount / outside mount | pose intérieure / pose extérieure (proposed; today "montage") | — |
+| Measures | width, height, depth | largeur, hauteur, profondeur | "longueur" for height; "Size" for width |
+| Room label | room name | nom de la pièce | "nom de la salle", "nom de chambre" |
+| Made to measure | made to measure | sur mesure | "made-to-order", "custom-made", "tailored" |
+| Pickup | pickup | ramassage | "collecte", "retrait" |
+| Local delivery / shipping | delivery / shipping | livraison / expédition | — |
+| Installation | installation (we install) | installation (nous installons) | "chq." |
+| Checkout | checkout | paiement | "caisse" (pick one: paiement) |
+| Email | email | courriel | "e-mail", "email" |
+| Blog | blog | blogue | "blog" in FR |
+| Remote / lift system | MagicRemote, EasyGlide | same | confirm these are real product names |
+
+**Colour names.** Each colour is its own product; use these exact names.
+
+| EN | FR |
+|---|---|
+| Snow White | Blanc neige |
+| Midnight Black | Noir minuit |
+| Slate Gray | Gris ardoise |
+| Taupe Beige | Beige taupe |
+| Slumber White | Blanc nuage |
+| Sweet Dream Black (draft) | Noir Grasse Matinée |
+| Silver Birch | Gris bouleau argenté |
+| Simply White | Blanc pur |
+| Dove White | Blanc colombe |
+| Silken White (curtain) | needs a French name |
+| Ivory White (draft) | Blanc ivoire |
+
+In French only the first word is capitalised ("Gris bouleau argenté", "Blanc pur"). English keeps the US "Gray" and
+"color", as the store already does.
+
+**Collection names** are the `rz_v2` smart collections:
+
+| EN | FR |
+|---|---|
+| Zebra blinds | Stores zébrés standards |
+| Blackout zebra blinds | Stores zébrés occultants |
+| Solid blackout shades | Toiles unies occultantes |
+| Premium zebra blinds | Stores zébrés Premium |
+| Motorized zebra blinds | Stores zébrés motorisés |
+| Curtains | Rideaux |
+| Outdoor | Extérieur |
+
+## 4. Formatting
+
+**Prices**
+
+- EN: "$145.00 CAD". FR: "145,00 $".
+- Today, Liquid's `money_with_currency` prints "$145.00 CAD" on French pages, and `lib.js` `formatMoney` prints "$145"
+  in both languages.
+- **Proposed:** one `price` snippet and one JS formatter that follow the page locale.
+  - Cards and family tiles: "*From* $145.00 CAD" / "*À partir de* 145,00 $", with "From" in italic as today.
+- Locale strings already format correctly ("$25" / "25 $").
+
+**Units**
+
+- EN: "in" and "cm". FR: "po" and "cm". Decimal comma in French ("2,75 po").
+- Ranges: "2 to 3 in" / "2 à 3 po", never "2-3".
+- Dimensions use "×".
+- French puts a space before % ("100 %").
+
+**Phone and address**
+
+- Display "(450) 912-9327", always linked as `tel:+14509129327`. The header link is missing `tel:` today.
+- Postal code with a space: "H2K 3H1".
+
+**Capitalisation**
+
+- Headings and buttons are written in sentence case.
+- Buttons and navigation are uppercased by CSS (`rz-btn`, `rz-link-nav`); never type capitals into copy.
+- Section and group labels use `rz-overline`, which is uppercase via CSS.
+- Exception kept from the theme: the centred section titles in Title Case ("3 Easy Steps. That's It.", "What Our
+  Customers Say", "Frequently Asked Questions"). New centred titles follow that style; everything else is sentence
+  case.
+
+**Punctuation**
+
+- French takes a non-breaking space before `: ? ! ;`.
+- Use curly apostrophes and quotes (’ “ ” « »).
+- Use a spaced em dash " — " in copy and a hyphen " - " only inside product titles.
+
+## 5. Copy fixes found (for the locale clean-up)
+
+**Wrong or mismatched French**
+
+- `cz.pickup_delivery.pickup.0` contains the delivery text.
+- `cz.included.motorized.1` and `.2` are swapped.
+- The FR Slumber White description is the light-filtering text, so it contradicts the English "absolute darkness".
+- Mistranslations:
+  - "En vente" should be "En solde".
+  - "En bref" should be "À propos".
+  - "Compagnie" should be "Entreprise".
+  - "Calculée à la caisse" should be "Calculés au paiement".
+  - "Expédition taux fixe" should be "Expédition à taux fixe".
+  - "Ne manquez pas" is cut off.
+
+**Missing translations.** Still in English on French pages: `sections.cart.new_subtotal`,
+`cz.specifications.tab_title`, the Silken White curtain, and the hard-coded English reviews.
+
+**English errors**
+
+- "Comprehensive 2 Years Warranty" should be "2-year warranty".
+- "Grand Montreal" should be "Greater Montreal".
+- "Aluminium" vs "aluminum": pick aluminum.
+- "decor" vs "décor": pick decor.
+
+**Conflicting specs**
+
+- Minimum depth: 70 / 90 mm in the guide, 59 / 75.5 mm in the spec table.
+- Width: "52 cm–90 in" in the specs vs variants from 10 to 91 in.
+
+**Off-brand products:** the camping chair (written in the chair's own first-person voice) and the AI-sounding Silken
+White curtain copy.
+
+---
+
+## 6. Visual foundations (unchanged look)
+
+### Colour tokens (`tailwind.config.js`)
+
+| Token | Hex | Role |
+|---|---|---|
+| `content` | #1c1917 | Text, primary buttons, dark bands, icons |
+| `content-secondary` | #44403c | Secondary text |
+| `content-tertiary` | #a8a29e | Section rules (`rz-divider`) |
+| `content-subtle` | #d6d3d1 | Inactive borders |
+| `content-light` | #e7e5e3 | Card, input and row borders |
+| `content-inverse` | #f5f5f5 | Text on dark or brand |
+| `surface-100` | #f5f5f5 | Page |
+| `surface-white` | #ffffff | Cards, inputs, drawers, white bands |
+| `surface-50` / `200` / `300` | #fafafa / #e5e5e5 / #d4d4d4 | Hover, info panels, raised surfaces |
+| `brand-600` | #4f46e5 | Indigo: promo bar, stars, cart badge, accents |
+| `brand-500` / `300` / `200` / `100` / `50` | — | Hover, selected border, focus, selected fill, tint |
+| `brand-700` / `800` | — | Payment band, badge |
+| `trust-*` | green | Security and stock only |
+| `danger` | #ef4444 | Errors, out of stock |
+
+**Today**
+
+- No raw Tailwind palette colours anywhere: good.
+- Off-token colours remain in a few places:
+  - inline styles on popovers and the drawer
+  - the `rz-gradient-*` hexes (#f7f7f7, #f2f2f2, #e8e8e8, #231f1d)
+  - `icon-error` uses #EB001B instead of `danger`
+- `trust-400` green text on light surfaces is too low in contrast.
+
+**Standard**
+
+- Tokens only; no inline colours.
+- Indigo marks *state and emphasis*: selected, rating, badge, promo. It never fills large surfaces.
+- Primary actions are `content` (black), turning indigo on hover (`hover:bg-brand-500`).
+
+### Type
+
+Fonts: **STIX Two Text** (serif) for headings, **Archivo** (sans) for everything else. Both are self-hosted as subset
+WOFF2 (`snippets/fonts.liquid`).
+
+| Class | Font | Sizes (base / sm / lg) | Use |
+|---|---|---|---|
+| `rz-hero-title` | serif bold | 36 / 48 / 72 | Full-bleed statement bands only |
+| `rz-h1` | serif bold | 30 / 36 / 48 | Page titles and centred section titles |
+| `rz-h2` | serif bold | 24 / 30 / 36 | Split-media titles, drawer titles |
+| `rz-h3` | serif bold | 20 / 24 / 30 | Product-card titles, step titles |
+| `rz-h4` | serif bold | 18 / 20 / 24 | FAQ questions, small block titles |
+| `rz-h5` | serif bold | 16 / 18 | Overlay title |
+| `rz-body` / `rz-body-lg` | sans light | 16 / 18 | Body text |
+| `rz-label` | sans medium | 14 | Form labels, card titles inside forms (proposed) |
+| `rz-caption` | sans | 12, secondary colour | Captions, sources |
+| `rz-overline` | sans medium uppercase, tracking-wide | 14, secondary colour | Group labels ("ZEBRA BLINDS", "FEATURED PROJECT") |
+
+**Today**
+
+- Body weight is usually light (300): 80 uses of `font-light`.
+- Ad-hoc sizes `text-[10px]` and `text-[11px]` (25 uses) sit off the scale.
+- In-component titles are written six different ways.
+
+**Standard**
+
+- Only these classes.
+- The smallest size is `text-xs` (12px).
+- Card and form titles use one **proposed `rz-title`** (sans medium 18, matching today's `font-medium text-lg`).
+
+### Shape, depth, motion
+
+- **Radius:** `rounded-md` (6px) for everything; `rounded-full` for icon buttons, pills and badges. Full-bleed media
+  have square corners. `rounded-lg` is unused.
+- **Borders:** 1px `content-light` on cards and inputs, 2px on option tiles, 1px `content-tertiary` for section rules.
+- **Shadows:**
+  - Today: `shadow-sm` on tiles, `shadow-lg` on the header, overlay and Orbis image, `shadow-2xl` on the drawer, and
+    inline shadows on popovers.
+  - Standard:
+    - `shadow-lg` for the sticky header.
+    - `shadow-2xl` for drawers.
+    - One proposed `rz-shadow-pop` for popovers.
+    - `shadow-sm` on option tiles.
+    - Nothing else.
+- **Gradients:** `rz-gradient-surface`, `-surface-white`, `-surface-card`, `-dark` and `-brand` give subtle depth. Keep
+  them, but proposed: move their hexes into tokens.
+- **Motion:**
+  - 200–300ms colour and transform transitions.
+  - `rz-fade-in` on reveal.
+  - Drawers use 700ms; proposed 300ms.
+  - Respect `prefers-reduced-motion`.
+
+### Layout
+
+**Containers.** Today there are four ways to make page gutters, so edges don't line up: the header and footer sit at
+32px while content sits at 112px at 1440.
+
+- Standard (proposed): one `rz-container`, equal to `container mx-auto` + `rz-page-gutter` (16px phones, 32px from
+  `sm`).
+- Used by the header, footer and every section.
+
+**Section spacing.** Today there are about 20 different padding combinations, and `rz-section-gap` is used once.
+Standard: three steps only.
+
+| Class | Padding | Use |
+|---|---|---|
+| `rz-section-gap-sm` | `py-8 lg:py-12` | Logo bars, compact bands |
+| `rz-section-gap` | `py-12 lg:py-24` | Default |
+| `rz-section-gap-lg` | `py-16 lg:py-36` | Rare statement bands |
+
+The gap from a section header to its content is always `mt-12`.
+
+**Text measure:** `max-w-prose` for running text and `max-w-3xl` for FAQ and long reads.
+
+**Backgrounds**
+
+- `surface-100` is the default.
+- White bands always use `bg-surface-white rz-gradient-surface-white`.
+- One brand band: `bg-brand-700 rz-gradient-brand`.
+- One dark band: `bg-content rz-gradient-dark`.
+- Never two white or two brand bands in a row.
+
+**Media**
+
+- Contained images are `rounded-md` with `object-cover`.
+- Ratios per context:
+  - product gallery 1:1 (`object-contain`)
+  - product cards 1:1 (proposed; today the natural ratio)
+  - split media 3:2
+  - blog cards 1:1
+- Overlays on images use one proposed token, `bg-content/50`.
+
+**Breakpoints:** `sm` 640, `lg` 1024 and `xl` 1280 do the work. Use `md` only where a two-column step is needed.
+
+**Header height and sticky offsets** come from one value. Proposed: a CSS variable `--rz-header-h`, used by
+`sticky top-*` and hero heights. That replaces `h-[calc(100vh-89px)]`, `top-24` and `top-32`.
+
+**z-index:** 10 for popovers inside the page, 20 for the header, 40 for scrims, 50 for drawers and the menu. No 9999.
+
+## 7. Icons
+
+**Today**
+
+- About 30 `icon-*` snippets. Colour is passed three different ways.
+- viewBoxes vary (10, 24, 100 and 1200 units) and intrinsic sizes in `pt`.
+- A few tags are unclosed.
+- The compliance SVGs contain `<style>` and `<script>`.
+- There is no arrow, chevron or menu icon; the one arrow is a typed "→".
+
+**Standard (proposed)**
+
+- **One contract:** every icon takes `class`, uses `currentColor` (fill or stroke), has `aria-hidden="true"
+  focusable="false"`, and has no intrinsic size. Size and colour always come from classes (`h-4 w-4 text-content`).
+- **Interface icons in one style:** filled, 24px grid, matching today's `icon-cart`, `icon-close` and `icon-plus`.
+- **New icons:**
+  - `icon-arrow-right` for navigational text links.
+  - `icon-chevron-down` for select carets, replacing the base64 caret.
+  - `icon-menu` to replace the span hamburger.
+- **Feature icons** (`icon-weave`, `-tailor`, `-durable`…) keep their illustrations, but are normalised to the same
+  contract.
+
+## 8. Components
+
+Each entry: what exists today → the standard.
+
+### Buttons (`rz-btn-*`)
+
+Sizes `xs` / `sm` / `md` / `lg`. All are uppercase, `font-medium` and `rounded-md`.
+
+| Variant | Look | Use |
+|---|---|---|
+| `rz-btn-primary` | Black, hover indigo | The one main action in an area: add to cart, checkout, book a call |
+| `rz-btn-secondary` | Indigo, hover black | Secondary promotional action (Orbis "Learn more", "View project") |
+| `rz-btn-outline` | White with black border, inverts on hover | Neutral alternative beside a primary |
+| `rz-btn-ghost` | Light grey, inverts on hover | On dark or image backgrounds |
+| `rz-icon-btn` | Black circle, hover indigo | Cart, close |
+
+**Rules**
+
+- A real `<button>`, or `<a>` when it navigates. Never `div role="button"`.
+- At least 44px tall on touch.
+- One primary per area.
+- Loading, success and error states come from `rz-btn-loading` / `-success` / `-error`, with the
+  `data-add-state` spans.
+- Proposed: move that state markup (copied three times today) into one `button-state` snippet.
+
+**Fix**
+
+- `.rz-btn-primary:disabled` is defined twice (opacity 0.75 and 0.5); standard is 0.5.
+- `rz-btn-outline:disabled` should not turn dark.
+- `rz-btn-trust` is a badge, not a button. Proposed: rename it `rz-badge-trust-pill`.
+
+### Pills (help and info triggers)
+
+Today ("Choosing your mount type", "Measuring tips & help"): `rounded-full border border-content-tertiary py-1 px-3
+text-xs`, sentence case, with a serif "i" in a black dot. It is a `div` and cannot be focused.
+
+Standard: keep the look, but build it as a `<button aria-haspopup="dialog">` with `icon-info`, and a touch target of
+at least 36px (padding grows, the visual stays).
+
+### Links
+
+| Class | Use |
+|---|---|
+| `rz-link` | Text links: underline, offset 4, hover indigo. Navigational standalone links add `font-semibold`. |
+| `rz-link-nav` | Header and menu navigation: uppercase light, underline on hover |
+
+Today there are three underline styles and two "Remove" styles.
+
+**Standard**
+
+- **Navigational standalone links** ("See more details", "See all", "Learn more", "Book a visit") use `rz-link
+  font-semibold` + `icon-arrow-right` after the words, `h-3.5 w-3.5`, `gap-1.5`.
+- Links inside running text use `rz-link` with no arrow.
+- `tel:` and `mailto:` links never get an arrow.
+- Footer links: `no-underline hover:underline`.
+- "Remove"-type actions are `<button class="rz-link text-xs">`.
+
+### Expanders (FAQ)
+
+Today (`component.faq.liquid`):
+
+- `<details class="group border-b border-content-tertiary">` with the browser marker hidden.
+- The question in `rz-h4`.
+- `icon-plus` (`h-4 w-4`) on the right, which **rotates 45° into an ×** when open (`group-open:rotate-45`).
+- The answer in secondary text.
+
+**This is the theme's expander and it stays.** It is a plain plus with no circle and no minus.
+
+Standard:
+
+- Keep the look.
+- Add a top border on the first item.
+- The answer uses `rz-body text-content-secondary`.
+- Item markup is defined once (it is copied twice today).
+- `<details>` stays: it is keyboard accessible as is.
+
+### Cards
+
+- `rz-card`: white gradient, 1px `content-light` border, 6px radius.
+- `rz-card-padded`: `px-4 sm:px-6 pt-6 pb-8`. Today it is copied by hand with extra `lg:` / `xl:` overrides.
+- Standard: use the class, not the copied padding.
+
+**Product card** (`product-card.liquid`). This is the storefront's signature unit; keep its anatomy:
+
+1. image, `rounded-md`
+2. `rz-h3` title
+3. `component.star-rating`
+4. price: italic "From" + light `text-xl`
+5. `rz-link font-semibold` "See more details" plus an arrow, or the add-to-cart button for simple products
+
+It has no border and no background.
+
+### Form controls
+
+- **Inputs:** `rz-input`. Today it has no focus style; standard: add the focus ring (below).
+- **Selects:** today a bordered row with the label inside and `focus:outline-none`. Standard: keep the row, add the
+  focus ring and `icon-chevron-down`.
+- **Option tiles** (mount, colour swatches, donation amounts). Today there are three selected styles. Standard
+  (proposed): one `rz-option-tile`.
+  - default: `border-2 border-content-light bg-surface-white shadow-sm rounded-md`
+  - hover: `border-brand-300`
+  - selected: `border-brand-500`, adding `bg-brand-50` when the tile has text
+  - focus: ring
+  - disabled: `opacity-50`
+  - Built as a real radio (`sr-only`, not `hidden`) or, for colour swatches, a link with `aria-current`.
+- **Checkbox rows** (install, tax receipt): a row card with `icon-success` as the check, and `has-[:checked]:bg-brand-200
+  border-brand-500`. Keep it, at one size (today there are three).
+- **Two-way switch** (cordless / motorized, cm / in). This is new; proposed:
+  - one outlined `rounded-md` group with the selected segment filled `content`
+  - segments are uppercase `text-sm font-medium` buttons with `aria-pressed`
+  - 44px overall
+- **Quantity stepper:** today about 28×20px `div`s. Standard: 44px buttons with `icon-minus` / `icon-plus` and labels.
+- **Focus ring** (proposed, one for all): `outline-2 outline-offset-2 outline-brand-500`, which the charity controls
+  already use. Never `focus:outline-none` without a replacement.
+
+### Overlays
+
+Today the drawer (cart, mount guide, measuring guide) and the mobile menu are two different builds:
+
+- They differ in direction, scrim (24% blurred vs 40% solid), close position and whether clicking the scrim closes
+  them.
+- Neither handles Esc, moves focus or uses `role="dialog"`.
+- Popovers are styled inline.
+
+Standard (proposed): one `component.drawer` for all of them.
+
+- `role="dialog"` with `aria-modal` and `aria-labelledby` pointing at the title.
+- Scrim `bg-content/60` with `backdrop-blur-sm`. Clicking the scrim or pressing Esc closes it.
+- Focus moves in and returns to the opener.
+- The close button is an `rz-icon-btn` `<button>` with a label, top right.
+- 300ms slide. The cart and guides open from the right, the menu from the left.
+
+Popovers use `rz-popover` + `rz-shadow-pop`, opening on hover, tap or keyboard, as the charity popover already does.
+
+### Badges, ratings, trust
+
+- **Stars:** `component.star-rating` everywhere (the reviews section copies it six times today). Indigo, with the real
+  rating and count from one data source.
+- **Stock:** `rz-badge-stock` / `rz-badge-out-of-stock`. Proposed: `trust-700` text for contrast.
+- **Trust:** the SSL pill and payment icons, as today.
+
+### Prices
+
+One proposed `price` snippet: locale-aware money, a "From" variant and a size per context.
+
+| Context | Style |
+|---|---|
+| Card | `text-xl font-light` |
+| Product page | `text-2xl font-light` |
+| Purchase overlay | `text-lg font-light` |
+| Cart line | `text-xl font-light` |
+
+No bold prices.
+
+## 9. Page patterns
+
+**Section headers: three kinds, always real heading elements.**
+
+| | Pattern | Classes |
+|---|---|---|
+| A | Centred display: Title Case h2, optional subline | `rz-h1 text-center` + `mt-4 rz-body text-content-secondary max-w-2xl mx-auto` |
+| B | Group: rule + overline + description, left aligned | `border-t border-content-tertiary pt-8` > `h2.rz-overline` + `p.mt-2 rz-body text-content-secondary max-w-xl` |
+| C | Split media: overline, h2, body, action | `rz-overline` + `mt-2 rz-h2` + `mt-4 rz-body` + `mt-8` button |
+
+Today group names are `<span>`s and some titles are `<div>`s.
+
+**Grids**
+
+- **Product grid:** `grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8`. Proposed: `sm:grid-cols-2 lg:grid-cols-3`, so
+  tablets get two columns.
+- **Split row:** `lg:grid-cols-2 gap-10 lg:gap-16 items-center`, media first on phones.
+- **Three-up features:** `sm:grid-cols-3 gap-12 lg:gap-16`.
+
+**Heroes**
+
+- The home hero stays small: headline only over the image, about 250–300px.
+- With a catalogue this small, products come right after it, then the typed collections.
+- Full-height video bands get a height based on `--rz-header-h`, not `calc(100vh-89px)`.
+
+**Repeated blocks become snippets** (proposed). Each exists as a copy today:
+
+- how-to-order steps (index and product)
+- featured project (index and overview)
+- partner logos (index and product, different layouts)
+- the product-type group loop (index, collection, list-collections)
+- blog cards (three copies)
+- the statement CTA band (three copies)
+- the cart donation UI (three copies)
+
+**Dead code to remove** (proposed): sections `index-collection`, `product-overview-legacy`,
+`product-details-basic` and `product-details-premium`, snippet `overview.section.blog-articles`, the empty
+`page.contact.liquid`, and the unused `cherry-selector` and button variant selector. Before deleting, confirm the
+legacy templates `product.liquid`, `collection.liquid` and `product.general.liquid` are not assigned to any product or
+collection.
+
+## 10. Accessibility baseline
+
+- Interactive elements are `<button>` or `<a>`, never `div` / `span` with `role="button"`.
+- Visible focus on everything (the focus ring above).
+- Touch targets at least 44px; pills at least 36px.
+- Overlays are dialogs that handle focus and Esc.
+- One `h1` per page, real heading elements in order.
+- Icons are `aria-hidden`; icon-only buttons have labels.
+- Text contrast at least 4.5:1, which rules out `trust-400` text on light surfaces.
+
+## 11. Clean-up list (centralize and standardize)
+
+In order. Each step is invisible to shoppers except where noted.
+
+1. **Foundations.**
+   - Add the focus ring, `rz-container`, `--rz-header-h`, `rz-title`, `rz-shadow-pop` and `rz-option-tile`.
+   - Fix the double button-disabled rules.
+   - Move the gradient hexes into tokens.
+2. **Icons.**
+   - Apply one contract to all icons.
+   - Add `icon-arrow-right`, `icon-chevron-down` and `icon-menu`.
+   - Repair the broken SVGs.
+3. **Components.**
+   - `price` snippet and JS formatter (FR prices change to "145,00 $": visible, and correct).
+   - `button-state` snippet.
+   - Star rating used everywhere.
+   - FAQ item defined once.
+   - Pills as buttons.
+   - Links with arrows (visible: arrows appear).
+4. **Overlays.** One drawer primitive for the cart, guides and menu (visible: the menu scrim and close position change
+   slightly).
+5. **Layout.** `rz-container` and the three section gaps on every template (visible: header and footer edges line up
+   with content).
+6. **Repeated blocks into snippets, and dead code removed.**
+7. **Copy and locales.**
+   - The vocabulary in section 3.
+   - Fixes in section 5.
+   - One review-count source.
+   - Locale-aware prices.
+   - Claims left out until the owner confirms them.
+
+Mockups resume after step 1 and step 2's arrow icon. From then on they use these components only: the FAQ uses the
+rotating plus, links use `icon-arrow-right`, and the switches use the proposed two-way switch.
+
+### Done: steps 1 and 2 (2026-11-26)
+
+**Foundations** (`input.css`, `tailwind.config.js`, `src/js/main.js`)
+
+- **Focus ring.** One base rule, `:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible`: a
+  2px `brand-500` outline with a 2px offset. Components that still say `focus:outline-none` get fixed in step 3.
+- **Reduced motion.** Under `prefers-reduced-motion`, animations and transitions are cut to almost zero.
+- **`--rz-header-h`.**
+  - CSS fallbacks: 113px on phones, 117px from `lg`.
+  - `initHeaderHeight()` in `main.js` keeps it equal to the real header height with a `ResizeObserver`.
+- **New classes:**
+  - `rz-title`
+  - `rz-option-tile` (+ `rz-option-tile-text`)
+  - `rz-switch` + `rz-switch-option`
+  - `rz-container`
+  - `rz-shadow-pop`
+
+  They live in Tailwind's components layer, so they only reach `assets/output.css` once a template uses them (from
+  step 3). Nothing unused ships.
+- **Buttons.**
+  - One disabled opacity (0.5), now covering `.disabled` too.
+  - The outline button no longer turns dark when disabled.
+  - Neither change shows anywhere today: no element uses those states.
+- **Gradient colours** are named tokens (`gradient.surface-top`, `surface-bottom`, `card-top`, `dark-bottom`). The
+  compiled CSS has the same values.
+
+**Icons** (`snippets/icon-*.liquid`)
+
+- **The contract,** applied to all 26 icon snippets except the three unused compliance icons:
+  - `aria-hidden="true" focusable="false"`.
+  - `fill="currentColor"` on filled icons; existing `fill-*` classes still win.
+  - A `24×24` built-in size in place of `100pt` / `1200pt`, with the same proportions.
+- **Repairs:**
+  - Unclosed `<path>` tags fixed in `icon-plus`, `icon-minus` and `icon-success`.
+  - `icon-error` uses `currentColor` instead of #EB001B, so it takes its caller's `text-danger` (#ef4444).
+- **New icons:** `icon-arrow-right`, `icon-chevron-down` and `icon-menu`. They are filled, on a 24-unit grid, and not
+  used yet (step 3 uses them).
+- **Left for step 6:** the unused `icon-compliant-ce`, `-fcc`, `-rohs`, `icon-item`, `icon-question` and
+  `icon-loading`.
+
+**Checked in the browser.** I measured every icon (size, fill, colour) and every button, card and top-level section
+(position, size, colours, opacity, shadow) before and after. That covered home, product, `/collections/all` and
+`/cart` at 1440, and home and product at 390. There were **0 differences**.
+
+Two intended changes:
+- The keyboard focus ring (indigo, checked by tabbing to the header links).
+- The width-warning icon is now `danger` red.
+
+## 12. Questions for you and the owner
+
+1. **Approve the proposed standards:** `rz-option-tile`, the two-way switch, the focus ring, the one-drawer behaviour,
+   the 2-column tablet product grid and locale-aware FR prices.
+2. **English need words** for Lumière, Obscurité, Sobriété and Raffinement, or English pages use family names only.
+3. **Claims:**
+   - warranty: 1 or 2 years
+   - returns on made-to-measure goods
+   - delivery: $25 or free
+   - "carbon-neutral" / "zéro émission"
+   - "10+ years"
+   - "local suppliers"
+   - "one business day"
+   - installation: $50 or $60
+   - Walmart and FADOQ in "mentioned by"
+   - review count: 10 or 7
+4. **Showroom:** Montréal (rue Poupart) or Longueuil.
+5. **Prices:** Dove White Premium starts at $135, below the standard zebra's $145. Is that right?
+6. **Off-catalogue products:** keep the camping chair and the Silken White curtain on the site?
+7. **Legacy templates:** can `product.liquid`, `collection.liquid` and `product.general.liquid` be removed?
