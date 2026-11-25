@@ -124,15 +124,12 @@ From the owner plan §5 plus gaps found in the data:
 - Fonts to subset WOFF2.
 - Then let 2–4 weeks of baseline data accumulate (desktop and mobile split) while Phases 2–4 are built.
 
-### Phase 2 — Catalogue data in Shopify (admin work, confirm each write)
+### Phase 2 — Catalogue data in Shopify (stage 0 done 2026-11-25)
 
-- Smart collections by tag, one per family and line:
-  `zebra-standard`, `zebra-blackout`, `opaque-blackout`, `zebra-premium`, `motorized`, `curtains`, `outdoor`.
-  Tag the camping chair `product-type:outdoor`.
-- Product metafields (`custom.*`): `family`, `light_control`, `privacy`, `colour_name` (translated), `swatch`
-  (file), `width_min` / `width_max` / `height_max`, `lead_time`, `short_title`.
-- Collection metafields: `need` ("Lumière", "Obscurité", "Sobriété", "Raffinement"), `purpose`, `room_image`.
-- These replace tag parsing, title splitting and `all_products` lookups.
+Old and new data shapes run side by side: new data lives in the `rz_v2` metafield namespace and in seven new smart
+collections, which the live theme never reads. The theme reads `rz_v2` first and falls back to tags and old fields,
+and the old shape is removed only once the new theme has run cleanly. Full plan, findings and the stage 0 result:
+[phase-2-catalogue-data.md](phase-2-catalogue-data.md).
 
 ### Phase 3 — Design system (after mockup approval)
 
