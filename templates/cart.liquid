@@ -33,7 +33,7 @@
                         <div class="grow min-w-0">
                             <div class="flex flex-col sm:flex-row sm:justify-between gap-x-8 gap-y-1">
                                 <a href="{{ line_item.url }}" class="font-serif font-bold sm:text-xl">{{ line_item.product.title }}</a>
-                                <span class="font-light sm:text-lg shrink-0">{{ line_item.final_line_price | money_with_currency }}</span>
+                                <span class="font-light sm:text-lg shrink-0">{% render 'price', cents: line_item.final_line_price %}</span>
                             </div>
                             {% comment %} The variant title is an internal size bucket; the measurements below say it in full. {% endcomment %}
                             {% unless line_item.properties == empty %}
@@ -71,7 +71,7 @@
                 <div class="lg:sticky lg:top-32 border-t border-content-tertiary pt-6">
                     <div class="flex justify-between">
                         <span class="font-serif font-bold text-lg">{{ 'sections.cart.subtotal' | t }}</span>
-                        <span class="font-light text-lg">{{ cart.items_subtotal_price | money_with_currency }}</span>
+                        <span class="font-light text-lg">{% render 'price', cents: cart.items_subtotal_price %}</span>
                     </div>
                     <div class="mt-1 flex justify-between text-content-secondary">
                         <span>{{ 'sections.cart.taxes_delivery' | t }}</span>

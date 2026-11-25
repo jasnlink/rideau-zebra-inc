@@ -1,0 +1,17 @@
+{%- comment -%}
+  Small rounded "help" pill that opens a guide drawer ("Choosing your mount type",
+  "Measuring tips & help"). A real button with the theme's pill look and its black "i" dot.
+  The after: layer stretches the tap area to about 38px without changing the look.
+
+  Params:
+    label   (required) text
+    drawer  (required) id of the drawer it opens (data-drawer-action)
+
+  Usage: {% render 'component.help-pill', label: label, drawer: 'mount-type' %}
+{%- endcomment -%}
+<button type="button" data-drawer-action="{{ drawer }}" aria-haspopup="dialog" class="group relative flex items-center justify-center gap-1 border border-content-tertiary rounded-full py-1 px-3 hover:bg-surface-100 transition-all after:absolute after:-inset-y-2 after:inset-x-0 after:content-['']">
+    <span class="text-xs">{{ label }}</span>
+    <span aria-hidden="true" class="bg-content group-hover:bg-brand-600 transition-all h-3.5 w-3.5 rounded-full relative">
+        <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-content-inverse font-serif">i</span>
+    </span>
+</button>

@@ -7,7 +7,7 @@
                 {{ data_option }}
             {% endfor %}
         {% endcapture %}
-        <div data-selector-variant-id="{{ variant.id }}" data-selector-variant-price="{{ variant.price | money_with_currency }}"{{ data_variant_options }} data-variant-available="{{ variant.available }}"></div>
+        <div data-selector-variant-id="{{ variant.id }}" data-selector-variant-price="{% render 'price', cents: variant.price %}" data-selector-variant-price-cents="{{ variant.price }}"{{ data_variant_options }} data-variant-available="{{ variant.available }}"></div>
     {% endfor %}
 </div>
 {% if type == 'button' %}
@@ -36,7 +36,7 @@
     {%- endif -%}
     <div class="">
         {% for product_option in product.options_with_values %}
-            <div data-selector-option-group-index="{{ forloop.index }}" class="{{ paddingClass }} flex gap-1 lg:gap-4 max-w-full text-clip overflow-hidden rounded-md items-baseline bg-surface-white border border-content-light select-none">
+            <div data-selector-option-group-index="{{ forloop.index }}" class="{{ paddingClass }} flex gap-1 lg:gap-4 max-w-full text-clip overflow-hidden rounded-md items-baseline bg-surface-white border border-content-light select-none rz-focus-within">
                 <label class="font-medium bg-surface-white" for="variant-selector-{{ groupId }}">{{ product_option.name }}</label>
                 <select id="variant-selector-{{ groupId }}" data-selector-element-type="dropdown" class="bg-surface-white pl-4 pr-8 min-w-0 grow focus:outline-none text-ellipsis cursor-pointer">
                     {% for product_option_value in product_option.values %}

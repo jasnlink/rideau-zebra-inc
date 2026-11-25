@@ -24,7 +24,7 @@
                 </div>
             {% endif %}
             <div class="flex gap-4 grow justify-center lg:shrink-0 lg:justify-end lg:grow-0 items-center">
-                <span data-product-display-price class="text-lg font-light">{{ product.selected_or_first_available_variant.price | money_with_currency }}</span>
+                <span data-product-display-price data-product-display-price-cents="{{ product.selected_or_first_available_variant.price }}" class="text-lg font-light">{% render 'price', cents: product.selected_or_first_available_variant.price %}</span>
                 <div data-product-display-availability="true" class="hidden flex-col">
                     <span class="text-xs font-medium text-trust-400 leading-none">{{ 'products.product.in_stock' | t }}</span>
                     <span class="text-xs font-medium leading-none">{{ 'products.product.free_shipping' | t }}</span>

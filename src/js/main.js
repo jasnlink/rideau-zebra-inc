@@ -484,7 +484,7 @@ function initCart() {
                         var newQty = updatedItem.quantity;
                         var priceEl = currentLineEl.querySelector('[data-cart-line-price]');
                         var qtyElUpdate = currentLineEl.querySelector('[data-cart-line-qty]');
-                        if (priceEl) priceEl.textContent = formatMoney(updatedItem.final_line_price);
+                        if (priceEl) priceEl.textContent = formatMoney(updatedItem.final_line_price, { full: true });
                         if (qtyElUpdate) {
                             qtyElUpdate.textContent = newQty;
                             qtyElUpdate.style.transform = 'scale(1.15)';

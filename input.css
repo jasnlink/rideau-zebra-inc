@@ -357,6 +357,11 @@
     .rz-option-tile-text[aria-current="page"] {
         @apply bg-brand-50;
     }
+    /* A bordered row that holds a select or input with its label inside: the focus ring
+       goes on the row (the control inside keeps focus:outline-none). */
+    .rz-focus-within:focus-within {
+        @apply outline outline-2 outline-offset-2 outline-brand-500;
+    }
     .rz-option-tile:has(input:focus-visible) {
         @apply outline outline-2 outline-offset-2 outline-brand-500;
     }

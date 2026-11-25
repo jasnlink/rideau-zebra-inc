@@ -1408,6 +1408,77 @@ select {
        aria-current, or a button with aria-pressed. Add rz-option-tile-text when the tile
        holds text, so the selected state also gets the light indigo fill. */
 
+.rz-option-tile {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  border-radius: 0.375rem;
+  border-width: 2px;
+  --tw-border-opacity: 1;
+  border-color: rgb(231 229 227 / var(--tw-border-opacity));
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity));
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.rz-option-tile:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(165 180 252 / var(--tw-border-opacity));
+}
+
+.rz-option-tile:has(input:checked),
+    .rz-option-tile[aria-pressed="true"],
+    .rz-option-tile[aria-current="true"],
+    .rz-option-tile[aria-current="page"] {
+  --tw-border-opacity: 1;
+  border-color: rgb(99 102 241 / var(--tw-border-opacity));
+}
+
+.rz-option-tile:has(input:checked):hover,
+    .rz-option-tile[aria-pressed="true"]:hover,
+    .rz-option-tile[aria-current="true"]:hover,
+    .rz-option-tile[aria-current="page"]:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(99 102 241 / var(--tw-border-opacity));
+}
+
+/* A bordered row that holds a select or input with its label inside: the focus ring
+       goes on the row (the control inside keeps focus:outline-none). */
+
+.rz-focus-within:focus-within {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: 2px;
+  outline-color: #6366f1;
+}
+
+.rz-option-tile:has(input:focus-visible) {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: 2px;
+  outline-color: #6366f1;
+}
+
+.rz-option-tile:has(input:disabled),
+    .rz-option-tile[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.rz-option-tile:has(input:disabled):hover,
+    .rz-option-tile[aria-disabled="true"]:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(231 229 227 / var(--tw-border-opacity));
+}
+
 /* Two-way switch (Cordless / Motorized, cm / in): one outlined group, the selected
        side filled. Options are buttons with aria-pressed, or links with aria-current. */
 
@@ -3480,11 +3551,6 @@ select {
   border-color: rgb(231 229 227 / var(--tw-border-opacity));
 }
 
-.border-content-subtle {
-  --tw-border-opacity: 1;
-  border-color: rgb(214 211 209 / var(--tw-border-opacity));
-}
-
 .border-content-tertiary {
   --tw-border-opacity: 1;
   border-color: rgb(168 162 158 / var(--tw-border-opacity));
@@ -4572,12 +4638,6 @@ select {
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
-.shadow-sm {
-  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
-  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
-}
-
 .outline-none {
   outline: 2px solid transparent;
   outline-offset: 2px;
@@ -4986,13 +5046,31 @@ select {
   }
 }
 
+.after\:absolute::after {
+  content: var(--tw-content);
+  position: absolute;
+}
+
+.after\:-inset-y-2::after {
+  content: var(--tw-content);
+  top: -0.5rem;
+  bottom: -0.5rem;
+}
+
+.after\:inset-x-0::after {
+  content: var(--tw-content);
+  left: 0px;
+  right: 0px;
+}
+
+.after\:content-\[\'\'\]::after {
+  --tw-content: '';
+  content: var(--tw-content);
+}
+
 .hover\:border-brand-300:hover {
   --tw-border-opacity: 1;
   border-color: rgb(165 180 252 / var(--tw-border-opacity));
-}
-
-.hover\:border-brand-500\/80:hover {
-  border-color: rgb(99 102 241 / 0.8);
 }
 
 .hover\:bg-brand-500:hover {

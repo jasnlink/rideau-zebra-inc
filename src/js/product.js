@@ -329,16 +329,12 @@ function initVariantSelector() {
             })
             document.querySelectorAll('[data-product-display-price]').forEach(element => {
                 element.textContent = foundElement.getAttribute('data-selector-variant-price')
+                element.setAttribute('data-product-display-price-cents', foundElement.getAttribute('data-selector-variant-price-cents') || '')
             })
             // Update charity donation amounts when variant price changes
-            const priceText = foundElement.getAttribute('data-selector-variant-price');
-            if (priceText) {
-                const priceMatch = priceText.match(/[\d,]+\.?\d*/);
-                if (priceMatch) {
-                    const priceDollars = parseFloat(priceMatch[0].replace(/,/g, ''));
-                    updateCharityDonationAmounts(Math.round(priceDollars * 100));
-                }
-            }
+            // Cents come from a data attribute, not the formatted text (which is locale-dependent)
+            const priceCents = parseInt(foundElement.getAttribute('data-selector-variant-price-cents'), 10);
+            if (priceCents > 0) updateCharityDonationAmounts(priceCents);
             document.querySelectorAll('[data-product-display-availability="true"]').forEach(element => {
                 element.classList.remove('hidden')
                 element.classList.add('flex')

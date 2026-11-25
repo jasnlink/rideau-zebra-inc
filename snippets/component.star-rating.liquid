@@ -16,7 +16,7 @@
 {%- assign star_show_count = show_count | default: true -%}
 
 <div class="flex items-center gap-1.5">
-    <div class="flex items-center gap-0.5 text-brand-600" aria-label="{{ rating }} out of 5 stars">
+    <div class="flex items-center gap-0.5 text-brand-600" role="img" aria-label="{{ rating }} out of 5 stars">
         {%- for i in (1..5) -%}
             {% render 'icon-star', class: star_size %}
         {%- endfor -%}

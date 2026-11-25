@@ -15,48 +15,21 @@
     <div class="container mx-auto rz-page-gutter pt-16 pb-24 lg:pt-24 lg:pb-32 text-content">
         <h2 class="rz-h1 text-center">{{ 'components.faq.title' | t }}</h2>
         <div class="mt-16 lg:mt-20 max-w-3xl mx-auto">
-            {% for i in (1..10) %}
-                {% assign q_key = 'components.faq.items.' | append: i | append: '.question' %}
-                {% assign a_key = 'components.faq.items.' | append: i | append: '.answer' %}
-                {% assign question = q_key | t %}
-                {% assign answer = a_key | t %}
-                {% assign question_check = question | downcase %}
-                {% unless question_check contains 'translation missing' %}
-                    <details class="group border-b border-content-tertiary">
-                        <summary class="flex items-center justify-between gap-4 py-6 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
-                            <span class="rz-h4 pr-4">{{ question }}</span>
-                            <span class="shrink-0 text-content-secondary transition-transform group-open:rotate-45">
-                                {% render 'icon-plus', class: 'h-4 w-4 text-content' %}
-                            </span>
-                        </summary>
-                        <div class="pb-6 text-content-secondary leading-relaxed">
-                            {{ answer }}
-                        </div>
-                    </details>
-                {% endunless %}
-            {% endfor %}
-            {% if blinds %}
+            {%- assign faq_groups = 'items' -%}
+            {%- if blinds -%}{%- assign faq_groups = 'items,blinds' -%}{%- endif -%}
+            {%- assign faq_groups = faq_groups | split: ',' -%}
+            {% for group in faq_groups %}
                 {% for i in (1..10) %}
-                    {% assign q_key = 'components.faq.blinds.' | append: i | append: '.question' %}
-                    {% assign a_key = 'components.faq.blinds.' | append: i | append: '.answer' %}
+                    {% assign q_key = 'components.faq.' | append: group | append: '.' | append: i | append: '.question' %}
+                    {% assign a_key = 'components.faq.' | append: group | append: '.' | append: i | append: '.answer' %}
                     {% assign question = q_key | t %}
                     {% assign answer = a_key | t %}
                     {% assign question_check = question | downcase %}
                     {% unless question_check contains 'translation missing' %}
-                        <details class="group border-b border-content-tertiary">
-                            <summary class="flex items-center justify-between gap-4 py-6 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
-                                <span class="rz-h4 pr-4">{{ question }}</span>
-                                <span class="shrink-0 text-content-secondary transition-transform group-open:rotate-45">
-                                    {% render 'icon-plus', class: 'h-4 w-4 text-content' %}
-                                </span>
-                            </summary>
-                            <div class="pb-6 text-content-secondary leading-relaxed">
-                                {{ answer }}
-                            </div>
-                        </details>
+                        {% render 'component.faq-item', question: question, answer: answer %}
                     {% endunless %}
                 {% endfor %}
-            {% endif %}
+            {% endfor %}
         </div>
     </div>
 </div>

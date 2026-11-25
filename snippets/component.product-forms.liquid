@@ -2,23 +2,19 @@
     <div class="rz-card pt-6 pb-8 px-4 sm:px-6 lg:px-4 xl:px-6">
         <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row justify-between items-center gap-y-1 w-full">
             <div class="font-medium text-lg">{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.title' | t }}</div>
-            <div role="button" data-drawer-action="mount-type" class="group flex items-center justify-center gap-1 border border-content-tertiary rounded-full py-1 px-3 hover:bg-surface-100 transition-all">
-                <div class="text-xs">{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.choosing_your_mount_type' | t }}</div>
-                <div role="button" class="bg-content group-hover:bg-brand-600 transition-all h-3.5 w-3.5 rounded-full relative">
-                    <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-content-inverse font-serif">i</span>
-                </div>
-            </div>
+            {%- assign pill_label = 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.choosing_your_mount_type' | t -%}
+            {% render 'component.help-pill', label: pill_label, drawer: 'mount-type' %}
         </div>
         <fieldset class="mt-4 grid grid-cols-2 gap-2 sm:gap-4 lg:gap-2 xl:gap-4" role="radiogroup">
-            <label role="button" for="product-forms-mount-inside" class="flex flex-col p-2 rounded-md border-2 border-content-light hover:border-brand-300 has-[:checked]:border-brand-500 transition-all shadow-sm">
-                <input class="hidden" data-rz-product-forms="mount-input" type="radio" name="product-forms-mount" placeholder="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.mount_type' | t }}" id="product-forms-mount-inside" value="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.inside' | t }}" data-rz-product-forms-width-asset-url="{{ 'product-forms-inside-width.svg' | asset_url }}" data-rz-product-forms-height-asset-url="{{ 'product-forms-inside-height.svg' | asset_url }}" data-rz-product-forms-depth-show="true" checked>
+            <label for="product-forms-mount-inside" class="rz-option-tile flex flex-col p-2">
+                <input class="sr-only" data-rz-product-forms="mount-input" type="radio" name="product-forms-mount" placeholder="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.mount_type' | t }}" id="product-forms-mount-inside" value="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.inside' | t }}" data-rz-product-forms-width-asset-url="{{ 'product-forms-inside-width.svg' | asset_url }}" data-rz-product-forms-height-asset-url="{{ 'product-forms-inside-height.svg' | asset_url }}" data-rz-product-forms-depth-show="true" checked>
                 <picture>
                     <img src="{{ 'product-forms-inside-mount.svg' | asset_url }}" alt="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.inside' | t }}" width="200" height="200" loading="lazy" class="w-full h-full object-cover">
                 </picture>
                 <div class="font-medium">{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.inside' | t }}</div>
             </label>
-            <label role="button" for="product-forms-mount-outside" class="flex flex-col p-2 rounded-md border-2 border-content-light hover:border-brand-300 has-[:checked]:border-brand-500 transition-all shadow-sm">
-                <input class="hidden" data-rz-product-forms="mount-input" type="radio" name="product-forms-mount" placeholder="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.mount_type' | t }}" id="product-forms-mount-outside" value="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.outside' | t }}" data-rz-product-forms-width-asset-url="{{ 'product-forms-outside-width.svg' | asset_url }}" data-rz-product-forms-height-asset-url="{{ 'product-forms-outside-height.svg' | asset_url }}">
+            <label for="product-forms-mount-outside" class="rz-option-tile flex flex-col p-2">
+                <input class="sr-only" data-rz-product-forms="mount-input" type="radio" name="product-forms-mount" placeholder="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.mount_type' | t }}" id="product-forms-mount-outside" value="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.outside' | t }}" data-rz-product-forms-width-asset-url="{{ 'product-forms-outside-width.svg' | asset_url }}" data-rz-product-forms-height-asset-url="{{ 'product-forms-outside-height.svg' | asset_url }}">
                 <picture>
                     <img src="{{ 'product-forms-outside-mount.svg' | asset_url }}" alt="{{ 'products.product.cordless_zebra_blinds.product_forms.choose_your_mount.outside' | t }}" width="200" height="200" loading="lazy" class="w-full h-full object-cover">
                 </picture>
@@ -31,14 +27,10 @@
     <div class="rz-card pt-6 pb-8 px-4 sm:px-6 lg:px-4 xl:px-6">
         <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row justify-between items-center gap-y-1 w-full">
             <div class="font-medium text-xl">{{ 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.title' | t }}</div>
-            <div role="button" data-drawer-action="measuring-guide" class="group flex items-center justify-center gap-1 border border-content-tertiary rounded-full py-1 px-3 hover:bg-surface-100 transition-all">
-                <div class="text-xs">{{ 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.measuring_tips' | t }}</div>
-                <div role="button" class="bg-content group-hover:bg-brand-600 transition-all h-3.5 w-3.5 rounded-full relative">
-                    <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs font-bold text-content-inverse font-serif">i</span>
-                </div>
-            </div>
+            {%- assign pill_label = 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.measuring_tips' | t -%}
+            {% render 'component.help-pill', label: pill_label, drawer: 'measuring-guide' %}
         </div>
-        <div class="mt-4 py-2 px-2 lg:px-4 flex gap-1 lg:gap-4 max-w-full text-clip overflow-hidden rounded-md items-baseline bg-surface-white border border-content-light select-none">
+        <div class="mt-4 py-2 px-2 lg:px-4 flex gap-1 lg:gap-4 max-w-full text-clip overflow-hidden rounded-md items-baseline bg-surface-white border border-content-light select-none rz-focus-within">
             <label class="font-medium bg-surface-white" for="product-forms-measurement-unit">{{ 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.unit' | t }}</label>
             <select data-rz-product-forms="measurement-unit-input" id="product-forms-measurement-unit" class="bg-surface-white pl-4 pr-8 min-w-0 grow focus:outline-none text-ellipsis cursor-pointer" required>
                 <option value="cm">{{ 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.cm' | t }}</option>
@@ -80,7 +72,7 @@
                     <h3 class="text-base sm:text-xl lg:text-base xl:text-xl mt-4 font-serif font-bold text-center">{{ 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.depth_check.title' | t }}</h3>
                     <p class="mt-2 text-center text-xs sm:text-base lg:text-xs xl:text-base">{{ 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.depth_check.description' | t }}</p>
                     <div class="mt-2 lg:mt-6 text-center">
-                        <a href="#product-specifications" title="See product specifications" class="rz-link font-semibold text-xs xl:text-sm leading-none" title="{{ 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.depth_check.see_specifications' | t }}">{{ 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.depth_check.see_specifications' | t }}</a>
+                        <a href="#product-specifications" class="rz-link font-semibold text-xs xl:text-sm leading-none inline-flex items-center gap-1">{{ 'products.product.cordless_zebra_blinds.product_forms.enter_your_measurements.depth_check.see_specifications' | t }}{% render 'icon-arrow-right', class: 'h-3 w-3 shrink-0' %}</a>
                     </div>
                 </div>
             </div>

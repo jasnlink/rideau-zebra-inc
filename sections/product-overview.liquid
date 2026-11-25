@@ -221,7 +221,7 @@
 <div class="bg-brand-600 rz-gradient-brand">
     <div class="container mx-auto mt-24 py-32 text-center text-content-inverse">
         <div class="rz-h2 mx-auto leading-relaxed w-11/12 lg:w-10/12">{{ 'templates.homepage.showcase_4.title' | t | newline_to_br }}</div>
-        <a href="{{ routes['collections_url'] }}" class="inline-block mt-8 rz-link hover:text-brand-200 text-lg lg:text-xl" title="{{ 'templates.homepage.showcase_4.button' | t }}">{{ 'templates.homepage.showcase_4.button' | t }}</a>
+        <a href="{{ routes['collections_url'] }}" class="inline-flex items-center gap-2 mt-8 rz-link hover:text-brand-200 text-lg lg:text-xl" title="{{ 'templates.homepage.showcase_4.button' | t }}">{{ 'templates.homepage.showcase_4.button' | t }}{% render 'icon-arrow-right', class: 'h-4 w-4 shrink-0' %}</a>
     </div>
 </div>
 <div class="container mx-auto mt-24">
@@ -376,7 +376,7 @@
             {% endfor %}
         </div>
         <div class="mt-4 w-full text-center">
-            <a href="{{ blogs['news'].url }}" class="inline-block mt-8 rz-link text-xl">{{ 'templates.homepage.showcase_12.see_blog_button' | t }}</a>
+            <a href="{{ blogs['news'].url }}" class="inline-flex items-center gap-2 mt-8 rz-link text-xl">{{ 'templates.homepage.showcase_12.see_blog_button' | t }}{% render 'icon-arrow-right', class: 'h-4 w-4 shrink-0' %}</a>
         </div>
     </div>
 </div>

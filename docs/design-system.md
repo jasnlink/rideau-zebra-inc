@@ -730,3 +730,69 @@ Two intended changes:
 5. **Prices:** Dove White Premium starts at $135, below the standard zebra's $145. Is that right?
 6. **Off-catalogue products:** keep the camping chair and the Silken White curtain on the site?
 7. **Legacy templates:** can `product.liquid`, `collection.liquid` and `product.general.liquid` be removed?
+
+### Done: step 3, shared components (2026-11-26)
+
+**Prices**
+
+- `snippets/price.liquid` (`cents`, optional `short`) prints every price, as text, so it also works inside attributes.
+  - English: "$205.00 CAD"; short "$20" / "$1.45".
+  - French: "205,00 $"; short "20 $" / "1,45 $", with a narrow no-break space for thousands.
+- `formatMoney(cents, { full })` in `src/js/lib.js` is its JS twin. JS now shows line prices and subtotals in the full
+  format (it used to print "$205" over Liquid's "$205.00 CAD").
+- The cart drawer's donation line is short in both Liquid and JS.
+- JS reads cents from `data-selector-variant-price-cents` and `data-product-display-price-cents`, never from formatted
+  text.
+
+**Shared snippets**
+
+- **`button-add-states`:** the loading, success and error labels inside add-to-cart buttons (product page and product
+  card).
+- **`component.star-rating`:** used for every star row (the reviews had 7 hand-copied rows). It now carries
+  `role="img"`.
+- **`component.faq-item`:** one FAQ question. `component.faq` loops over the general and blinds groups.
+- **`component.help-pill`:** the "Choosing your mount type" / "Measuring tips & help" pills as real
+  `<button aria-haspopup="dialog">`s.
+  - Same look, with the black "i" dot.
+  - An invisible `after:` layer takes the tap area to about 38px.
+
+**Links.** `icon-arrow-right` follows the words on:
+
+- "See more details" (product cards)
+- "Email us" (scheduler; it goes to the contact page)
+- "See product specifications"
+- the two overview links
+- "Verify security", which replaced a typed "→"
+
+**Focus**
+
+- The `focus:outline-none` overrides are gone from the small cart amount fields.
+- The unit select, the variant select rows and the $-prefixed donation field keep the override on the control. The
+  ring moves to the bordered row through `rz-focus-within`.
+
+**Option tiles**
+
+- The mount tiles are `rz-option-tile` labels around an `sr-only` radio (it was `hidden`, which blocked keyboard use).
+- The colour swatches are `rz-option-tile`. The current colour has `aria-current="true"`.
+- Unselected swatches use `content-light` borders (they were `content-subtle`), and the tiles are now white.
+
+**Checked**
+
+- **Layout.** Every page block, card and button was compared with the baseline: home, product, collection and cart at
+  1440, and home and product at 390. There were no moves, except a 0.5px shorter product grid on phones (the inline
+  arrow).
+- **Behaviour.** In the browser:
+  - Tapping "Outside" selects it, with the indigo border.
+  - The pill opens the mount guide.
+  - A typed width updates the price ($150.00 CAD for 40 cm) and the Orbis amounts ($3.55 / $7.10 / $10.65).
+- **French pages:** "150,00 $", "3,55 $", "(+ 60 $ chq.)", "À partir de 145,00 $" and the cart "205,00 $".
+- **Theme Check:** no new errors (23, all from before).
+
+**Still to do from the component list**
+
+- Donation amount chips onto `rz-option-tile` (their selected state is swapped by JS in three places in `lib.js`).
+- The select carets onto `icon-chevron-down`.
+- The remaining `div` / `span role="button"` controls: drawer closes, cart steppers, product tabs, gallery thumbnails,
+  donation info and remove. These are steps 4–5.
+- The "$" prefix in the custom donation field. French should put the symbol after the amount (step 7, with the
+  "chq." copy).

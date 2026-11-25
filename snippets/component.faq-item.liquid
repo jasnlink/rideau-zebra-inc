@@ -1,0 +1,19 @@
+{%- comment -%}
+  One FAQ question: the theme's expander. A native <details> (keyboard accessible, no JS),
+  question in rz-h4, a plain plus on the right that rotates 45° into an × when open.
+  Never the browser's disclosure triangle, never a circled plus/minus.
+
+  Params: question, answer (text)
+  Usage:  {% render 'component.faq-item', question: question, answer: answer %}
+{%- endcomment -%}
+<details class="group border-b border-content-tertiary">
+    <summary class="flex items-center justify-between gap-4 py-6 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+        <span class="rz-h4 pr-4">{{ question }}</span>
+        <span class="shrink-0 transition-transform group-open:rotate-45">
+            {% render 'icon-plus', class: 'h-4 w-4 text-content' %}
+        </span>
+    </summary>
+    <div class="pb-6 text-content-secondary leading-relaxed">
+        {{ answer }}
+    </div>
+</details>

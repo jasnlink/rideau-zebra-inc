@@ -89,7 +89,7 @@ export function initAddCartAction() {
                     const customDollars = parseFloat(selected.split(':')[1]);
                     if (customDollars > 0) {
                         quantity = Math.round(customDollars * 100);
-                        donationLabel = '$' + customDollars.toFixed(2).replace(/\.00$/, '') + ' donation';
+                        donationLabel = formatMoney(Math.round(customDollars * 100)) + ' donation';
                     }
                     charityDonationInfo = { type: 'custom', value: customDollars };
                 } else {
@@ -379,7 +379,7 @@ export function syncCartUI(cartData, recalcDonation, skipItems) {
 
     // ── Subtotal display ──
     document.querySelectorAll('[data-cart-subtotal]').forEach(function(el) {
-        el.textContent = formatMoney(subtotal);
+        el.textContent = formatMoney(subtotal, { full: true });
     });
 
     // ── Find donation item (if any) ──
@@ -598,7 +598,7 @@ function renderCartItems(items) {
         if (titleLink) titleLink.textContent = item.product_title || '';
 
         var priceEl = clone.querySelector('[data-cart-line-price]');
-        if (priceEl) priceEl.textContent = formatMoney(item.final_line_price || item.line_price || 0);
+        if (priceEl) priceEl.textContent = formatMoney(item.final_line_price || item.line_price || 0, { full: true });
 
         var variantEl = clone.querySelector('.cart-item-variant');
         // Determine handle from URL for tag lookup (strip query string and variant suffix)
@@ -736,7 +736,11 @@ function syncCharitySection(section, donationItem, donationPrice, cleanSubtotal,
     var productPriceCents = 0;
     if (includeProductPrice) {
         var priceEl = document.querySelector('[data-product-display-price]');
-        if (priceEl) {
+        var centsAttr = priceEl ? parseInt(priceEl.getAttribute('data-product-display-price-cents'), 10) : NaN;
+        if (centsAttr > 0) {
+            productPriceCents = centsAttr;
+        } else if (priceEl) {
+            // Fallback: parse the displayed text (handles "$1,234.00 CAD" and "1 234,00 $")
             var raw = priceEl.textContent.replace(/[^0-9.,]/g, '').trim();
             if (/,\d{2}$/.test(raw)) { raw = raw.replace(/\./g, '').replace(',', '.'); }
             else { raw = raw.replace(/,/g, ''); }
@@ -759,7 +763,7 @@ function syncCharitySection(section, donationItem, donationPrice, cleanSubtotal,
     var amountEl = section.querySelector('[data-charity-summary-amount]');
     if (selected && sumEl && amountEl && !sumEl.classList.contains('hidden')) {
         if (selected.indexOf('custom:') === 0) {
-            amountEl.textContent = '$' + parseFloat(selected.split(':')[1]).toFixed(2).replace(/\.00$/, '');
+            amountEl.textContent = formatMoney(Math.round(parseFloat(selected.split(':')[1]) * 100));
         } else {
             var pct = parseInt(selected);
             if (pct > 0) amountEl.textContent = formatMoney(Math.round((pct / 100) * totalCents));
@@ -1025,7 +1029,7 @@ export function initCharityDonation() {
             if (customInputWrapper) customInputWrapper.classList.add('hidden');
 
             // Show summary with fade
-            showSummary(section, '$' + customDollars.toFixed(2).replace(/\.00$/, ''));
+            showSummary(section, formatMoney(Math.round(customDollars * 100)));
             return;
         }
 
@@ -1093,7 +1097,7 @@ export function initCharityDonation() {
             var customDollars = parseFloat(customInput ? customInput.value : 0);
             if (!customDollars || customDollars <= 0) return;
             quantity = Math.round(customDollars * 100);
-            donationLabel = '$' + customDollars.toFixed(2).replace(/\.00$/, '') + ' donation';
+            donationLabel = formatMoney(Math.round(customDollars * 100)) + ' donation';
         } else {
             var percent = parseInt(donateValue);
             if (!percent || percent <= 0) return;
@@ -1228,7 +1232,7 @@ export function updateCharityDonationAmounts(priceCents) {
     if (selected && summary && amountEl && !summary.classList.contains('hidden')) {
         if (selected.startsWith('custom:')) {
             const d = parseFloat(selected.split(':')[1]);
-            amountEl.textContent = '$' + d.toFixed(2).replace(/\.00$/, '');
+            amountEl.textContent = formatMoney(Math.round(d * 100));
         } else {
             const pct = parseInt(selected);
             if (pct > 0) amountEl.textContent = formatMoney(Math.round((pct / 100) * totalCents));
@@ -1236,8 +1240,21 @@ export function updateCharityDonationAmounts(priceCents) {
     }
 }
 
-export function formatMoney(cents) {
-    return '$' + (cents / 100).toFixed(2).replace(/\.00$/, '');
+// The one way to print money in JS; twin of snippets/price.liquid. Keep the two in step.
+//   formatMoney(cents)                 short: "$20" / "$1.45"        (FR "20 $" / "1,45 $")
+//   formatMoney(cents, { full: true }) full:  "$205.00 CAD"          (FR "205,00 $")
+export function formatMoney(cents, opts) {
+    const full = !!(opts && opts.full);
+    const fr = (document.documentElement.lang || '').toLowerCase().indexOf('fr') === 0;
+    const fixed = (Math.round(cents) / 100).toFixed(2).split('.');
+    const decimals = fixed[1];
+    if (fr) {
+        const whole = fixed[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+        return (full || decimals !== '00' ? whole + ',' + decimals : whole) + '\u00a0$';
+    }
+    const whole = fixed[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (full) return '$' + whole + '.' + decimals + ' CAD';
+    return '$' + whole + (decimals === '00' ? '' : '.' + decimals);
 }
 
 /**

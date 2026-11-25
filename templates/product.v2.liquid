@@ -210,7 +210,7 @@
                             {% comment %} <label class="p-4 transition-all cursor-pointer select-none max-w-full text-clip overflow-hidden rounded-md flex gap-4 items-center bg-surface-white border border-content-light hover:bg-surface-50 has-[:checked]:bg-brand-200 has-[:checked]:border-brand-500" for="install-check">
                                 <input class="hidden peer" type="checkbox" id="install-check" data-product-install-service-item-id="{{ all_products['professional-window-blind-installation-service'].first_available_variant.id }}">
                                 <span class="transition-all opacity-20 peer-checked:opacity-100">{% render 'icon-success', class: 'h-6 fill-brand-500' %}</span>
-                                {% assign installPrice = all_products['professional-window-blind-installation-service'].price | money_without_trailing_zeros %}
+                                {% capture installPrice %}{% render 'price', cents: all_products['professional-window-blind-installation-service'].price, short: true %}{% endcapture %}
                                 <span>{{ 'products.product.cordless_zebra_blinds.have_us_install' | t: installPrice: installPrice }}</span>
                             </label> {% endcomment %}
 
@@ -229,7 +229,7 @@
                                 <label class="py-5 px-6 transition-all cursor-pointer select-none max-w-full text-clip overflow-hidden rounded-md flex gap-4 items-center bg-surface-white border border-content-light hover:bg-surface-50 has-[:checked]:bg-brand-200 has-[:checked]:border-brand-500" for="install-check">
                                     <input class="hidden peer" type="checkbox" id="install-check" data-product-install-service-item-id="{{ all_products['professional-window-blind-installation-service'].first_available_variant.id }}">
                                     <span class="transition-all opacity-20 peer-checked:opacity-100 shrink-0">{% render 'icon-success', class: 'h-7 w-auto fill-brand-500' %}</span>
-                                    {% assign installPrice = all_products['professional-window-blind-installation-service'].price | money_without_trailing_zeros %}
+                                    {% capture installPrice %}{% render 'price', cents: all_products['professional-window-blind-installation-service'].price, short: true %}{% endcapture %}
                                     <span class="text-base font-medium">{{ 'products.product.cordless_zebra_blinds.have_us_install' | t: installPrice: installPrice }}</span>
                                 </label>
                             </div>
@@ -239,7 +239,7 @@
                             </div>
                         {% endif %}
                         <div class="pt-4 pb-2 flex items-center justify-between gap-8">
-                            <span data-product-display-price class="text-2xl font-light shrink-0">{{ product.selected_or_first_available_variant.price | money_with_currency }}</span>
+                            <span data-product-display-price data-product-display-price-cents="{{ product.selected_or_first_available_variant.price }}" class="text-2xl font-light shrink-0">{% render 'price', cents: product.selected_or_first_available_variant.price %}</span>
                             {% comment %} {% if product.collections contains collections['zebra-blinds'] or product.collections contains collections['motorized-cordless-zebra-blinds'] %}
                                 <div class="shrink flex items-center gap-1 bg-trust-100 border border-trust-300 rounded-md px-4 py-1">
                                     <span>{% render 'icon-success', class: 'h-4 fill-trust-500' %}</span>
@@ -594,7 +594,7 @@
                                         {% if alternate_product.has_only_default_variant == false %}
                                             <span class="font-light text-xl italic">{{ 'products.product.price.from' | t }}</span>
                                         {% endif %}
-                                        <span class="font-light text-xl">{{ alternate_product.price | money_with_currency }}</span>
+                                        <span class="font-light text-xl">{% render 'price', cents: alternate_product.price %}</span>
                                     </a>
                                 </div>
                                 <div class="mt-3">

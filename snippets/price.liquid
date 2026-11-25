@@ -1,0 +1,33 @@
+{%- comment -%}
+  The one way to print money (prints text only, so it also works inside attributes).
+
+  Params:
+    cents  (required) amount in cents
+    short  (optional) true for donation and add-on amounts: no currency code, no ".00"
+
+  English: full "$205.00 CAD", short "$20" / "$1.45" (the shop's money formats).
+  French:  full "205,00 $",    short "20 $" / "1,45 $".
+  The JS twin is formatMoney() in src/js/lib.js; keep the two in step.
+
+  Usage: {% render 'price', cents: product.price %}
+         {% render 'price', cents: amount, short: true %}
+{%- endcomment -%}
+{%- liquid
+  if request.locale.iso_code == 'fr'
+    comment
+      Shop format gives "1,234.56": swap the separators to "1 234,56" (narrow no-break space).
+    endcomment
+    assign out = cents | money_without_currency | replace: ',', '§' | replace: '.', ',' | replace: '§', ' '
+    if short
+      assign last3 = out | slice: -3, 3
+      if last3 == ',00'
+        assign out = out | remove_last: ',00'
+      endif
+    endif
+    echo out | append: ' $'
+  elsif short
+    echo cents | money_without_trailing_zeros
+  else
+    echo cents | money_with_currency
+  endif
+-%}

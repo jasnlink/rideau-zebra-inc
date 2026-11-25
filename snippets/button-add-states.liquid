@@ -1,0 +1,17 @@
+{%- comment -%}
+  Inside of an add-to-cart button: the processing ring plus the four labels that
+  setBtnState() in src/js/lib.js switches between (default / loading / success / error).
+  The button itself (classes, data-add-cart…) stays with the caller.
+
+  Params:
+    label       (required) button text, e.g. 'products.product.add_to_cart' | t
+    icon_class  (optional) ring size, default 'h-5 w-5'
+
+  Usage: {% render 'button-add-states', label: button_text %}
+{%- endcomment -%}
+{%- assign ring_class = icon_class | default: 'h-5 w-5' | append: ' flex-shrink-0' -%}
+{% render 'icon-processing', class: ring_class %}
+<span data-add-state="default">{{ label }}</span>
+<span data-add-state="loading" class="hidden">{{ label }}</span>
+<span data-add-state="success" class="hidden">{{ 'products.product.added' | t }}</span>
+<span data-add-state="error" class="hidden">{{ 'products.product.try_again' | t }}</span>

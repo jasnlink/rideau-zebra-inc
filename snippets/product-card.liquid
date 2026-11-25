@@ -94,7 +94,7 @@
                 {% if product.has_only_default_variant == false %}
                     <span class="font-light text-xl italic">{{ 'products.product.price.from' | t }}</span>
                 {% endif %}
-                <span class="font-light text-xl">{{ product.price | money_with_currency }}</span>
+                <span class="font-light text-xl">{% render 'price', cents: product.price %}</span>
             </a>
         </div>
         <div class="mt-6">
@@ -125,14 +125,11 @@
                     data-info-variant-price="{{ product.variants.first.price | times: 0.01 }}"
                     data-animation-image="{{ product.featured_image | image_url: width: 80 }}"
                     class="rz-btn-sm lg:rz-btn-md rz-btn-primary w-full inline-flex items-center justify-center gap-1.5">
-                    {% render 'icon-processing', class: 'h-4 w-4 flex-shrink-0' %}
-                    <span data-add-state="default">{{ 'products.product.add_to_cart' | t }}</span>
-                    <span data-add-state="loading" class="hidden">{{ 'products.product.add_to_cart' | t }}</span>
-                    <span data-add-state="success" class="hidden">{{ 'products.product.added' | t }}</span>
-                    <span data-add-state="error" class="hidden">{{ 'products.product.try_again' | t }}</span>
+                    {%- assign add_label = 'products.product.add_to_cart' | t -%}
+                    {% render 'button-add-states', label: add_label, icon_class: 'h-4 w-4' %}
                 </button>
             {% else %}
-                <a href="{{ product.url }}" title="{{ product.title }}" class="rz-link font-semibold">{{ 'products.product.price.see_more' | t }}</a>
+                <a href="{{ product.url }}" title="{{ product.title }}" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'products.product.price.see_more' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}</a>
             {% endif %}
         </div>
     </div>

@@ -55,7 +55,7 @@
                                     {% capture translated_color %}products.product.cordless_zebra_blinds.color_selector.options.{{ variant_product.metafields.custom.color_key_name.value }}{% endcapture %}
                                     <div class="invisible group-hover:visible absolute mt-2 top-full left-1/2 -translate-x-1/2 py-1 px-2 text-content-inverse text-sm bg-content/70 rounded-md whitespace-nowrap z-10">{{ translated_color | t }}</div>
                                     {% if variant_product.handle == product.handle %}
-                                        <div class="aspect-square w-16 h-16 p-0.5 rounded-md border-2 border-brand-500 overflow-hidden hover:border-brand-500/80 transition-all shadow-sm">
+                                        <div aria-current="true" class="rz-option-tile aspect-square w-16 h-16 p-0.5 overflow-hidden">
                                             {{ color_block }}
                                         </div>
                                     {% else %}
@@ -65,7 +65,7 @@
                                         {% else %}
                                             {% assign target_url = variant_product.url | append: '?view=v2' %}
                                         {% endif %}
-                                        <a href="{{ target_url }}" title="{{ variant_product.title }}" class="block aspect-square w-16 h-16 p-0.5 rounded-md border-2 border-content-subtle hover:border-brand-300 transition-all overflow-hidden shadow-sm">
+                                        <a href="{{ target_url }}" title="{{ variant_product.title }}" class="rz-option-tile aspect-square w-16 h-16 p-0.5 overflow-hidden">
                                             {{ color_block }}
                                         </a>
                                     {% endif %}

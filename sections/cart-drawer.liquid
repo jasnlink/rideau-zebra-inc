@@ -104,7 +104,7 @@
                                             </span>
                                         </div>
                                         <div class="flex items-center gap-3 shrink-0">
-                                            <span data-charity-donation-price class="font-light text-xs">{% if charity_item %}{{ charity_item.final_line_price | money_with_currency }}{% endif %}</span>
+                                            <span data-charity-donation-price class="font-light text-xs">{% if charity_item %}{% render 'price', cents: charity_item.final_line_price, short: true %}{% endif %}</span>
                                             <span role="button" data-charity-remove-inline data-charity-variant-id="45690314653749" class="text-xs rz-link cursor-pointer whitespace-nowrap">{{ 'products.product.charity_donation.remove' | t }}</span>
                                         </div>
                                     </div>
@@ -123,7 +123,7 @@
                                             {% for pct in (1..3) %}
                                                 {% assign pct_amount = base_amount_cents | times: pct | divided_by: 100 %}
                                             <button type="button" data-charity-donate="{{ pct }}"
-                                                title="{% if base_amount_cents > 0 %}{{ pct_amount | money_without_trailing_zeros }}{% endif %}"
+                                                title="{% if base_amount_cents > 0 %}{% render 'price', cents: pct_amount, short: true %}{% endif %}"
                                                 class="text-[11px] py-1 px-1 rounded border border-content-light bg-surface-white text-content
                                                        hover:border-brand-300 hover:bg-surface-50
                                                        transition-colors duration-200 select-none cursor-pointer whitespace-nowrap">
@@ -145,7 +145,7 @@
                                         </span>
                                         <span class="text-xs text-content-secondary">$</span>
                                         <input type="number" data-charity-custom-amount min="0.01" step="0.01" placeholder="0"
-                                            class="w-16 bg-transparent border border-content-light rounded px-2 py-1 text-xs text-right focus:outline-none text-content"
+                                            class="w-16 bg-transparent border border-content-light rounded px-2 py-1 text-xs text-right text-content"
                                             aria-label="{{ 'products.product.charity_donation.custom_amount_placeholder' | t }}">
                                         <button type="button" data-charity-donate="custom"
                                             class="rz-btn-xs rz-btn-secondary">
@@ -189,7 +189,7 @@
                             <div class="max-w-2xl mx-auto text-content">
                                 <div class="flex justify-between">
                                     <div class="font-bold font-serif text-lg">{{ 'sections.cart.subtotal' | t }}</div>
-                                    <div class="font-light text-lg" data-cart-subtotal>{{ cart.items_subtotal_price | money_with_currency }}</div>
+                                    <div class="font-light text-lg" data-cart-subtotal>{% render 'price', cents: cart.items_subtotal_price %}</div>
                                 </div>
                                 <div class="mt-1 flex justify-between">
                                     <div class="font-bold font-serif text-base">{{ 'sections.cart.taxes_delivery' | t }}</div>

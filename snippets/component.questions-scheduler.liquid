@@ -10,7 +10,7 @@
     </div>
     <div class="mt-6 text-center rz-divider-light pt-6">
         <span class="text-content-secondary">{{ 'products.product.prefer_text' | t }}</span>
-        <a href="{{ pages['contact'].url }}" title="{{ 'products.product.email_us' | t }}" class="rz-link font-semibold">{{ 'products.product.email_us' | t }}</a>
+        <a href="{{ pages['contact'].url }}" title="{{ 'products.product.email_us' | t }}" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'products.product.email_us' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}</a>
     </div>
 </div>
 <script>
