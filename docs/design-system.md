@@ -939,3 +939,48 @@ Checked at 1440: every one computes to 64/80 or 96/128. At 390 they are 48/64 an
 - The statement bands: brand band, dark band and tagline. They are candidates for `rz-section-gap-lg` once you have
   seen them.
 - The article page (`pt-4`, sitting close under its image).
+
+### Done: step 6, repeated blocks and dead code (2026-11-26)
+
+**Templates still in use (checked in the store, so kept)**
+
+- `product.liquid` is the default product template. The installation service, the Silken White curtain, the Orbis
+  donation and the Ivory White draft have no template suffix, so they use it.
+- `product.general.liquid` is used by one product (the camping chair).
+- `collection.liquid`: all 14 collections use `v2`. It stays because Shopify's vendor and type pages fall back to it.
+
+**Deleted (no references anywhere)**
+
+- Sections: `index-collection`, `product-overview-legacy`, `product-details-basic`, `product-details-premium`,
+  `cart-content`.
+- Snippets: `overview.section.blog-articles`, `product.component.cherry-selector`, `component.reviews-data`.
+- Icons: `icon-compliant-ce`, `-fcc`, `-rohs`, `icon-item`, `icon-question`, `icon-loading`, and `icon-local` (it was
+  only used by the deleted legacy section).
+- `templates/page.contact.liquid`, which was empty. The contact page renders through `page.liquid`, and a page set to
+  "contact" would fall back to it.
+- In `src/js/index.js`, `initPagination()` (no template has its hooks). `assets/index.js` goes from 22.8KB to 0.4KB:
+  it was bundling a second copy of `lib.js` only for that code.
+- In `component.charity-donation`, the unused cart branches. It is only rendered with `context: 'product'`; the cart
+  drawer has its own markup.
+
+**New shared snippets (one copy each)**
+
+| Snippet | Replaces |
+|---|---|
+| `component.how-to-order` | Identical copies on the home and product pages |
+| `component.featured-project` (`heading`: h2 / h3) | Home and overview copies |
+| `component.product-type-groups` (`products`, `anchors`) | The group loop on the home, catalogue and collection pages. Each page keeps its own "other products" block, which differs per page. |
+| `component.cta-statement` (`inverse`, `button`) | The "Shop the collection" line and button on the overview, About page and articles. Each keeps its own background. |
+| `component.blog-card` (`title_class`) | The blog page and overview cards. The six identical `<source>` lines are gone. |
+
+Partner logos stay as two layouts on purpose: the home logo bar and the product page band.
+
+**Checked**
+
+- Home, product, catalogue, a collection, the blog, About, contact, and the chair and curtain products (the older
+  templates) all return 200, with no Liquid errors or missing translations. Each shows its steps, featured project
+  (h2 on home, h3 in the overview), groups, blog cards and statement as before.
+- Theme Check: 17 errors and 23 warnings (was 23 and 36). The remaining errors are older:
+  - images without width or height
+  - the password layout's missing Dawn files
+  - three policy translation keys

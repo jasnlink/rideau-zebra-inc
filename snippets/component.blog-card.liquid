@@ -1,0 +1,22 @@
+{%- comment -%}
+  Blog article card: square photo with a dark overlay, the title and a "Read" ghost button.
+
+  Params:
+    article      (required)
+    title_class  (optional) heading size, default 'rz-h3' ('rz-h4' in the overview strip)
+
+  Usage: {% render 'component.blog-card', article: article %}
+{%- endcomment -%}
+{%- assign card_title_class = title_class | default: 'rz-h3' -%}
+<a href="{{ article.url }}" title="{{ article.title }}" class="block">
+    <div class="aspect-square rounded-md relative flex align-bottom">
+        <div class="absolute top-0 left-0 bottom-0 right-0">
+            <img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt | escape }}" height="200" width="200" loading="lazy" class="w-full h-full object-cover rounded-md" />
+        </div>
+        <div class="absolute top-0 left-0 right-0 bottom-0 bg-content opacity-40 rounded-md"></div>
+        <div class="relative my-12 mx-12 flex flex-col justify-between">
+            <div class="{{ card_title_class }} text-content-inverse">{{ article.title }}</div>
+            <div class="rz-btn-md rz-btn-ghost w-fit">{{ 'templates.homepage.showcase_12.read_button' | t }}</div>
+        </div>
+    </div>
+</a>

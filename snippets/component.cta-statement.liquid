@@ -1,0 +1,17 @@
+{%- comment -%}
+  "Shop the collection" statement: the large serif call-to-action line and its button.
+  The caller provides the background (brand band, photo overlay or plain page).
+
+  Params:
+    inverse  (optional) true for light text on a dark or brand background
+    button   (optional) 'secondary' (default) or 'outline'
+
+  Usage: {% render 'component.cta-statement', inverse: true, button: 'outline' %}
+{%- endcomment -%}
+{%- if button == 'outline' -%}
+    {%- assign cta_button = 'rz-btn-outline border-transparent' -%}
+{%- else -%}
+    {%- assign cta_button = 'rz-btn-secondary' -%}
+{%- endif -%}
+<div class="rz-h2{% if inverse %} text-content-inverse{% endif %} text-center leading-relaxed w-11/12 lg:w-10/12 mx-auto">{{ 'templates.homepage.showcase_8.call_to_action_block.title' | t | newline_to_br }}</div>
+<a href="{{ routes['collections_url'] }}" class="block mt-12 mx-auto w-fit h-fit rz-btn-lg {{ cta_button }}" title="{{ 'templates.homepage.hero.button' | t }}">{{ 'templates.homepage.hero.button' | t }}</a>

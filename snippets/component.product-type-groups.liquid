@@ -1,0 +1,36 @@
+{%- comment -%}
+  Products grouped by type (zebra blinds, curtains, opaque blinds), each group with the
+  rule + overline + description header and the product-card grid. Used by the home page,
+  the catalogue and collection pages. Products without a known type are handled by the page.
+
+  Params:
+    products  (required) the products to group, e.g. collection.products
+    anchors   (optional) true to give each group an id (#zebra-blinds…) for in-page links
+
+  Usage: {% render 'component.product-type-groups', products: collection.products, anchors: true %}
+{%- endcomment -%}
+{%- assign product_types = 'zebra-blinds,curtains,opaque-blinds' | split: ',' -%}
+{%- for pt in product_types -%}
+    {%- assign pt_tag = 'product-type:' | append: pt -%}
+    {%- assign pt_count = 0 -%}
+    {%- for product in products -%}
+        {%- if product.tags contains pt_tag -%}{%- assign pt_count = pt_count | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if pt_count > 0 -%}
+        {%- assign pt_title_key = 'collections.groups.product_type.' | append: pt | append: '.title' -%}
+        {%- assign pt_desc_key = 'collections.groups.product_type.' | append: pt | append: '.description' -%}
+        <div class="rz-container rz-section-gap-sm"{% if anchors %} id="{{ pt }}"{% endif %}>
+            <div class="border-t border-content-tertiary pt-8">
+                <span class="rz-overline text-content-secondary">{{ pt_title_key | t }}</span>
+                <p class="mt-2 text-content-secondary leading-relaxed max-w-xl">{{ pt_desc_key | t }}</p>
+            </div>
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8">
+                {%- for product in products -%}
+                    {%- if product.tags contains pt_tag -%}
+                        {% render 'product-card', product: product %}
+                    {%- endif -%}
+                {%- endfor -%}
+            </div>
+        </div>
+    {%- endif -%}
+{%- endfor -%}

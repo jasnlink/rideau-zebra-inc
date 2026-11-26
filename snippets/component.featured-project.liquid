@@ -1,0 +1,26 @@
+{%- comment -%}
+  Featured project (the FM 103.3 studio): photo beside overline, title, text and a secondary button.
+  Params: heading  'h2' (default) or 'h3' when it sits under another section title
+  Usage:  {% render 'component.featured-project' %}
+{%- endcomment -%}
+{%- assign heading_tag = heading | default: 'h2' -%}
+{%- assign featured_article = articles['news/custom-zebra-blinds-installations-rideau-zebra-elevates-fm-103-3s-studios'] -%}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+    <div class="overflow-hidden rounded-md">
+        <img
+            src="{{ featured_article.image | image_url: width: 900 }}"
+            srcset="{{ featured_article.image | image_url: width: 600 }} 600w, {{ featured_article.image | image_url: width: 900 }} 900w, {{ featured_article.image | image_url: width: 1200 }} 1200w"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            alt="{{ featured_article.title }}"
+            width="900" height="600"
+            loading="lazy"
+            class="w-full h-auto object-cover"
+        />
+    </div>
+    <div>
+        <span class="rz-overline text-content-secondary">{{ 'templates.homepage.featured_project.overline' | t }}</span>
+        <{{ heading_tag }} class="mt-4 rz-h2">{{ 'templates.homepage.featured_project.title' | t }}</{{ heading_tag }}>
+        <p class="mt-6 text-content-secondary leading-relaxed">{{ 'templates.homepage.featured_project.description' | t }}</p>
+        <a href="{{ featured_article.url }}" class="inline-block mt-8 rz-btn-md rz-btn-secondary" title="{{ featured_article.title }}">{{ 'templates.homepage.featured_project.cta' | t }}</a>
+    </div>
+</div>

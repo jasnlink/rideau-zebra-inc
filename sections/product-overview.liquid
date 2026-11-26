@@ -78,8 +78,7 @@
 </div>
 {% if request.page_type != 'product' %}
     <div class="mt-16 py-24 bg-brand-600 rz-gradient-brand">
-        <div class="rz-h2 text-content-inverse text-center leading-relaxed mx-auto w-11/12 lg:w-10/12">{{ 'templates.homepage.showcase_8.call_to_action_block.title' | t | newline_to_br }}</div>
-        <a href="{{ routes['collections_url'] }}" class="block mt-12 mx-auto w-fit h-fit rz-btn-lg rz-btn-outline border-transparent" title="{{ 'templates.homepage.hero.button' | t }}">{{ 'templates.homepage.hero.button' | t }}</a>
+        {% render 'component.cta-statement', inverse: true, button: 'outline' %}
     </div>
 {% endif %}
 {% if request.page_type == 'product' %}
@@ -123,26 +122,7 @@
                 </div>
             </div>
             <div class="mt-24">
-                {% assign featured_article = articles['news/custom-zebra-blinds-installations-rideau-zebra-elevates-fm-103-3s-studios'] %}
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-                    <div class="overflow-hidden rounded-md">
-                        <img
-                            src="{{ featured_article.image | image_url: width: 900 }}"
-                            srcset="{{ featured_article.image | image_url: width: 600 }} 600w, {{ featured_article.image | image_url: width: 900 }} 900w, {{ featured_article.image | image_url: width: 1200 }} 1200w"
-                            sizes="(min-width: 1024px) 50vw, 100vw"
-                            alt="{{ featured_article.title }}"
-                            width="900" height="600"
-                            loading="lazy"
-                            class="w-full h-auto object-cover"
-                        />
-                    </div>
-                    <div>
-                        <span class="rz-overline text-content-secondary">{{ 'templates.homepage.featured_project.overline' | t }}</span>
-                        <h3 class="mt-4 rz-h2">{{ 'templates.homepage.featured_project.title' | t }}</h3>
-                        <p class="mt-6 text-content-secondary leading-relaxed">{{ 'templates.homepage.featured_project.description' | t }}</p>
-                        <a href="{{ featured_article.url }}" class="inline-block mt-8 rz-btn-md rz-btn-secondary" title="{{ featured_article.title }}">{{ 'templates.homepage.featured_project.cta' | t }}</a>
-                    </div>
-                </div>
+                {% render 'component.featured-project', heading: 'h3' %}
             </div>
         </div>
     </div>
@@ -352,27 +332,7 @@
                 {% if forloop.index == 4 %}
                     {% break %}
                 {% endif %}
-                <a href="{{ article.url }}" title="{{ article.title }}" class="block">
-                    <div class="aspect-square rounded-md relative flex align-bottom">
-                        <div class="absolute top-0 left-0 bottom-0 right-0">
-                            <picture>
-                                {% assign image = article.image %}
-                                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:1536px)" />
-                                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:1280px)" />
-                                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:1024px)" />
-                                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:768px)" />
-                                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:640px)" />
-                                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:0px)" />
-                                <img src="{{ image | image_url: width: 1200 }}" alt="{{ image.alt }}" height="200" width="200" loading="lazy" class="w-full h-full object-cover rounded-md" />
-                            </picture>
-                        </div>
-                        <div class="absolute top-0 left-0 right-0 bottom-0 bg-content opacity-40 rounded-md"></div>
-                        <div class="relative my-12 mx-12 flex flex-col justify-between">
-                            <div class="rz-h4 text-content-inverse">{{ article.title }}</div>
-                            <div class="rz-btn-md rz-btn-ghost w-fit">{{ 'templates.homepage.showcase_12.read_button' | t }}</div>
-                        </div>
-                    </div>
-                </a>
+                {% render 'component.blog-card', article: article, title_class: 'rz-h4' %}
             {% endfor %}
         </div>
         <div class="mt-4 w-full text-center">

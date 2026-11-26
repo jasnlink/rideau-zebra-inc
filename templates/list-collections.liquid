@@ -14,49 +14,7 @@
 </div>
 
 {% comment %} ── Product type groups ── {% endcomment %}
-{% assign product_types = 'zebra-blinds,curtains,opaque-blinds' | split: ',' %}
-
-{% for pt in product_types %}
-    {% assign pt_tag = 'product-type:' | append: pt %}
-    {% assign pt_count = 0 %}
-    {% for product in collection.products %}
-        {% for tag in product.tags %}
-            {% if tag == pt_tag %}
-                {% assign pt_count = pt_count | plus: 1 %}
-                {% break %}
-            {% endif %}
-        {% endfor %}
-    {% endfor %}
-
-    {% if pt_count > 0 %}
-        {% assign pt_title_key = 'collections.groups.product_type.' | append: pt | append: '.title' %}
-        {% assign pt_desc_key = 'collections.groups.product_type.' | append: pt | append: '.description' %}
-
-        <div>
-            <div class="rz-container rz-section-gap-sm" id="{{ pt }}">
-                <div class="border-t border-content-tertiary pt-8">
-                    <span class="rz-overline text-content-secondary">{{ pt_title_key | t }}</span>
-                    <p class="mt-2 text-content-secondary leading-relaxed max-w-xl">{{ pt_desc_key | t }}</p>
-                </div>
-
-                <div class="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8">
-                    {% for product in collection.products %}
-                        {% assign has_pt = false %}
-                        {% for tag in product.tags %}
-                            {% if tag == pt_tag %}
-                                {% assign has_pt = true %}
-                                {% break %}
-                            {% endif %}
-                        {% endfor %}
-                        {% if has_pt %}
-                            {% render 'product-card', product: product %}
-                        {% endif %}
-                    {% endfor %}
-                </div>
-            </div>
-        </div>
-    {% endif %}
-{% endfor %}
+{% render 'component.product-type-groups', products: collection.products, anchors: true %}
 
 {% comment %} ── Uncategorized products ── {% endcomment %}
 {% assign uncategorized_count = 0 %}

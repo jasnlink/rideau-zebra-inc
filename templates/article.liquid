@@ -62,7 +62,6 @@
     </div>
     <div class="absolute top-0 left-0 right-0 bottom-0 bg-content opacity-25"></div>
     <div class="text-center w-10/12 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-        <div class="rz-h2 text-content-inverse text-center leading-relaxed w-11/12 lg:w-10/12 mx-auto">{{ 'templates.homepage.showcase_8.call_to_action_block.title' | t | newline_to_br }}</div>
-        <a href="{{ routes['collections_url'] }}" class="block mt-12 mx-auto w-fit h-fit rz-btn-lg rz-btn-secondary" title="{{ 'templates.homepage.hero.button' | t }}">{{ 'templates.homepage.hero.button' | t }}</a>
+        {% render 'component.cta-statement', inverse: true %}
     </div>
 </div>
