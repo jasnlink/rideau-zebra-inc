@@ -14,14 +14,14 @@
       "product_type": {
         "zebra-blinds": {
           "title": "Stores zébrés",
-          "description": "Bandes alternées transparentes et opaques. Ajustez la lumière d'un simple geste."
+          "description": "Bandes alternées transparentes et opaques. Ajustez la lumière d’un simple geste."
         },
         "curtains": {
           "title": "Rideaux",
           "description": "Habillage de fenêtre classique pour chaque pièce. Doux, fluide et intemporel."
         },
         "opaque-blinds": {
-          "title": "Stores opaques",
+          "title": "Toiles unies occultantes",
           "description": "Occultation complète de la lumière. Idéal pour les chambres et salles de cinéma."
         }
       },
@@ -38,7 +38,7 @@
       },
       "operation": {
         "cordless": {
-          "title": "Sans fil"
+          "title": "Sans cordon"
         },
         "motorized": {
           "title": "Motorisé"
@@ -53,15 +53,15 @@
     "meta": {
       "index": {
         "title": "",
-        "description": "Trouvez des stores zébrés de qualité supérieure à Montréal chez Rideau Zebra. Notre gamme de stores sans fils combine élégance et fonctionnalité, idéale pour tout espace. Embellissez votre maison avec nos designs élégants et notre qualité exceptionnelle."
+        "description": "Trouvez des stores zébrés de qualité supérieure à Montréal chez Rideau Zebra. Notre gamme de stores sans cordon combine élégance et fonctionnalité, idéale pour tout espace. Embellissez votre maison avec nos designs élégants et notre qualité exceptionnelle."
       },
       "all-products": {
-        "title": "Stores Zébrés Montréal - Stores Sans Fils Élégants | Rideau Zebra",
-        "description": "Explorez les stores sans fils et store zebra de Rideau Zebra, où le design rencontre la facilité d'utilisation. Notre collection offre des solutions élégantes pour chaque intérieur, redéfinissant la beauté et le confort de vos espaces."
+        "title": "Stores zébrés sans cordon à Montréal | Rideau Zebra",
+        "description": "Explorez les stores zébrés sans cordon de Rideau Zebra, où le design rencontre la facilité d’utilisation. Notre collection offre des solutions élégantes pour chaque intérieur, redéfinissant la beauté et le confort de vos espaces."
       }
     },
     "password_page": {
-      "login_form_heading": "Accéder à la boutique à l'aide d'un mot de passe :",
+      "login_form_heading": "Accéder à la boutique à l’aide d’un mot de passe\u00a0:",
       "login_password_button": "Saisir avec un mot de passe",
       "login_form_password_label": "Mot de passe",
       "login_form_password_placeholder": "Votre mot de passe",
@@ -116,9 +116,9 @@
     }
   },
   "newsletter": {
-    "label": "E-mail",
+    "label": "Courriel",
     "success": "Merci de votre inscription",
-    "button_label": "S'inscrire"
+    "button_label": "S’inscrire"
   },
   "accessibility": {
     "skip_to_text": "Ignorer et passer au contenu",
@@ -126,9 +126,9 @@
     "unit_price_separator": "par",
     "vendor": "Distributeur :",
     "error": "Erreur",
-    "refresh_page": "Le choix d'une sélection entraîne l'actualisation de la page entière.",
+    "refresh_page": "Le choix d’une sélection entraîne l’actualisation de la page entière.",
     "link_messages": {
-      "new_window": "S'ouvre dans une nouvelle fenêtre.",
+      "new_window": "S’ouvre dans une nouvelle fenêtre.",
       "external": "Ouvre un site web externe."
     },
     "loading": "Chargement en cours...",
@@ -147,16 +147,16 @@
         "other": "{{ count }} commentaires",
         "many": "{{ count }} commentaires"
       },
-      "moderated": "Veuillez noter que les commentaires doivent être approuvés avant d'être publiés.",
+      "moderated": "Veuillez noter que les commentaires doivent être approuvés avant d’être publiés.",
       "comment_form_title": "Laisser un commentaire",
       "name": "Nom",
-      "email": "E-mail",
+      "email": "Courriel",
       "message": "Commentaire",
       "post": "Publier le commentaire",
-      "back_to_blog": "Retour au blog",
+      "back_to_blog": "Retour au blogue",
       "share": "Partager cet article",
       "success": "Votre commentaire a bien été publié ! Merci !",
-      "success_moderated": "Votre commentaire a bien été publié. Nous le publierons sous peu, conformément au processus de modération de notre blog."
+      "success_moderated": "Votre commentaire a bien été publié. Nous le publierons sous peu, conformément au processus de modération de notre blogue."
     }
   },
   "onboarding": {
@@ -166,9 +166,9 @@
   "products": {
     "product": {
       "cordless_zebra_blinds": {
-        "have_us_install": "Faites installer vos stores (+ {{ installPrice }} chq.)",
+        "have_us_install": "Faites installer vos stores (+ {{ installPrice }} chacun)",
         "highlight_badges": {
-          "0": "Expédition taux fixe vers le reste du Canada et É. U.",
+          "0": "Expédition à taux fixe vers le reste du Canada et les É.-U.",
           "1": "Livraison locale zéro émission"
         },
         "width_warning": {
@@ -181,14 +181,14 @@
             "0": "Sécuritaire pour les enfants et les animaux de compagnie",
             "1": "Tissage de polyester de qualité supérieure",
             "2": "Tissu résistant aux taches",
-            "3": "Opération MagicRemote télécommandée à distance",
+            "3": "Contrôle à distance MagicRemote",
             "4": "La combinaison parfaite de style et de fonctionnalité"
           },
           "non_motorized": {
             "0": "Sécuritaire pour les enfants et les animaux de compagnie",
             "1": "Tissage de polyester de qualité supérieure",
             "2": "Tissu résistant aux taches",
-            "3": "Opération EasyGlide sans cordon à une main",
+            "3": "Fonctionnement EasyGlide sans cordon, à une main",
             "4": "La combinaison parfaite de style et de fonctionnalité"
           }
         },
@@ -196,12 +196,12 @@
           "tab_title": "Matériaux & entretien",
           "materials": {
             "title": "Matériaux",
-            "0_html": "<span class=\"font-bold\">Cadre :<\/span> Nos stores zébrés sans cordon sont fabriqués avec un cadre en aluminium de haute qualité à la fois léger et durable, facilitant l'installation et garantissant une performance durable. De plus, le cadre est facile à nettoyer pour un entretien sans tracas.",
-            "1_html": "<span class=\"font-bold\">Tissu :<\/span> Le tissu est fabriqué à partir d'un polyester de qualité supérieure à la fois doux au toucher et durable, offrant une excellente maîtrise de la lumière et de l'intimité. De plus, le tissu est facile à nettoyer pour un entretien sans tracas."
+            "0_html": "<span class=\"font-bold\">Cadre\u00a0:<\/span> Nos stores zébrés sans cordon sont fabriqués avec un cadre en aluminium de haute qualité à la fois léger et durable, facilitant l’installation et garantissant une performance durable. De plus, le cadre est facile à nettoyer pour un entretien sans tracas.",
+            "1_html": "<span class=\"font-bold\">Tissu\u00a0:<\/span> Le tissu est fabriqué à partir d’un polyester de qualité supérieure à la fois doux au toucher et durable, offrant une excellente maîtrise de la lumière et de l’intimité. De plus, le tissu est facile à nettoyer pour un entretien sans tracas."
           },
           "care": {
-            "title": "Instructions d'entretien",
-            "0": "Utilisez simplement un plumeau ou un chiffon doux et humide pour enlever toute poussière ou saleté qui pourrait s'accumuler sur la surface des stores. Évitez d'utiliser des produits chimiques agressifs ou des nettoyants abrasifs."
+            "title": "Instructions d’entretien",
+            "0": "Utilisez simplement un plumeau ou un chiffon doux et humide pour enlever toute poussière ou saleté qui pourrait s’accumuler sur la surface des stores. Évitez d’utiliser des produits chimiques agressifs ou des nettoyants abrasifs."
           }
         },
         "warranty_returns": {
@@ -213,84 +213,83 @@
           },
           "returns": {
             "title": "Retours sans tracas",
-            "0": "Nous soutenons la qualité de nos produits et offrons une politique de retour et d'échange sans tracas de 30 jours.",
-            "1": "Si vous n'êtes pas entièrement satisfait de votre achat, retournez-le simplement dans les 30 jours pour un remboursement complet ou un échange."
+            "0": "Nous soutenons la qualité de nos produits et offrons une politique de retour et d’échange sans tracas de 30 jours.",
+            "1": "Si vous n’êtes pas entièrement satisfait de votre achat, retournez-le simplement dans les 30 jours pour un remboursement complet ou un échange."
           }
         },
         "specifications": {
-          "tab_title": "Specs"
+          "tab_title": "Fiche technique"
         },
         "install": {
           "tab_title": "Installation",
-          "title": "Guide d'installation rapide en 3 étapes",
+          "title": "Guide d’installation rapide en 3 étapes",
           "media": "product-install-instructions-transparent.png",
-          "0": "Mesurez la largeur de votre fenêtre et marquez l'emplacement souhaité des supports de chaque côté, en veillant à ce qu'ils soient de niveau.",
-          "1": "Créez des trous pilotes aux endroits marqués à l'aide d'une perceuse.",
+          "0": "Mesurez la largeur de votre fenêtre et marquez l’emplacement souhaité des supports de chaque côté, en veillant à ce qu’ils soient de niveau.",
+          "1": "Créez des trous pilotes aux endroits marqués à l’aide d’une perceuse.",
           "2": "Fixez les supports avec les vis fournies, puis soulevez doucement les stores zébrés et clipsez le rail de tête dans les supports.",
-          "description_html": "Installation facile ! Pour plus de détails, veuillez lire le guide d'installation complet."
+          "description_html": "Installation facile\u00a0! Pour plus de détails, veuillez lire le guide d’installation complet."
         },
         "included": {
           "tab_title": "Inclus",
           "title": "Ce qui est inclus",
           "motorized": {
-            "0": "Les stores : Stores zébrés sans cordon de haute qualité adaptés à la taille choisie.",
-            "1": "Vis : Toutes les vis nécessaires pour fixer solidement les supports.",
-            "2": "MagicRemote : Contrôlez vos stores à distance.",
-            "3": "Ancrages muraux en plastique : Pour une stabilité supplémentaire lors de l'installation des stores sur des surfaces en cloison sèche.",
-            "4": "Supports : Supports durables conçus pour maintenir fermement les stores en place."
+            "0": "Les stores\u00a0: stores zébrés motorisés sans cordon de haute qualité, faits sur mesure.",
+            "1": "MagicRemote\u00a0: contrôlez vos stores à distance.",
+            "2": "Vis\u00a0: toutes les vis nécessaires pour fixer solidement les supports.",
+            "3": "Ancrages muraux en plastique\u00a0: pour une stabilité supplémentaire lors de l’installation des stores sur des surfaces en cloison sèche.",
+            "4": "Supports\u00a0: supports durables conçus pour maintenir fermement les stores en place."
           },
           "non_motorized": {
-            "0": "Les stores : Stores zébrés sans cordon de haute qualité adaptés à la taille choisie.",
-            "1": "Vis : Toutes les vis nécessaires pour fixer solidement les supports.",
-            "2": "Ancrages muraux en plastique : Pour une stabilité supplémentaire lors de l'installation des stores sur des surfaces en cloison sèche.",
-            "3": "Supports : Supports durables conçus pour maintenir fermement les stores en place."
+            "0": "Les stores\u00a0: stores zébrés sans cordon de haute qualité, faits sur mesure.",
+            "1": "Vis\u00a0: toutes les vis nécessaires pour fixer solidement les supports.",
+            "2": "Ancrages muraux en plastique\u00a0: pour une stabilité supplémentaire lors de l’installation des stores sur des surfaces en cloison sèche.",
+            "3": "Supports\u00a0: supports durables conçus pour maintenir fermement les stores en place."
           },
           "description": "Avec ces composants fournis, vous aurez tout ce dont vous avez besoin pour installer facilement vos nouveaux stores zébrés et profiter de leur fonctionnalité élégante."
         },
         "pickup_delivery": {
-          "tab_title": "Collecte et livraison",
+          "tab_title": "Ramassage et livraison",
           "pickup": {
-            "title": "Collecte",
-            "0": "Nous offrons une livraison locale zéro émission en utilisant notre véhicule électrique pour toutes les commandes dans notre zone de service, contribuant ainsi à un environnement plus vert.",
-            "1": "Comme toutes les commandes sont expédiées depuis notre entrepôt à Montréal, aucun frais de douane ou d'importation supplémentaire n'est requis lors de la livraison."
+            "title": "Ramassage",
+            "0": "Ramassage local gratuit à Montréal, sur rendez-vous seulement. Choisissez le ramassage au paiement et on fixe un moment avec vous."
           },
           "delivery": {
             "title": "Livraison",
             "0": "Nous offrons une livraison locale zéro émission en utilisant notre véhicule électrique pour toutes les commandes dans notre zone de service, contribuant ainsi à un environnement plus vert.",
-            "1" : "Nous livrons à Montréal, Longueuil, Brossard, Sainte-Julie, Saint-Bruno, Mercier, La Prairie, Carignan, Chambly, Sainte-Catherine, Saint-Constant, Boucherville, Laval, et bien d'autres. Contactez-nous pour en savoir plus.",
-            "2": "Nous expédions au reste du Canada et des É. U. pour un prix fixe."
+            "1" : "Nous livrons à Montréal, Longueuil, Brossard, Sainte-Julie, Saint-Bruno, Mercier, La Prairie, Carignan, Chambly, Sainte-Catherine, Saint-Constant, Boucherville, Laval, et bien d’autres. Contactez-nous pour en savoir plus.",
+            "2": "Nous expédions vers le reste du Canada et les É.-U. à taux fixe."
           }
 
         },
         "guides": {
           "mount_type": {
             "title": "Choisir votre type de montage",
-            "description": "Lorsqu'il s'agit de choisir le type de montage idéal pour vos stores zébrés, vous avez deux options principales : le montage intérieur et le montage extérieur. Chaque type offre des avantages distincts et peut affecter l'apparence générale et la fonctionnalité de vos stores.",
+            "description": "Lorsqu’il s’agit de choisir le type de montage idéal pour vos stores zébrés, vous avez deux options principales\u00a0: le montage intérieur et le montage extérieur. Chaque type offre des avantages distincts et peut affecter l’apparence générale et la fonctionnalité de vos stores.",
             "sections": {
               "inside_mount": {
                 "title": "Montage intérieur",
-                "description": "Un montage intérieur place les stores à l'intérieur du cadre de la fenêtre. Cette option offre un look élégant et épuré, les stores étant alignés avec la fenêtre, mettant en valeur les moulures de la fenêtre et créant une apparence plus intégrée."
+                "description": "Un montage intérieur place les stores à l’intérieur du cadre de la fenêtre. Cette option offre un look élégant et épuré, les stores étant alignés avec la fenêtre, mettant en valeur les moulures de la fenêtre et créant une apparence plus intégrée."
               },
               "outside_mount": {
                 "title": "Montage extérieur",
-                "description": "Un montage extérieur installe les stores sur le mur ou le plafond à l'extérieur du cadre de la fenêtre. Cette option offre plus de flexibilité en termes de placement et peut donner l'impression que la fenêtre est plus grande."
+                "description": "Un montage extérieur installe les stores sur le mur ou le plafond à l’extérieur du cadre de la fenêtre. Cette option offre plus de flexibilité en termes de placement et peut donner l’impression que la fenêtre est plus grande."
               },
               "conclusion": {
                 "title": "Installation professionnelle",
-                "description": "Si vous avez besoin d'aide pour mesurer vos fenêtres ou si vous préférez une installation professionnelle, n'hésitez pas à nous contacter chez Rideau Zebra. Notre équipe est prête à vous aider pour garantir que vos stores zébrés s'ajustent parfaitement et embellissent votre décoration intérieure."
+                "description": "Si vous avez besoin d’aide pour mesurer vos fenêtres ou si vous préférez une installation professionnelle, n’hésitez pas à nous contacter chez Rideau Zebra. Notre équipe est prête à vous aider pour garantir que vos stores zébrés s’ajustent parfaitement et embellissent votre décoration intérieure."
               }
             }
           },
           "measuring": {
             "title": "Aide à la mesure des fenêtres",
-            "description": "Des mesures précises sont cruciales pour garantir que vos stores zébrés s'ajustent parfaitement, que vous choisissiez un montage intérieur ou extérieur. Suivez ces étapes pour mesurer vos fenêtres avec précision.",
+            "description": "Des mesures précises sont cruciales pour garantir que vos stores zébrés s’ajustent parfaitement, que vous choisissiez un montage intérieur ou extérieur. Suivez ces étapes pour mesurer vos fenêtres avec précision.",
             "sections": {
               "before_you_start": {
-                "title": "Avant de commencer :",
+                "title": "Avant de commencer\u00a0:",
                 "bullet_points": {
                   "0": "Utilisez toujours un ruban à mesurer en acier pour une précision maximale.",
-                  "1": "Vérifiez vos mesures deux fois pour vous assurer qu'elles sont correctes.",
-                  "2": "Pour les montages intérieurs, assurez-vous que le cadre de la fenêtre n'est pas obstrué par des poignées ou des serrures."
+                  "1": "Vérifiez vos mesures deux fois pour vous assurer qu’elles sont correctes.",
+                  "2": "Pour les montages intérieurs, assurez-vous que le cadre de la fenêtre n’est pas obstrué par des poignées ou des serrures."
                 }
               },
               "inside_mount": {
@@ -298,18 +297,18 @@
                 "sections": {
                   "depth": {
                     "title": "Mesurez la profondeur",
-                    "description_1": "Mesurez la profondeur du bord avant du cadre de la fenêtre jusqu'à l'arrière où le store sera monté. Assurez-vous que la profondeur est suffisante pour que les stores puissent s'adapter. Nos stores zébrés nécessitent une profondeur minimale de 70 mm (2,75 po) de dégagement pour les stores standard et 90 mm (3,5 po) pour les stores premium pour un montage intérieur affleurant.",
-                    "description_2": "Exemple : Si la profondeur est de 85 mm (3,35 po), les stores standard s'adapteront. Si elle est inférieure à 70 mm (2,75 po) pour les stores standard, envisagez un montage extérieur."
+                    "description_1": "Mesurez la profondeur du bord avant du cadre de la fenêtre jusqu’à l’arrière où le store sera monté. Assurez-vous que la profondeur est suffisante pour que les stores puissent s’adapter. Nos stores zébrés nécessitent une profondeur minimale de 70 mm (2,75 po) de dégagement pour les stores standard et 90 mm (3,5 po) pour les stores premium pour un montage intérieur affleurant.",
+                    "description_2": "Exemple\u00a0: Si la profondeur est de 85 mm (3,35 po), les stores standard s’adapteront. Si elle est inférieure à 70 mm (2,75 po) pour les stores standard, envisagez un montage extérieur."
                   },
                   "width": {
                     "title": "Mesurez la largeur",
-                    "description_1": "Mesurez la largeur intérieure de la fenêtre en haut, au milieu et en bas. Enregistrez la mesure la plus étroite pour vous assurer que les stores s'adaptent à l'intérieur du cadre sans obstruction.",
-                    "description_2": "Exemple : Largeur en haut = 35 pouces, Largeur au milieu = 35,2 pouces, Largeur en bas = 34,8 pouces. Utilisez 34,8 pouces comme mesure finale de la largeur."
+                    "description_1": "Mesurez la largeur intérieure de la fenêtre en haut, au milieu et en bas. Enregistrez la mesure la plus étroite pour vous assurer que les stores s’adaptent à l’intérieur du cadre sans obstruction.",
+                    "description_2": "Exemple\u00a0: Largeur en haut = 35 pouces, Largeur au milieu = 35,2 pouces, Largeur en bas = 34,8 pouces. Utilisez 34,8 pouces comme mesure finale de la largeur."
                   },
                   "height": {
                     "title": "Mesurez la hauteur",
                     "description_1": "Mesurez la hauteur intérieure de la fenêtre à gauche, au centre et à droite. Utilisez la mesure la plus longue pour assurer une couverture complète.",
-                    "description_2": "Exemple : Hauteur à gauche = 60 pouces, Hauteur au centre = 60,1 pouces, Hauteur à droite = 59,9 pouces. Utilisez 60,1 pouces comme mesure finale de la hauteur."
+                    "description_2": "Exemple\u00a0: Hauteur à gauche = 60 pouces, Hauteur au centre = 60,1 pouces, Hauteur à droite = 59,9 pouces. Utilisez 60,1 pouces comme mesure finale de la hauteur."
                   }
                 }
               },
@@ -318,17 +317,17 @@
                 "sections": {
                   "width": {
                     "title": "Mesurez la largeur",
-                    "description_1": "Mesurez la largeur totale de la zone que vous souhaitez couvrir, y compris tout chevauchement souhaité de chaque côté de la fenêtre. Nous recommandons d'ajouter au moins 2-3 pouces de chaque côté pour un contrôle optimal de la lumière et de la confidentialité.",
-                    "description_2": "Exemple : Largeur de la fenêtre = 34,8 pouces. Ajoutez 3 pouces de chaque côté pour une largeur totale de 40,8 pouces."
+                    "description_1": "Mesurez la largeur totale de la zone que vous souhaitez couvrir, y compris tout chevauchement souhaité de chaque côté de la fenêtre. Nous recommandons d’ajouter au moins 2-3 pouces de chaque côté pour un contrôle optimal de la lumière et de la confidentialité.",
+                    "description_2": "Exemple\u00a0: Largeur de la fenêtre = 34,8 pouces. Ajoutez 3 pouces de chaque côté pour une largeur totale de 40,8 pouces."
                   },
                   "height": {
                     "title": "Mesurez la hauteur",
-                    "description_1": "Mesurez du haut de la zone de montage au point inférieur souhaité. Nous recommandons d'ajouter au moins 2-3 pouces au-dessus du cadre de la fenêtre pour le montage et de garantir une couverture complète sous le rebord de la fenêtre.",
-                    "description_2": "Exemple : Hauteur de la fenêtre = 60,1 pouces. Ajoutez 3 pouces au-dessus et en dessous pour une hauteur totale de 66,1 pouces."
+                    "description_1": "Mesurez du haut de la zone de montage au point inférieur souhaité. Nous recommandons d’ajouter au moins 2-3 pouces au-dessus du cadre de la fenêtre pour le montage et de garantir une couverture complète sous le rebord de la fenêtre.",
+                    "description_2": "Exemple\u00a0: Hauteur de la fenêtre = 60,1 pouces. Ajoutez 3 pouces au-dessus et en dessous pour une hauteur totale de 66,1 pouces."
                   },
                   "conclusion": {
                     "title": "Installation professionnelle",
-                    "description": "Si vous avez besoin d'aide pour mesurer vos fenêtres ou si vous préférez une installation professionnelle, n'hésitez pas à nous contacter chez Rideau Zebra. Notre équipe est prête à vous aider pour garantir que vos stores zébrés s'ajustent parfaitement et embellissent votre décoration intérieure."
+                    "description": "Si vous avez besoin d’aide pour mesurer vos fenêtres ou si vous préférez une installation professionnelle, n’hésitez pas à nous contacter chez Rideau Zebra. Notre équipe est prête à vous aider pour garantir que vos stores zébrés s’ajustent parfaitement et embellissent votre décoration intérieure."
                   }
                 }
               }
@@ -336,7 +335,7 @@
           }
         },
         "color_selector": {
-          "title": "Choisissez votre couleur :",
+          "title": "Choisissez votre couleur\u00a0:",
           "options": {
             "snow-white": "Blanc neige",
             "slate-gray": "Gris ardoise",
@@ -346,14 +345,14 @@
         },
         "product_forms": {
           "choose_your_mount": {
-            "title": "Choisissez votre montage :",
+            "title": "Choisissez votre montage\u00a0:",
             "choosing_your_mount_type": "Choisir votre type de montage",
             "mount_type": "Type de montage",
             "inside": "Intérieur",
             "outside": "Extérieur"
           },
           "enter_your_measurements": {
-            "title": "Entrez vos mesures :",
+            "title": "Entrez vos mesures\u00a0:",
             "measuring_tips": "Conseils et aide pour les mesures",
             "unit": "Unité",
             "cm": "cm",
@@ -367,8 +366,8 @@
               "see_specifications": "Voir les spécifications du produit"
             },
             "assign_room_name": {
-              "title": "Attribuer un nom de chambre :",
-              "room_name": "Nom de la salle"
+              "title": "Nommez la pièce\u00a0:",
+              "room_name": "Nom de la pièce"
             }
           }
         },
@@ -384,30 +383,30 @@
                   "cassette": {
                     "title": "Caisson",
                     "height": {
-                      "heading": "Hauteur :",
+                      "heading": "Hauteur\u00a0:",
                       "data": "61 mm (2,4 po)"
                     },
                     "min_depth": {
-                      "heading": "Profondeur min. :",
+                      "heading": "Profondeur min.\u00a0:",
                       "data": "59 mm (2,32 po)"
                     },
                     "max_depth": {
-                      "heading": "Profondeur max. :",
+                      "heading": "Profondeur max.\u00a0:",
                       "data": "67 mm (2,64 po)"
                     },
                     "width": {
-                      "heading": "Largeur :",
+                      "heading": "Largeur\u00a0:",
                       "data": "Dépend des mesures de la fenêtre."
                     }
                   },
                   "blinds": {
                     "title": "Stores",
                     "height": {
-                      "heading": "Hauteur :",
+                      "heading": "Hauteur\u00a0:",
                       "data": "Dépend des mesures de la fenêtre - Min. 52 cm (20,47 po). Max. 213,36 cm (84 po)."
                     },
                     "width": {
-                      "heading": "Largeur :",
+                      "heading": "Largeur\u00a0:",
                       "data": "Dépend des mesures de la fenêtre - Min. 52 cm (20,47 po). Max. 228,6 cm (90 po)."
                     }
                   }
@@ -421,14 +420,14 @@
                   },
                   "blinds": {
                     "title": "Stores",
-                    "line_1": "100% Polyester",
+                    "line_1": "100\u00a0% polyester",
                     "line_2": "Plus de couleurs disponibles sur demande."
                   }
                 },
                 "features": {
                   "title": "Caractéristiques",
                   "line_1": "Design sécuritaire pour les enfants et les animaux domestiques",
-                  "line_2": "Fonctionnement sans corde EasyGlide à une main",
+                  "line_2": "Fonctionnement EasyGlide sans cordon, à une main",
                   "line_3": "Tissu polyester de qualité supérieure",
                   "line_4": "Tissu résistant aux taches",
                   "line_5": "Facile à nettoyer",
@@ -448,30 +447,30 @@
                   "cassette": {
                     "title": "Caisson",
                     "height": {
-                      "heading": "Hauteur :",
+                      "heading": "Hauteur\u00a0:",
                       "data": "72 mm (2,83 po)"
                     },
                     "min_depth": {
-                      "heading": "Profondeur min. :",
+                      "heading": "Profondeur min.\u00a0:",
                       "data": "75,5 mm (2,97 po)"
                     },
                     "max_depth": {
-                      "heading": "Profondeur max. :",
+                      "heading": "Profondeur max.\u00a0:",
                       "data": "87 mm (3,43 po)"
                     },
                     "width": {
-                      "heading": "Largeur :",
+                      "heading": "Largeur\u00a0:",
                       "data": "Dépend des mesures de la fenêtre."
                     }
                   },
                   "blinds": {
                     "title": "Stores",
                     "height": {
-                      "heading": "Hauteur :",
+                      "heading": "Hauteur\u00a0:",
                       "data": "Dépend des mesures de la fenêtre - Min. 52 cm (20,47 po). Max. 213,36 cm (84 po)."
                     },
                     "width": {
-                      "heading": "Largeur :",
+                      "heading": "Largeur\u00a0:",
                       "data": "Dépend des mesures de la fenêtre - Min. 52 cm (20,47 po). Max. 228,6 cm (90 po)."
                     }
                   }
@@ -485,14 +484,14 @@
                   },
                   "blinds": {
                     "title": "Stores",
-                    "line_1": "100% Polyester",
+                    "line_1": "100\u00a0% polyester",
                     "line_2": "Plus de couleurs disponibles sur demande."
                   }
                 },
                 "features": {
                   "title": "Caractéristiques",
                   "line_1": "Design sécuritaire pour les enfants et les animaux domestiques",
-                  "line_2": "Fonctionnement sans corde EasyGlide à une main",
+                  "line_2": "Fonctionnement EasyGlide sans cordon, à une main",
                   "line_3": "Tissu polyester de qualité supérieure",
                   "line_4": "Tissu résistant aux taches",
                   "line_5": "Facile à nettoyer",
@@ -506,15 +505,15 @@
       "components": {
         "wide_hero": "Rehaussez le look et la fonctionnalité de votre maison."
       },
-      "see_also": "À voir aussi :",
+      "see_also": "À voir aussi\u00a0:",
       "cant_find_your_fit": "Vous ne trouvez pas votre taille?",
-      "looking_for_more_1": "Vous ne savez pas par où commencer ?",
+      "looking_for_more_1": "Vous ne savez pas par où commencer\u00a0?",
       "looking_for_more_2": "On vous guide pour tout — couleurs, mesures, installation. Choisissez le moment qui vous convient.",
       "plan_a_meeting": "Réservez un appel gratuit de 15 min",
       "plan_a_meeting_sub": "Sans pression. Sans engagement.",
-      "prefer_text": "Vous préférez écrire ?",
+      "prefer_text": "Vous préférez écrire\u00a0?",
       "place_a_custom_order": "Placez une commande sur mesure",
-      "email_us": "Envoyez-nous un email",
+      "email_us": "Envoyez-nous un courriel",
       "or": "ou",
       "give_us_a_call": "appelez-nous.",
       "add_to_cart": "Ajouter au panier",
@@ -522,8 +521,8 @@
       "try_again": "Réessayer",
       "charity_donation": {
         "title": "Soutenir Orbis Canada",
-        "description": "Orbis Canada contribue à créer un accès aux soins oculaires et à redonner la vue dans le monde entier \u2014 parce que quand les gens peuvent voir, ils peuvent s\u2019épanouir. Choisissez un montant de don à ajouter à votre commande. 100 % de votre don sera remis à Orbis Canada. Les dons de 20 $ ou plus donnent droit à un reçu fiscal.",
-        "description_cart": "Choisissez un montant de don à ajouter à votre commande. 100 % est remis aux programmes de soins oculaires d\u2019Orbis Canada.",
+        "description": "Orbis Canada contribue à créer un accès aux soins oculaires et à redonner la vue dans le monde entier — parce que quand les gens peuvent voir, ils peuvent s’épanouir. Choisissez un montant de don à ajouter à votre commande. 100\u00a0% de votre don sera remis à Orbis Canada. Les dons de 20\u00a0$ ou plus donnent droit à un reçu fiscal.",
+        "description_cart": "Choisissez un montant de don à ajouter à votre commande. 100\u00a0% est remis aux programmes de soins oculaires d’Orbis Canada.",
         "of_order": "de votre commande",
         "custom": "Autre",
         "custom_amount_placeholder": "Montant en dollars",
@@ -532,30 +531,30 @@
         "donation_summary_suffix": " à Orbis Canada. Merci.",
         "already_donated": "{{ amount }} à Orbis Canada. Merci de soutenir les soins oculaires dans le monde.",
         "added": "Ajouté. Merci.",
-        "error": "Impossible d'ajouter le don. Veuillez réessayer.",
+        "error": "Impossible d’ajouter le don. Veuillez réessayer.",
         "cart_label": "Don Orbis Canada",
         "cart_description": "Merci de soutenir les soins oculaires dans le monde.",
         "cart_line_dynamic": "{{ type }} à Orbis Canada. Merci.",
         "remove": "Retirer",
-        "consent_label": "Je consens à ce que Rideau Zebra partage mes coordonnées avec Orbis Canada afin qu\u2019ils puissent émettre un reçu fiscal pour mon don (dons de 20 $ et plus).",
-        "consent_label_cart": "Je consens à partager mes infos pour un reçu fiscal (20 $+)",
+        "consent_label": "Je consens à ce que Rideau Zebra partage mes coordonnées avec Orbis Canada afin qu’ils puissent émettre un reçu fiscal pour mon don (dons de 20\u00a0$ et plus).",
+        "consent_label_cart": "Je consens à partager mes infos pour un reçu fiscal (20\u00a0$+)",
         "consent_label_short": "Consentement pour reçu fiscal",
-        "info_icon_label": "Plus d'infos",
+        "info_icon_label": "Plus d’infos",
         "consent_given": "Consentement pour reçu fiscal accordé",
         "consent_not_given": "Aucun consentement pour reçu fiscal",
         "info_icon_aria": "Voir quelles informations sont partagées avec Orbis Canada",
         "info_popover_title": "Vos informations",
-        "info_popover_body": "En cochant cette case, les coordonnées suivantes de votre commande sont transmises à Orbis Canada afin qu\u2019ils puissent émettre votre reçu fiscal :",
+        "info_popover_body": "En cochant cette case, les coordonnées suivantes de votre commande sont transmises à Orbis Canada afin qu’ils puissent émettre votre reçu fiscal\u00a0:",
         "info_popover_field_first_name": "Prénom",
         "info_popover_field_last_name": "Nom",
         "info_popover_field_email": "Courriel",
         "info_popover_field_phone": "Numéro de téléphone",
         "info_popover_field_address": "Adresse",
-        "info_popover_threshold": "Les reçus fiscaux sont émis pour les dons de 20 $ ou plus.",
+        "info_popover_threshold": "Les reçus fiscaux sont émis pour les dons de 20\u00a0$ ou plus.",
         "info_popover_note": "Seules ces coordonnées sont partagées \u2014 aucune information de paiement."
       },
       "description": "Description",
-      "on_sale": "En vente",
+      "on_sale": "En solde",
       "product_variants": "Variantes de produits",
       "in_stock": "En stock",
       "free_shipping": "Livraison gratuite",
@@ -580,15 +579,15 @@
       "vendor": "Distributeur",
       "video_exit_message": "{{ title }} ouvre la vidéo en plein écran dans la même fenêtre.",
       "xr_button": "Afficher dans son espace",
-      "xr_button_label": "Affichage dans votre espace, charge l'article dans une fenêtre de réalité augmentée",
+      "xr_button_label": "Affichage dans votre espace, charge l’article dans une fenêtre de réalité augmentée",
       "pickup_availability": {
         "view_store_info": "Afficher les informations de la boutique",
-        "check_other_stores": "Vérifier la disponibilité dans d'autres boutiques",
-        "pick_up_available": "Collecte disponible",
-        "pick_up_available_at_html": "Service de retrait disponible à <span class=\"color-foreground\">{{ location_name }}<\/span>",
-        "pick_up_unavailable_at_html": "Service de retrait non disponible actuellement à <span class=\"color-foreground\">{{ location_name }}<\/span>",
-        "pick_up_available_montreal": "Collecte disponible à Montréal - H2K 3H1",
-        "unavailable": "Impossible de charger la disponibilité du service de retrait",
+        "check_other_stores": "Vérifier la disponibilité dans d’autres boutiques",
+        "pick_up_available": "Ramassage disponible",
+        "pick_up_available_at_html": "Ramassage disponible à <span class=\"color-foreground\">{{ location_name }}<\/span>",
+        "pick_up_unavailable_at_html": "Ramassage non disponible actuellement à <span class=\"color-foreground\">{{ location_name }}<\/span>",
+        "pick_up_available_montreal": "Ramassage disponible à Montréal — H2K 3H1",
+        "unavailable": "Impossible de charger la disponibilité du ramassage",
         "refresh": "Actualiser"
       },
       "media": {
@@ -596,14 +595,14 @@
         "play_model": "Lire la visionneuse 3D",
         "play_video": "Lire la vidéo",
         "gallery_viewer": "Visionneuse de la galerie",
-        "load_image": "Charger l'image {{ index }} dans la galerie",
+        "load_image": "Charger l’image {{ index }} dans la galerie",
         "load_model": "Charger le modèle 3D {{ index }} dans la galerie",
         "load_video": "Lire la vidéo {{ index }} dans la galerie",
-        "image_available": "L'image {{ index }} est maintenant disponible dans la galerie"
+        "image_available": "L’image {{ index }} est maintenant disponible dans la galerie"
       },
       "view_full_details": "Afficher tous les détails",
       "include_taxes": "Taxes incluses.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Frais d'expédition<\/a> calculés à l'étape de paiement.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Frais d’expédition<\/a> calculés à l’étape de paiement.",
       "choose_options": "Choisir des options",
       "choose_product_options": "Choisir des options pour {{ product_name }}"
     },
@@ -655,12 +654,12 @@
       "sections": {
         "what_sets_us_apart": {
           "main": {
-            "title": "Pourquoi sommes-nous meilleurs ?",
-            "description": "Rideau Zebra est reconnu pour son excellence dans la conception de stores et rideaux sur mesure de haute qualité. Notre engagement est de fournir des solutions d'ombrage personnalisées et élégantes, conçues spécifiquement pour répondre aux besoins et au style de chaque client."
+            "title": "Ce qui nous distingue",
+            "description": "Rideau Zebra est reconnu pour son excellence dans la conception de stores et rideaux sur mesure de haute qualité. Notre engagement est de fournir des solutions d’ombrage personnalisées et élégantes, conçues spécifiquement pour répondre aux besoins et au style de chaque client."
           },
           "made_to_last": {
             "title": "Conçus pour durer plus de 10 ans",
-            "description": "Fabriqués à partir de matériaux robustes et construits avec précision, nous vous promettons plus d'une décennie de performance et d'esthétique sans faille."
+            "description": "Fabriqués à partir de matériaux robustes et construits avec précision, nous vous promettons plus d’une décennie de performance et d’esthétique sans faille."
           },
           "quality": {
             "title": "Qualité supérieure",
@@ -668,7 +667,7 @@
           },
           "warranty": {
             "title": "Garantie complète de 2 ans",
-            "description": "Confiance dans notre savoir-faire nous permet d'offrir une garantie complète de 2 ans. Cette garantie couvre tout défaut de matériaux ou de fabrication, vous offrant la tranquillité d'esprit pour votre achat."
+            "description": "Confiance dans notre savoir-faire nous permet d’offrir une garantie complète de 2 ans. Cette garantie couvre tout défaut de matériaux ou de fabrication, vous offrant la tranquillité d’esprit pour votre achat."
           },
           "custom_made": {
             "title": "Fabriqués sur mesure",
@@ -676,7 +675,7 @@
           },
           "support": {
             "title": "Support local authentique",
-            "description": "Notre équipe de support local dédiée est toujours disponible pour aider. Des demandes de produits à l'assistance après-achat, nous vous assurons un service personnalisé et réactif à chaque étape."
+            "description": "Notre équipe de support local dédiée est toujours disponible pour aider. Des demandes de produits à l’assistance après-achat, nous vous assurons un service personnalisé et réactif à chaque étape."
           },
           "delivery": {
             "title": "Livraison rapide et sécurisée",
@@ -694,7 +693,7 @@
         "title": "Paiements acceptés"
       },
       "how_to_order": {
-        "title": "3 étapes faciles. C'est tout.",
+        "title": "3 étapes faciles. C’est tout.",
         "step_label": "Étape {{ step }}",
         "step_1": {
           "title": "Choisissez votre couleur",
@@ -705,7 +704,7 @@
           "description": "Mesurez votre fenêtre, entrez la taille et passez votre commande."
         },
         "step_3": {
-          "title": "On s'occupe du reste",
+          "title": "On s’occupe du reste",
           "description": "On fabrique vos stores et on les livre chez vous, prêts à installer."
         }
       },
@@ -715,7 +714,7 @@
       "featured_project": {
         "overline": "Projet en vedette",
         "title": "Stores zébrés pour le studio FM 103.3",
-        "description": "Nous avons équipé les studios de FM 103.3 avec des stores zébrés sur mesure — améliorant l'acoustique et offrant un look moderne et épuré.",
+        "description": "Nous avons équipé les studios de FM 103.3 avec des stores zébrés sur mesure — améliorant l’acoustique et offrant un look moderne et épuré.",
         "cta": "Voir le projet"
       },
       "showcase": {
@@ -724,7 +723,7 @@
       },
       "showcase_1": {
         "title": "Vos mesures,\nnotre expertise",
-        "description": "Nous comprenons que vos fenêtres ont toutes des formes et des tailles différentes. C'est pourquoi nous proposons des stores zébrés faits sur mesure pour répondre à vos spécifications exactes."
+        "description": "Nous comprenons que vos fenêtres ont toutes des formes et des tailles différentes. C’est pourquoi nous proposons des stores zébrés faits sur mesure pour répondre à vos spécifications exactes."
       },
       "showcase_2": {
         "title": "Usage sans effort",
@@ -732,7 +731,7 @@
       },
       "showcase_3": {
         "title": "Simple à nettoyer",
-        "description": "Nos bandes alternées permettent de dépoussiérer et d'essuyer facilement. Il suffit d'un léger essuyage ou d'un dépoussiérage pour que vos stores retrouvent l'aspect du neuf."
+        "description": "Nos bandes alternées permettent de dépoussiérer et d’essuyer facilement. Il suffit d’un léger essuyage ou d’un dépoussiérage pour que vos stores retrouvent l’aspect du neuf."
       },
       "showcase_4": {
         "title": "Découvrez une harmonie parfaite entre style et fonctionnalité avec nos stores zébrés",
@@ -748,24 +747,24 @@
           "description": "Notre tissu en polyester de qualité supérieure est non seulement durable, mais il résiste également aux taches et est facile à nettoyer."
         },
         "block_3": {
-          "title": "Design sans fil",
+          "title": "Design sans cordon",
           "description": "Sans cordon, nos stores sont non seulement plus sécuritaires pour les enfants et les animaux de compagnie, mais aussi plus agréables à utiliser."
         }
       },
       "showcase_6": {
         "title": "Laissez la lumière éclairer votre espace",
-        "description": "Nos stores zébrés vous permettent d'ajuster facilement les rayures alternées, ce qui vous donne un contrôle total sur la quantité de lumière entrant dans votre espace."
+        "description": "Nos stores zébrés vous permettent d’ajuster facilement les rayures alternées, ce qui vous donne un contrôle total sur la quantité de lumière entrant dans votre espace."
       },
       "showcase_7": {
-        "title": "Ou gardez la à l'extérieur.",
-        "description": "Créez une ambiance plus intime d'un simple geste du poignet.",
+        "title": "Ou gardez la à l’extérieur.",
+        "description": "Créez une ambiance plus intime d’un simple geste du poignet.",
         "sub": "Votre choix."
       },
       "showcase_8": {
-        "title": "Pourquoi sommes-nous meilleurs ?",
+        "title": "Ce qui nous distingue",
         "block_1": {
-          "title": "Nous livrons au Canada et aux É. U.",
-          "description": "Nos produits sont livrés à un tarif fixe vers le reste du Canada et aux É. U."
+          "title": "Nous livrons partout au Canada et aux É.-U.",
+          "description": "Nos produits sont expédiés à taux fixe vers le reste du Canada et les É.-U."
         },
         "block_2": {
           "title": "Commande sur mesure",
@@ -773,18 +772,18 @@
         },
         "block_3": {
           "title": "Livraison locale au Grand Montréal",
-          "description": "Nous travaillons avec des fournisseurs locaux pour nous assurer que nos stores zébrés sont de première qualité. Nous livrons localement à l'aide de notre véhicule électrique afin de réduire notre impact sur l'environnement et de protéger notre planète."
+          "description": "Nous travaillons avec des fournisseurs locaux pour nous assurer que nos stores zébrés sont de première qualité. Nous livrons localement à l’aide de notre véhicule électrique afin de réduire notre impact sur l’environnement et de protéger notre planète."
         },
         "block_4": {
           "title": "Appelez-nous à tout moment",
-          "description": "Nous sommes toujours là pour vous aider, que vous ayez besoin d'aide pour passer une commande, que vous ayez des questions sur votre achat ou que vous ayez besoin d'un retour."
+          "description": "Nous sommes toujours là pour vous aider, que vous ayez besoin d’aide pour passer une commande, que vous ayez des questions sur votre achat ou que vous ayez besoin d’un retour."
         },
         "call_to_action_block": {
           "title": "Découvrez notre sélection maintenant"
         }
       },
       "showcase_9": {
-        "title": "Transformez n'importe quel espace en un lieu élégant et moderne."
+        "title": "Transformez n’importe quel espace en un lieu élégant et moderne."
       },
       "showcase_10": {
         "title": "Témoignages de nos clients satisfaits",
@@ -794,12 +793,12 @@
           "position": ""
         },
         "review_block_2": {
-          "message": "l'équipe a été très serviable et patiente pour m'aider à choisir le bon modèle pour mon salon.\n\nJe suis ravi de mon achat et le recommande vivement.",
+          "message": "l’équipe a été très serviable et patiente pour m’aider à choisir le bon modèle pour mon salon.\n\nJe suis ravi de mon achat et le recommande vivement.",
           "name": "Stéphanie",
           "position": ""
         },
         "review_block_3": {
-          "message": "J'ai récemment acheté des stores zébrés pour mon bureau à domicile et je ne pourrais pas être plus heureux.\n\nMerci pour votre excellent service client et votre expertise.",
+          "message": "J’ai récemment acheté des stores zébrés pour mon bureau à domicile et je ne pourrais pas être plus heureux.\n\nMerci pour votre excellent service client et votre expertise.",
           "name": "Alexandre",
           "position": ""
         }
@@ -819,7 +818,7 @@
       }
     },
     "search": {
-      "no_results": "Aucun résultat trouvé pour « {{ terms }} ». Vérifiez l'orthographe ou utilisez un autre mot ou une autre expression.",
+      "no_results": "Aucun résultat trouvé pour «\u00a0{{ terms }}\u00a0». Vérifiez l’orthographe ou utilisez un autre mot ou une autre expression.",
       "results_with_count": {
         "one": "{{ count }} résultat",
         "other": "{{ count }} résultats",
@@ -846,13 +845,13 @@
     },
     "contact": {
       "title": "Contact",
-      "content": "Nous accordons de l'importance à vos commentaires et nous nous engageons à fournir un excellent service à la clientèle. Nous sommes là pour vous aider avec toutes les questions ou préoccupations que vous pourriez avoir.",
-      "email_label": "Courriel :",
+      "content": "Nous accordons de l’importance à vos commentaires et nous nous engageons à fournir un excellent service à la clientèle. Nous sommes là pour vous aider avec toutes les questions ou préoccupations que vous pourriez avoir.",
+      "email_label": "Courriel\u00a0:",
       "email_address": "contact@rideauzebra.ca",
-      "phone_label": "Téléphone :",
+      "phone_label": "Téléphone\u00a0:",
       "phone_number": "(450) 912-9327",
-      "pickup_on_appointment": "Ramassage local sur rendez-vous :",
-      "address": "1915 rue Poupart, Montréal QC, H2K3H1",
+      "pickup_on_appointment": "Ramassage local sur rendez-vous\u00a0:",
+      "address": "1915, rue Poupart, Montréal (Québec) H2K 3H1",
       "form": {
         "first_name": {
           "label": "Prénom",
@@ -876,7 +875,7 @@
         },
         "submit_button": "Envoyer",
         "post_success": "Merci de nous avoir contactés. Nous vous répondrons dès que possible.",
-        "error_heading": "Veuillez ajuster ce qui suit :"
+        "error_heading": "Veuillez ajuster ce qui suit\u00a0:"
       }
     },
     "404": {
@@ -890,11 +889,18 @@
       "title": "Nous soutenons Orbis Canada",
       "learn_more": "En savoir plus sur Orbis Canada",
       "description_paragraph_1": "Orbis Canada est un organisme à but non lucratif mondial qui travaille avec ses partenaires locaux pour former des prestataires de soins oculaires, renforcer les établissements de santé, éliminer les obstacles à l\u2019accès et soutenir des soins oculaires qui sauvent la vue et changent des vies dans les communautés où ils sont souvent hors de portée.",
-      "description_paragraph_2": "1,1 milliard de personnes dans le monde vivent avec une perte de vision, mais 90 % des cas sont en fait traitables ou évitables. Chaque commande que vous passez chez Rideau Zebra soutient la mission d\u2019Orbis Canada de créer un monde où chacun, partout, peut accéder aux soins oculaires dont il a besoin pour s\u2019épanouir."
+      "description_paragraph_2": "1,1 milliard de personnes dans le monde vivent avec une perte de vision, mais 90\u00a0% des cas sont en fait traitables ou évitables. Chaque commande que vous passez chez Rideau Zebra soutient la mission d’Orbis Canada de créer un monde où chacun, partout, peut accéder aux soins oculaires dont il a besoin pour s’épanouir.",
+      "image_alt": "Des enfants qui sourient après avoir reçu des soins oculaires soutenus par Orbis Canada",
+      "stat_1_value": "2,2\u00a0M+",
+      "stat_1_label": "dépistages et examens de la vue en 2024",
+      "stat_2_value": "38\u00a0000+",
+      "stat_2_label": "formations pour professionnels de la santé",
+      "stat_3_value": "72\u00a0000+",
+      "stat_3_label": "paires de lunettes prescrites dans le monde"
     },
     "header": {
-      "top_bar_1_html": "Profitez de 5% de réduction sur votre première commande avec le code : <strong>ZEBRA5<\/strong>",
-      "top_bar_2_html": "Appelez-nous <a href=\"+14509129327\" class=\"underline\">(450) 912-9327<\/a>",
+      "top_bar_1_html": "Profitez de 5\u00a0% de réduction sur votre première commande avec le code\u00a0: <strong>ZEBRA5<\/strong>",
+      "top_bar_2_html": "Appelez-nous <a href=\"tel:+14509129327\" class=\"underline\">(450) 912-9327<\/a>",
       "home": "Accueil",
       "catalog": "Catalogue",
       "contact": "Contact",
@@ -911,22 +917,22 @@
       "remove_title": "Supprimer {{ title }}",
       "subtotal": "Sous-total",
       "taxes_delivery": "Taxes et livraison",
-      "calculated_checkout": "Calculée à la caisse",
-      "checkout_now": "Passer à la caisse",
+      "calculated_checkout": "Calculés au paiement",
+      "checkout_now": "Passer au paiement",
       "quantity": "Quantité",
       "update_cart": "Mettre à jour le panier",
       "remove": "Retirer",
       "continue_shopping": "Continuer vos achats",
-      "new_subtotal": "New subtotal",
+      "new_subtotal": "Nouveau sous-total",
       "note": "Instructions spéciales concernant la commande",
       "checkout": "Procéder au paiement",
       "empty": "Votre panier est vide",
       "cart_error": "Une erreur est survenue lors de l’actualisation de votre panier. Veuillez réessayer.",
       "cart_quantity_error_html": "Vous ne pouvez pas ajouter plus de {{ quantity }} de ce produit à votre panier.",
-      "taxes_and_shipping_policy_at_checkout_html": "Taxes et <a href=\"{{ link }}\">frais d'expédition<\/a> calculés lors du paiement",
-      "taxes_included_but_shipping_at_checkout": "Taxes incluses et frais d'expédition calculés lors du paiement",
-      "taxes_included_and_shipping_policy_html": "Taxes incluses. <a href=\"{{ link }}\">Frais d'expédition<\/a> calculés à l'étape de paiement.",
-      "taxes_and_shipping_at_checkout": "Taxes et frais d'expédition calculés lors du paiement",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes et <a href=\"{{ link }}\">frais d’expédition<\/a> calculés lors du paiement",
+      "taxes_included_but_shipping_at_checkout": "Taxes incluses et frais d’expédition calculés lors du paiement",
+      "taxes_included_and_shipping_policy_html": "Taxes incluses. <a href=\"{{ link }}\">Frais d’expédition<\/a> calculés à l’étape de paiement.",
+      "taxes_and_shipping_at_checkout": "Taxes et frais d’expédition calculés lors du paiement",
       "headings": {
         "product": "Produit",
         "price": "Prix",
@@ -944,25 +950,25 @@
       "shop_with_confidence": "Achetez en toute confiance",
       "mission": {
         "paragraph_1": "Nous sommes passionnés de transformer chaque espace en un milieu de vie plus élégant et plus confortable.",
-        "paragraph_2": "Nous visons l'excellence dans tous les aspects de notre entreprise, de la qualité de nos produits au niveau de service que nous fournissons."
+        "paragraph_2": "Nous visons l’excellence dans tous les aspects de notre entreprise, de la qualité de nos produits au niveau de service que nous fournissons."
       },
       "links_1": {
-        "title": "En bref",
+        "title": "À propos",
         "about_us": "Notre histoire",
         "contact_us": "Nous contacter"
       },
       "links_2": {
-        "title": "Compagnie",
+        "title": "Entreprise",
         "shipping_delivery": "Ramassage et livraison",
         "returns_exchanges": "Retours et échanges",
         "privacy_policy": "Politique de confidentialité",
         "terms_of_service": "Conditions de service"
       },
       "email_subscription": {
-        "title": "Ne manquez pas",
+        "title": "Ne manquez rien",
         "description": "Soyez le premier à connaître nos nouvelles collections et nos offres exclusives en vous inscrivant à notre liste de diffusion.",
         "enter_your_email": "Entrez votre courriel",
-        "subscribe": "S'abonner"
+        "subscribe": "S’abonner"
       },
       "solution_by_html": "Une solution par <a href=\"https:\/\/msmtech.ca\">MSM Technologies<\/a>.",
       "powered_by_html": "<a target=\"_blank\" rel=\"nofollow\" href=\"https://www.shopify.com?utm_campaign=poweredby&amp;utm_medium=shopify&amp;utm_source=onlinestore\">Propulsé par Shopify<\/a>",
@@ -976,8 +982,8 @@
     },
     "featured_blog": {
       "view_all": "Tout afficher",
-      "onboarding_title": "Article de blog",
-      "onboarding_content": "Donnez à vos clients un résumé de votre article de blog"
+      "onboarding_title": "Article de blogue",
+      "onboarding_content": "Donnez à vos clients un résumé de votre article de blogue"
     },
     "featured_collection": {
       "view_all": "Tout afficher",
@@ -1027,13 +1033,13 @@
       "password": "Mot de passe",
       "password_confirm": "Confirmer le mot de passe",
       "submit": "Activer le compte",
-      "cancel": "Décliner l'invitation"
+      "cancel": "Décliner l’invitation"
     },
     "addresses": {
       "title": "Adresses",
       "default": "Par défaut",
       "add_new": "Ajouter une nouvelle adresse",
-      "edit_address": "Modifier l'adresse",
+      "edit_address": "Modifier l’adresse",
       "first_name": "Prénom",
       "last_name": "Nom de famille",
       "company": "Entreprise",
@@ -1045,8 +1051,8 @@
       "zip": "Code postal",
       "phone": "Téléphone",
       "set_default": "Définir comme adresse par défaut",
-      "add": "Ajouter l'adresse",
-      "update": "Mettre à jour l'adresse",
+      "add": "Ajouter l’adresse",
+      "update": "Mettre à jour l’adresse",
       "cancel": "Annuler",
       "edit": "Modifier",
       "delete": "Supprimer",
@@ -1057,10 +1063,10 @@
     "login_page": {
       "cancel": "Annuler",
       "create_account": "Créer un compte",
-      "email": "E-mail",
+      "email": "Courriel",
       "forgot_password": "Mot de passe oublié ?",
       "guest_continue": "Continuer",
-      "guest_title": "Continuer en tant qu'invité(e)",
+      "guest_title": "Continuer en tant qu’invité(e)",
       "password": "Mot de passe",
       "title": "Connexion",
       "sign_in": "Connexion",
@@ -1074,18 +1080,18 @@
       "payment_status": "Statut des paiements",
       "fulfillment_status": "Statut des commandes",
       "total": "Total",
-      "none": "Vous n'avez encore passé aucune commande."
+      "none": "Vous n’avez encore passé aucune commande."
     },
     "recover_password": {
       "title": "Réinitialiser son mot de passe",
-      "subtext": "Nous vous ferons parvenir un e-mail pour réinitialiser votre mot de passe",
-      "success": "Nous vous avons envoyé un e-mail contenant un lien pour mettre à jour votre mot de passe."
+      "subtext": "Nous vous ferons parvenir un courriel pour réinitialiser votre mot de passe",
+      "success": "Nous vous avons envoyé un courriel contenant un lien pour mettre à jour votre mot de passe."
     },
     "register": {
       "title": "Créer un compte",
       "first_name": "Prénom",
       "last_name": "Nom de famille",
-      "email": "E-mail",
+      "email": "Courriel",
       "password": "Mot de passe",
       "submit": "Créer"
     },
@@ -1103,7 +1109,7 @@
       "cancelled_reason": "Motif : {{ reason }}",
       "billing_address": "Adresse de facturation",
       "payment_status": "Statut de paiement",
-      "shipping_address": "Adresse d'expédition",
+      "shipping_address": "Adresse d’expédition",
       "fulfillment_status": "Statut des commandes",
       "discount": "Réduction",
       "shipping": "Expédition",
@@ -1114,7 +1120,7 @@
       "quantity": "Quantité",
       "total": "Total",
       "fulfilled_at_html": "Traitée le {{ date }}",
-      "track_shipment": "Suivre l'envoi",
+      "track_shipment": "Suivre l’envoi",
       "tracking_url": "Lien de suivi",
       "tracking_company": "Transporteur",
       "tracking_number": "Numéro de suivi",
@@ -1124,7 +1130,7 @@
   },
   "gift_cards": {
     "issued": {
-      "title": "Voici votre carte-cadeau {{ shop }} d'une valeur de {{ value }} !",
+      "title": "Voici votre carte-cadeau {{ shop }} d’une valeur de {{ value }}\u00a0!",
       "subtext": "Votre carte-cadeau",
       "gift_card_code": "Code de la carte-cadeau",
       "shop_link": "Continuer les achats",
@@ -1141,110 +1147,110 @@
     "privacy_policy": {
       "title": "Politique de Confidentialité",
       "content": {
-        "introduction": "Nous prenons votre vie privée au sérieux. Cette politique de confidentialité décrit les types d'informations personnelles que nous collectons, comment elles sont utilisées et protégées, et avec qui elles peuvent être partagées.",
+        "introduction": "Nous prenons votre vie privée au sérieux. Cette politique de confidentialité décrit les types d’informations personnelles que nous collectons, comment elles sont utilisées et protégées, et avec qui elles peuvent être partagées.",
         "information_collection_and_use": {
-          "heading": "Collecte et utilisation des informations :",
-          "item1": "Nous collectons des informations personnelles telles que votre nom, adresse, adresse e-mail et informations de paiement lorsque vous passez une commande sur notre site Web.",
+          "heading": "Collecte et utilisation des informations\u00a0:",
+          "item1": "Nous collectons des informations personnelles telles que votre nom, adresse, adresse courriel et informations de paiement lorsque vous passez une commande sur notre site Web.",
           "item2": "Nous utilisons ces informations pour traiter votre commande, fournir un service client et vous envoyer des mises à jour sur votre commande et notre entreprise.",
-          "item3": "Nous collectons également des informations sur votre comportement de navigation et d'achat sur notre site Web dans le but d'analyser l'utilisation du site et d'améliorer nos services. Cela inclut l'utilisation de Google Analytics, Google Signals et Shopify Analytics.",
+          "item3": "Nous collectons également des informations sur votre comportement de navigation et d’achat sur notre site Web dans le but d’analyser l’utilisation du site et d’améliorer nos services. Cela inclut l’utilisation de Google Analytics, Google Signals et Shopify Analytics.",
           "item4": "Nous ne partagerons jamais vos informations avec des tiers à des fins de marketing."
         },
         "cookies_and_tracking_technologies": {
-          "heading": "Cookies et technologies de suivi :",
-          "item1": "Nous utilisons des cookies et d'autres technologies de suivi pour améliorer votre expérience de navigation et personnaliser notre site Web pour vous.",
+          "heading": "Cookies et technologies de suivi\u00a0:",
+          "item1": "Nous utilisons des cookies et d’autres technologies de suivi pour améliorer votre expérience de navigation et personnaliser notre site Web pour vous.",
           "item2": "Vous pouvez choisir de désactiver les cookies dans les paramètres de votre navigateur, mais cela peut affecter votre capacité à utiliser certaines fonctionnalités de notre site Web."
         },
         "security": {
-          "heading": "Sécurité :",
-          "item1": "Nous prenons des mesures de sécurité appropriées pour protéger contre l'accès non autorisé, la modification, la divulgation ou la destruction de vos informations personnelles.",
-          "item2": "Cependant, aucune méthode de transmission sur Internet ou méthode de stockage électronique n'est sécurisée à 100%."
+          "heading": "Sécurité\u00a0:",
+          "item1": "Nous prenons des mesures de sécurité appropriées pour protéger contre l’accès non autorisé, la modification, la divulgation ou la destruction de vos informations personnelles.",
+          "item2": "Cependant, aucune méthode de transmission sur Internet ou méthode de stockage électronique n’est sécurisée à 100\u00a0%."
         },
         "changes_to_policy": {
-          "heading": "Modifications de cette politique :",
+          "heading": "Modifications de cette politique\u00a0:",
           "item1": "Nous pouvons mettre à jour cette politique de confidentialité de temps en temps.",
           "item2": "Nous vous informerons de tout changement en publiant la nouvelle politique de confidentialité sur cette page.",
           "item3": "Il vous est conseillé de consulter périodiquement cette politique de confidentialité pour connaître les changements."
         },
         "contact_us": {
-          "heading": "Contactez-nous :",
+          "heading": "Contactez-nous\u00a0:",
           "text": "Si vous avez des questions concernant cette politique de confidentialité, veuillez nous contacter à",
           "email": "contact@rideauzebra.ca"
         }
       }
     },
     "terms_of_service": {
-      "title": "Conditions d'utilisation",
-      "introduction": "En utilisant le site rideauzebra.ca et en passant une commande, vous acceptez d'être lié par les conditions générales suivantes:",
+      "title": "Conditions d’utilisation",
+      "introduction": "En utilisant le site rideauzebra.ca et en passant une commande, vous acceptez d’être lié par les conditions générales suivantes:",
       "list": {
         "item1": {
-          "text": "Informations sur les produits: Nous faisons tout notre possible pour assurer que nos produits sont décrits aussi précisément que possible sur notre site web. Cependant, nous ne garantissons pas que les descriptions sont exemptes d'erreurs."
+          "text": "Informations sur les produits: Nous faisons tout notre possible pour assurer que nos produits sont décrits aussi précisément que possible sur notre site web. Cependant, nous ne garantissons pas que les descriptions sont exemptes d’erreurs."
         },
         "item2": {
-          "text": "Traitement des commandes: Nous traiterons votre commande dans le délai indiqué sur le site web. Nous nous réservons le droit d'annuler ou de refuser toute commande qui semble suspecte ou frauduleuse."
+          "text": "Traitement des commandes: Nous traiterons votre commande dans le délai indiqué sur le site web. Nous nous réservons le droit d’annuler ou de refuser toute commande qui semble suspecte ou frauduleuse."
         },
         "item3": {
-          "text": "Paiement: Nous acceptons les modes de paiement indiqués sur le site web. Nous ne vous facturerons pas tant que nous n'avons pas expédié votre commande."
+          "text": "Paiement: Nous acceptons les modes de paiement indiqués sur le site web. Nous ne vous facturerons pas tant que nous n’avons pas expédié votre commande."
         },
         "item4": {
-          "text": "Expédition et livraison: Nous expédierons votre commande à l'adresse indiquée dans votre commande. Les frais d'expédition seront calculés et affichés lors du paiement. Nous ne sommes pas responsables des retards d'expédition ou de livraison causés par le transporteur."
+          "text": "Expédition et livraison: Nous expédierons votre commande à l’adresse indiquée dans votre commande. Les frais d’expédition seront calculés et affichés lors du paiement. Nous ne sommes pas responsables des retards d’expédition ou de livraison causés par le transporteur."
         },
         "item5": {
-          "text": "Retours et échanges: Nous avons une politique de retours et d'échanges sans tracas, telle que décrite dans notre Politique de retour et d'échange."
+          "text": "Retours et échanges: Nous avons une politique de retours et d’échanges sans tracas, telle que décrite dans notre Politique de retour et d’échange."
         },
         "item6": {
           "text": "Garantie: Tous nos produits sont garantis 1 an à compter de la date de livraison. Si vous recevez un produit endommagé ou défectueux, veuillez nous contacter pour un remplacement."
         },
         "item7": {
-          "text": "Propriété intellectuelle: Le contenu du site rideauzebra.ca est protégé par les lois sur le droit d'auteur et les marques de commerce. Vous ne pouvez pas utiliser de contenu du site sans notre autorisation écrite expresse."
+          "text": "Propriété intellectuelle: Le contenu du site rideauzebra.ca est protégé par les lois sur le droit d’auteur et les marques de commerce. Vous ne pouvez pas utiliser de contenu du site sans notre autorisation écrite expresse."
         },
         "item8": {
-          "text": "Limitation de responsabilité: Nous ne serons pas responsables des dommages résultant de l'utilisation de notre site web ou de nos produits."
+          "text": "Limitation de responsabilité: Nous ne serons pas responsables des dommages résultant de l’utilisation de notre site web ou de nos produits."
         },
         "item9": {
           "text": "Loi applicable: Ces conditions générales seront régies par les lois du Canada."
         },
         "item10": {
-          "text": "Modifications des conditions d'utilisation: Nous nous réservons le droit de modifier ces conditions générales à tout moment."
+          "text": "Modifications des conditions d’utilisation: Nous nous réservons le droit de modifier ces conditions générales à tout moment."
         }
       }
     },
     "shipping_policy": {
       "title": "Politique de livraison et de ramassage local",
-      "intro_html": "Nous nous engageons à offrir à nos clients la meilleure expérience d'achat possible, notamment une livraison locale rapide et neutre en carbone et une livraison à tarif fixe de 25 $ pour les commandes de livraison.",
+      "intro_html": "Nous nous engageons à offrir à nos clients la meilleure expérience d’achat possible, notamment une livraison locale rapide et neutre en carbone et une livraison à tarif fixe de 25\u00a0$ pour les commandes de livraison.",
       "list": {
-        "item1_html": "Livraison locale zéro émission : Nous offrons une livraison locale neutre en carbone pour les commandes dans la plupart des régions.",
-        "item2_html": "Livraison à tarif fixe : Un frais de livraison fixe de 25 $ s'applique à toutes les commandes de livraison.",
-        "item3_html": "Délai de livraison : Nous sommes fiers de proposer des produits de la meilleure qualité. Pour les commandes régulières, veuillez prévoir de 2 à 4 jours ouvrables pour la livraison. Pour les commandes sur mesure, veuillez prévoir de 1 à 2 semaines. Cela nous permet de proposer des produits de la plus haute qualité aux prix les plus compétitifs.",
-        "item4_html": "Confirmation de commande : Nous confirmerons votre commande et vous tiendrons informé par téléphone et par e-mail. Le statut de votre commande sera mis à jour en conséquence.",
-        "item5_html": "Droits de douane et d'importation : Veuillez noter que les droits de douane, les taxes et les frais sont inclus dans le prix de l'article ou le coût de la livraison pour les clients canadiens. Si l'expédition a lieu hors du Canada, ces frais sont à la charge de l'acheteur.",
-        "item6_html": "Ramassage local : Nous offrons un ramassage local gratuit pour nos clients. Si vous préférez venir chercher votre commande, veuillez sélectionner l'option de ramassage local lors de la validation de la commande.",
-        "item7_html": "Service à la clientèle : Si vous avez des questions ou des préoccupations concernant votre commande, veuillez contacter notre équipe du service à la clientèle à l'adresse <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca</a>. Nous serons heureux de vous aider."
+        "item1_html": "Livraison locale zéro émission\u00a0: Nous offrons une livraison locale neutre en carbone pour les commandes dans la plupart des régions.",
+        "item2_html": "Livraison à tarif fixe\u00a0: Un frais de livraison fixe de 25\u00a0$ s’applique à toutes les commandes de livraison.",
+        "item3_html": "Délai de livraison\u00a0: Nous sommes fiers de proposer des produits de la meilleure qualité. Pour les commandes régulières, veuillez prévoir de 2 à 4 jours ouvrables pour la livraison. Pour les commandes sur mesure, veuillez prévoir de 1 à 2 semaines. Cela nous permet de proposer des produits de la plus haute qualité aux prix les plus compétitifs.",
+        "item4_html": "Confirmation de commande\u00a0: Nous confirmerons votre commande et vous tiendrons informé par téléphone et par courriel. Le statut de votre commande sera mis à jour en conséquence.",
+        "item5_html": "Droits de douane et d’importation\u00a0: Veuillez noter que les droits de douane, les taxes et les frais sont inclus dans le prix de l’article ou le coût de la livraison pour les clients canadiens. Si l’expédition a lieu hors du Canada, ces frais sont à la charge de l’acheteur.",
+        "item6_html": "Ramassage local\u00a0: Nous offrons un ramassage local gratuit pour nos clients. Si vous préférez venir chercher votre commande, veuillez sélectionner l’option de ramassage local lors de la validation de la commande.",
+        "item7_html": "Service à la clientèle\u00a0: Si vous avez des questions ou des préoccupations concernant votre commande, veuillez contacter notre équipe du service à la clientèle à l’adresse <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca<\/a>. Nous serons heureux de vous aider."
       },
-      "conclusion_html": "Nous espérons que vous apprécierez votre expérience d'achat sur rideauzebra.ca et nous sommes impatients de vous servir à nouveau bientôt !"
+      "conclusion_html": "Nous espérons que vous apprécierez votre expérience d’achat sur rideauzebra.ca et nous sommes impatients de vous servir à nouveau bientôt\u00a0!"
     },
     "return_exchange_policy": {
-      "title": "Politique de retour et d'échange sans tracas",
-      "intro": "La satisfaction du client est notre priorité absolue. Si vous n'êtes pas entièrement satisfait de votre achat, nous sommes heureux de vous proposer un retour ou un échange sans tracas.",
+      "title": "Politique de retour et d’échange sans tracas",
+      "intro": "La satisfaction du client est notre priorité absolue. Si vous n’êtes pas entièrement satisfait de votre achat, nous sommes heureux de vous proposer un retour ou un échange sans tracas.",
       "return_policy": {
-        "title": "Politique de retour :",
+        "title": "Politique de retour\u00a0:",
         "list": {
           "item1": "Vous avez 30 jours à compter de la date de livraison pour retourner votre achat et obtenir un remboursement.",
-          "item2": "L'article doit être neuf et inutilisé, avec toutes les étiquettes et emballages d'origine.",
-          "item3": "Les frais d'expédition associés au retour sont gratuits.",
-          "item4": "Les remboursements seront traités dans un délai de 7 à 10 jours ouvrables après réception de l'article retourné."
+          "item2": "L’article doit être neuf et inutilisé, avec toutes les étiquettes et emballages d’origine.",
+          "item3": "Les frais d’expédition associés au retour sont gratuits.",
+          "item4": "Les remboursements seront traités dans un délai de 7 à 10 jours ouvrables après réception de l’article retourné."
         }
       },
       "exchange_policy": {
-        "title": "Politique d'échange :",
+        "title": "Politique d’échange\u00a0:",
         "list": {
           "item1": "Vous avez 30 jours à compter de la date de livraison pour échanger votre achat contre un autre article.",
-          "item2": "L'article doit être neuf et inutilisé, avec toutes les étiquettes et emballages d'origine.",
-          "item3": "Les frais d'expédition associés à l'échange sont gratuits.",
-          "item4": "Les échanges seront traités dans un délai de 7 à 10 jours ouvrables après réception de l'article retourné."
+          "item2": "L’article doit être neuf et inutilisé, avec toutes les étiquettes et emballages d’origine.",
+          "item3": "Les frais d’expédition associés à l’échange sont gratuits.",
+          "item4": "Les échanges seront traités dans un délai de 7 à 10 jours ouvrables après réception de l’article retourné."
         }
       },
       "contact_html": "Pour initier un retour ou un échange, veuillez contacter notre équipe du service à la clientèle à <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca<\/a>. Ils vous fourniront les instructions à suivre.",
-      "thanks": "Merci d'avoir choisi rideauzebra.ca !"
+      "thanks": "Merci d’avoir choisi rideauzebra.ca\u00a0!"
     }
   },
   "components": {
@@ -1252,38 +1258,38 @@
       "title": "Questions fréquentes",
       "items": {
         "1": {
-          "question": "Quel est le délai de livraison ?",
-          "answer": "Les commandes standards sont expédiées en 2 à 4 jours ouvrables. Les produits sur mesure prennent 1 à 2 semaines. Nous offrons aussi la collecte locale gratuite à Montréal sur rendez-vous."
+          "question": "Quel est le délai de livraison\u00a0?",
+          "answer": "Les commandes standards sont expédiées en 2 à 4 jours ouvrables. Les produits sur mesure prennent 1 à 2 semaines. Nous offrons aussi le ramassage local gratuit à Montréal sur rendez-vous."
         },
         "2": {
-          "question": "Quelle est votre politique de retour ?",
-          "answer": "Nous offrons une politique de retour et d'échange de 30 jours. Les articles doivent être neufs et inutilisés avec toutes les étiquettes et l'emballage d'origine. Les frais de retour sont gratuits et les remboursements sont traités en 7 à 10 jours ouvrables."
+          "question": "Quelle est votre politique de retour\u00a0?",
+          "answer": "Nous offrons une politique de retour et d’échange de 30 jours. Les articles doivent être neufs et inutilisés avec toutes les étiquettes et l’emballage d’origine. Les frais de retour sont gratuits et les remboursements sont traités en 7 à 10 jours ouvrables."
         },
         "3": {
-          "question": "Quelle garantie offrez-vous ?",
+          "question": "Quelle garantie offrez-vous\u00a0?",
           "answer": "Nos produits sont couverts par une garantie limitée de deux ans contre tout défaut de matériaux ou de fabrication. Contactez-nous directement en cas de problème — nous garantissons chaque article que nous vendons."
         },
         "4": {
-          "question": "Comment puis-je vous contacter ?",
+          "question": "Comment puis-je vous contacter\u00a0?",
           "answer": "Écrivez-nous à contact@rideauzebra.ca ou appelez au (450) 912-9327. Vous pouvez aussi réserver une consultation gratuite via notre site. Nous répondons en un jour ouvrable."
         }
       },
       "blinds": {
         "1": {
-          "question": "Comment mesurer mes fenêtres ?",
+          "question": "Comment mesurer mes fenêtres\u00a0?",
           "answer": "Utilisez un ruban à mesurer en acier pour une précision maximale. Mesurez la largeur et la hauteur en trois points et utilisez la plus petite mesure. Notre page produit inclut un guide de mesure complet avec diagrammes pour les montages intérieur et extérieur."
         },
         "2": {
-          "question": "Puis-je installer les stores moi-même ?",
-          "answer": "Oui. Chaque commande comprend les supports, vis et ancrages muraux. Marquez l'emplacement des supports, percez les trous pilotes, fixez les supports et clipsez le rail de tête en place."
+          "question": "Puis-je installer les stores moi-même\u00a0?",
+          "answer": "Oui. Chaque commande comprend les supports, vis et ancrages muraux. Marquez l’emplacement des supports, percez les trous pilotes, fixez les supports et clipsez le rail de tête en place."
         },
         "3": {
-          "question": "Vos stores sont-ils sécuritaires pour les enfants et les animaux ?",
+          "question": "Vos stores sont-ils sécuritaires pour les enfants et les animaux\u00a0?",
           "answer": "Oui. Notre design sans cordon élimine les cordons pendants, ce qui les rend sécuritaires pour les foyers avec enfants et animaux."
         },
         "4": {
-          "question": "Offrez-vous des stores motorisés ?",
-          "answer": "Oui. Nous offrons des stores zébrés motorisés avec télécommande. Ils sont idéaux pour les fenêtres difficiles d'accès et les configurations de maison intelligente."
+          "question": "Offrez-vous des stores motorisés\u00a0?",
+          "answer": "Oui. Nous offrons des stores zébrés motorisés avec télécommande. Ils sont idéaux pour les fenêtres difficiles d’accès et les configurations de maison intelligente."
         }
       }
     }

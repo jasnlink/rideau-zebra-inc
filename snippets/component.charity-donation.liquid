@@ -123,11 +123,19 @@
       </div>
 
       <div data-charity-custom-input class="hidden mt-4">
+        {%- comment -%} The dollar sign follows the amount in French ("20 $"), as in snippets/price.liquid. {%- endcomment -%}
         <div class="inline-flex items-center rounded-md border border-content-light bg-surface-white rz-focus-within">
-          <span class="pl-3 pr-0.5 text-content-secondary select-none">$</span>
+          {%- if request.locale.iso_code == 'fr' %}
+          <input type="number" data-charity-custom-amount min="0.01" step="0.01" placeholder="0"
+            class="w-24 bg-transparent pl-3 py-3 text-right focus:outline-none text-content"
+            aria-label="{{ 'products.product.charity_donation.custom_amount_placeholder' | t }}">
+          <span class="pl-1 pr-3 text-content-secondary select-none" aria-hidden="true">$</span>
+          {%- else %}
+          <span class="pl-3 pr-0.5 text-content-secondary select-none" aria-hidden="true">$</span>
           <input type="number" data-charity-custom-amount min="0.01" step="0.01" placeholder="0"
             class="w-24 bg-transparent pr-3 py-3 text-right focus:outline-none text-content"
             aria-label="{{ 'products.product.charity_donation.custom_amount_placeholder' | t }}">
+          {%- endif %}
         </div>
         <button type="button" data-charity-select-custom class="ml-3 rz-btn-md rz-btn-secondary">
           {{ 'products.product.charity_donation.add_donation' | t }}

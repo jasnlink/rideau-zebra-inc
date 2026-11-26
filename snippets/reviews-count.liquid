@@ -1,0 +1,7 @@
+{%- comment -%}
+  The one place the Google review count lives. Every star rating that shows a count reads it:
+    {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
+    {% assign review_count = review_count | strip | plus: 0 %}
+  Change the number here when the Google profile changes (open question: 10 or 7, docs/design-system.md §12).
+{%- endcomment -%}
+10

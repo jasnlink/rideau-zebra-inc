@@ -134,7 +134,7 @@
                         </div>
                     {% endif %}
                     <div class="pt-4 pb-2 flex items-center justify-between gap-8">
-                        <span data-product-display-price class="text-2xl font-light shrink-0">{{ product.selected_or_first_available_variant.price | money_with_currency }}</span>
+                        <span data-product-display-price data-product-display-price-cents="{{ product.selected_or_first_available_variant.price }}" class="text-2xl font-light shrink-0">{% render 'price', cents: product.selected_or_first_available_variant.price %}</span>
                         {% comment %} {% if product.collections contains collections['all'] or product.collections contains collections['motorized-cordless-zebra-blinds'] %}
                             <div class="shrink flex items-center gap-1 bg-trust-100 border border-trust-300 rounded-md px-4 py-1">
                                 <span>{% render 'icon-success', class: 'h-4 fill-trust-500' %}</span>
@@ -379,7 +379,7 @@
                                         {% if alternate_product.has_only_default_variant == false %}
                                             <span class="font-light text-xl italic">{{ 'products.product.price.from' | t }}</span>
                                         {% endif %}
-                                        <span class="font-light text-xl">{{ alternate_product.price | money_with_currency }}</span>
+                                        <span class="font-light text-xl">{% render 'price', cents: alternate_product.price %}</span>
                                     </a>
                                 </div>
                                 <div class="mt-3">

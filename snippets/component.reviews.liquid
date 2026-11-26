@@ -1,7 +1,7 @@
 {% comment %}
     Customer reviews section.
     Displays Google reviews + client testimonials.
-    10 total reviews, 5.0 average (all 5-star).
+    5.0 average (all 5-star); the count comes from snippets/reviews-count.liquid.
 {% endcomment %}
 
 <div id="reviews">
@@ -9,7 +9,9 @@
         <div class="text-center">
             <h2 class="rz-h1">{{ 'products.reviews.title' | t }}</h2>
             <div class="mt-4 flex items-center justify-center gap-2">
-                {% assign review_label = 'products.reviews.review_count' | t: count: 10 %}
+                {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
+                {% assign review_count = review_count | strip | plus: 0 %}
+                {% assign review_label = 'products.reviews.review_count' | t: count: review_count %}
                 {% render 'component.star-rating',
                     rating: 5.0,
                     label: review_label,

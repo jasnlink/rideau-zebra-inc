@@ -984,3 +984,93 @@ Partner logos stay as two layouts on purpose: the home logo bar and the product 
   - images without width or height
   - the password layout's missing Dawn files
   - three policy translation keys
+
+### Done: step 7, copy and locales (2026-11-26)
+
+**Vocabulary (section 3), French**
+
+- "Sans fil" / "sans fils" / "sans corde" are now "sans cordon": the cordless filter, the home block, the spec lines
+  and the meta descriptions. The catalogue's French page title is now "Stores zébrés sans cordon à Montréal |
+  Rideau Zebra".
+- "Collecte" and "service de retrait" are now "ramassage": the product tab, pickup availability and the FAQ. "Collecte
+  et utilisation des informations" in the privacy policy is about data, so it stays.
+- "E-mail" / "email" are now "courriel", and "blog" is now "blogue".
+- "chq." is now "chacun", "Nom de la salle" is now "Nom de la pièce", and "Attribuer un nom de chambre" is now
+  "Nommez la pièce".
+- Cart: "à la caisse" is now "au paiement", and the missing "New subtotal" is now "Nouveau sous-total".
+- The opaque group is now "Toiles unies occultantes" / "Solid Blackout Shades". It only holds the Ivory White draft
+  today, so shoppers don't see it yet.
+- "Opération … télécommandée" is now "Contrôle à distance MagicRemote", and the EasyGlide line is now "Fonctionnement
+  EasyGlide sans cordon, à une main".
+- "Mount" stays "montage" until "pose" is approved.
+
+**Fixes (section 5)**
+
+- The French pickup tab carried the delivery text. Both languages now say: free local pickup in Montreal, by
+  appointment only; choose pickup at checkout and we set up a time. The English lost its exclamation mark. The French
+  customs line was never shown, so it is gone.
+- French "What's included" for the motorised blinds: MagicRemote and the screws were swapped, and the blinds line now
+  says "motorisés". Both languages say "made to your measurements" / "faits sur mesure" instead of "tailored".
+- These French labels are corrected:
+  - "En solde"
+  - "À propos"
+  - "Entreprise"
+  - "Calculés au paiement"
+  - "Expédition à taux fixe"
+  - "Ne manquez rien"
+  - "Fiche technique" (was "Specs")
+  - "Ce qui nous distingue" (was "Pourquoi sommes-nous meilleurs ?")
+- English corrections:
+  - "Comprehensive 2-year warranty"
+  - "Greater Montreal"
+  - "aluminum"
+  - "Stain-resistant"
+  - "What sets us apart" (no question mark)
+  - "at a fixed rate"
+  - "MagicRemote remote control"
+- "É. U." is now "É.-U." everywhere.
+- The header phone link was `href="+14509129327"`, so it did nothing. It is now `tel:+14509129327` in both languages.
+- Contact address: "1915 rue Poupart, Montréal, QC H2K 3H1" / "1915, rue Poupart, Montréal (Québec) H2K 3H1".
+
+**Formatting (section 4), applied by script to every string value (never inside tags or Liquid)**
+
+- Curly apostrophes in both languages.
+- In French, a non-breaking space before `: ? ! ; »`, after `«`, and between a number and `%` or `$` ("20 $",
+  "100 %").
+
+**Centralized**
+
+- **Orbis stats and photo alt:** they were hard-coded `if language == 'fr'` branches. They are now
+  `sections.orbis_partnership.stat_N_value` / `stat_N_label` / `image_alt`, with French numbers ("2,2 M+",
+  "38 000+").
+- **Review count:** it was hard-coded as `count: 10` in four places. It now comes from `snippets/reviews-count.liquid`,
+  so changing it is a one-line edit once the owner answers 10 or 7.
+- **Prices:** the older `product.liquid` and `product.general.liquid` now use the `price` snippet (and the cents
+  attribute that the JS reads), so the chair and curtain read "119,00 $" in French.
+- **Custom donation field:** the "$" now follows the amount in French, both on the product page and in the cart drawer.
+  The sign is `aria-hidden`; the field keeps its label.
+
+**Left for the owner (needs their words or a decision)**
+
+- Claims in section 12: these strings are unchanged, not removed. Removing a claim from the live site is the owner's
+  call.
+- **Old marketing copy:** the meta descriptions ("exquisite", "qualité supérieure"), "La combinaison parfaite…", the
+  overview blocks and the showcases. Rewriting these is new copy, so it goes with the mockups.
+- **Product data:** the French Slumber White description, the Silken White curtain copy and the chair copy. These are
+  in the store, not the theme.
+- **Conflicting depth and width specs:** the owner needs to say which numbers are right.
+- **The three Google reviews hard-coded in English:** they read as translations of French reviews. Customer words are
+  quoted as written, so the French pages need the original French text from Google.
+
+**Checked**
+
+- 20 pages (10 in each language, including the cart and the older chair and curtain templates) return 200, with no
+  Liquid errors or missing translations.
+- On the product page:
+  - the tab labels, pickup and included lists
+  - the install line ("(+ 60 $ chacun)")
+  - the room label
+  - the "10 avis" / "10 reviews" count
+  - the card prices ("À partir de 145,00 $")
+- On the home page: the Orbis numbers, the footer headings and the header `tel:` link.
+- Theme Check: unchanged at 17 errors and 23 warnings.

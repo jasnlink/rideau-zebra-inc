@@ -163,7 +163,9 @@
                     <div class="py-4 lg:py-6 mx-auto">
                         <h1 class="rz-h1 mt-4">{{ product.title }}</h1>
                         <a href="#reviews" class="mt-2 block w-fit">
-                            {% assign review_label = 'products.reviews.review_count' | t: count: 10 %}
+                            {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
+                            {% assign review_count = review_count | strip | plus: 0 %}
+                            {% assign review_label = 'products.reviews.review_count' | t: count: review_count %}
                             {% render 'component.star-rating',
                                 rating: 5.0,
                                 label: review_label,

@@ -21,7 +21,7 @@
           "description": "Classic window dressing for any room. Soft, flowing, and timeless."
         },
         "opaque-blinds": {
-          "title": "Opaque Blinds",
+          "title": "Solid Blackout Shades",
           "description": "Full light-blocking coverage. Ideal for bedrooms and media rooms."
         }
       },
@@ -57,7 +57,7 @@
       },
       "all-products": {
         "title": "Zebra Blinds Montreal - Elegant Zebra Blinds | Rideau Zebra",
-        "description": "Discover Rideau Zebra's exquisite zebra blinds in Montreal, where design meets ease of use. Our collection offers elegant solutions for every interior, redefining the beauty and comfort of your living spaces."
+        "description": "Discover Rideau Zebra’s exquisite zebra blinds in Montreal, where design meets ease of use. Our collection offers elegant solutions for every interior, redefining the beauty and comfort of your living spaces."
       }
     },
     "password_page": {
@@ -160,14 +160,14 @@
   },
   "onboarding": {
     "product_title": "Example product title",
-    "collection_title": "Your collection's name"
+    "collection_title": "Your collection’s name"
   },
   "products": {
     "product": {
       "cordless_zebra_blinds": {
         "have_us_install": "Have us install your blinds (+ {{ installPrice }} each)",
         "highlight_badges": {
-          "0": "Fixed-rate shipping to the rest of Canada and U.S.",
+          "0": "Fixed-rate shipping to the rest of Canada and the U.S.",
           "1": "Carbon-neutral local delivery"
         },
         "width_warning": {
@@ -179,14 +179,14 @@
           "motorized": {
             "0": "Child and pet safe design",
             "1": "Superior quality polyester weave",
-            "2": "Stain Resistant fabric",
-            "3": "Remote-controlled MagicRemote operation for convenience",
+            "2": "Stain-resistant fabric",
+            "3": "MagicRemote remote control",
             "4": "The perfect combination of style and functionality"
           },
           "non_motorized": {
             "0": "Child and pet safe design",
             "1": "Superior quality polyester weave",
-            "2": "Stain Resistant fabric",
+            "2": "Stain-resistant fabric",
             "3": "Cordless one-handed EasyGlide operation",
             "4": "The perfect combination of style and functionality"
           }
@@ -196,7 +196,7 @@
           "materials": {
             "title": "Materials",
             "0_html": "<span class=\"font-bold\">Frame:<\/span> Our cordless zebra blinds feature a high-quality aluminum frame that is both lightweight and durable, making installation a breeze and ensuring long-lasting performance. Plus, the frame is easy to clean for hassle-free maintenance.",
-            "1_html": "<span class=\"font-bold\">Fabric:<\/span> The fabric is made of a premium polyester that's both soft to the touch and durable, providing superior light control and privacy. Plus, the fabric is easy to clean for hassle-free maintenance."
+            "1_html": "<span class=\"font-bold\">Fabric:<\/span> The fabric is made of a premium polyester that’s both soft to the touch and durable, providing superior light control and privacy. Plus, the fabric is easy to clean for hassle-free maintenance."
           },
           "care": {
             "title": "Care instructions",
@@ -223,40 +223,40 @@
           "tab_title": "Installation",
           "title": "Quick 3-Step Installation Guide",
           "media": "product-install-instructions-transparent.png",
-          "0": "Measure the width of your window and mark the desired location of the brackets on both sides, ensuring they're level.",
+          "0": "Measure the width of your window and mark the desired location of the brackets on both sides, ensuring they’re level.",
           "1": "Create pilot holes at the marked spots using a drill.",
           "2": "Attach the brackets with the provided screws, then gently lift the zebra blinds and clip the headrail into the brackets.",
           "description_html": "Installation made easy! For more details, please read the full installation guide."
         },
         "included": {
-          "tab_title": "What's Included",
-          "title": "What's included",
+          "tab_title": "What’s Included",
+          "title": "What’s included",
           "motorized": {
-            "0": "The blinds: High-quality motorized cordless zebra blinds tailored to your chosen size.",
+            "0": "The blinds: High-quality motorized cordless zebra blinds, made to your measurements.",
             "1": "MagicRemote: Control your blinds from a distance.",
             "2": "Screws: All necessary screws for attaching the brackets securely.",
             "3": "Plastic drywall anchors: For added stability when installing the blinds on drywall surfaces.",
             "4": "Brackets: Durable brackets designed to hold the blinds firmly in place."
           },
           "non_motorized": {
-            "0": "The blinds: High-quality cordless zebra blinds tailored to your chosen size.",
+            "0": "The blinds: High-quality cordless zebra blinds, made to your measurements.",
             "1": "Screws: All necessary screws for attaching the brackets securely.",
             "2": "Plastic drywall anchors: For added stability when installing the blinds on drywall surfaces.",
             "3": "Brackets: Durable brackets designed to hold the blinds firmly in place."
           },
-          "description": "With these components provided, you'll have everything you need to easily install your new zebra blinds and enjoy their stylish functionality."
+          "description": "With these components provided, you’ll have everything you need to easily install your new zebra blinds and enjoy their stylish functionality."
         },
         "pickup_delivery": {
           "tab_title": "Pickup & Delivery",
           "pickup": {
             "title": "Pickup",
-            "0": "Enjoy free local pickup in Montreal! Simply select the pickup option at checkout and we will schedule your appointment. Available by appointment only."
+            "0": "Free local pickup in Montreal, by appointment only. Choose pickup at checkout and we’ll set up a time with you."
           },
           "delivery": {
             "title": "Delivery",
             "0": "We provide carbon-neutral local delivery using our electric vehicle for all orders within our service area, contributing to a greener environment.",
             "1": "We deliver to Montreal, Longueuil, Brossard, Sainte-Julie, Saint-Bruno, Mercier, La Prairie, Carignan, Chambly, Sainte-Catherine, Saint-Constant, Boucherville, Laval, and many more. Contact us to know more.",
-            "2": "We ship to the rest of Canada and the U.S. for a fixed-rate."
+            "2": "We ship to the rest of Canada and the U.S. at a fixed rate."
           }
         },
         "guides": {
@@ -296,7 +296,7 @@
                   "depth": {
                     "title": "Measure the depth",
                     "description_1": "Measure the depth from the front edge of the window frame to the back where the blind will be mounted. Ensure the depth is sufficient for the blinds to fit. Our blinds require a minimum depth of 70 mm (2.75 in) clearance for standard blinds and 90 mm (3.5 in) for premium blinds for a flush inside mount.",
-                    "description_2": "Example: If the depth is 85 mm (3.35 in), our standard blinds will fit. If it's less than 70 mm (2.75 in) for our standard blinds, consider an outside mount."
+                    "description_2": "Example: If the depth is 85 mm (3.35 in), our standard blinds will fit. If it’s less than 70 mm (2.75 in) for our standard blinds, consider an outside mount."
                   },
                   "width": {
                     "title": "Measure the width",
@@ -413,7 +413,7 @@
                   "title": "Materials",
                   "cassette": {
                     "title": "Cassette",
-                    "line_1": "Aluminium",
+                    "line_1": "Aluminum",
                     "line_2": "Painted to matching color."
                   },
                   "blinds": {
@@ -477,7 +477,7 @@
                   "title": "Materials",
                   "cassette": {
                     "title": "Cassette",
-                    "line_1": "Aluminium",
+                    "line_1": "Aluminum",
                     "line_2": "Painted to matching color."
                   },
                   "blinds": {
@@ -501,12 +501,12 @@
         }
       },
       "components": {
-        "wide_hero": "Elevate your home's style and functionality."
+        "wide_hero": "Elevate your home’s style and functionality."
       },
       "see_also": "See also:",
-      "cant_find_your_fit": "Can't find your fit?",
+      "cant_find_your_fit": "Can’t find your fit?",
       "looking_for_more_1": "Not sure where to start?",
-      "looking_for_more_2": "We'll walk you through everything — colors, measurements, installation. Pick a time that works for you.",
+      "looking_for_more_2": "We’ll walk you through everything — colors, measurements, installation. Pick a time that works for you.",
       "plan_a_meeting": "Book a free 15-min call",
       "plan_a_meeting_sub": "No pressure. No commitment.",
       "prefer_text": "Prefer to write?",
@@ -529,7 +529,7 @@
         "donation_summary_suffix": " to Orbis Canada. Thank you.",
         "already_donated": "{{ amount }} to Orbis Canada. Thank you for supporting eye care worldwide.",
         "added": "Added. Thank you.",
-        "error": "Couldn't add donation. Please try again.",
+        "error": "Couldn’t add donation. Please try again.",
         "cart_label": "Orbis Canada donation",
         "cart_description": "Thank you for supporting eye care worldwide.",
         "cart_line_dynamic": "{{ type }} to Orbis Canada. Thank you.",
@@ -581,8 +581,8 @@
         "pick_up_available": "Pickup available",
         "pick_up_available_at_html": "Pickup available at <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "Pickup currently unavailable at <span class=\"color-foreground\">{{ location_name }}</span>",
-        "pick_up_available_montreal": "Pickup available in Montreal - H2K 3H1",
-        "unavailable": "Couldn't load pickup availability",
+        "pick_up_available_montreal": "Pickup available in Montreal — H2K 3H1",
+        "unavailable": "Couldn’t load pickup availability",
         "refresh": "Refresh"
       },
       "price": {
@@ -649,7 +649,7 @@
       "sections": {
         "what_sets_us_apart": {
           "main": {
-            "title": "What sets us apart?",
+            "title": "What sets us apart",
             "description": "Rideau Zebra is renowned for its high-quality, custom-made blinds and shades. Our commitment is to deliver personalized and stylish shading solutions that are tailored to meet the specific needs and tastes of each customer."
           },
           "made_to_last": {
@@ -661,7 +661,7 @@
             "description": "Each blind is crafted with attention to detail, using high-grade materials that not only last but also enhance the comfort and style of your spaces."
           },
           "warranty": {
-            "title": "Comprehensive 2 Years Warranty",
+            "title": "Comprehensive 2-year warranty",
             "description": "Confidence in our craftsmanship allows us to offer a comprehensive 2-year warranty. This warranty covers any defects in materials or workmanship, giving you peace of mind with your purchase."
           },
           "custom_made": {
@@ -688,7 +688,7 @@
         "title": "Accepted Payments"
       },
       "how_to_order": {
-        "title": "3 Easy Steps. That's It.",
+        "title": "3 Easy Steps. That’s It.",
         "step_label": "Step {{ step }}",
         "step_1": {
           "title": "Pick your color",
@@ -709,7 +709,7 @@
       "featured_project": {
         "overline": "Featured Project",
         "title": "Zebra Blinds for FM 103.3 Studio",
-        "description": "We outfitted FM 103.3's broadcast studios with custom zebra blinds — improving acoustics and giving the space a clean, modern look.",
+        "description": "We outfitted FM 103.3’s broadcast studios with custom zebra blinds — improving acoustics and giving the space a clean, modern look.",
         "cta": "View Project"
       },
       "showcase": {
@@ -718,7 +718,7 @@
       },
       "showcase_1": {
         "title": "Your measurements,\nour expertise",
-        "description": "We understand that your windows come in all shapes and sizes. That's why we offer made-to-order zebra blinds tailored to your exact specifications."
+        "description": "We understand that your windows come in all shapes and sizes. That’s why we offer made-to-order zebra blinds tailored to your exact specifications."
       },
       "showcase_2": {
         "title": "Effortless operation",
@@ -734,7 +734,7 @@
       },
       "showcase_5": {
         "block_1": {
-          "title": "Strong and stylish aluminium frame",
+          "title": "Strong and stylish aluminum frame",
           "description": "The sturdy material not only looks sleek and modern but also provides a solid foundation for the blinds to function effortlessly."
         },
         "block_2": {
@@ -756,22 +756,22 @@
         "sub": "Your choice."
       },
       "showcase_8": {
-        "title": "What sets us apart?",
+        "title": "What sets us apart",
         "block_1": {
           "title": "We ship Canada-wide and to the U.S.",
-          "description": "Our products are shipped for a fixed-rate to the rest of Canada and U.S."
+          "description": "Our products ship at a fixed rate to the rest of Canada and the U.S."
         },
         "block_2": {
           "title": "Made to order",
           "description": "Our made-to-order zebra blinds are tailored to your exact specifications, ensuring a perfect fit for your windows."
         },
         "block_3": {
-          "title": "Local delivery in Grand Montreal",
+          "title": "Local delivery in Greater Montreal",
           "description": "We work with local suppliers to ensure our zebra blinds are top-quality. We deliver using our electric vehicle to reduce our carbon footprint and protect our planet."
         },
         "block_4": {
           "title": "Call us anytime",
-          "description": "We're always here to help, whether you need assistance placing an order, have questions about your purchase, or need to make a return."
+          "description": "We’re always here to help, whether you need assistance placing an order, have questions about your purchase, or need to make a return."
         },
         "call_to_action_block": {
           "title": "Discover our selection today"
@@ -788,12 +788,12 @@
           "position": ""
         },
         "review_block_2": {
-          "message": "The team was very helpful and patient in helping me choose the right model for my living room.\n\nI'm thrilled with my purchase and highly recommend them.",
+          "message": "The team was very helpful and patient in helping me choose the right model for my living room.\n\nI’m thrilled with my purchase and highly recommend them.",
           "name": "Stéphanie",
           "position": ""
         },
         "review_block_3": {
-          "message": "I recently bought zebra blinds for my home office and couldn't be happier.\n\nThank you for your excellent customer service and expertise.",
+          "message": "I recently bought zebra blinds for my home office and couldn’t be happier.\n\nThank you for your excellent customer service and expertise.",
           "name": "Alexandre",
           "position": ""
         }
@@ -807,7 +807,7 @@
         "see_blog_button": "See the rest"
       },
       "showcase_13": {
-        "title": "We're passionate about transforming every space into a more beautiful and comfortable place to live.",
+        "title": "We’re passionate about transforming every space into a more beautiful and comfortable place to live.",
         "button": "Read our mission",
         "sub": "Rideau Zebra Inc."
       }
@@ -844,7 +844,7 @@
       "phone_label": "Phone:",
       "phone_number": "(450) 912-9327",
       "pickup_on_appointment": "Local pickup by appointment:",
-      "address": "1915 rue Poupart, Montréal QC, H2K3H1",
+      "address": "1915 rue Poupart, Montréal, QC H2K 3H1",
       "form": {
         "first_name": {
           "label": "First name",
@@ -867,7 +867,7 @@
           "placeholder": "Your message"
         },
         "submit_button": "Send",
-        "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
+        "post_success": "Thanks for contacting us. We’ll get back to you as soon as possible.",
         "error_heading": "Please adjust the following:"
       }
     },
@@ -882,11 +882,18 @@
       "title": "We Support Orbis Canada",
       "learn_more": "Learn more about Orbis Canada",
       "description_paragraph_1": "Orbis Canada is a global nonprofit that works with their local partners to train eye care providers, strengthen health facilities, tackle barriers to access, and support sight-saving, life-changing eye care in communities where it\u2019s often out of reach.",
-      "description_paragraph_2": "1.1 billion people worldwide live with vision loss, but 90% is actually treatable or preventable. Every order you place with Rideau Zebra supports Orbis Canada\u2019s mission to create a world where everyone, everywhere can access the eye care they need to thrive."
+      "description_paragraph_2": "1.1 billion people worldwide live with vision loss, but 90% is actually treatable or preventable. Every order you place with Rideau Zebra supports Orbis Canada\u2019s mission to create a world where everyone, everywhere can access the eye care they need to thrive.",
+      "image_alt": "Children smiling after receiving sight-saving eye care supported by Orbis Canada",
+      "stat_1_value": "2.2M+",
+      "stat_1_label": "eye screenings and examinations in 2024",
+      "stat_2_value": "38,000+",
+      "stat_2_label": "trainings for eye care professionals",
+      "stat_3_value": "72,000+",
+      "stat_3_label": "pairs of glasses prescribed worldwide"
     },
     "header": {
       "top_bar_1_html": "Enjoy 5% off on your first order with code: <strong>ZEBRA5<\/strong>",
-      "top_bar_2_html": "Call us <a href=\"+14509129327\" class=\"underline\">(450) 912-9327<\/a>",
+      "top_bar_2_html": "Call us <a href=\"tel:+14509129327\" class=\"underline\">(450) 912-9327<\/a>",
       "home": "Home",
       "catalog": "Catalog",
       "contact": "Contact",
@@ -935,7 +942,7 @@
     "footer": {
       "shop_with_confidence": "Shop with Confidence",
       "mission": {
-        "paragraph_1": "We're passionate about transforming every space into a more beautiful and comfortable place to live.",
+        "paragraph_1": "We’re passionate about transforming every space into a more beautiful and comfortable place to live.",
         "paragraph_2": "We strive for excellence in every aspect of our business, from the quality of our products to the level of service we provide."
       },
       "links_1": {
@@ -951,7 +958,7 @@
         "terms_of_service": "Terms of Service"
       },
       "email_subscription": {
-        "title": "Don't miss out",
+        "title": "Don’t miss out",
         "description": "Be the first to know about our newest collections and exclusive offers by subscribing to our email list.",
         "enter_your_email": "Enter your email",
         "subscribe": "Subscribe"
@@ -1091,12 +1098,12 @@
       "payment_status": "Payment status",
       "fulfillment_status": "Fulfillment status",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "You haven’t placed any orders yet."
     },
     "recover_password": {
       "title": "Reset your password",
       "subtext": "We will send you an email to reset your password",
-      "success": "We've sent you an email with a link to update your password."
+      "success": "We’ve sent you an email with a link to update your password."
     },
     "register": {
       "title": "Create account",
@@ -1116,7 +1123,7 @@
   },
   "gift_cards": {
     "issued": {
-      "title": "Here's your {{ value }} gift card for {{ shop }}!",
+      "title": "Here’s your {{ value }} gift card for {{ shop }}!",
       "subtext": "Your gift card",
       "gift_card_code": "Gift card code",
       "shop_link": "Continue shopping",
@@ -1208,7 +1215,7 @@
         "item2_html": "Flat-Rate Delivery: A $25 flat-rate delivery fee applies to all delivery orders.",
         "item3_html": "Delivery Time: We take pride in offering the best quality products. For regular orders, please allow for 2 to 4 business days for delivery. For made-to-measure orders, please allow for 1 to 2 weeks. This allows us to offer the highest quality products at the most competitive prices.",
         "item4_html": "Order Confirmation: We will confirm your order and keep you updated via calls and emails. Your order status will be updated accordingly.",
-        "item5_html": "Custom and Import Duties: Please note that import duties, taxes, and charges are included in the item price or delivery cost for Canadian customers. If shipping outside of Canada, these charges are the buyer's responsibility.",
+        "item5_html": "Custom and Import Duties: Please note that import duties, taxes, and charges are included in the item price or delivery cost for Canadian customers. If shipping outside of Canada, these charges are the buyer’s responsibility.",
         "item6_html": "Local Pickup: We offer free local pickup for our customers. If you prefer to pick up your order, please select the local pickup option during checkout.",
         "item7_html": "Customer Service: If you have any questions or concerns about your order, please contact our customer service team at <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca<\/a>. We will be happy to assist you."
       },

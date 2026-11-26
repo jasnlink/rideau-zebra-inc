@@ -114,7 +114,9 @@
                     <div class="py-4 lg:py-6 mx-auto">
                         <h1 class="rz-h1 mt-4">{{ product.title }}</h1>
                         <a href="#reviews" class="mt-2 block w-fit">
-                            {% assign review_label = 'products.reviews.review_count' | t: count: 10 %}
+                            {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
+                            {% assign review_count = review_count | strip | plus: 0 %}
+                            {% assign review_label = 'products.reviews.review_count' | t: count: review_count %}
                             {% render 'component.star-rating',
                                 rating: 5.0,
                                 label: review_label,
@@ -139,7 +141,7 @@
                           {% render 'component.charity-donation', context: 'product' %}
                         </div>
                         <div class="pt-4 pb-2 flex items-center justify-between gap-8">
-                            <span data-product-display-price class="text-2xl font-light shrink-0">{{ product.selected_or_first_available_variant.price | money_with_currency }}</span>
+                            <span data-product-display-price data-product-display-price-cents="{{ product.selected_or_first_available_variant.price }}" class="text-2xl font-light shrink-0">{% render 'price', cents: product.selected_or_first_available_variant.price %}</span>
                             <div data-product-display-availability="true" class="hidden flex-col">
                                 <span class="text-sm font-medium text-trust-400">{{ 'products.product.in_stock' | t }}</span>
                                 <span class="text-sm font-medium">{{ 'products.product.free_shipping' | t }}</span>
