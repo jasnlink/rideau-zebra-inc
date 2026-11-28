@@ -1,0 +1,64 @@
+{
+  "title": "Installing: the brackets",
+  "steps": [
+    {
+      "label": "Measure in from the side",
+      "text": "Under the top of the window frame, hook the tape on the side and measure in {edge}. Here, {reading}. Draw a pencil line across the frame there, front to back, with a short line across it wider than a bracket, so you can still see it with the bracket held over it."
+    },
+    {
+      "label": "Mark the other end",
+      "text": "Do the same on the other side: hook the tape on that side and measure in {edge}. Here, {reading} again. Draw the same pencil lines there."
+    },
+    {
+      "label": "Find the middle",
+      "text": "If your two end marks are more than about {gap} apart, you also need a bracket in the middle (here they are close to that, so add one). Hold the end of the tape on your left mark and read it at the right one: here {span}. Halve that, here {half}, and mark the middle where the tape reads that number. Your window and blind give their own numbers."
+    },
+    {
+      "label": "Mark through each bracket",
+      "text": "Hold a bracket up to the frame, centred on the first mark, and slide it forward until its front lines up with the front edge of the frame: that sets how deep it sits, and your blind will sit flush with the front of the frame. Mark the frame through its two screw holes with the pencil. Take it away and do the same at each of the other marks: two dots at each."
+    },
+    {
+      "label": "Drill small holes",
+      "text": "At each pencil dot, drill a small hole straight up into the frame with a {bit} bit. They help the screws go in straight. Hold a screw against the bit and wrap a little painter's tape round the bit at the screw's head: drill each hole until the tape meets the frame. If the top of your frame is drywall rather than wood, drill with a {anchorBit} bit and push in one of the wall anchors from the box first."
+    },
+    {
+      "label": "Screw in the brackets",
+      "text": "Hold each bracket back over its two holes. Put a screw on the tip of the screwdriver, push its point into a hole and turn it until its head sits snug on the bracket; then the other hole. Use the screws that came with your blind. The blind clips onto the brackets next."
+    }
+  ],
+  "values": {
+    "edge": {
+      "in": "1 ½ to 2 in",
+      "cm": "4 to 5 cm"
+    },
+    "reading": {
+      "in": "1 ¾ in",
+      "cm": "4.5 cm"
+    },
+    "gap": {
+      "in": "32 in",
+      "cm": "80 cm"
+    },
+    "span": {
+      "in": "31 ½ in",
+      "cm": "80 cm"
+    },
+    "half": {
+      "in": "15 ¾ in",
+      "cm": "40 cm"
+    },
+    "bit": {
+      "in": "⅛ in",
+      "cm": "3 mm"
+    },
+    "anchorBit": {
+      "in": "3/16 in",
+      "cm": "5 mm"
+    }
+  },
+  "copy": {
+    "halfway": "Halfway",
+    "flush": "Front lined up",
+    "depthTape": "Tape at the screw's length"
+  }
+}

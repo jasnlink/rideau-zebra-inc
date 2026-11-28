@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- One frame of one drawing, large, for checking: frame.html?id=measure-inside-width&t=5000[&w=900][&u=cm]
+     Headless still: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+       --user-data-dir=<a scratch folder, never the real profile> --window-size=900,860 --virtual-time-budget=2000 --screenshot=/path/out.png "http://localhost:8765/docs/redesign/animations/frame.html?id=…&t=…" -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #fff; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<div id="art"></div>
+<script>
+  var q = new URLSearchParams(location.search);
+  var id = q.get('id'), t = Number(q.get('t') || 0);
+  if (q.get('w')) document.getElementById('art').style.width = q.get('w') + 'px';
+  function load(src) {
+    return new Promise(function (ok, fail) { var s = document.createElement('script'); s.src = src + '?v=' + Date.now(); s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+  }
+  // A guide drawn in 3D (<id>.scene.js) is drawn by its scene; t defaults to the end.
+  fetch(id + '.scene.js', { method: 'HEAD' }).then(function (r) {
+    if (!r.ok) return drawSvg();
+    return Promise.all([fetch(id + '.json').then(function (r) { return r.json(); }), load('scene3d.js')])
+      .then(function (res) { return load('models3d.js').then(function () { return load(id + '.scene.js'); }).then(function () { return res[0]; }); })
+      .then(function (cfg) {
+        var sc = window.RZScenes[id], total = (sc.durations || cfg.steps.map(function () { return 3000; })).reduce(function (a, b) { return a + b; }, 0);
+        document.getElementById('art').innerHTML = window.RZ3D.DEFS + '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + sc.viewBox + '">' +
+          sc.frame(q.get('t') === null ? total : t, cfg.copy || {}, q.get('u') || 'in') + '</svg>';
+      });
+  });
+  function drawSvg() { return Promise.all([fetch(id + '.svg').then(function (r) { return r.text(); }), fetch(id + '.json').then(function (r) { return r.json(); })])
+    .then(function (res) {
+      var art = document.getElementById('art');
+      art.innerHTML = res[0];
+      var svg = art.querySelector('svg');
+      var copy = res[1].copy || {};
+      svg.querySelectorAll('[data-copy]').forEach(function (el) { if (copy[el.dataset.copy]) el.textContent = copy[el.dataset.copy]; });
+      if (q.get('t') !== null) {
+        svg.classList.add('is-live');
+        svg.getAnimations({ subtree: true }).forEach(function (a) { a.pause(); a.currentTime = t; });
+      }
+    }); }
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "title": "Inside mount: the width",
+  "steps": [
+    {
+      "label": "Measure across the top",
+      "text": "Inside the window frame, near the top, put the end of the tape against one side and run it across to the other side. Read it where it meets that side. Here it reads {top}."
+    },
+    {
+      "label": "Across the middle",
+      "text": "Now measure across the middle the same way. Here it reads {middle}."
+    },
+    {
+      "label": "Across the bottom",
+      "text": "Then across the bottom. Here it reads {bottom}. Frames are rarely perfectly square, so the three often differ a little."
+    },
+    {
+      "label": "Order the narrowest",
+      "text": "Order the narrowest of the three, here the top: {top}. Your blind is made to that width, so it fits inside the frame without rubbing."
+    }
+  ],
+  "values": {
+    "top": {
+      "in": "34 ⅞ in",
+      "cm": "88.6 cm"
+    },
+    "middle": {
+      "in": "35 ⅛ in",
+      "cm": "89.2 cm"
+    },
+    "bottom": {
+      "in": "35 in",
+      "cm": "88.9 cm"
+    }
+  },
+  "copy": {
+    "narrowest": "Narrowest"
+  }
+}

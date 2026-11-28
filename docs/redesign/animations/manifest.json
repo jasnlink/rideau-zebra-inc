@@ -1,0 +1,45 @@
+{
+  "groups": [
+    {
+      "title": "Measuring for an inside mount",
+      "ids": [
+        "measure-inside-depth",
+        "measure-inside-width",
+        "measure-inside-height",
+        "measure-inside-height-no-sill"
+      ]
+    },
+    {
+      "title": "Measuring for an outside mount",
+      "ids": [
+        "measure-outside-width",
+        "measure-outside-height",
+        "measure-outside-height-no-sill"
+      ]
+    },
+    {
+      "title": "Measuring a patio door, inside mount",
+      "ids": [
+        "measure-patio-inside-depth",
+        "measure-patio-inside-width",
+        "measure-patio-inside-height"
+      ]
+    },
+    {
+      "title": "Measuring a patio door, outside mount",
+      "ids": [
+        "measure-patio-outside-width",
+        "measure-patio-outside-height"
+      ]
+    },
+    {
+      "title": "Installing",
+      "ids": [
+        "install-brackets",
+        "install-clip-in",
+        "install-outside",
+        "install-clip-in-outside"
+      ]
+    }
+  ]
+}

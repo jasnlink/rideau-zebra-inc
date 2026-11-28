@@ -1,0 +1,34 @@
+{
+  "title": "Patio door, inside mount: is there room?",
+  "steps": [
+    {
+      "label": "Measure the depth at the top",
+      "text": "Hold the tape up under the top of the door frame. Put its end against the door's frame and read it at the front edge. Here it reads {depth}. A blind needs {min} there, so it fits inside."
+    },
+    {
+      "label": "Check the handle",
+      "text": "The handle sticks out toward the room. Put the end of the tape on the front of the handle and read it where it lines up with the front edge of the frame. Here it reads {clear}. It must be at least {min}, so the blind hangs clear of the handle."
+    },
+    {
+      "label": "Order an inside mount",
+      "text": "Choose an inside mount: your blind hangs inside the frame, in front of the door and clear of the handle. If either reading were less than {min}, you would choose an outside mount instead."
+    }
+  ],
+  "values": {
+    "depth": {
+      "in": "5 ¼ in",
+      "cm": "13.3 cm"
+    },
+    "clear": {
+      "in": "3 in",
+      "cm": "7.6 cm"
+    },
+    "min": {
+      "in": "2 ¾ in",
+      "cm": "7 cm"
+    }
+  },
+  "copy": {
+    "fits": "Fits"
+  }
+}

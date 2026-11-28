@@ -1,0 +1,28 @@
+{
+  "title": "Montage extérieur : la hauteur",
+  "steps": [
+    {
+      "label": "Marquez le haut",
+      "text": "En montage extérieur, le store est posé au mur au-dessus de la fenêtre. Accrochez le ruban sur le haut du cadrage et mesurez {above} vers le haut. Tracez là une ligne légère au crayon : le haut des supports va sur cette ligne, et le store pend juste en dessous."
+    },
+    {
+      "label": "Mesurez jusqu’où il s’arrête",
+      "text": "Mesurez de votre ligne jusqu’à l’endroit où le store doit s’arrêter, ici le haut du rebord : accrochez le ruban au rebord et lisez la mesure à la ligne. Ici, il indique {height}. Pour couvrir davantage une grande fenêtre, ou descendre plus bas que le rebord, mesurez plutôt jusqu’à l’endroit voulu."
+    },
+    {
+      "label": "Commandez {height}",
+      "text": "Commandez un store de {height} de haut. Il est posé sur votre ligne, descend jusque-là, remonte complètement hors du chemin et s’arrête où vous voulez entre les deux."
+    }
+  ],
+  "values": {
+    "above": {
+      "in": "2 ½ po",
+      "cm": "6 cm"
+    },
+    "height": {
+      "in": "53 ¾ po",
+      "cm": "136,2 cm"
+    }
+  },
+  "copy": {}
+}

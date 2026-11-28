@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measuring and installing · animation prototypes</title>
+<!-- Built by build.mjs from manifest.json, each <id>.svg and its <id>.json. Edit this file, not preview.html. -->
+<style>
+  /* Theme tokens: content #1c1917 / #44403c / #a8a29e / #e7e5e3, surface #f5f5f5, brand #4f46e5 */
+  :root { --ink: #1c1917; --ink-2: #44403c; --ink-3: #a8a29e; --rule: #e7e5e3; --page: #f5f5f5; --soft: #fafaf9; --brand: #4f46e5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Archivo, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 300; color: var(--ink); background: var(--page); }
+  main { max-width: 1040px; margin: 0 auto; padding: 40px 16px 72px; }
+  h1 { font-family: STIXTwoText, Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 30px; line-height: 1.2; margin: 0 0 8px; }
+  .lede { margin: 0 0 32px; color: var(--ink-2); max-width: 640px; line-height: 1.55; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+  @media (min-width: 768px) { .grid { grid-template-columns: 3fr 2fr; } }
+  .card { background: #fff; border: 1px solid var(--rule); border-radius: 12px; padding: 20px; }
+  .card h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 12px; font-weight: 600; }
+  .note { font-size: 14px; color: var(--ink-2); line-height: 1.55; margin: 12px 0 0; }
+  .static { display: block; width: 100%; max-width: 360px; margin: 0 auto; }
+
+  /* Player: caption, drawing and controls in one box */
+  .player { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: #fff; }
+  .caption { background: var(--soft); border-bottom: 1px solid var(--rule); padding: 14px 18px; min-height: 80px; }
+  .caption__count { display: block; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 4px; }
+  .caption__text { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); font-weight: 400; }
+  .art { padding: 12px 12px 0; }
+  .art svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 8px 12px 16px; }
+  .btn { font: inherit; font-size: 13px; font-weight: 400; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--ink-3); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; cursor: pointer; transition: background .15s; }
+  .btn:hover { background: var(--page); }
+  .btn[hidden] { display: none; }
+  .btn svg { width: 12px; height: 12px; }
+  button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+  /* Steps: each one plays that step and stops at its end */
+  .steps { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+  .step { font: inherit; font-weight: 300; width: 100%; text-align: left; display: flex; gap: 12px; align-items: center; border: 0; background: none; border-radius: 8px; padding: 8px 10px; color: var(--ink-2); cursor: pointer; font-size: 15px; line-height: 1.4; transition: background .15s; }
+  .step:hover { background: var(--soft); }
+  .step__num { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--ink-3); display: grid; place-items: center; font-size: 12px; font-weight: 500; }
+  .step__play { margin-left: auto; flex: none; width: 12px; height: 12px; opacity: 0; }
+  .step:hover .step__play, .step:focus-visible .step__play { opacity: .6; }
+  .step[aria-current="step"] { background: var(--page); color: var(--ink); font-weight: 400; }
+  .step[aria-current="step"] .step__num { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* Gallery */
+  .group { margin: 48px 0 0; }
+  .group > h2 { font-family: STIXTwoText, Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 24px; margin: 0 0 16px; }
+  .demos { display: grid; gap: 16px; }
+  .demo h3 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); margin: 0 0 12px; font-weight: 600; }
+  .demo__grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+  @media (min-width: 900px) { .demo__grid { grid-template-columns: 3fr 2fr; } .demo .steps { margin-top: 0; } }
+  .caption__text[hidden] { display: none; }
+
+  /* Units: one choice for the page. Measurements are written in both; only the chosen one shows. */
+  .u-cm { display: none; }
+  html[data-units="cm"] .u-cm { display: inline; }
+  html[data-units="cm"] .u-in { display: none; }
+  .units { display: inline-flex; align-items: center; gap: 4px; margin: -12px 0 8px; padding: 3px; border: 1px solid var(--rule); border-radius: 999px; background: #fff; }
+  .units__label { font-size: 13px; color: var(--ink-2); padding: 0 8px 0 10px; }
+  .units button { font: inherit; font-size: 13px; border: 0; background: none; color: var(--ink-2); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+  .units button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Measuring and installing</h1>
+  <p class="lede">Prototypes for the measuring and installation guides. Each one plays once when it comes into view, with the instruction for each step above the drawing. Pick a step to see it again; it stops at the end of that step. People who turn off motion on their device get the still picture for each step instead.</p>
+  <div class="units" role="group" aria-label="Measure in">
+    <span class="units__label">Measure in</span>
+    <button type="button" data-units-choice="in" aria-pressed="true">Inches</button>
+    <button type="button" data-units-choice="cm" aria-pressed="false">Centimetres</button>
+  </div>
+{{CONTENT}}
+</main>
+<script>
+  // One player per animation. The steps and captions are already in the HTML (as the theme would render them
+  // from the locale files); this only drives the drawing and shows the current caption.
+  (function () {
+    // Inches or centimetres, for the whole page, remembered. The captions carry both (.u-in, .u-cm);
+    // 3D drawings are redrawn in the chosen unit.
+    var units = 'in';
+    try { units = localStorage.getItem('rz-units') === 'cm' ? 'cm' : 'in'; } catch (e) {}
+    var redraws = [];
+    function setUnits(u) {
+      units = u;
+      document.documentElement.setAttribute('data-units', u);
+      document.querySelectorAll('[data-units-choice]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-units-choice') === u)); });
+      try { localStorage.setItem('rz-units', u); } catch (e) {}
+      redraws.forEach(function (f) { f(); });
+    }
+    document.querySelectorAll('[data-units-choice]').forEach(function (b) {
+      b.addEventListener('click', function () { setUnits(b.getAttribute('data-units-choice')); });
+    });
+    var ICON_PAUSE = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
+    var ICON_PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll('[data-demo]').forEach(function (demo) {
+      var player = demo.querySelector('.player');
+      var svg = player.querySelector('.art svg');
+      var config = JSON.parse(player.querySelector('script[type="application/json"]').textContent);
+      var captions = Array.prototype.slice.call(player.querySelectorAll('.caption__text'));
+      var count = player.querySelector('.caption__count');
+      var toggle = player.querySelector('[data-toggle]');
+      var replay = player.querySelector('[data-replay]');
+      var buttons = Array.prototype.slice.call(demo.querySelectorAll('.step'));
+      // Where each step starts and ends (ms). Steps are 3 s unless the drawing says otherwise.
+      var N = captions.length, durations = config.durations || captions.map(function () { return 3000; });
+      var starts = [], ends = [], acc = 0;
+      durations.forEach(function (d) { starts.push(acc); acc += d; ends.push(acc); });
+      var TOTAL = acc;
+
+      // Words inside the drawing, filled in by key (in the theme: locale keys).
+      svg.querySelectorAll('[data-copy]').forEach(function (el) {
+        if (config.copy && config.copy[el.dataset.copy]) el.textContent = config.copy[el.dataset.copy];
+      });
+
+      // A 3D guide is drawn by its scene for each moment. A flat one has CSS animations: attach them,
+      // then drive them from here.
+      var scene = window.RZScenes && window.RZScenes[demo.id];
+      var stage = svg.querySelector('[data-scene]');
+      var anims = [];
+      if (!scene) {
+        svg.classList.add('is-live');
+        anims = svg.getAnimations({ subtree: true });
+        anims.forEach(function (a) { a.pause(); });
+      }
+      function draw(ms) {
+        if (scene) stage.innerHTML = scene.frame(ms, config.copy || {}, units);
+        else anims.forEach(function (a) { a.currentTime = ms; });
+      }
+
+      var t = 0, stopAt = TOTAL, playing = false, last = null, shown = -1, started = false;
+
+      // The step a time belongs to; a stop on a boundary still belongs to the step that just ended.
+      function stepAt(ms) { for (var i = 0; i < N; i++) if (ms <= ends[i]) return i; return N - 1; }
+      function atBoundary(ms) { return ms === 0 || ends.indexOf(ms) >= 0; }
+
+      function render() {
+        draw(t);
+        var i = stepAt(t);
+        if (i !== shown) {
+          shown = i;
+          count.textContent = 'Step ' + (i + 1) + ' of ' + N;
+          captions.forEach(function (c, j) { c.hidden = j !== i; });
+          buttons.forEach(function (b, j) { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+        }
+        var atEnd = t >= TOTAL;
+        // With motion off, steps are still pictures: the toggle steps through them, and there is nothing to replay.
+        toggle.innerHTML = playing ? ICON_PAUSE + '<span>Pause animation</span>'
+          : reduce ? ICON_PLAY + '<span>Show the next step</span>'
+          : ICON_PLAY + '<span>' + (atEnd ? 'Play from the start' : atBoundary(t) ? 'Play the next step' : 'Resume animation') + '</span>';
+        toggle.hidden = reduce && atEnd;
+        replay.hidden = reduce;
+      }
+
+      function frame(now) {
+        if (!playing) return;
+        if (last !== null) t += now - last;
+        last = now;
+        if (t >= stopAt) { t = stopAt; playing = false; }
+        render();
+        if (playing) requestAnimationFrame(frame);
+      }
+
+      function run(from, until) {
+        started = true;
+        if (reduce) { t = until; playing = false; render(); return; }
+        t = from; stopAt = until; playing = true; last = null;
+        render();
+        requestAnimationFrame(frame);
+      }
+
+      buttons.forEach(function (b, i) { b.addEventListener('click', function () { run(starts[i], ends[i]); }); });
+      toggle.addEventListener('click', function () {
+        if (playing) { playing = false; render(); return; }
+        if (t >= TOTAL) { run(0, TOTAL); return; }
+        // Carry on to the end of the step after the one showing.
+        var next = Math.min(N - 1, stepAt(t) + (atBoundary(t) && t > 0 ? 1 : 0));
+        run(t, ends[next]);
+      });
+      replay.addEventListener('click', function () { run(0, TOTAL); });
+
+      redraws.push(function () { draw(t); });
+
+      // First view: the finished picture until it scrolls into view, then play once.
+      t = TOTAL; render();
+      new IntersectionObserver(function (entries, io) {
+        if (entries[0].isIntersecting) { io.disconnect(); if (!reduce && !started) run(0, TOTAL); }
+      }, { threshold: 0.5 }).observe(svg);
+    });
+    setUnits(units);
+  })();
+</script>
+</body>
+</html>

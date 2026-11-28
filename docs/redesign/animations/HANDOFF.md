@@ -1,0 +1,210 @@
+# Measuring and installing animations: handoff
+
+For the agent putting these guides into the theme. Everything here is in `docs/redesign/animations/` and none
+of it is in the theme yet. Don't redraw or retime the animations to fit a layout: the owner has signed off how
+they look and move. If a guide itself needs changing, change its scene file, rebuild the gallery and run the
+checks below.
+
+## See them
+
+Serve the repo and open the gallery, which plays all 16 guides with step buttons, captions and the inch/cm switch:
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+Then open `http://localhost:8765/docs/redesign/animations/preview.html`. For one frame large:
+`frame.html?id=<id>&t=<ms>&u=cm`.
+
+`preview.html` is generated, so never edit it by hand. After changing a scene or its JSON, run
+`node docs/redesign/animations/build.mjs`.
+
+## The guides
+
+Every guide runs once when it scrolls into view, then stops on its last frame (the blind in place). Each step is
+something the customer does or decides, and every measurement follows one beat: the tape goes out, a close-up of
+the tape shows the reading, then a line with the value stays where it was taken.
+
+| Group | Id | Steps | Length |
+|---|---|---|---|
+| Window, inside mount | `measure-inside-depth` | 3 | 24.8 s |
+| | `measure-inside-width` | 4 | 36.4 s |
+| | `measure-inside-height` | 5 | 50.4 s |
+| | `measure-inside-height-no-sill` | 5 | 50.4 s |
+| Window, outside mount | `measure-outside-width` | 3 | 27.1 s |
+| | `measure-outside-height` | 3 | 34.8 s |
+| | `measure-outside-height-no-sill` | 3 | 38.7 s |
+| Patio door, inside mount | `measure-patio-inside-depth` | 3 | 36.3 s |
+| | `measure-patio-inside-width` | 4 | 42.1 s |
+| | `measure-patio-inside-height` | 4 | 42.0 s |
+| Patio door, outside mount | `measure-patio-outside-width` | 3 | 30.3 s |
+| | `measure-patio-outside-height` | 3 | 36.7 s |
+| Installing, inside mount | `install-brackets` | 6 | 109.0 s |
+| | `install-clip-in` | 3 | 27.5 s |
+| Installing, outside mount | `install-outside` | 7 | 111.1 s |
+| | `install-clip-in-outside` | 3 | 27.5 s |
+
+- **No sill:** `-no-sill` is for a window without a sill (no bottom extrusion). Offer it next to the sill
+  version; the customer picks the one that looks like their window.
+- **Sets per mount:** windows and patio doors each have their own set per mount, one guide per measurement.
+  Keep them as separate guides; don't merge steps across guides.
+- **Placement:** `manifest.json` gives the order and groups the gallery uses. Treat it as a suggestion and
+  place them where the UI needs them. The measuring guide drawer (`guides.measuring`, today the
+  `article-measure-*.svg` drawings) is the obvious home for the measuring ones.
+
+## What goes in the UI, not the animation
+
+The owner wants the tools and the box contents beside the guide in the page UI, not inside the animation.
+These are the lists the guides assume:
+
+- **Every measuring guide:**
+  - a steel tape measure (a cloth one stretches)
+  - a pencil
+  - paper to write each number down
+- **`install-brackets`:**
+  - Tools:
+    - tape measure
+    - pencil
+    - drill with a ⅛ in (3 mm) bit; a 3/16 in (5 mm) bit if the top of the frame is drywall
+    - a little painter's tape
+    - screwdriver
+  - In the box: 3 brackets, 6 screws and 6 wall anchors. A narrower blind comes with 2 brackets, 4 screws and 4
+    anchors.
+- **`install-outside`:**
+  - Tools: as above, but the drill takes a 3/16 in (5 mm) bit for the wall anchors (or the size on the anchor
+    bag). Into wood, use a ⅛ in (3 mm) bit and no anchor.
+  - In the box: the same as `install-brackets`.
+- **Both clip-in guides:** no tools, only the blind.
+
+The box counts are this example window's. Check them against what the store actually ships before they go live.
+
+## How a guide is built
+
+Each guide is two files:
+
+- **`<id>.json`:** the words.
+  - `title`
+  - `steps: [{ label, text }]`, one per step, in order
+  - `values: { key: { in, cm } }`: a `{key}` in a step's text is a measurement written in both units
+  - `copy: { key: word }`: the few words drawn inside the picture ("Narrowest", "Hooked", "Click"…)
+- **`<id>.scene.js`:** registers `window.RZScenes[id] = { viewBox, durations, units, title, frame }`.
+  - `durations`: milliseconds per step, the same count as `steps`.
+  - `frame(t, copy, units)`: returns the SVG markup for the moment `t` (ms from the start, 0 to the sum of
+    `durations`). `units` is `'in'` or `'cm'`.
+  - It has no state, so you can draw any moment in any order.
+  - `title`: a full text description of the guide for `<title>` / `aria-labelledby`.
+
+They draw with two shared files, which must load first:
+
+- `scene3d.js`: the camera, the renderer, labels, tags and the tape close-up.
+- `models3d.js`: the room, the window frame, the blind, the tape case.
+
+Every drawing is a `viewBox="0 0 480 400"` SVG. Put `RZ3D.DEFS` (a hidden `<svg>` with the shadow and blur
+filters) on the page once; the drawings refer to its ids.
+
+### Load order: some scenes borrow helpers
+
+Some helper blocks are copied identically into several scene files. Whichever file loads first defines the
+block, and the others reuse it.
+
+| Helper | Defined in | Needed by |
+|---|---|---|
+| `RZInstall` (pencil, drill, screwdriver, screw, bracket for inside mount…) | `install-brackets`, `install-clip-in` | those two, and **both outside install guides**, which don't define it |
+| `RZOutsideInstall` (the L bracket on the wall) | `install-outside`, `install-clip-in-outside` | those two |
+| `RZOutside` | the three `measure-outside-*` files | those three |
+| `RZPatio` (the patio door and its room) | the five `measure-patio-*` files | those five |
+
+So `install-outside` and `install-clip-in-outside` only work if `install-brackets.scene.js` or
+`install-clip-in.scene.js` has loaded before them. The cleanest fix is the clean-up below. Until it's done, load
+one of the inside install scenes first whenever an outside install guide is on the page.
+
+## Putting them in the theme
+
+1. **Scripts.**
+   - All the code together is about 360 KB unminified, and much less gzipped.
+   - Don't load it on every page. Load `scene3d.js`, `models3d.js` and only the scenes a page shows, when the
+     guide drawer opens or the guide nears the viewport, and respect the load order above.
+   - Put them in `assets/` as plain scripts; there are no dependencies and no build step.
+2. **The player.**
+   - Port the player script from `preview.template.html`; it's about 110 lines and already does what the
+     owner approved.
+   - **Steps:** a button per step plays that step; Pause and Resume; "Replay all steps".
+   - **Captions:** the caption follows the step (`aria-live="polite"`), with a "Step n of N" count.
+   - **When it plays:** once, when half the drawing is in view (IntersectionObserver), resting on the last
+     frame before that.
+   - **Reduced motion:** steps become still pictures, the toggle steps through them, and there's no replay.
+   - **Drawing:** it calls `scene.frame(t, copy, units)` on each animation frame and sets the drawing's
+     `innerHTML`.
+   - In a drawer, start playback when the drawer opens rather than on intersection, and stop it when it closes.
+3. **Words into the locale files.**
+   - Move each JSON's title, step labels and texts, values and copy into `locales/en.default.json` and add
+     French to `locales/fr.json`. The store is bilingual, and none of these words are translated yet.
+   - Render step labels and captions in Liquid, so they read without script and get indexed.
+   - Write each `{key}` value as `<span class="u-in">…</span><span class="u-cm">…</span>`, as `build.mjs` does,
+     and show one of the pair with `html[data-units]`.
+   - Pass the `copy` words to `frame()` from the locale, as an object, through a JSON script tag (see
+     `build.mjs`).
+4. **Inches or centimetres.**
+   - Use one switch for the whole page, remembered in `localStorage` (`rz-units`) and shown on
+     `html[data-units]`.
+   - On change, redraw every guide at its current moment. The captions already carry both units.
+5. **No-script and first paint.**
+   - `build.mjs` writes each guide's last frame into the HTML, as the picture shown before the script runs.
+   - In the theme, either save those last frames as static SVGs in `assets/` (a small Node script that calls
+     `frame(total, copy, 'in')`), or draw the last frame as soon as the scripts load.
+   - Don't show an empty box.
+6. **Size.**
+   - The drawing scales with its container; 480×400 is its shape, not its size.
+   - Below about 340 px wide the value labels get hard to read, so on phones give it the full width inside
+     the 16 px gutter.
+   - Leave the drawing clean: no badges, buttons or text over it.
+
+## Rules the owner set (keep them)
+
+- **Customers:** these are for customers who aren't technical, in plain words. Every step is something
+  they do or decide.
+- **The look:** premium and lifestyle, nothing toy-like or techy.
+- **Camera:** real camera moves, never a cut or a cross-fade, and no cross-sections.
+- **Pace:** unhurried. Don't speed it up or skip steps.
+- **Ending:** every measuring guide ends with the blind in place going up and down. The bracket guides end on
+  the brackets with a faint outline of the blind, and the clip-in guides end with the blind moving.
+- **Units:** every guide works in inches and centimetres.
+- **Tools and box contents:** in the UI, not in the animation (see above).
+
+## Clean-up before porting
+
+- **Shared helpers:** move the duplicated helper blocks (`RZInstall`, `RZOutsideInstall`, `RZOutside`,
+  `RZPatio`) into `models3d.js` (or one `install3d.js`), and remove the copies from the scene files. That ends
+  the load-order trap.
+- **Old drawings:** delete the seven old flat drawings, `*.svg` next to the scenes. They're from before the 3D
+  versions and nothing uses them. `build.mjs` falls back to an `.svg` only when a guide has no `.scene.js`.
+- **The gallery:** `preview.template.html`, `preview.html`, `frame.html` and `build.mjs` are for checking the
+  guides, not for the theme.
+
+## Checks to run after any change to a scene
+
+The scripts used during the build were scratch files; recreate them as small Node scripts.
+
+- **Every frame:** using `vm`, load `scene3d.js`, `models3d.js` and the scenes in manifest order, then call
+  every guide's `frame()` every 100 ms in both units. There must be no `NaN`, `undefined` or `Infinity`, and
+  `durations.length` must equal the number of JSON steps.
+- **Camera:** record the camera's `eye` per frame (wrap `RZ3D.cameraAt`). Flag any frame-to-frame jump more
+  than three times larger than its neighbours; that would be a cut.
+- **Tags and labels:** no indigo tag (`#eef2ff` rect) may touch a value label. The clip-in insets'
+  "Hooked" and "Click" sit inside their own card on purpose.
+- **Look at it:** render frames headless with Chrome, using a scratch `--user-data-dir` and never your real
+  profile, and look at them.
+
+## Still open with the owner
+
+These calls were made without the owner and haven't been confirmed:
+
+- **Outside install:** brackets go 1¾ in in from each end of the blind, which is ¾ in out past the trim's
+  edge. The brackets' tops go on the pencil line, and the blind hangs about ¾ in under it.
+- **Patio door:** a sliding door about 70 × 77 in, so an outside mount to the floor (83 in) stays under the tallest blind, 84 in. For an inside mount, the handle must sit at least 2¾ in
+  behind the front edge of the frame. The inside height uses the shortest reading so the blind clears the
+  floor. The outside height goes to the floor with nothing taken off; the owner asked for that.
+- **Box counts and bit sizes:** as listed above.
+
+Live playback has only been checked frame by frame, not watched end to end on a phone. Watch each guide once
+in the theme on a real phone.

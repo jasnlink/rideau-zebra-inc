@@ -52,6 +52,7 @@
 
         {% render 'meta-tags' %}
         <script src="https://unpkg.com/@popperjs/core@2" defer="defer"></script>
+        {% render 'rz-guide-assets' %}
         <script src="{{ 'main.js' | asset_url }}" defer="defer"></script>
         {%- if template.name == 'index' -%}
             <script src="{{ 'index.js' | asset_url }}" defer="defer"></script>

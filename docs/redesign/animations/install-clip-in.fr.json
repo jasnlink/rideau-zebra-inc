@@ -1,0 +1,24 @@
+{
+  "title": "Installation : enclencher le store",
+  "steps": [
+    {
+      "label": "Montez le store aux supports",
+      "text": "Tenez le store sous les supports, son devant légèrement incliné vers le bas, et montez-le jusqu’à eux."
+    },
+    {
+      "label": "Accrochez l’arrière, puis enclenchez l’avant",
+      "text": "Chaque support a un crochet à l’arrière et une pince à ressort à l’avant. Glissez le rebord à l’arrière du haut du store sur les crochets, puis poussez l’avant vers le haut jusqu’à ce que les pinces s’enclenchent dessus."
+    },
+    {
+      "label": "Tirez-le pour vérifier",
+      "text": "Descendez complètement le store et laissez-le remonter. S’il glisse bien, c’est terminé."
+    }
+  ],
+  "values": {},
+  "copy": {
+    "hooked": "Accroché",
+    "click": "Clic",
+    "back": "Arrière",
+    "front": "Avant"
+  }
+}

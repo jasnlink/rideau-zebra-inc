@@ -1,0 +1,68 @@
+{
+  "title": "Installing: outside mount",
+  "steps": [
+    {
+      "label": "Measure out from the trim",
+      "text": "Start with the pencil line you drew {above} above the trim. Beside the top corner of the trim, press the end of the tape against its outer edge and measure out {out}. From there, draw a line straight up the wall, across the pencil line. A bracket goes on it."
+    },
+    {
+      "label": "Mark the other end",
+      "text": "Do the same on the other side: press the end of the tape against that edge of the trim, measure out {out} and draw a line up across the pencil line."
+    },
+    {
+      "label": "Find the middle",
+      "text": "If your two marks are more than about {gap} apart, you also need a bracket in the middle (here they are, so add one). Hold the end of the tape on your left mark and read it at the right one: here {span}. Halve that, here {half}, and draw the middle mark where the tape reads that number. Your window and blind give their own numbers."
+    },
+    {
+      "label": "Mark through each bracket",
+      "text": "Hold a bracket flat against the wall, centred on the first mark, and slide it up until its top meets the pencil line. Mark the wall through its two screw holes with the pencil. Take it away and do the same at each of the other marks: two dots at each."
+    },
+    {
+      "label": "Drill small holes",
+      "text": "At each pencil dot, drill a hole straight into the wall. Use a {bit} bit for the wall anchors, or the size printed on their bag; into wood, a {woodBit} bit and no anchor. Hold an anchor against the bit and wrap a little painter's tape round the bit at its end: drill each hole until the tape meets the wall."
+    },
+    {
+      "label": "Put in the wall anchors",
+      "text": "Put a wall anchor on the tip of the screwdriver and push its point into the first hole. Then turn the screwdriver round and tap the anchor in with the end of the handle until it sits flush with the wall. Do the same at every hole. If a hole goes into wood, leave the anchor out: the screw holds in wood on its own."
+    },
+    {
+      "label": "Screw on the brackets",
+      "text": "Hold each bracket back over its two holes, its top on the line. Put a screw on the tip of the screwdriver, push it through the bracket into the anchor and turn it until its head sits snug; then the other one. The blind clips onto them next."
+    }
+  ],
+  "values": {
+    "above": {
+      "in": "2 ½ in",
+      "cm": "6 cm"
+    },
+    "out": {
+      "in": "¾ in",
+      "cm": "1.5 cm"
+    },
+    "gap": {
+      "in": "32 in",
+      "cm": "80 cm"
+    },
+    "span": {
+      "in": "43 in",
+      "cm": "108.4 cm"
+    },
+    "half": {
+      "in": "21 ½ in",
+      "cm": "54.2 cm"
+    },
+    "bit": {
+      "in": "3/16 in",
+      "cm": "5 mm"
+    },
+    "woodBit": {
+      "in": "1/8 in",
+      "cm": "3 mm"
+    }
+  },
+  "copy": {
+    "halfway": "Halfway",
+    "topLine": "Top on the line",
+    "depthTape": "Tape at the anchor's length"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Montage intérieur : y a-t-il assez de place en haut?",
+  "steps": [
+    {
+      "label": "Mesurez la profondeur",
+      "text": "Tenez le ruban sous le haut du cadre de la fenêtre. Appuyez son bout contre la fenêtre et lisez la mesure au bord avant du cadre. Ici, il indique {depth}."
+    },
+    {
+      "label": "Comparez avec {min}",
+      "text": "Un store a besoin de {min} à cet endroit. Vous avez {depth}, c’est plus : le store entre dans le cadre."
+    },
+    {
+      "label": "Commandez un montage intérieur",
+      "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {min}, vous choisiriez plutôt un montage extérieur."
+    }
+  ],
+  "values": {
+    "depth": {
+      "in": "3 ⅜ po",
+      "cm": "8,6 cm"
+    },
+    "min": {
+      "in": "2 ¾ po",
+      "cm": "7 cm"
+    }
+  },
+  "copy": {
+    "fits": "Ça rentre"
+  }
+}

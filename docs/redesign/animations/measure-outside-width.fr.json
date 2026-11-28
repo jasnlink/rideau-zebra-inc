@@ -1,0 +1,32 @@
+{
+  "title": "Montage extérieur : la largeur",
+  "steps": [
+    {
+      "label": "Mesurez le cadrage",
+      "text": "En montage extérieur, le store est posé au mur, par-dessus la fenêtre. Accrochez le ruban à un bord extérieur du cadrage et lisez la mesure à l’autre. Ici, il indique {trim}."
+    },
+    {
+      "label": "Ajoutez {extra} de chaque côté",
+      "text": "Ajoutez {extra} de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
+    },
+    {
+      "label": "Commandez {total}",
+      "text": "Commandez un store de {total} de large : {trim} plus deux fois {extra}. Il est posé au mur au-dessus de la fenêtre, un peu plus large que le cadrage."
+    }
+  ],
+  "values": {
+    "trim": {
+      "in": "41 ½ po",
+      "cm": "105,4 cm"
+    },
+    "extra": {
+      "in": "2 ½ po",
+      "cm": "6 cm"
+    },
+    "total": {
+      "in": "46 ½ po",
+      "cm": "117,4 cm"
+    }
+  },
+  "copy": {}
+}

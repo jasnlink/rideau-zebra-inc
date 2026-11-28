@@ -1,4 +1,604 @@
 {
+  "guide_animations": {
+    "measure_inside_depth": {
+      "title": "Inside mount: is there room at the top?",
+      "steps": {
+        "1": {
+          "label": "Measure the depth",
+          "text": "Hold the tape up under the top of the window frame. Put its end against the window, and read it at the front edge of the frame. Here it reads {depth}."
+        },
+        "2": {
+          "label": "Compare with {min}",
+          "text": "A blind needs {min} there. You have {depth}, which is more, so a blind fits inside the frame."
+        },
+        "3": {
+          "label": "Order an inside mount",
+          "text": "Choose an inside mount: your blind will hang right here, inside the frame. If you had less than {min}, you would choose an outside mount instead."
+        }
+      },
+      "values": {
+        "depth": {
+          "in": "3 ⅜ in",
+          "cm": "8.6 cm"
+        },
+        "min": {
+          "in": "2 ¾ in",
+          "cm": "7 cm"
+        }
+      },
+      "copy": {
+        "fits": "Fits"
+      }
+    },
+    "measure_inside_width": {
+      "title": "Inside mount: the width",
+      "steps": {
+        "1": {
+          "label": "Measure across the top",
+          "text": "Inside the window frame, near the top, put the end of the tape against one side and run it across to the other side. Read it where it meets that side. Here it reads {top}."
+        },
+        "2": {
+          "label": "Across the middle",
+          "text": "Now measure across the middle the same way. Here it reads {middle}."
+        },
+        "3": {
+          "label": "Across the bottom",
+          "text": "Then across the bottom. Here it reads {bottom}. Frames are rarely perfectly square, so the three often differ a little."
+        },
+        "4": {
+          "label": "Order the narrowest",
+          "text": "Order the narrowest of the three, here the top: {top}. Your blind is made to that width, so it fits inside the frame without rubbing."
+        }
+      },
+      "values": {
+        "top": {
+          "in": "34 ⅞ in",
+          "cm": "88.6 cm"
+        },
+        "middle": {
+          "in": "35 ⅛ in",
+          "cm": "89.2 cm"
+        },
+        "bottom": {
+          "in": "35 in",
+          "cm": "88.9 cm"
+        }
+      },
+      "copy": {
+        "narrowest": "Narrowest"
+      }
+    },
+    "measure_inside_height": {
+      "title": "Inside mount: the height",
+      "steps": {
+        "1": {
+          "label": "Measure on the left",
+          "text": "Inside the frame on the left, rest the end of the tape on the sill and run it up to the top of the frame. Read it where it meets the top. Here it reads {left}."
+        },
+        "2": {
+          "label": "Measure in the middle",
+          "text": "Do the same in the middle. Here it reads {mid}."
+        },
+        "3": {
+          "label": "Measure on the right",
+          "text": "And on the right: {right}. Windows are rarely perfectly square, so the three can differ a little."
+        },
+        "4": {
+          "label": "Order the longest",
+          "text": "Order the longest of the three, here {mid}, so the blind covers the whole window."
+        },
+        "5": {
+          "label": "The blind at that height",
+          "text": "Your blind is made to that height: it comes all the way down to the sill, rolls all the way up, and stops anywhere in between."
+        }
+      },
+      "values": {
+        "left": {
+          "in": "48 in",
+          "cm": "121.9 cm"
+        },
+        "mid": {
+          "in": "48 ⅛ in",
+          "cm": "122.2 cm"
+        },
+        "right": {
+          "in": "47 ⅞ in",
+          "cm": "121.6 cm"
+        }
+      },
+      "copy": {
+        "longest": "Longest"
+      }
+    },
+    "measure_inside_height_no_sill": {
+      "title": "Inside mount: the height, no sill",
+      "steps": {
+        "1": {
+          "label": "Measure on the left",
+          "text": "Inside the frame on the left, rest the end of the tape on the flat bottom of the frame and run it up to the top of the frame. Read it where it meets the top. Here it reads {left}."
+        },
+        "2": {
+          "label": "Measure in the middle",
+          "text": "Do the same in the middle. Here it reads {mid}."
+        },
+        "3": {
+          "label": "Measure on the right",
+          "text": "And on the right: {right}. Windows are rarely perfectly square, so the three can differ a little."
+        },
+        "4": {
+          "label": "Order the longest",
+          "text": "Order the longest of the three, here {mid}, so the blind covers the whole window."
+        },
+        "5": {
+          "label": "The blind at that height",
+          "text": "Your blind is made to that height: it comes all the way down to the bottom of the frame, rolls all the way up, and stops anywhere in between."
+        }
+      },
+      "values": {
+        "left": {
+          "in": "48 in",
+          "cm": "121.9 cm"
+        },
+        "mid": {
+          "in": "48 ⅛ in",
+          "cm": "122.2 cm"
+        },
+        "right": {
+          "in": "47 ⅞ in",
+          "cm": "121.6 cm"
+        }
+      },
+      "copy": {
+        "longest": "Longest"
+      }
+    },
+    "measure_outside_width": {
+      "title": "Outside mount: the width",
+      "steps": {
+        "1": {
+          "label": "Measure across the trim",
+          "text": "For an outside mount the blind hangs on the wall, over the window. Hook the tape on one outer edge of the trim and read it at the other. Here it reads {trim}."
+        },
+        "2": {
+          "label": "Add {extra} each side",
+          "text": "Add {extra} on each side, so the blind covers the trim and the light can't get round the edges."
+        },
+        "3": {
+          "label": "Order {total}",
+          "text": "Order a blind {total} wide: {trim} plus {extra} twice. It hangs on the wall above the window, a little wider than the trim."
+        }
+      },
+      "values": {
+        "trim": {
+          "in": "41 ½ in",
+          "cm": "105.4 cm"
+        },
+        "extra": {
+          "in": "2 ½ in",
+          "cm": "6 cm"
+        },
+        "total": {
+          "in": "46 ½ in",
+          "cm": "117.4 cm"
+        }
+      },
+      "copy": {}
+    },
+    "measure_outside_height": {
+      "title": "Outside mount: the height",
+      "steps": {
+        "1": {
+          "label": "Mark where the top goes",
+          "text": "For an outside mount the blind hangs on the wall above the window. Hook the tape on the top of the trim and measure {above} up the wall. Draw a light pencil line across there: the tops of the brackets go on it, and the blind hangs just under it."
+        },
+        "2": {
+          "label": "Measure down to where it stops",
+          "text": "Measure from your line down to where the blind should stop, here the top of the sill: hook the tape on the sill and read it at the line. Here it reads {height}. To cover more of a tall window, or go past the sill, measure down to where it should stop instead."
+        },
+        "3": {
+          "label": "Order {height}",
+          "text": "Order a blind {height} high. It hangs on your line, comes down as far as that, rolls all the way up out of the way, and stops anywhere in between."
+        }
+      },
+      "values": {
+        "above": {
+          "in": "2 ½ in",
+          "cm": "6 cm"
+        },
+        "height": {
+          "in": "53 ¾ in",
+          "cm": "136.2 cm"
+        }
+      },
+      "copy": {}
+    },
+    "measure_outside_height_no_sill": {
+      "title": "Outside mount: the height, no sill",
+      "steps": {
+        "1": {
+          "label": "Mark where the top goes",
+          "text": "For an outside mount the blind hangs on the wall above the window. Hook the tape on the top of the trim and measure {above} up the wall. Draw a light pencil line across there: the tops of the brackets go on it, and the blind hangs just under it."
+        },
+        "2": {
+          "label": "Measure down to the bottom of the trim",
+          "text": "With no sill to stop at, measure from your line down to the bottom edge of the trim: hook the tape under that edge and read it at the line. Here it reads {height}."
+        },
+        "3": {
+          "label": "Add {extra} and order {total}",
+          "text": "Add {extra} so the blind comes a little below the trim and covers it: order a blind {total} high, {height} plus {extra}. It hangs on your line, comes down past the trim, rolls all the way up out of the way, and stops anywhere in between."
+        }
+      },
+      "values": {
+        "above": {
+          "in": "2 ½ in",
+          "cm": "6 cm"
+        },
+        "height": {
+          "in": "57 in",
+          "cm": "144.4 cm"
+        },
+        "extra": {
+          "in": "2 ½ in",
+          "cm": "6 cm"
+        },
+        "total": {
+          "in": "59 ½ in",
+          "cm": "150.4 cm"
+        }
+      },
+      "copy": {}
+    },
+    "measure_patio_inside_depth": {
+      "title": "Patio door, inside mount: is there room?",
+      "steps": {
+        "1": {
+          "label": "Measure the depth at the top",
+          "text": "Hold the tape up under the top of the door frame. Put its end against the door's frame and read it at the front edge. Here it reads {depth}. A blind needs {min} there, so it fits inside."
+        },
+        "2": {
+          "label": "Check the handle",
+          "text": "The handle sticks out toward the room. Put the end of the tape on the front of the handle and read it where it lines up with the front edge of the frame. Here it reads {clear}. It must be at least {min}, so the blind hangs clear of the handle."
+        },
+        "3": {
+          "label": "Order an inside mount",
+          "text": "Choose an inside mount: your blind hangs inside the frame, in front of the door and clear of the handle. If either reading were less than {min}, you would choose an outside mount instead."
+        }
+      },
+      "values": {
+        "depth": {
+          "in": "5 ¼ in",
+          "cm": "13.3 cm"
+        },
+        "clear": {
+          "in": "3 in",
+          "cm": "7.6 cm"
+        },
+        "min": {
+          "in": "2 ¾ in",
+          "cm": "7 cm"
+        }
+      },
+      "copy": {
+        "fits": "Fits"
+      }
+    },
+    "measure_patio_inside_width": {
+      "title": "Patio door, inside mount: the width",
+      "steps": {
+        "1": {
+          "label": "Measure across the top",
+          "text": "Inside the door frame, near the top, put the end of the tape against one side and run it across to the other side. Read it where it meets that side. Here it reads {top}."
+        },
+        "2": {
+          "label": "Across the middle",
+          "text": "Now measure across the middle the same way. Here it reads {middle}."
+        },
+        "3": {
+          "label": "Across the bottom",
+          "text": "Then across the bottom, just above the floor. Here it reads {bottom}. Door frames are rarely perfectly square, so the three often differ a little."
+        },
+        "4": {
+          "label": "Order the narrowest",
+          "text": "Order the narrowest of the three, here the middle: {middle}. Your blind is made to that width, so it fits inside the frame without rubbing."
+        }
+      },
+      "values": {
+        "top": {
+          "in": "70 in",
+          "cm": "177.8 cm"
+        },
+        "middle": {
+          "in": "69 ⅞ in",
+          "cm": "177.5 cm"
+        },
+        "bottom": {
+          "in": "70 ⅛ in",
+          "cm": "178.1 cm"
+        }
+      },
+      "copy": {
+        "narrowest": "Narrowest"
+      }
+    },
+    "measure_patio_inside_height": {
+      "title": "Patio door, inside mount: the height",
+      "steps": {
+        "1": {
+          "label": "Measure on the left",
+          "text": "Inside the door frame on the left, rest the end of the tape on the floor and run it up to the top of the frame. Read it where it meets the top. Here it reads {left}."
+        },
+        "2": {
+          "label": "Measure in the middle",
+          "text": "Do the same in the middle. Here it reads {mid}."
+        },
+        "3": {
+          "label": "Measure on the right",
+          "text": "And on the right: {right}. Door frames are rarely perfectly square, so the three can differ a little."
+        },
+        "4": {
+          "label": "Order the shortest",
+          "text": "Order the shortest of the three, here {right}, so the blind clears the floor everywhere. It comes down to just above the floor, rolls all the way up, and stops anywhere in between."
+        }
+      },
+      "values": {
+        "left": {
+          "in": "77 ⅛ in",
+          "cm": "195.9 cm"
+        },
+        "mid": {
+          "in": "77 in",
+          "cm": "195.6 cm"
+        },
+        "right": {
+          "in": "76 ⅞ in",
+          "cm": "195.3 cm"
+        }
+      },
+      "copy": {
+        "shortest": "Shortest"
+      }
+    },
+    "measure_patio_outside_width": {
+      "title": "Patio door, outside mount: the width",
+      "steps": {
+        "1": {
+          "label": "Measure across the casing",
+          "text": "For an outside mount the blind hangs on the wall, over the door. Hook the tape on one outer edge of the casing and read it at the other. Here it reads {trim}."
+        },
+        "2": {
+          "label": "Add {extra} each side",
+          "text": "Add {extra} on each side, so the blind covers the casing and the light can't get round the edges."
+        },
+        "3": {
+          "label": "Order {total}",
+          "text": "Order a blind {total} wide: {trim} plus {extra} twice. It hangs on the wall above the door, a little wider than the casing."
+        }
+      },
+      "values": {
+        "trim": {
+          "in": "77 in",
+          "cm": "195.6 cm"
+        },
+        "extra": {
+          "in": "2 ½ in",
+          "cm": "6 cm"
+        },
+        "total": {
+          "in": "82 in",
+          "cm": "207.6 cm"
+        }
+      },
+      "copy": {}
+    },
+    "measure_patio_outside_height": {
+      "title": "Patio door, outside mount: the height",
+      "steps": {
+        "1": {
+          "label": "Mark where the top goes",
+          "text": "For an outside mount the blind hangs on the wall above the door. Hook the tape on the top of the casing and measure {above} up the wall. Draw a light pencil line across there, as wide as the blind: the tops of the brackets go on it, and the blind hangs just under it."
+        },
+        "2": {
+          "label": "Measure down to the floor",
+          "text": "Rest the end of the tape on the floor beside the casing and run it up to your line. Read it at the line. Here it reads {height}."
+        },
+        "3": {
+          "label": "Order {height}",
+          "text": "Order a blind {height} high. It hangs on your line, comes down to the floor, rolls all the way up out of the way, and stops anywhere in between."
+        }
+      },
+      "values": {
+        "above": {
+          "in": "2 ½ in",
+          "cm": "6 cm"
+        },
+        "height": {
+          "in": "83 in",
+          "cm": "210.8 cm"
+        }
+      },
+      "copy": {}
+    },
+    "install_brackets": {
+      "title": "Installing: the brackets",
+      "steps": {
+        "1": {
+          "label": "Measure in from the side",
+          "text": "Under the top of the window frame, hook the tape on the side and measure in {edge}. Here, {reading}. Draw a pencil line across the frame there, front to back, with a short line across it wider than a bracket, so you can still see it with the bracket held over it."
+        },
+        "2": {
+          "label": "Mark the other end",
+          "text": "Do the same on the other side: hook the tape on that side and measure in {edge}. Here, {reading} again. Draw the same pencil lines there."
+        },
+        "3": {
+          "label": "Find the middle",
+          "text": "If your two end marks are more than about {gap} apart, you also need a bracket in the middle (here they are close to that, so add one). Hold the end of the tape on your left mark and read it at the right one: here {span}. Halve that, here {half}, and mark the middle where the tape reads that number. Your window and blind give their own numbers."
+        },
+        "4": {
+          "label": "Mark through each bracket",
+          "text": "Hold a bracket up to the frame, centred on the first mark, and slide it forward until its front lines up with the front edge of the frame: that sets how deep it sits, and your blind will sit flush with the front of the frame. Mark the frame through its two screw holes with the pencil. Take it away and do the same at each of the other marks: two dots at each."
+        },
+        "5": {
+          "label": "Drill small holes",
+          "text": "At each pencil dot, drill a small hole straight up into the frame with a {bit} bit. They help the screws go in straight. Hold a screw against the bit and wrap a little painter's tape round the bit at the screw's head: drill each hole until the tape meets the frame. If the top of your frame is drywall rather than wood, drill with a {anchorBit} bit and push in one of the wall anchors from the box first."
+        },
+        "6": {
+          "label": "Screw in the brackets",
+          "text": "Hold each bracket back over its two holes. Put a screw on the tip of the screwdriver, push its point into a hole and turn it until its head sits snug on the bracket; then the other hole. Use the screws that came with your blind. The blind clips onto the brackets next."
+        }
+      },
+      "values": {
+        "edge": {
+          "in": "1 ½ to 2 in",
+          "cm": "4 to 5 cm"
+        },
+        "reading": {
+          "in": "1 ¾ in",
+          "cm": "4.5 cm"
+        },
+        "gap": {
+          "in": "32 in",
+          "cm": "80 cm"
+        },
+        "span": {
+          "in": "31 ½ in",
+          "cm": "80 cm"
+        },
+        "half": {
+          "in": "15 ¾ in",
+          "cm": "40 cm"
+        },
+        "bit": {
+          "in": "⅛ in",
+          "cm": "3 mm"
+        },
+        "anchorBit": {
+          "in": "3/16 in",
+          "cm": "5 mm"
+        }
+      },
+      "copy": {
+        "halfway": "Halfway",
+        "flush": "Front lined up",
+        "depthTape": "Tape at the screw's length"
+      }
+    },
+    "install_clip_in": {
+      "title": "Installing: clipping the blind in",
+      "steps": {
+        "1": {
+          "label": "Lift the blind to the brackets",
+          "text": "Hold the blind under the brackets with its front tipped slightly down, and lift it up to them."
+        },
+        "2": {
+          "label": "Hook the back, then click the front",
+          "text": "Each bracket has a hook at the back and a spring clip at the front. Slide the lip along the back of the blind's top onto the hooks, then push the front up until the clips snap over it."
+        },
+        "3": {
+          "label": "Pull it down to check",
+          "text": "Pull the blind all the way down and let it roll back up. If it runs smoothly, you are done."
+        }
+      },
+      "values": {},
+      "copy": {
+        "hooked": "Hooked",
+        "click": "Click",
+        "back": "Back",
+        "front": "Front"
+      }
+    },
+    "install_outside": {
+      "title": "Installing: outside mount",
+      "steps": {
+        "1": {
+          "label": "Measure out from the trim",
+          "text": "Start with the pencil line you drew {above} above the trim. Beside the top corner of the trim, press the end of the tape against its outer edge and measure out {out}. From there, draw a line straight up the wall, across the pencil line. A bracket goes on it."
+        },
+        "2": {
+          "label": "Mark the other end",
+          "text": "Do the same on the other side: press the end of the tape against that edge of the trim, measure out {out} and draw a line up across the pencil line."
+        },
+        "3": {
+          "label": "Find the middle",
+          "text": "If your two marks are more than about {gap} apart, you also need a bracket in the middle (here they are, so add one). Hold the end of the tape on your left mark and read it at the right one: here {span}. Halve that, here {half}, and draw the middle mark where the tape reads that number. Your window and blind give their own numbers."
+        },
+        "4": {
+          "label": "Mark through each bracket",
+          "text": "Hold a bracket flat against the wall, centred on the first mark, and slide it up until its top meets the pencil line. Mark the wall through its two screw holes with the pencil. Take it away and do the same at each of the other marks: two dots at each."
+        },
+        "5": {
+          "label": "Drill small holes",
+          "text": "At each pencil dot, drill a hole straight into the wall. Use a {bit} bit for the wall anchors, or the size printed on their bag; into wood, a {woodBit} bit and no anchor. Hold an anchor against the bit and wrap a little painter's tape round the bit at its end: drill each hole until the tape meets the wall."
+        },
+        "6": {
+          "label": "Put in the wall anchors",
+          "text": "Put a wall anchor on the tip of the screwdriver and push its point into the first hole. Then turn the screwdriver round and tap the anchor in with the end of the handle until it sits flush with the wall. Do the same at every hole. If a hole goes into wood, leave the anchor out: the screw holds in wood on its own."
+        },
+        "7": {
+          "label": "Screw on the brackets",
+          "text": "Hold each bracket back over its two holes, its top on the line. Put a screw on the tip of the screwdriver, push it through the bracket into the anchor and turn it until its head sits snug; then the other one. The blind clips onto them next."
+        }
+      },
+      "values": {
+        "above": {
+          "in": "2 ½ in",
+          "cm": "6 cm"
+        },
+        "out": {
+          "in": "¾ in",
+          "cm": "1.5 cm"
+        },
+        "gap": {
+          "in": "32 in",
+          "cm": "80 cm"
+        },
+        "span": {
+          "in": "43 in",
+          "cm": "108.4 cm"
+        },
+        "half": {
+          "in": "21 ½ in",
+          "cm": "54.2 cm"
+        },
+        "bit": {
+          "in": "3/16 in",
+          "cm": "5 mm"
+        },
+        "woodBit": {
+          "in": "1/8 in",
+          "cm": "3 mm"
+        }
+      },
+      "copy": {
+        "halfway": "Halfway",
+        "topLine": "Top on the line",
+        "depthTape": "Tape at the anchor's length"
+      }
+    },
+    "install_clip_in_outside": {
+      "title": "Installing: clipping the blind in (outside mount)",
+      "steps": {
+        "1": {
+          "label": "Lift the blind to the brackets",
+          "text": "Hold the blind under the brackets on the wall with its front tipped slightly down, and lift it up to them."
+        },
+        "2": {
+          "label": "Hook the back, then click the front",
+          "text": "Each bracket has a hook at the back, by the wall, and a spring clip at the front. Slide the lip along the back of the blind's top onto the hooks, then push the front up until the clips snap over it."
+        },
+        "3": {
+          "label": "Pull it down to check",
+          "text": "Pull the blind all the way down and let it roll back up. If it runs smoothly, you are done."
+        }
+      },
+      "values": {},
+      "copy": {
+        "hooked": "Hooked",
+        "click": "Click",
+        "back": "Back",
+        "front": "Front"
+      }
+    }
+  },
   "collections": {
     "page": {
       "title": "Custom Zebra Blinds & Window Treatments",

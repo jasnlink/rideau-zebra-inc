@@ -1,0 +1,27 @@
+{
+  "title": "Outside mount: the height",
+  "steps": [
+    {
+      "label": "Mark where the top goes",
+      "text": "For an outside mount the blind hangs on the wall above the window. Hook the tape on the top of the trim and measure {above} up the wall. Draw a light pencil line across there: the tops of the brackets go on it, and the blind hangs just under it."
+    },
+    {
+      "label": "Measure down to where it stops",
+      "text": "Measure from your line down to where the blind should stop, here the top of the sill: hook the tape on the sill and read it at the line. Here it reads {height}. To cover more of a tall window, or go past the sill, measure down to where it should stop instead."
+    },
+    {
+      "label": "Order {height}",
+      "text": "Order a blind {height} high. It hangs on your line, comes down as far as that, rolls all the way up out of the way, and stops anywhere in between."
+    }
+  ],
+  "values": {
+    "above": {
+      "in": "2 ½ in",
+      "cm": "6 cm"
+    },
+    "height": {
+      "in": "53 ¾ in",
+      "cm": "136.2 cm"
+    }
+  }
+}

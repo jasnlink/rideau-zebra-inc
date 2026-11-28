@@ -1,0 +1,42 @@
+{
+  "title": "Inside mount: the height, no sill",
+  "steps": [
+    {
+      "label": "Measure on the left",
+      "text": "Inside the frame on the left, rest the end of the tape on the flat bottom of the frame and run it up to the top of the frame. Read it where it meets the top. Here it reads {left}."
+    },
+    {
+      "label": "Measure in the middle",
+      "text": "Do the same in the middle. Here it reads {mid}."
+    },
+    {
+      "label": "Measure on the right",
+      "text": "And on the right: {right}. Windows are rarely perfectly square, so the three can differ a little."
+    },
+    {
+      "label": "Order the longest",
+      "text": "Order the longest of the three, here {mid}, so the blind covers the whole window."
+    },
+    {
+      "label": "The blind at that height",
+      "text": "Your blind is made to that height: it comes all the way down to the bottom of the frame, rolls all the way up, and stops anywhere in between."
+    }
+  ],
+  "values": {
+    "left": {
+      "in": "48 in",
+      "cm": "121.9 cm"
+    },
+    "mid": {
+      "in": "48 ⅛ in",
+      "cm": "122.2 cm"
+    },
+    "right": {
+      "in": "47 ⅞ in",
+      "cm": "121.6 cm"
+    }
+  },
+  "copy": {
+    "longest": "Longest"
+  }
+}

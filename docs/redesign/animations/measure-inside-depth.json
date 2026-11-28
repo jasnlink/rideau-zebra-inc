@@ -1,0 +1,30 @@
+{
+  "title": "Inside mount: is there room at the top?",
+  "steps": [
+    {
+      "label": "Measure the depth",
+      "text": "Hold the tape up under the top of the window frame. Put its end against the window, and read it at the front edge of the frame. Here it reads {depth}."
+    },
+    {
+      "label": "Compare with {min}",
+      "text": "A blind needs {min} there. You have {depth}, which is more, so a blind fits inside the frame."
+    },
+    {
+      "label": "Order an inside mount",
+      "text": "Choose an inside mount: your blind will hang right here, inside the frame. If you had less than {min}, you would choose an outside mount instead."
+    }
+  ],
+  "values": {
+    "depth": {
+      "in": "3 ⅜ in",
+      "cm": "8.6 cm"
+    },
+    "min": {
+      "in": "2 ¾ in",
+      "cm": "7 cm"
+    }
+  },
+  "copy": {
+    "fits": "Fits"
+  }
+}

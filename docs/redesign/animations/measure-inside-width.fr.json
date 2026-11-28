@@ -1,0 +1,38 @@
+{
+  "title": "Montage intérieur : la largeur",
+  "steps": [
+    {
+      "label": "Mesurez en haut",
+      "text": "Dans le cadre de la fenêtre, près du haut, appuyez le bout du ruban contre un côté et déroulez-le jusqu’à l’autre côté. Lisez la mesure à cet endroit. Ici, il indique {top}."
+    },
+    {
+      "label": "Au milieu",
+      "text": "Mesurez ensuite au milieu de la même façon. Ici, il indique {middle}."
+    },
+    {
+      "label": "En bas",
+      "text": "Puis en bas. Ici, il indique {bottom}. Les cadres sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
+    },
+    {
+      "label": "Commandez la plus étroite",
+      "text": "Commandez la plus étroite des trois, ici celle du haut : {top}. Votre store est fait à cette largeur, il entre donc dans le cadre sans frotter."
+    }
+  ],
+  "values": {
+    "top": {
+      "in": "34 ⅞ po",
+      "cm": "88,6 cm"
+    },
+    "middle": {
+      "in": "35 ⅛ po",
+      "cm": "89,2 cm"
+    },
+    "bottom": {
+      "in": "35 po",
+      "cm": "88,9 cm"
+    }
+  },
+  "copy": {
+    "narrowest": "La plus étroite"
+  }
+}

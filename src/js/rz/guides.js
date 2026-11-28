@@ -1,0 +1,15 @@
+// Which animated guide plays on which measuring screen (the spec's guide table).
+
+export function guideFor({ covers, mount, sill, screen }) {
+  const patio = covers === 'patio';
+  if (screen === 'depth') {
+    if (mount !== 'inside') return null;
+    return patio ? 'measure-patio-inside-depth' : 'measure-inside-depth';
+  }
+  const base = `measure-${patio ? 'patio-' : ''}${mount}-${screen}`;
+  return screen === 'height' && !patio && sill === false ? `${base}-no-sill` : base;
+}
+
+export function installGuides(mount) {
+  return mount === 'outside' ? ['install-outside', 'install-clip-in-outside'] : ['install-brackets', 'install-clip-in'];
+}

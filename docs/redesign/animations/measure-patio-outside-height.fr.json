@@ -1,0 +1,28 @@
+{
+  "title": "Porte-patio, montage extérieur : la hauteur",
+  "steps": [
+    {
+      "label": "Marquez le haut",
+      "text": "En montage extérieur, le store est posé au mur au-dessus de la porte. Accrochez le ruban sur le haut du cadrage et mesurez {above} vers le haut. Tracez là une ligne légère au crayon, aussi large que le store : le haut des supports va sur cette ligne, et le store pend juste en dessous."
+    },
+    {
+      "label": "Mesurez jusqu’au plancher",
+      "text": "Posez le bout du ruban sur le plancher à côté du cadrage et montez-le jusqu’à votre ligne. Lisez la mesure à la ligne. Ici, il indique {height}."
+    },
+    {
+      "label": "Commandez {height}",
+      "text": "Commandez un store de {height} de haut. Il est posé sur votre ligne, descend jusqu’au plancher, remonte complètement hors du chemin et s’arrête où vous voulez entre les deux."
+    }
+  ],
+  "values": {
+    "above": {
+      "in": "2 ½ po",
+      "cm": "6 cm"
+    },
+    "height": {
+      "in": "83 po",
+      "cm": "210,8 cm"
+    }
+  },
+  "copy": {}
+}
