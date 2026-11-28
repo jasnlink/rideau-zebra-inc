@@ -130,3 +130,9 @@ export function groupCart(windows, items, catalog, ladders, labelsByLocale) {
     others,
   };
 }
+
+// The window a product card is priced for: the most recently used (or changed) one this blind fits.
+export function bestWindowFor(windows, ladder, rules) {
+  const recent = (w) => Math.max(w.usedAt || 0, w.changedAt || 0);
+  return windows.filter((w) => fitFor(w, ladder, rules).ok).sort((a, b) => recent(b) - recent(a))[0] || null;
+}

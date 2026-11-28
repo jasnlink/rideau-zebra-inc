@@ -129,3 +129,17 @@ test('a line whose window was forgotten on this device keeps its id when rebuilt
 test('an installation whose blind is gone is an orphan', () => {
   assert.deepEqual(orphanInstalls([blind('k1', 'w_l'), install('k2', 'w_l'), install('k5', 'w_x')]).map((i) => i.key), ['k5']);
 });
+
+test('a card is priced for the most recently used window that fits', async () => {
+  const { bestWindowFor } = await import('./cart-model.js');
+  const ladder = steps(12, 90, 18000);
+  const rules = { depthMinIn: 2.75 };
+  const ws = [
+    win('a', 'Bedroom', '', { changedAt: 100, usedAt: 500 }),
+    win('b', 'Office', '', { changedAt: 900, depth: 2 }), // newest but too shallow
+    win('c', 'Kitchen', '', { changedAt: 300 }),
+  ];
+  assert.equal(bestWindowFor(ws, ladder, rules).id, 'a');
+  assert.equal(bestWindowFor([ws[1]], ladder, rules), null);
+  assert.equal(bestWindowFor([], ladder, rules), null);
+});

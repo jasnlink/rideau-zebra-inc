@@ -48,7 +48,8 @@
     "empty_have": "Already measured? Enter your sizes",
     "empty_shop": "Shop all blinds",
     "loading": "Finding the blinds that fit…",
-    "not_in_order_many": "{n} of your {total} windows aren’t in this order. They stay measured for later."
+    "not_in_order_many": "{n} of your {total} windows aren’t in this order. They stay measured for later.",
+    "card_for": "for your {name}"
   },
   "fr": {
     "heading": "{blinds} stores pour {windows} fenêtres mesurées",
@@ -99,6 +100,7 @@
     "empty_have": "Déjà mesuré? Entrez vos mesures",
     "empty_shop": "Voir tous les stores",
     "loading": "Recherche des stores qui conviennent…",
-    "not_in_order_many": "{n} de vos {total} fenêtres ne sont pas dans cette commande. Leurs mesures restent gardées pour plus tard."
+    "not_in_order_many": "{n} de vos {total} fenêtres ne sont pas dans cette commande. Leurs mesures restent gardées pour plus tard.",
+    "card_for": "pour {name}"
   }
 }

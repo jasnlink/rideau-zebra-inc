@@ -4,6 +4,7 @@ import { initAnalytics, trackViewCart } from "./analytics";
 import { initMeasuring } from "./rz-ui/measure-drawer";
 import { initYourWindows } from "./rz-ui/your-windows";
 import { initCartWindows } from "./rz-ui/cart-windows";
+import { initCardPrices } from "./rz-ui/card-prices";
 
 window.addEventListener('DOMContentLoaded', (event) => {
     initHeaderHeight();
@@ -15,6 +16,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     initDrawers();
     initMeasuring();
     initYourWindows();
+    initCardPrices();
     initAddCartAction();
     initCharityDonation();
     initAnalytics();

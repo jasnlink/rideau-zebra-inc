@@ -91,8 +91,34 @@
                 %}
             </a>
         </div>
+        {%- comment -%}
+          Blinds carry their width ladder ([[width, cents], …], available widths up to 90 in) so
+          src/js/rz-ui/card-prices.js can price the card for the shopper's window: "$189.00 CAD for your Living room".
+        {%- endcomment -%}
+        {%- liquid
+          assign rz_card_ladder = ''
+          assign rz_card_blind = false
+          for tag in product.tags
+            if tag == 'product-type:zebra-blinds' or tag == 'product-type:opaque-blinds'
+              assign rz_card_blind = true
+            endif
+          endfor
+          if rz_card_blind
+            for v in product.variants
+              if v.available
+                assign wv = v.title | plus: 0
+                if wv > 0 and wv <= 90
+                  if rz_card_ladder != blank
+                    assign rz_card_ladder = rz_card_ladder | append: ','
+                  endif
+                  assign rz_card_ladder = rz_card_ladder | append: '[' | append: wv | append: ',' | append: v.price | append: ']'
+                endif
+              endif
+            endfor
+          endif
+        -%}
         <div class="mt-1.5">
-            <a href="{{ product.url }}" class="block">
+            <a href="{{ product.url }}" class="block"{% if rz_card_ladder != blank %} data-rz-card-price data-rz-ladder="[{{ rz_card_ladder }}]" data-rz-tags="{% if product.tags contains 'tier:premium' %}tier:premium{% endif %}"{% endif %}>
                 {% if product.has_only_default_variant == false %}
                     <span class="font-light text-xl italic">{{ 'products.product.price.from' | t }}</span>
                 {% endif %}
