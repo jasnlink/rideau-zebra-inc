@@ -1,0 +1,10 @@
+{%- comment -%}
+  The cm / in switch (src/js/rz-ui/unit-switch.js): sets html[data-units] and remembers it (rz-units) for every page,
+  the measuring drawer included. Param: label (the group's name, e.g. "Measure in").
+{%- endcomment -%}
+<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100 shrink-0" role="group" aria-label="{{ label | escape }}">
+    {%- for u in (1..2) -%}
+        {%- if u == 1 -%}{%- assign unit = 'cm' -%}{%- assign unit_label = 'measure.head.unit_cm' | t -%}{%- else -%}{%- assign unit = 'in' -%}{%- assign unit_label = 'measure.head.unit_in' | t -%}{%- endif -%}
+        <button type="button" data-set-units="{{ unit }}" aria-pressed="false" class="min-w-9 h-7 px-2.5 rounded-full text-sm text-content-secondary aria-pressed:text-content aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm rz-focus">{{ unit_label }}</button>
+    {%- endfor -%}
+</span>

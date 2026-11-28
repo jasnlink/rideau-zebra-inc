@@ -1388,6 +1388,21 @@ select {
        aria-current, or a button with aria-pressed. Add rz-option-tile-text when the tile
        holds text, so the selected state also gets the light indigo fill. */
 
+/* Numbers in both units: <span class="u-cm">…</span><span class="u-in">…</span>. The page's unit (html[data-units],
+       saved as rz-units, centimetres until the shopper picks inches) shows one of them. */
+
+.u-in {
+  display: none;
+}
+
+html[data-units="in"] .u-in {
+  display: inline;
+}
+
+html[data-units="in"] .u-cm {
+  display: none;
+}
+
 .rz-option-tile {
   position: relative;
   display: block;
@@ -2052,6 +2067,10 @@ select {
   margin-top: 0.75rem;
 }
 
+.mt-3\.5 {
+  margin-top: 0.875rem;
+}
+
 .mt-36 {
   margin-top: 9rem;
 }
@@ -2439,6 +2458,14 @@ select {
   max-width: 48rem;
 }
 
+.max-w-\[260px\] {
+  max-width: 260px;
+}
+
+.max-w-\[300px\] {
+  max-width: 300px;
+}
+
 .max-w-full {
   max-width: 100%;
 }
@@ -2697,6 +2724,10 @@ select {
   scroll-snap-stop: always;
 }
 
+.scroll-mt-32 {
+  scroll-margin-top: 8rem;
+}
+
 .list-inside {
   list-style-position: inside;
 }
@@ -2866,6 +2897,10 @@ select {
 
 .grid-cols-6 {
   grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.grid-cols-\[6rem_1fr\] {
+  grid-template-columns: 6rem 1fr;
 }
 
 .grid-cols-\[auto_1fr\] {
@@ -3086,6 +3121,10 @@ select {
 
 .gap-2 {
   gap: 0.5rem;
+}
+
+.gap-2\.5 {
+  gap: 0.625rem;
 }
 
 .gap-3 {
@@ -4086,6 +4125,11 @@ select {
   padding-bottom: 0.75rem;
 }
 
+.py-3\.5 {
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
 .py-32 {
   padding-top: 8rem;
   padding-bottom: 8rem;
@@ -4147,6 +4191,14 @@ select {
   padding-bottom: 0.75rem;
 }
 
+.pb-3\.5 {
+  padding-bottom: 0.875rem;
+}
+
+.pb-4 {
+  padding-bottom: 1rem;
+}
+
 .pb-5 {
   padding-bottom: 1.25rem;
 }
@@ -4169,10 +4221,6 @@ select {
 
 .pl-1 {
   padding-left: 0.25rem;
-}
-
-.pl-2 {
-  padding-left: 0.5rem;
 }
 
 .pl-3 {
@@ -4342,6 +4390,10 @@ select {
   font-size: 11px;
 }
 
+.text-\[22px\] {
+  font-size: 22px;
+}
+
 .text-base {
   font-size: 1rem;
   line-height: 1.5rem;
@@ -4459,10 +4511,6 @@ select {
   line-height: 2rem;
 }
 
-.leading-loose {
-  line-height: 2;
-}
-
 .leading-none {
   line-height: 1;
 }
@@ -4481,6 +4529,10 @@ select {
 
 .tracking-wide {
   letter-spacing: 0.025em;
+}
+
+.tracking-wider {
+  letter-spacing: 0.05em;
 }
 
 .tracking-widest {
@@ -4528,11 +4580,6 @@ select {
 .text-danger {
   --tw-text-opacity: 1;
   color: rgb(239 68 68 / var(--tw-text-opacity));
-}
-
-.text-surface-800 {
-  --tw-text-opacity: 1;
-  color: rgb(38 38 38 / var(--tw-text-opacity));
 }
 
 .text-surface-white {
@@ -5395,6 +5442,11 @@ select {
   font-weight: 600;
 }
 
+.aria-pressed\:text-content[aria-pressed="true"] {
+  --tw-text-opacity: 1;
+  color: rgb(28 25 23 / var(--tw-text-opacity));
+}
+
 .aria-pressed\:shadow-sm[aria-pressed="true"] {
   --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
@@ -5417,6 +5469,10 @@ select {
 }
 
 @media (min-width: 640px) {
+  .sm\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
   .sm\:mt-0 {
     margin-top: 0px;
   }
@@ -5462,12 +5518,20 @@ select {
     max-width: 28rem;
   }
 
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .sm\:grid-cols-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .sm\:grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sm\:grid-cols-\[minmax\(0\2c 1\.1fr\)_minmax\(0\2c 1fr\)\] {
+    grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
   }
 
   .sm\:flex-row {

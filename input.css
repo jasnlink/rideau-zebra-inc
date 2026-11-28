@@ -342,6 +342,11 @@
        amount). Selected = indigo border. Built on a real radio (sr-only), a link with
        aria-current, or a button with aria-pressed. Add rz-option-tile-text when the tile
        holds text, so the selected state also gets the light indigo fill. */
+    /* Numbers in both units: <span class="u-cm">…</span><span class="u-in">…</span>. The page's unit (html[data-units],
+       saved as rz-units, centimetres until the shopper picks inches) shows one of them. */
+    .u-in { display: none; }
+    html[data-units="in"] .u-in { display: inline; }
+    html[data-units="in"] .u-cm { display: none; }
     .rz-option-tile {
         @apply relative block rounded-md border-2 border-content-light bg-surface-white shadow-sm transition-all cursor-pointer select-none hover:border-brand-300;
     }

@@ -41,7 +41,7 @@ export function display(value, unit) {
   return unit === 'cm' ? s.replace('.', H.decimal) : s.replace(/ in$/, ' ' + H.unit_in);
 }
 
-function setUnits(u) {
+export function setUnits(u) {
   store.setUnits(u);
   document.documentElement.setAttribute('data-units', u);
   if (state && state.draft && !state.draft.width && !state.draft.depth) state.draft.unit = u;

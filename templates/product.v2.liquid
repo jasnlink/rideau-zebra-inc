@@ -298,277 +298,34 @@
                     </div>
                 </form>
                 {% if has_product_type %}
-                    <div data-product-tab-group="0">
-                        <div role="tablist" class="grid grid-cols-3 gap-x-4 text-center py-4 rz-divider lg:whitespace-nowrap">
-                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="0" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.highlights.tab_title' | t }}</button>
-                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="1" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.materials_care.tab_title' | t }}</button>
-                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="2" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.warranty_returns.tab_title' | t }}</button>
+                    {% comment %} ── About this blind: highlights, the static Specs card, five answer rows, one help line ── {% endcomment %}
+                    <section class="pt-8 pb-10 rz-divider" aria-labelledby="about-this-blind">
+                        <h2 id="about-this-blind" class="rz-h2">{{ 'about.title' | t }}</h2>
+                        <ul class="mt-4 flex flex-col gap-2">
+                            {%- if product_operation == 'motorized' -%}
+                                {%- assign highlight_keys = 'safe,weave,remote,style' | split: ',' -%}
+                            {%- else -%}
+                                {%- assign highlight_keys = 'safe,weave,cordless,style' | split: ',' -%}
+                            {%- endif -%}
+                            {%- for hk in highlight_keys -%}
+                                <li class="flex items-center gap-4 rounded-md bg-surface-200 px-4 py-3.5">
+                                    <span class="w-7 flex justify-center shrink-0" aria-hidden="true">
+                                        {%- case hk -%}
+                                            {%- when 'safe' -%}{% render 'icon-childsafe', class: 'h-7 w-auto fill-content' %}
+                                            {%- when 'weave' -%}{% render 'icon-weave', class: 'h-6 w-auto fill-content' %}
+                                            {%- when 'cordless' -%}{% render 'icon-hand', class: 'h-7 w-auto fill-content' %}
+                                            {%- when 'remote' -%}{% render 'icon-gears', class: 'h-7 w-auto fill-content' %}
+                                            {%- when 'style' -%}{% render 'icon-style', class: 'h-7 w-auto fill-content' %}
+                                        {%- endcase -%}
+                                    </span>
+                                    <span class="font-medium">{{ 'about.highlights.' | append: hk | t }}</span>
+                                </li>
+                            {%- endfor -%}
+                        </ul>
+                        <div class="mt-6">
+                            {% render 'rz-specs-card', product: product, operation: product_operation %}
                         </div>
-                        <div class="rz-container pt-6 pb-10">
-                            {% if product_operation == 'motorized' %}
-                                <div data-product-tab="0" class="transition-all hidden opacity-0">
-                                    <div class="mt-0 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-childsafe', class: 'h-10 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.motorized.0' | t }}</span>
-                                    </div>
-                                    <div class="mt-4 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-weave', class: 'h-8 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.motorized.1' | t }}</span>
-                                    </div>
-                                    {% comment %} <div class="mt-4 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-stain', class: 'h-12 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.motorized.2' | t }}</span>
-                                    </div> {% endcomment %}
-                                    <div class="mt-4 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-gears', class: 'ml-2 h-10 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.motorized.3' | t }}</span>
-                                    </div>
-                                    <div class="mt-4 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-style', class: 'h-10 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.motorized.4' | t }}</span>
-                                    </div>
-                                </div>
-                            {% else %}
-                                <div data-product-tab="0" class="transition-all hidden opacity-0">
-                                    <div class="mt-0 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-childsafe', class: 'h-10 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.non_motorized.0' | t }}</span>
-                                    </div>
-                                    <div class="mt-4 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-weave', class: 'h-8 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.non_motorized.1' | t }}</span>
-                                    </div>
-                                    {% comment %} <div class="mt-4 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-stain', class: 'h-12 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.non_motorized.2' | t }}</span>
-                                    </div> {% endcomment %}
-                                    <div class="mt-4 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-hand', class: 'h-10 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.non_motorized.3' | t }}</span>
-                                    </div>
-                                    <div class="mt-4 py-4 flex gap-8 justify-start items-center bg-surface-200 rounded-md px-8">
-                                        <div class="h-8 w-8 relative">
-                                            <div class="absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2 flex justify-center items-center">
-                                                {% render 'icon-style', class: 'h-10 w-auto fill-content' %}
-                                            </div>
-                                        </div>
-                                        <span class="font-medium">{{ 'products.product.cordless_zebra_blinds.highlights.non_motorized.4' | t }}</span>
-                                    </div>
-                                </div>
-                            {% endif %}
-                            <div data-product-tab="1" class="transition-all hidden opacity-0">
-                                <div class="rz-h5">{{ 'products.product.cordless_zebra_blinds.materials_care.materials.title' | t }}</div>
-                                <ul class="mt-4 ml-4 list-disc leading-8">
-                                    <li>{{ 'products.product.cordless_zebra_blinds.materials_care.materials.0_html' | t }}</li>
-                                    <li>{{ 'products.product.cordless_zebra_blinds.materials_care.materials.1_html' | t }}</li>
-                                </ul>
-                                <div class="mt-4 text-xl font-bold font-serif">{{ 'products.product.cordless_zebra_blinds.materials_care.care.title' | t }}</div>
-                                <ul class="mt-4 ml-4 list-disc leading-8">
-                                    <li>{{ 'products.product.cordless_zebra_blinds.materials_care.care.0' | t }}</li>
-                                </ul>
-                            </div>
-                            <div data-product-tab="2" class="transition-all hidden opacity-0">
-                                <div class="rz-h5">{{ 'products.product.cordless_zebra_blinds.warranty_returns.warranty.title' | t }}</div>
-                                <div class="mt-4">{{ 'products.product.cordless_zebra_blinds.warranty_returns.warranty.0' | t }}</div>
-                                <div class="mt-4">{{ 'products.product.cordless_zebra_blinds.warranty_returns.warranty.1' | t }}</div>
-                                <div class="mt-4 text-xl font-bold font-serif">{{ 'products.product.cordless_zebra_blinds.warranty_returns.returns.title' | t }}</div>
-                                <div class="mt-4">{{ 'products.product.cordless_zebra_blinds.warranty_returns.warranty.0' | t }}</div>
-                                <div class="mt-4">{{ 'products.product.cordless_zebra_blinds.warranty_returns.warranty.1' | t }}</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div data-product-tab-group="1">
-                        <div role="tablist" class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 text-center py-4 rz-divider lg:whitespace-nowrap">
-                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="0" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.pickup_delivery.tab_title' | t }}</button>
-                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="1" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.included.tab_title' | t }}</button>
-                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="2" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.install.tab_title' | t }}</button>
-                            <button type="button" role="tab" aria-selected="false" data-product-tab-action="3" class="transition-all hover:font-semibold font-light">{{ 'products.product.cordless_zebra_blinds.specifications.tab_title' | t }}</button>
-                        </div>
-                        <div class="rz-container pt-6 pb-10">
-                            <div data-product-tab="0" class="transition-all hidden opacity-0">
-                                <div class="rz-h5">{{ 'products.product.cordless_zebra_blinds.pickup_delivery.pickup.title' | t }}</div>
-                                <ul class="mt-4 ml-4 list-disc leading-8">
-                                    <li>{{ 'products.product.cordless_zebra_blinds.pickup_delivery.pickup.0' | t }}</li>
-                                </ul>
-                                <div class="rz-h5 mt-4">{{ 'products.product.cordless_zebra_blinds.pickup_delivery.delivery.title' | t }}</div>
-                                <ul class="mt-4 ml-4 list-disc leading-8">
-                                    <li>{{ 'products.product.cordless_zebra_blinds.pickup_delivery.delivery.0' | t }}</li>
-                                    <li>{{ 'products.product.cordless_zebra_blinds.pickup_delivery.delivery.1' | t }}</li>
-                                    <li>{{ 'products.product.cordless_zebra_blinds.pickup_delivery.delivery.2' | t }}</li>
-                                </ul>
-                            </div>
-                            <div data-product-tab="1" class="transition-all hidden opacity-0">
-                                <div class="rz-h5">{{ 'products.product.cordless_zebra_blinds.included.title' | t }}</div>
-                                <ul class="mt-4 ml-4 list-disc leading-8">
-                                    {% if product_operation == 'motorized' %}
-                                        <li>{{ 'products.product.cordless_zebra_blinds.included.motorized.0' | t }}</li>
-                                        <li>{{ 'products.product.cordless_zebra_blinds.included.motorized.1' | t }}</li>
-                                        <li>{{ 'products.product.cordless_zebra_blinds.included.motorized.2' | t }}</li>
-                                        <li>{{ 'products.product.cordless_zebra_blinds.included.motorized.3' | t }}</li>
-                                        <li>{{ 'products.product.cordless_zebra_blinds.included.motorized.4' | t }}</li>
-                                    {% else %}
-                                        <li>{{ 'products.product.cordless_zebra_blinds.included.non_motorized.0' | t }}</li>
-                                        <li>{{ 'products.product.cordless_zebra_blinds.included.non_motorized.1' | t }}</li>
-                                        <li>{{ 'products.product.cordless_zebra_blinds.included.non_motorized.2' | t }}</li>
-                                        <li>{{ 'products.product.cordless_zebra_blinds.included.non_motorized.3' | t }}</li>
-                                    {% endif %}
-                                </ul>
-                                <div class="mt-4">{{ 'products.product.cordless_zebra_blinds.included.description' | t }}</div>
-                            </div>
-                            <div data-product-tab="2" class="transition-all hidden opacity-0">
-                                <div class="rz-h5">{{ 'products.product.cordless_zebra_blinds.install.title' | t }}</div>
-                                <div class="mt-4">
-                                    {% assign asset = 'products.product.cordless_zebra_blinds.install.media' | t %}
-                                    <picture>
-                                        <img src="{{ asset | asset_img_url: 'x720' }}" alt="{{ asset }}" width="720" height="480" loading="lazy" class="w-full h-auto" />
-                                    </picture>
-                                </div>
-                                <ul class="mt-4 ml-4 list-decimal leading-8">
-                                    <li>{{ 'products.product.cordless_zebra_blinds.install.0' | t }}</li>
-                                    <li>{{ 'products.product.cordless_zebra_blinds.install.1' | t }}</li>
-                                    <li>{{ 'products.product.cordless_zebra_blinds.install.2' | t }}</li>
-                                </ul>
-                                <div class="mt-4">{{ 'products.product.cordless_zebra_blinds.install.description_html' | t }}</div>
-                            </div>
-                            {% if spec_tier != blank %}
-                                <div data-product-tab="3" class="transition-all hidden opacity-0">
-                                    {% assign spec_base = 'products.product.cordless_zebra_blinds.product_details.' | append: spec_tier | append: '.specifications' %}
-                                    {% comment %} Diagrams {% endcomment %}
-                                    <div class="grid grid-cols-2 gap-4">
-                                        <div>
-                                            {% assign fig1_key = spec_base | append: '.fig_1' %}
-                                            <div class="text-center text-sm">{{ fig1_key | t }}</div>
-                                            <div class="mt-2">
-                                                {% assign fig1_asset = 'product-specifications-full-' | append: spec_tier | append: '.svg' %}
-                                                <picture>
-                                                    <img src="{{ fig1_asset | asset_url }}" alt="{{ fig1_key | t }}" width="400" height="400" loading="lazy" class="w-full h-auto object-cover">
-                                                </picture>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            {% assign fig2_key = spec_base | append: '.fig_2' %}
-                                            <div class="text-center text-sm">{{ fig2_key | t }}</div>
-                                            <div class="mt-2">
-                                                {% assign fig2_asset = 'product-specifications-cassette-' | append: spec_tier | append: '.svg' %}
-                                                <picture>
-                                                    <img src="{{ fig2_asset | asset_url }}" alt="{{ fig2_key | t }}" width="400" height="400" loading="lazy" class="w-full h-auto object-cover">
-                                                </picture>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    {% comment %} Dimensions {% endcomment %}
-                                    {% assign dim_key = spec_base | append: '.sections.dimensions.title' %}
-                                    <div class="rz-h5 mt-8">{{ dim_key | t }}</div>
-                                    {% assign dim_cassette_title = spec_base | append: '.sections.dimensions.cassette.title' %}
-                                    <div class="mt-4 font-bold">{{ dim_cassette_title | t }}</div>
-                                    <div class="mt-2 leading-loose">
-                                        <table class="text-surface-800">
-                                            {% assign k = spec_base | append: '.sections.dimensions.cassette.height.heading' %}
-                                            {% assign v = spec_base | append: '.sections.dimensions.cassette.height.data' %}
-                                            <tr><th class="text-left font-medium" valign="top">{{ k | t }}</th><td class="font-light pl-2">{{ v | t }}</td></tr>
-                                            {% assign k = spec_base | append: '.sections.dimensions.cassette.min_depth.heading' %}
-                                            {% assign v = spec_base | append: '.sections.dimensions.cassette.min_depth.data' %}
-                                            <tr><th class="text-left font-medium" valign="top">{{ k | t }}</th><td class="font-light pl-2">{{ v | t }}</td></tr>
-                                            {% assign k = spec_base | append: '.sections.dimensions.cassette.max_depth.heading' %}
-                                            {% assign v = spec_base | append: '.sections.dimensions.cassette.max_depth.data' %}
-                                            <tr><th class="text-left font-medium" valign="top">{{ k | t }}</th><td class="font-light pl-2">{{ v | t }}</td></tr>
-                                            {% assign k = spec_base | append: '.sections.dimensions.cassette.width.heading' %}
-                                            {% assign v = spec_base | append: '.sections.dimensions.cassette.width.data' %}
-                                            <tr><th class="text-left font-medium" valign="top">{{ k | t }}</th><td class="font-light pl-2">{{ v | t }}</td></tr>
-                                        </table>
-                                    </div>
-                                    {% assign dim_blinds_title = spec_base | append: '.sections.dimensions.blinds.title' %}
-                                    <div class="mt-4 font-bold">{{ dim_blinds_title | t }}</div>
-                                    <div class="mt-2 leading-loose">
-                                        <table class="text-surface-800">
-                                            {% assign k = spec_base | append: '.sections.dimensions.blinds.height.heading' %}
-                                            {% assign v = spec_base | append: '.sections.dimensions.blinds.height.data' %}
-                                            <tr><th class="text-left font-medium" valign="top">{{ k | t }}</th><td class="font-light pl-2">{{ v | t }}</td></tr>
-                                            {% assign k = spec_base | append: '.sections.dimensions.blinds.width.heading' %}
-                                            {% assign v = spec_base | append: '.sections.dimensions.blinds.width.data' %}
-                                            <tr><th class="text-left font-medium" valign="top">{{ k | t }}</th><td class="font-light pl-2">{{ v | t }}</td></tr>
-                                        </table>
-                                    </div>
-                                    {% comment %} Materials {% endcomment %}
-                                    {% assign mat_key = spec_base | append: '.sections.materials.title' %}
-                                    <div class="rz-h5 mt-8">{{ mat_key | t }}</div>
-                                    {% assign mat_cassette_title = spec_base | append: '.sections.materials.cassette.title' %}
-                                    <div class="mt-4 font-bold">{{ mat_cassette_title | t }}</div>
-                                    <div class="mt-2 leading-loose">
-                                        <table class="text-surface-800">
-                                            {% assign v = spec_base | append: '.sections.materials.cassette.line_1' %}
-                                            <tr><td class="font-light">{{ v | t }}</td></tr>
-                                            {% assign v = spec_base | append: '.sections.materials.cassette.line_2' %}
-                                            <tr><td class="font-light">{{ v | t }}</td></tr>
-                                        </table>
-                                    </div>
-                                    {% assign mat_blinds_title = spec_base | append: '.sections.materials.blinds.title' %}
-                                    <div class="mt-4 font-bold">{{ mat_blinds_title | t }}</div>
-                                    <div class="mt-2 leading-loose">
-                                        <table class="text-surface-800">
-                                            {% assign v = spec_base | append: '.sections.materials.blinds.line_1' %}
-                                            <tr><td class="font-light">{{ v | t }}</td></tr>
-                                            {% assign v = spec_base | append: '.sections.materials.blinds.line_2' %}
-                                            <tr><td class="font-light">{{ v | t }}</td></tr>
-                                        </table>
-                                    </div>
-                                    {% comment %} Features {% endcomment %}
-                                    {% assign feat_key = spec_base | append: '.sections.features.title' %}
-                                    <div class="rz-h5 mt-8">{{ feat_key | t }}</div>
-                                    <ul class="mt-4 ml-4 list-disc leading-8">
-                                        {% assign v = spec_base | append: '.sections.features.line_1' %}
-                                        <li>{{ v | t }}</li>
-                                        {% assign v = spec_base | append: '.sections.features.line_2' %}
-                                        <li>{{ v | t }}</li>
-                                        {% assign v = spec_base | append: '.sections.features.line_3' %}
-                                        <li>{{ v | t }}</li>
-                                        {% assign v = spec_base | append: '.sections.features.line_4' %}
-                                        <li>{{ v | t }}</li>
-                                        {% assign v = spec_base | append: '.sections.features.line_5' %}
-                                        <li>{{ v | t }}</li>
-                                        {% assign v = spec_base | append: '.sections.features.line_6' %}
-                                        <li>{{ v | t }}</li>
-                                    </ul>
-                                </div>
-                            {% endif %}
-                        </div>
-                    </div>
+                    </section>
                 {% endif %}
                 {% comment %} {% if product.metafields.custom.alternate_product != blank %}
                     {% assign alternate_product = product.metafields.custom.alternate_product.value %}

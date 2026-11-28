@@ -1,0 +1,80 @@
+{%- comment -%}
+  "About this blind" → Specs: a static card (never animated or interactive, by the owner's rule). Width range, "stops
+  at any height", the cassette and the depth an inside mount needs; every number is page text in both units
+  (.u-cm / .u-in, switched by html[data-units]). Premium blinds (tier:premium) have their own cassette and depth.
+  Params: product, operation ('cordless' | 'motorized').
+  id="product-specifications" is the target of the measuring drawer's depth link.
+{%- endcomment -%}
+{%- liquid
+  assign tier = 'standard'
+  if product.tags contains 'tier:premium'
+    assign tier = 'premium'
+  endif
+  assign colours = 0
+  assign group_tag = ''
+  for tag in product.tags
+    if tag contains 'color-group:'
+      assign group_tag = tag
+      break
+    endif
+  endfor
+  if group_tag != blank
+    for p in collections.all.products
+      if p.tags contains group_tag
+        assign colours = colours | plus: 1
+      endif
+    endfor
+  endif
+  assign k = 'about.specs.'
+-%}
+<div id="product-specifications" class="rz-card px-4 sm:px-6 pt-6 pb-4 scroll-mt-32">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <h3 class="font-serif font-bold text-[22px] leading-tight">{{ 'about.specs.title' | t }}</h3>
+        <span class="flex items-center gap-2.5 text-sm text-content-secondary">
+            {{ k | append: tier | t }}
+            {%- assign unit_label = 'about.specs.unit' | t -%}
+            {% render 'rz-unit-switch', label: unit_label %}
+        </span>
+    </div>
+    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="min-w-0 rounded-md bg-surface-white border border-content-light px-4 pt-4 pb-3.5">
+            <p class="text-xs font-semibold tracking-wider uppercase text-content-secondary">{{ 'about.specs.width' | t }}</p>
+            <p class="mt-1 text-[22px] font-semibold leading-tight tabular-nums"><span class="u-cm">{{ 'about.specs.width_cm' | t }}</span><span class="u-in">{{ 'about.specs.width_in' | t }}</span></p>
+            <p class="mt-0.5 text-sm text-content-secondary"><span class="u-cm">{{ 'about.specs.width_sub_cm' | t }}</span><span class="u-in">{{ 'about.specs.width_sub_in' | t }}</span></p>
+            <div class="mt-3.5">{%- assign label = 'about.specs.label_width' | t -%}{% render 'rz-spec-width.svg', label: label %}</div>
+            <div class="mt-1 flex justify-between text-sm font-medium tabular-nums">
+                <span><span class="u-cm">{{ 'about.specs.range_min_cm' | t }}</span><span class="u-in">{{ 'about.specs.range_min_in' | t }}</span></span>
+                <span class="text-content-secondary">{{ 'about.specs.range_mid' | t }}</span>
+                <span><span class="u-cm">{{ 'about.specs.range_max_cm' | t }}</span><span class="u-in">{{ 'about.specs.range_max_in' | t }}</span></span>
+            </div>
+        </div>
+        <div class="min-w-0 rounded-md bg-surface-white border border-content-light px-4 pt-4 pb-3.5">
+            <p class="text-xs font-semibold tracking-wider uppercase text-content-secondary">{{ 'about.specs.height' | t }}</p>
+            <p class="mt-1 text-[22px] font-semibold leading-tight tabular-nums"><span class="u-cm">{{ 'about.specs.height_cm' | t }}</span><span class="u-in">{{ 'about.specs.height_in' | t }}</span></p>
+            <p class="mt-0.5 text-sm text-content-secondary"><span class="u-cm">{{ 'about.specs.height_sub_cm' | t }}</span><span class="u-in">{{ 'about.specs.height_sub_in' | t }}</span></p>
+            <div class="mt-3.5 max-w-[260px] mx-auto">{%- assign label = 'about.specs.label_height' | t -%}{% render 'rz-spec-height.svg', label: label %}</div>
+        </div>
+        <div class="sm:col-span-2 min-w-0 rounded-md bg-surface-white border border-content-light px-4 py-4 grid grid-cols-1 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-4 items-center">
+            <div class="max-w-[300px] w-full mx-auto">{%- assign label = 'about.specs.label_cassette' | t -%}{% render 'rz-spec-cassette.svg', label: label %}</div>
+            <div>
+                <p class="text-xs font-semibold tracking-wider uppercase text-content-secondary">{{ 'about.specs.cassette' | t }}</p>
+                <p class="mt-1 text-[22px] font-semibold leading-tight tabular-nums"><span class="u-cm">{{ k | append: tier | append: '_high_cm' | t }}</span><span class="u-in">{{ k | append: tier | append: '_high_in' | t }}</span></p>
+                <p class="mt-0.5 text-sm text-content-secondary"><span class="u-cm">{{ k | append: tier | append: '_deep_cm' | t }}</span><span class="u-in">{{ k | append: tier | append: '_deep_in' | t }}</span></p>
+                <p class="mt-3 text-sm"><span class="u-cm">{{ k | append: tier | append: '_needs_cm_html' | t }}</span><span class="u-in">{{ k | append: tier | append: '_needs_in_html' | t }}</span></p>
+            </div>
+        </div>
+    </div>
+    <dl class="mt-4 text-sm">
+        <div class="grid grid-cols-[6rem_1fr] gap-3 py-3 border-t border-content/10">
+            <dt class="font-semibold">{{ 'about.specs.operation' | t }}</dt>
+            <dd>{% if operation == 'motorized' %}{{ 'about.specs.operation_motorized' | t }}{% else %}{{ 'about.specs.operation_cordless' | t }}{% endif %}</dd>
+        </div>
+        {%- if colours > 0 -%}
+            <div class="grid grid-cols-[6rem_1fr] gap-3 py-3 border-t border-content/10">
+                <dt class="font-semibold">{{ 'about.specs.colors' | t }}</dt>
+                {%- assign colours_slot = '{n' | append: '}' -%}
+                <dd>{{ 'about.specs.colors_count' | t | replace: colours_slot, colours }}</dd>
+            </div>
+        {%- endif -%}
+    </dl>
+</div>
