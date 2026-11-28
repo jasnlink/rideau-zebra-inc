@@ -325,6 +325,7 @@
                         <div class="mt-6">
                             {% render 'rz-specs-card', product: product, operation: product_operation %}
                         </div>
+                        {% render 'rz-about-rows', operation: product_operation %}
                     </section>
                 {% endif %}
                 {% comment %} {% if product.metafields.custom.alternate_product != blank %}
