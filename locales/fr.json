@@ -1,4 +1,11 @@
 {
+  "catalog_kinds": {
+    "zebra_standard": "Store zébré sans cordon",
+    "zebra_standard_motorized": "Store zébré motorisé",
+    "zebra_standard_blackout": "Store zébré occultant",
+    "opaque_standard": "Toile unie occultante",
+    "zebra_premium": "Store zébré haut de gamme"
+  },
   "your_windows": {
     "heading_one": "Votre fenêtre",
     "heading_many": "Vos fenêtres",

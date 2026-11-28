@@ -1,4 +1,11 @@
 {
+  "catalog_kinds": {
+    "zebra_standard": "Cordless Zebra",
+    "zebra_standard_motorized": "Motorized Zebra",
+    "zebra_standard_blackout": "Blackout Zebra",
+    "opaque_standard": "Blackout Roller",
+    "zebra_premium": "Premium Zebra"
+  },
   "your_windows": {
     "heading_one": "Your window",
     "heading_many": "Your windows",

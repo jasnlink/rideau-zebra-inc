@@ -1,0 +1,31 @@
+// The kinds of blind (one per color-group, from #rz-catalog) and each kind's width ladder, fetched once per visit.
+import { ladderFromVariants } from './ladder.js';
+
+const routeRoot = () => (globalThis.Shopify && globalThis.Shopify.routes && globalThis.Shopify.routes.root) || '/';
+const fetchJson = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
+
+// loadLadder(handle) → Promise<Ladder|null>; null when the product can't be loaded (that kind is left out).
+export function createLadderLoader(get = fetchJson) {
+  const cache = new Map();
+  return (handle) => {
+    if (!cache.has(handle)) {
+      cache.set(handle, Promise.resolve()
+        .then(() => get(`${routeRoot()}products/${handle}.js`))
+        .then((p) => ladderFromVariants((p.variants || []).filter((v) => v.available !== false)))
+        .catch(() => null));
+    }
+    return cache.get(handle);
+  };
+}
+export const loadLadder = createLadderLoader();
+
+// Every kind's ladder that loads, as a Map for groupCart.
+export async function loadLadders(catalog) {
+  const pairs = await Promise.all(catalog.map(async (k) => [k.handle, await loadLadder(k.handle)]));
+  return new Map(pairs.filter(([, l]) => l && l.length));
+}
+
+export function readCatalog() {
+  const el = typeof document !== 'undefined' && document.getElementById('rz-catalog');
+  return el ? JSON.parse(el.textContent) : [];
+}

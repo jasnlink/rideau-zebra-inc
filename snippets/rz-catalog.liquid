@@ -1,0 +1,76 @@
+{%- comment -%}
+  The kinds of blind, for the cart's "Choose its blind" (src/js/rz/catalog.js): one entry per color-group tag among
+  blinds (product-type zebra-blinds / opaque-blinds), the group's first product standing for it. Each kind's width
+  ladder is fetched from /products/<handle>.js when first needed. Rendered once in layout/theme.liquid.
+  The motorized depth rule is the standard one until the owner says otherwise.
+{%- endcomment -%}
+{%- liquid
+  assign order = 'zebra-standard,zebra-standard-motorized,zebra-standard-blackout,opaque-standard,zebra-premium'
+  assign found = ''
+  for p in collections.all.products
+    assign is_blind = false
+    for t in p.tags
+      if t == 'product-type:zebra-blinds' or t == 'product-type:opaque-blinds'
+        assign is_blind = true
+      endif
+    endfor
+    if is_blind
+      for t in p.tags
+        if t contains 'color-group:'
+          assign g = t | remove: 'color-group:'
+          assign key = ',' | append: g | append: ','
+          assign seen = ',' | append: found | append: ','
+          unless seen contains key
+            if found == blank
+              assign found = g
+            else
+              assign found = found | append: ',' | append: g
+            endif
+          endunless
+        endif
+      endfor
+    endif
+  endfor
+  assign groups = ''
+  assign wanted = order | split: ','
+  assign have = ',' | append: found | append: ','
+  for g in wanted
+    assign key = ',' | append: g | append: ','
+    if have contains key
+      assign groups = groups | append: g | append: ','
+    endif
+  endfor
+  assign known = ',' | append: order | append: ','
+  assign found_list = found | split: ','
+  for g in found_list
+    assign key = ',' | append: g | append: ','
+    unless known contains key
+      assign groups = groups | append: g | append: ','
+    endunless
+  endfor
+  assign groups = groups | split: ','
+-%}
+<script type="application/json" id="rz-catalog">[
+{%- for g in groups -%}
+  {%- assign tag = 'color-group:' | append: g -%}
+  {%- assign first = nil -%}
+  {%- assign colours = 0 -%}
+  {%- for p in collections.all.products -%}
+    {%- if p.tags contains tag -%}
+      {%- assign colours = colours | plus: 1 -%}
+      {%- if first == nil -%}{%- assign first = p -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign tier = 'standard' -%}
+  {%- assign rooms = '' -%}
+  {%- for t in first.tags -%}
+    {%- if t == 'tier:premium' -%}{%- assign tier = 'premium' -%}{%- endif -%}
+    {%- if t contains 'room:' -%}{%- assign rooms = rooms | append: ',' | append: t | remove_first: 'room:' -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign name_key = 'catalog_kinds.' | append: g | replace: '-', '_' -%}
+  {%- assign name = name_key | t -%}
+  {%- if name contains 'translation missing' -%}{%- assign name = first.title -%}{%- endif -%}
+  {%- unless forloop.first -%},{%- endunless -%}
+  {"group":{{ g | json }},"handle":{{ first.handle | json }},"name":{{ name | json }},"colours":{{ colours }},"tier":{{ tier | json }},"rooms":{{ rooms | remove_first: ',' | split: ',' | json }},"depthMinIn":{% if tier == 'premium' %}3.5{% else %}2.75{% endif %},"url":{{ first.url | json }},"image":{{ first.featured_image | image_url: width: 128 | json }}}
+{%- endfor -%}
+]</script>
