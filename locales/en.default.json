@@ -1,4 +1,97 @@
 {
+  "measure": {
+    "head": {
+      "step": "Step {n} of {total}",
+      "back": "Back",
+      "close": "Close",
+      "new_window": "New window",
+      "new_patio": "New patio door",
+      "inside": "inside",
+      "outside": "outside",
+      "unit_in": "in",
+      "unit_cm": "cm",
+      "decimal": "."
+    },
+    "ready": {
+      "title": "Let’s measure your window",
+      "covering": "What are you covering?",
+      "window": "A window",
+      "patio": "A patio door",
+      "need": "You’ll need",
+      "tool_tape": "A steel tape measure. A cloth one stretches.",
+      "tool_pencil": "A pencil.",
+      "tool_paper": "Paper to write each number down.",
+      "units": "Measure in",
+      "note": "Stand at the window: each step shows you where to hold the tape. Your answers are saved as you go, so you can stop and finish later, on any page.",
+      "next": "Start: inside or outside"
+    },
+    "mount": {
+      "title": "Inside or outside the frame?",
+      "inside": "Inside",
+      "inside_desc": "In the frame, for a clean, built-in look",
+      "outside": "Outside",
+      "outside_desc": "On the wall over it; fits any frame",
+      "unsure_title": "Not sure?",
+      "unsure": "Choose inside, and the next step shows whether there’s room at the top of your frame. If there isn’t, it brings you back here.",
+      "next_depth": "Next: room at the top",
+      "next_width": "Next: width"
+    },
+    "depth": {
+      "title": "Is there room at the top?",
+      "title_patio": "Is there room for an inside mount?",
+      "field": "Depth at the top of the frame",
+      "field_top": "At the top",
+      "field_handle": "In front of the handle",
+      "fits": "{mm} mm: an inside mount fits.",
+      "fits_patio": "Both are at least 2 ¾ in (70 mm): the blind fits inside, clear of the handle.",
+      "short": "{mm} mm is less than the 2 ¾ in (70 mm) an inside mount needs.",
+      "short_handle": "In front of the handle is less than 2 ¾ in (70 mm), so the blind would touch it.",
+      "use_outside": "Choose an outside mount",
+      "premium": "Premium blinds need 3 ½ in (90 mm).",
+      "next": "Next: width"
+    },
+    "width": {
+      "title": "How wide is the window?",
+      "title_door": "How wide is the door?",
+      "title_trim": "How wide is the trim?",
+      "title_casing": "How wide is the casing?",
+      "top": "Top",
+      "middle": "Middle",
+      "bottom": "Bottom",
+      "across_trim": "Across the trim",
+      "across_casing": "Across the casing",
+      "result_narrowest": "We’ll make it {w} wide, the narrowest of the three.",
+      "result_overlap": "We’ll make it {w} wide: {x} past the trim on each side.",
+      "next": "Next: height"
+    },
+    "height": {
+      "title": "How tall is the window?",
+      "title_door": "How tall is the door?",
+      "title_outside": "How tall should it be?",
+      "sill_label": "At the bottom, your window has",
+      "sill": "A sill",
+      "no_sill": "No sill",
+      "left": "Left",
+      "middle": "Middle",
+      "right": "Right",
+      "to_sill": "From your line to the sill",
+      "to_trim_bottom": "From your line to the bottom of the trim",
+      "to_floor": "From your line to the floor",
+      "result_longest": "We’ll make it {h} high, the longest of the three.",
+      "result_shortest": "We’ll make it {h} high, the shortest of the three, so it clears the floor.",
+      "result_past_trim": "We’ll make it {h} high: {x} past the trim, so it covers it.",
+      "result_measured": "We’ll make it {h} high.",
+      "next": "Next: name it"
+    },
+    "limits": {
+      "width_large": "The widest blind we make is 90 in (228.6 cm). For a wider window, call (450) 912-9327.",
+      "width_small": "The narrowest blind we make is 20 ½ in (52 cm). For a smaller window, call (450) 912-9327.",
+      "height_large": "The tallest blind we make is 84 in (213.4 cm). For a taller window, call (450) 912-9327.",
+      "height_small": "The shortest blind we make is 20 ½ in (52 cm) high. For a smaller window, call (450) 912-9327.",
+      "not_a_size": "Enter a size, like 35 or 35 1/8."
+    },
+    "storage_off": "Your windows won’t be saved on this browser."
+  },
   "guide_player": {
     "step": "Step {n} of {total}",
     "pause": "Pause",

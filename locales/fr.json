@@ -1,4 +1,97 @@
 {
+  "measure": {
+    "head": {
+      "step": "Étape {n} sur {total}",
+      "back": "Retour",
+      "close": "Fermer",
+      "new_window": "Nouvelle fenêtre",
+      "new_patio": "Nouvelle porte-patio",
+      "inside": "intérieur",
+      "outside": "extérieur",
+      "unit_in": "po",
+      "unit_cm": "cm",
+      "decimal": ","
+    },
+    "ready": {
+      "title": "Mesurons votre fenêtre",
+      "covering": "Que voulez-vous couvrir?",
+      "window": "Une fenêtre",
+      "patio": "Une porte-patio",
+      "need": "Il vous faut",
+      "tool_tape": "Un ruban à mesurer en acier. Un ruban en tissu s’étire.",
+      "tool_pencil": "Un crayon.",
+      "tool_paper": "Du papier pour noter chaque mesure.",
+      "units": "Mesurer en",
+      "note": "Placez-vous devant la fenêtre : chaque étape vous montre où tenir le ruban. Vos réponses sont gardées au fur et à mesure; vous pouvez arrêter et finir plus tard, sur n’importe quelle page.",
+      "next": "Commencer : intérieur ou extérieur"
+    },
+    "mount": {
+      "title": "Dans le cadre ou par-dessus?",
+      "inside": "Intérieur",
+      "inside_desc": "Dans le cadre, pour un look net et intégré",
+      "outside": "Extérieur",
+      "outside_desc": "Au mur, par-dessus; convient à tout cadre",
+      "unsure_title": "Vous hésitez?",
+      "unsure": "Choisissez intérieur : l’étape suivante vous dira s’il y a assez de place en haut de votre cadre. Sinon, elle vous ramène ici.",
+      "next_depth": "Suivant : la place en haut",
+      "next_width": "Suivant : la largeur"
+    },
+    "depth": {
+      "title": "Y a-t-il assez de place en haut?",
+      "title_patio": "Y a-t-il assez de place pour un montage intérieur?",
+      "field": "Profondeur en haut du cadre",
+      "field_top": "En haut",
+      "field_handle": "Devant la poignée",
+      "fits": "{mm} mm : un montage intérieur convient.",
+      "fits_patio": "Les deux font au moins 2 ¾ po (70 mm) : le store entre, sans toucher la poignée.",
+      "short": "{mm} mm, c’est moins que les 2 ¾ po (70 mm) qu’il faut pour un montage intérieur.",
+      "short_handle": "Devant la poignée, il y a moins de 2 ¾ po (70 mm) : le store la toucherait.",
+      "use_outside": "Choisir un montage extérieur",
+      "premium": "Les stores Premium demandent 3 ½ po (90 mm).",
+      "next": "Suivant : la largeur"
+    },
+    "width": {
+      "title": "Quelle est la largeur de la fenêtre?",
+      "title_door": "Quelle est la largeur de la porte?",
+      "title_trim": "Quelle est la largeur du cadrage?",
+      "title_casing": "Quelle est la largeur du cadrage?",
+      "top": "En haut",
+      "middle": "Au milieu",
+      "bottom": "En bas",
+      "across_trim": "D’un bord à l’autre du cadrage",
+      "across_casing": "D’un bord à l’autre du cadrage",
+      "result_narrowest": "Nous le ferons de {w} de large, la plus étroite des trois.",
+      "result_overlap": "Nous le ferons de {w} de large : {x} de plus que le cadrage de chaque côté.",
+      "next": "Suivant : la hauteur"
+    },
+    "height": {
+      "title": "Quelle est la hauteur de la fenêtre?",
+      "title_door": "Quelle est la hauteur de la porte?",
+      "title_outside": "Quelle hauteur doit-il avoir?",
+      "sill_label": "En bas, votre fenêtre a",
+      "sill": "Un rebord",
+      "no_sill": "Pas de rebord",
+      "left": "À gauche",
+      "middle": "Au milieu",
+      "right": "À droite",
+      "to_sill": "De votre ligne jusqu’au rebord",
+      "to_trim_bottom": "De votre ligne jusqu’au bas du cadrage",
+      "to_floor": "De votre ligne jusqu’au plancher",
+      "result_longest": "Nous le ferons de {h} de haut, la plus longue des trois.",
+      "result_shortest": "Nous le ferons de {h} de haut, la plus courte des trois, pour dégager le plancher.",
+      "result_past_trim": "Nous le ferons de {h} de haut : {x} sous le cadrage, pour le couvrir.",
+      "result_measured": "Nous le ferons de {h} de haut.",
+      "next": "Suivant : le nommer"
+    },
+    "limits": {
+      "width_large": "Le store le plus large que nous faisons mesure 90 po (228,6 cm). Pour une fenêtre plus large, appelez le (450) 912-9327.",
+      "width_small": "Le store le plus étroit que nous faisons mesure 20 ½ po (52 cm). Pour une fenêtre plus petite, appelez le (450) 912-9327.",
+      "height_large": "Le store le plus haut que nous faisons mesure 84 po (213,4 cm). Pour une fenêtre plus haute, appelez le (450) 912-9327.",
+      "height_small": "Le store le moins haut que nous faisons mesure 20 ½ po (52 cm). Pour une fenêtre plus petite, appelez le (450) 912-9327.",
+      "not_a_size": "Entrez une mesure, comme 35 ou 35 1/8."
+    },
+    "storage_off": "Vos fenêtres ne seront pas gardées dans ce navigateur."
+  },
   "guide_player": {
     "step": "Étape {n} sur {total}",
     "pause": "Pause",

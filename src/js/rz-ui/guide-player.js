@@ -10,6 +10,8 @@ const ICON_PLAY = '<svg viewBox="0 0 16 16" class="w-3 h-3" aria-hidden="true"><
 const ICON_REPLAY = '<svg viewBox="0 0 16 16" class="w-3 h-3" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><polyline points="3,1.5 3,5 6.5,5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 const DEFAULT_STRINGS = { step: 'Step {n} of {total}', pause: 'Pause', resume: 'Resume', next: 'Next step', replay: 'Replay all steps', show: 'Show step {n}: {label}' };
+// inline-flex would override the [hidden] attribute, so toggle the class too
+const setHidden = (el, on) => { el.hidden = on; el.classList.toggle('hidden', on); };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {} }) {
@@ -64,8 +66,8 @@ export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {
     const atEnd = t >= TOTAL;
     toggle.innerHTML = playing ? `${ICON_PAUSE}<span>${esc(S.pause)}</span>`
       : `${ICON_PLAY}<span>${esc(reduce || atBoundary(t) ? S.next : S.resume)}</span>`;
-    toggle.hidden = atEnd;
-    replay.hidden = reduce;
+    setHidden(toggle, atEnd);
+    setHidden(replay, reduce);
   }
   function frame(now) {
     if (!playing) return;

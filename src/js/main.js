@@ -1,6 +1,7 @@
 import { initAddCartAction, initCharityDonation, formatMoney, syncCartUI, setBtnState } from "./lib";
 import { updateCartCount } from "./lib";
 import { initAnalytics, trackViewCart } from "./analytics";
+import { initMeasuring } from "./rz-ui/measure-drawer";
 
 window.addEventListener('DOMContentLoaded', (event) => {
     initHeaderHeight();
@@ -9,6 +10,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     initCart();
     initProductHover();
     initDrawers();
+    initMeasuring();
     initAddCartAction();
     initCharityDonation();
     initAnalytics();
@@ -313,6 +315,7 @@ function initDrawers() {
         const first = drawer.querySelector('[data-drawer-close]') || drawer.querySelector(FOCUSABLE)
         ;(first || drawer).focus({ preventScroll: true }) // visible already, so focus right away
         if (id === 'cart-drawer') trackViewCart()
+        drawer.dispatchEvent(new CustomEvent('rz:drawer-open', { bubbles: true }))
     }
 
     function close(id, options) {
@@ -333,9 +336,13 @@ function initDrawers() {
         }
         setTimeout(finish, 320)
         if (current === id) current = null
+        drawer.dispatchEvent(new CustomEvent('rz:drawer-close', { bubbles: true }))
         if (!opts.keepScrollLock) unlockScroll()
         if (opts.restoreFocus !== false && opener && document.contains(opener)) opener.focus({ preventScroll: true })
     }
+
+    // For scripts that open a drawer themselves (the measuring drawer)
+    window.RZDrawer = { open: (id, trigger) => open(id, trigger), close: (id) => close(id) }
 
     // Openers and closers, delegated so markup added later (cart lines) works too
     document.addEventListener('click', (event) => {

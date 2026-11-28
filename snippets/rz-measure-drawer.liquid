@@ -1,0 +1,27 @@
+{%- comment -%}
+  The measuring drawer: one question per screen, each with its animated guide (src/js/rz-ui/measure-drawer.js).
+  Rendered once, site-wide, in layout/theme.liquid. Scripts open it with openMeasuring() (window.RZMeasure.open).
+{%- endcomment -%}
+{% capture drawer_content %}
+    <div class="flex flex-col h-full bg-surface-white" data-measure>
+        <div class="shrink-0 px-4 sm:px-6 pt-4">
+            <div class="flex items-center justify-between gap-2 min-h-9">
+                <button type="button" data-measure-back class="inline-flex items-center gap-1 text-sm font-medium rz-focus" hidden>
+                    <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M10.7 5.3a1 1 0 0 1 0 1.4L6.41 11H20a1 1 0 1 1 0 2H6.41l4.3 4.3a1 1 0 0 1-1.42 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.42 0Z"/></svg>
+                    <span data-measure-back-label></span>
+                </button>
+                <span data-measure-step class="text-sm text-content-secondary"></span>
+                <button type="button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" class="rz-icon-btn relative">
+                    {% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}
+                </button>
+            </div>
+            <p data-measure-window class="mt-2 text-xs font-semibold tracking-widest uppercase text-brand-600"></p>
+            <div data-measure-bar class="mt-2 flex gap-1" aria-hidden="true"></div>
+        </div>
+        <div data-measure-body class="grow overflow-y-auto px-4 sm:px-6 pt-3 pb-6"></div>
+        <div data-measure-foot class="shrink-0 px-4 sm:px-6 py-4 border-t border-content/10"></div>
+    </div>
+{% endcapture %}
+{%- assign measure_label = 'measure.ready.title' | t -%}
+{% render 'component.drawer', drawer_id: 'measure-drawer', drawer_label: measure_label, drawer_class: 'bg-surface-white w-full sm:max-w-md', drawer_content: drawer_content %}
+{% render 'rz-measure-strings' %}
