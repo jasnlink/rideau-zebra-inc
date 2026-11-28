@@ -24,7 +24,22 @@
                 </div>
             {% endif %}
             <div class="flex gap-4 grow justify-center lg:shrink-0 lg:justify-end lg:grow-0 items-center">
-                <span data-product-display-price data-product-display-price-cents="{{ product.selected_or_first_available_variant.price }}" class="text-lg font-light">{% render 'price', cents: product.selected_or_first_available_variant.price %}</span>
+                {%- liquid
+                    assign rz_windows = false
+                    if template == 'product.v2'
+                        for tag in product.tags
+                            if tag == 'product-type:zebra-blinds' or tag == 'product-type:opaque-blinds'
+                                assign rz_windows = true
+                            endif
+                        endfor
+                    endif
+                -%}
+                {%- if rz_windows -%}
+                    {%- capture from_price -%}{% render 'price', cents: product.price_min %}{%- endcapture -%}
+                    <span data-yw-price class="text-lg font-light">{%- assign price_slot = '{price' | append: '}' -%}{{ 'your_windows.from' | t | replace: price_slot, from_price }}</span>
+                {%- else -%}
+                    <span data-product-display-price data-product-display-price-cents="{{ product.selected_or_first_available_variant.price }}" class="text-lg font-light">{% render 'price', cents: product.selected_or_first_available_variant.price %}</span>
+                {%- endif -%}
                 <div data-product-display-availability="true" class="hidden flex-col">
                     <span class="text-xs font-medium text-trust-400 leading-none">{{ 'products.product.in_stock' | t }}</span>
                     <span class="text-xs font-medium leading-none">{{ 'products.product.free_shipping' | t }}</span>
@@ -37,6 +52,7 @@
                     {% render 'product.component.add-cart-button',
                         button_text: button_text,
                         compact: true,
+                        windows: rz_windows
                     %}
                 </div>
             </div>

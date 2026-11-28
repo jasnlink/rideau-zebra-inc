@@ -2,6 +2,7 @@ import { initAddCartAction, initCharityDonation, formatMoney, syncCartUI, setBtn
 import { updateCartCount } from "./lib";
 import { initAnalytics, trackViewCart } from "./analytics";
 import { initMeasuring } from "./rz-ui/measure-drawer";
+import { initYourWindows } from "./rz-ui/your-windows";
 
 window.addEventListener('DOMContentLoaded', (event) => {
     initHeaderHeight();
@@ -11,6 +12,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     initProductHover();
     initDrawers();
     initMeasuring();
+    initYourWindows();
     initAddCartAction();
     initCharityDonation();
     initAnalytics();

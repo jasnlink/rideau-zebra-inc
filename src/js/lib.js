@@ -20,19 +20,19 @@ export function initAddCartAction() {
 
         event.preventDefault();
 
-        if (window?.productForms?.enabled) {
-            if (!window.productForms.productFormsElement.reportValidity()) {
-                return
-            }
-        }
-
         const targetElement = event.currentTarget
 
-        if(!targetElement.dataset.addCart) {
+        // Product pages with "Your windows": one blind per ticked window, each with its sizes (your-windows.js).
+        const yourWindows = targetElement.hasAttribute('data-rz-windows') && window.RZYourWindows
+        if (yourWindows && !yourWindows.ready()) {
             return
         }
 
-        const productIds = targetElement.dataset.addCart.split(',');
+        if(!yourWindows && !targetElement.dataset.addCart) {
+            return
+        }
+
+        const productIds = yourWindows ? yourWindows.variantIds() : targetElement.dataset.addCart.split(',');
 
         if (!productIds || !productIds.length) {
             return
@@ -42,38 +42,8 @@ export function initAddCartAction() {
         initAnimation(targetElement)
 
         let formData = {
-            'items': []
+            'items': productIds.map((productId) => ({ 'id': parseInt(productId), 'quantity': 1 }))
         };
-
-        for (let productId of productIds) {
-            if (productId === targetElement.getAttribute('data-add-cart-selected-product-variant-id') && window?.productForms?.enabled) {
-                let selectedMountTypeElement = null
-                window.productForms.productFormsMountInputElements.forEach(element => {
-                    if (element.checked) {
-                        selectedMountTypeElement = element
-                    }
-                })
-
-                const item = {
-                    'id': parseInt(productId),
-                    'quantity': 1,
-                    'properties': window?.productForms?.enabled ? {
-                        [window.productForms.productFormsWidthInputElement.placeholder]: `${window.productForms.productFormsWidthInputElement.value} ${window.productForms.productFormsMeasurementUnitInputElement.value}`,
-                        [window.productForms.productFormsHeightInputElement.placeholder]: `${window.productForms.productFormsHeightInputElement.value} ${window.productForms.productFormsMeasurementUnitInputElement.value}`,
-                        [window.productForms.productFormsDepthInputElement.placeholder]: window.productForms.productFormsDepthInputElement.value.length ? `${window.productForms.productFormsDepthInputElement.value} ${window.productForms.productFormsMeasurementUnitInputElement.value}` : `N/A`,
-                        [window.productForms.productFormsRoomNameInputElement.placeholder]: window.productForms.productFormsRoomNameInputElement.value,
-                        [selectedMountTypeElement.placeholder]: selectedMountTypeElement.value,
-                    } : null,
-                }
-
-                formData.items.push(item)
-            } else {
-                formData.items.push({
-                    'id': parseInt(productId),
-                    'quantity': 1,
-                })
-            }
-        }
 
         // ── Charity Donation ── capture for second request
         let charityPayload = null;
@@ -124,15 +94,19 @@ export function initAddCartAction() {
             }
         }
 
-        fetch(window.Shopify.routes.root + 'cart/add.js', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formData)
-        })
-        .then((res) => {
-            if(!res.ok) throw new Error;
-            return res.json();
-        })
+        const firstRequest = yourWindows
+            ? yourWindows.add()
+            : fetch(window.Shopify.routes.root + 'cart/add.js', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            })
+            .then((res) => {
+                if(!res.ok) throw new Error;
+                return res.json();
+            })
+
+        firstRequest
         .then(() => {
             updateCartCount();
             pushGtagAddCartEvent(productIds, targetElement);
@@ -197,15 +171,6 @@ export function initAddCartAction() {
             pushGtagAddErrorEvent(productIds, targetElement)
             disableLoading(targetElement, true);
             console.error('Error adding to cart.', error)
-        })
-        .finally(() => {
-            if (window?.productForms?.enabled) {
-                window.productForms.productFormsElement.reset();
-                // Trigger variant recalculation so price and donation amounts reset
-                if (window.productForms.productFormsWidthInputElement) {
-                    window.productForms.productFormsWidthInputElement.dispatchEvent(new Event('input', { bubbles: true }));
-                }
-            }
         })
 
         function initAnimation(sourceElement) {

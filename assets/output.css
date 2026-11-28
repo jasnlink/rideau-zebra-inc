@@ -1438,6 +1438,14 @@ select {
   border-color: rgb(99 102 241 / var(--tw-border-opacity));
 }
 
+.rz-option-tile-text:has(input:checked),
+    .rz-option-tile-text[aria-pressed="true"],
+    .rz-option-tile-text[aria-current="true"],
+    .rz-option-tile-text[aria-current="page"] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(238 242 255 / var(--tw-bg-opacity));
+}
+
 /* A bordered row that holds a select or input with its label inside: the focus ring
        goes on the row (the control inside keeps focus:outline-none). */
 
@@ -1784,10 +1792,6 @@ select {
   left: 50%;
 }
 
-.left-full {
-  left: 100%;
-}
-
 .right-0 {
   right: 0px;
 }
@@ -1806,10 +1810,6 @@ select {
 
 .top-24 {
   top: 6rem;
-}
-
-.top-5 {
-  top: 1.25rem;
 }
 
 .top-full {
@@ -2014,10 +2014,6 @@ select {
 
 .ml-auto {
   margin-left: auto;
-}
-
-.mr-2 {
-  margin-right: 0.5rem;
 }
 
 .mt-0 {
@@ -2558,6 +2554,16 @@ select {
 
 .transform-none {
   transform: none;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: .5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 .cursor-pointer {
@@ -3640,6 +3646,11 @@ select {
   border-style: none;
 }
 
+.border-amber-300 {
+  --tw-border-opacity: 1;
+  border-color: rgb(252 211 77 / var(--tw-border-opacity));
+}
+
 .border-brand-200 {
   --tw-border-opacity: 1;
   border-color: rgb(199 210 254 / var(--tw-border-opacity));
@@ -3691,6 +3702,11 @@ select {
 .bg-\[rgb\(255\2c 0\2c 0\)\] {
   --tw-bg-opacity: 1;
   background-color: rgb(255 0 0 / var(--tw-bg-opacity));
+}
+
+.bg-amber-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 251 235 / var(--tw-bg-opacity));
 }
 
 .bg-black {
@@ -4139,10 +4155,6 @@ select {
   padding-bottom: 0.75rem;
 }
 
-.pb-4 {
-  padding-bottom: 1rem;
-}
-
 .pb-5 {
   padding-bottom: 1.25rem;
 }
@@ -4177,6 +4189,10 @@ select {
 
 .pl-4 {
   padding-left: 1rem;
+}
+
+.pl-8 {
+  padding-left: 2rem;
 }
 
 .pr-0 {
@@ -4583,6 +4599,10 @@ select {
   text-decoration-style: wavy;
 }
 
+.underline-offset-2 {
+  text-underline-offset: 2px;
+}
+
 .underline-offset-4 {
   text-underline-offset: 4px;
 }
@@ -4595,6 +4615,10 @@ select {
 .subpixel-antialiased {
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
+}
+
+.accent-brand-500 {
+  accent-color: #6366f1;
 }
 
 .opacity-0 {
@@ -5212,6 +5236,10 @@ select {
   content: var(--tw-content);
 }
 
+.empty\:hidden:empty {
+  display: none;
+}
+
 .hover\:border-brand-300:hover {
   --tw-border-opacity: 1;
   border-color: rgb(165 180 252 / var(--tw-border-opacity));
@@ -5397,10 +5425,6 @@ select {
 }
 
 @media (min-width: 640px) {
-  .sm\:mr-8 {
-    margin-right: 2rem;
-  }
-
   .sm\:mt-0 {
     margin-top: 0px;
   }
@@ -5493,10 +5517,6 @@ select {
     row-gap: 1.5rem;
   }
 
-  .sm\:p-4 {
-    padding: 1rem;
-  }
-
   .sm\:px-6 {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
@@ -5512,18 +5532,9 @@ select {
     padding-bottom: 0.5rem;
   }
 
-  .sm\:pb-6 {
-    padding-bottom: 1.5rem;
-  }
-
   .sm\:text-2xl {
     font-size: 1.5rem;
     line-height: 2rem;
-  }
-
-  .sm\:text-base {
-    font-size: 1rem;
-    line-height: 1.5rem;
   }
 
   .sm\:text-lg {
@@ -5618,10 +5629,6 @@ select {
     margin-top: 9rem;
   }
 
-  .lg\:mt-6 {
-    margin-top: 1.5rem;
-  }
-
   .lg\:block {
     display: block;
   }
@@ -5660,10 +5667,6 @@ select {
 
   .lg\:h-7 {
     height: 1.75rem;
-  }
-
-  .lg\:w-1\/2 {
-    width: 50%;
   }
 
   .lg\:w-10\/12 {
@@ -5708,10 +5711,6 @@ select {
 
   .lg\:flex-row {
     flex-direction: row;
-  }
-
-  .lg\:flex-col {
-    flex-direction: column;
   }
 
   .lg\:items-center {
@@ -5768,10 +5767,6 @@ select {
 
   .lg\:whitespace-nowrap {
     white-space: nowrap;
-  }
-
-  .lg\:p-2 {
-    padding: 0.5rem;
   }
 
   .lg\:px-0 {
@@ -5837,11 +5832,6 @@ select {
     font-size: 11px;
   }
 
-  .lg\:text-base {
-    font-size: 1rem;
-    line-height: 1.5rem;
-  }
-
   .lg\:text-sm {
     font-size: 0.875rem;
     line-height: 1.25rem;
@@ -5850,11 +5840,6 @@ select {
   .lg\:text-xl {
     font-size: 1.25rem;
     line-height: 1.75rem;
-  }
-
-  .lg\:text-xs {
-    font-size: 0.75rem;
-    line-height: 1rem;
   }
 }
 
@@ -5867,16 +5852,8 @@ select {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .xl\:flex-row {
-    flex-direction: row;
-  }
-
   .xl\:gap-12 {
     gap: 3rem;
-  }
-
-  .xl\:gap-4 {
-    gap: 1rem;
   }
 
   .xl\:gap-x-12 {
@@ -5889,32 +5866,9 @@ select {
          column-gap: 1.5rem;
   }
 
-  .xl\:p-4 {
-    padding: 1rem;
-  }
-
   .xl\:px-6 {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
-  }
-
-  .xl\:pb-6 {
-    padding-bottom: 1.5rem;
-  }
-
-  .xl\:text-base {
-    font-size: 1rem;
-    line-height: 1.5rem;
-  }
-
-  .xl\:text-sm {
-    font-size: 0.875rem;
-    line-height: 1.25rem;
-  }
-
-  .xl\:text-xl {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
   }
 }
 
