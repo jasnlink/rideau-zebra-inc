@@ -2095,6 +2095,10 @@ html[data-units="in"] .u-cm {
   margin-top: 3px;
 }
 
+.mt-\[5px\] {
+  margin-top: 5px;
+}
+
 .mt-auto {
   margin-top: auto;
 }

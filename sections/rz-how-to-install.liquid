@@ -1,0 +1,81 @@
+{%- comment -%}
+  How to install (/pages/how-to-install, template page.install). "Your mount" swaps both guides, the bracket step's
+  words and the drill bits (src/js/rz-ui/install-page.js). Nothing about taking a blind down until the owner says how.
+{%- endcomment -%}
+{%- capture tick -%}<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0 mt-[5px] text-brand-500" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>{%- endcapture -%}
+<div class="rz-container rz-section-gap text-content" data-install-page>
+    <nav class="text-sm text-content-secondary"><a href="{{ routes.root_url }}" class="hover:underline">{{ 'sections.header.home' | t }}</a> / <span>{{ 'install_page.breadcrumb' | t }}</span></nav>
+    <div class="mt-3 max-w-2xl">
+        <h1 class="rz-h1">{{ 'install_page.title' | t }}</h1>
+        <p class="mt-4 text-lg text-content-secondary leading-relaxed">{{ 'install_page.lede' | t }}</p>
+    </div>
+
+    <div class="mt-8 rz-card px-4 sm:px-5 py-4 flex flex-wrap items-end gap-x-8 gap-y-4">
+        {%- assign l = 'install_page.mount' | t -%}{%- assign a = 'install_page.inside' | t -%}{%- assign b = 'install_page.outside' | t -%}
+        {% render 'rz-choice', name: 'mount', label: l, a: 'inside', a_label: a, b: 'outside', b_label: b, pressed: 'a' %}
+        <div>
+            <p class="text-sm font-semibold">{{ 'install_page.unit' | t }}</p>
+            <div class="mt-1.5">{%- assign l = 'install_page.unit' | t -%}{% render 'rz-unit-switch', label: l %}</div>
+        </div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-md border border-content-light bg-surface-white p-4">
+            <p class="font-semibold">{{ 'install_page.box_title' | t }}</p>
+            <ul class="mt-2 flex flex-col gap-1.5 text-sm">
+                <li class="flex gap-2">{{ tick }}<span>{{ 'install_page.box_1' | t }}</span></li>
+                <li class="flex gap-2">{{ tick }}<span>{{ 'install_page.box_2' | t }}</span></li>
+                <li class="flex gap-2">{{ tick }}<span>{{ 'install_page.box_3' | t }}</span></li>
+            </ul>
+        </div>
+        <div class="rounded-md border border-content-light bg-surface-white p-4">
+            <p class="font-semibold">{{ 'install_page.need_title' | t }}</p>
+            <ul class="mt-2 flex flex-col gap-1.5 text-sm">
+                <li class="flex gap-2" data-for-mount="inside">{{ tick }}<span><span class="u-cm">{{ 'install_page.need_inside_1_cm' | t }}</span><span class="u-in">{{ 'install_page.need_inside_1_in' | t }}</span></span></li>
+                <li class="flex gap-2 hidden" data-for-mount="outside" hidden>{{ tick }}<span><span class="u-cm">{{ 'install_page.need_outside_1_cm' | t }}</span><span class="u-in">{{ 'install_page.need_outside_1_in' | t }}</span></span></li>
+                <li class="flex gap-2">{{ tick }}<span>{{ 'install_page.need_2' | t }}</span></li>
+                <li class="flex gap-2">{{ tick }}<span>{{ 'install_page.need_3' | t }}</span></li>
+                <li class="flex gap-2">{{ tick }}<span>{{ 'install_page.need_4' | t }}</span></li>
+            </ul>
+        </div>
+    </div>
+
+    {%- for n in (1..2) -%}
+        <article class="mt-10 py-10 border-t border-content-tertiary grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-start">
+            <div class="lg:order-2">
+                {%- assign step_slot = '{n' | append: '}' -%}
+                <p class="text-xs font-semibold tracking-widest uppercase text-brand-600">{{ 'install_page.step' | t | replace: step_slot, n }}</p>
+                {%- if n == 1 -%}
+                    <h2 class="mt-1 rz-h2">{{ 'install_page.brackets_title' | t }}</h2>
+                    <p class="mt-3 text-content-secondary leading-relaxed" data-for-mount="inside"><span class="u-cm">{{ 'install_page.brackets_inside_cm' | t }}</span><span class="u-in">{{ 'install_page.brackets_inside_in' | t }}</span></p>
+                    <p class="mt-3 text-content-secondary leading-relaxed" data-for-mount="outside" hidden><span class="u-cm">{{ 'install_page.brackets_outside_cm' | t }}</span><span class="u-in">{{ 'install_page.brackets_outside_in' | t }}</span></p>
+                {%- else -%}
+                    <h2 class="mt-1 rz-h2">{{ 'install_page.clip_title' | t }}</h2>
+                    <p class="mt-3 text-content-secondary leading-relaxed">{{ 'install_page.clip_text' | t }}</p>
+                {%- endif -%}
+                <ol class="mt-4 flex flex-col gap-1.5 text-sm" data-ip-steps="{{ n }}"></ol>
+                {%- if n == 2 -%}<p class="mt-4 text-sm text-content-secondary">{{ 'install_page.clip_tools' | t }}</p>{%- endif -%}
+            </div>
+            <div class="lg:order-1 max-w-xl" data-ip-player="{{ n }}"></div>
+        </article>
+    {%- endfor -%}
+
+    <div class="pt-10 border-t border-content-tertiary grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-md border border-content-light bg-surface-white p-4">
+            <h2 class="font-semibold">{{ 'install_page.help_title' | t }}</h2>
+            <p class="mt-1 text-sm text-content-secondary">{{ 'install_page.help_text' | t | replace: '(450) 912-9327', '<a href="tel:+14509129327" class="underline underline-offset-2 text-content">(450) 912-9327</a>' }}</p>
+        </div>
+        <div class="rounded-md border border-content-light bg-surface-white p-4">
+            <h2 class="font-semibold">{{ 'install_page.rather_title' | t }}</h2>
+            <p class="mt-1 text-sm text-content-secondary">{{ 'install_page.rather_text' | t }}</p>
+            <button type="button" data-open-cart class="mt-2 rz-link font-semibold">{{ 'install_page.rather_link' | t }} <span aria-hidden="true">→</span></button>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+  "name": "How to install",
+  "settings": []
+}
+{% endschema %}
