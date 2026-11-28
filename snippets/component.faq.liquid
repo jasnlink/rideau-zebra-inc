@@ -25,8 +25,15 @@
                     {% assign question = q_key | t %}
                     {% assign answer = a_key | t %}
                     {% assign question_check = question | downcase %}
+                    {%- comment -%} The measuring and installing answers point to their guide pages, once those exist. {%- endcomment -%}
+                    {%- assign link_url = blank -%}{%- assign link_label = blank -%}
+                    {%- if group == 'blinds' and i == 1 and pages['how-to-measure'] != blank -%}
+                        {%- assign link_url = pages['how-to-measure'].url -%}{%- assign link_label = 'guides_links.how_to_measure' | t -%}
+                    {%- elsif group == 'blinds' and i == 2 and pages['how-to-install'] != blank -%}
+                        {%- assign link_url = pages['how-to-install'].url -%}{%- assign link_label = 'guides_links.how_to_install' | t -%}
+                    {%- endif -%}
                     {% unless question_check contains 'translation missing' %}
-                        {% render 'component.faq-item', question: question, answer: answer %}
+                        {% render 'component.faq-item', question: question, answer: answer, link_url: link_url, link_label: link_label %}
                     {% endunless %}
                 {% endfor %}
             {% endfor %}

@@ -42,16 +42,30 @@
                     </div>
                 </div>
                 <div>
-                    <div class="grid grid-cols-2 text-lg">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-10 text-lg">
+                        <div>
+                            <div>
+                                <span class="rz-h4 text-content-inverse select-none">{{ 'guides_links.help' | t }}</span>
+                            </div>
+                            {%- assign help_gap = 'mt-8' -%}
+                            {%- if pages['how-to-measure'] != blank -%}
+                                <div class="{{ help_gap }}"><a href="{{ pages['how-to-measure'].url }}" class="no-underline hover:underline">{{ 'guides_links.how_to_measure' | t }}</a></div>
+                                {%- assign help_gap = 'mt-4' -%}
+                            {%- endif -%}
+                            {%- if pages['how-to-install'] != blank -%}
+                                <div class="{{ help_gap }}"><a href="{{ pages['how-to-install'].url }}" class="no-underline hover:underline">{{ 'guides_links.how_to_install' | t }}</a></div>
+                                {%- assign help_gap = 'mt-4' -%}
+                            {%- endif -%}
+                            <div class="{{ help_gap }}">
+                                <a href="{{ pages['contact'].url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_1.contact_us' | t }}">{{ 'sections.footer.links_1.contact_us' | t }}</a>
+                            </div>
+                        </div>
                         <div>
                             <div>
                                 <span class="rz-h4 text-content-inverse select-none">{{ 'sections.footer.links_1.title' | t }}</span>
                             </div>
                             <div class="mt-8">
                                 <a href="{{ pages['about-us'].url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_1.about_us' | t }}">{{ 'sections.footer.links_1.about_us' | t }}</a>
-                            </div>
-                            <div class="mt-4">
-                                <a href="{{ pages['contact'].url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_1.contact_us' | t }}">{{ 'sections.footer.links_1.contact_us' | t }}</a>
                             </div>
                             <div class="mt-4">
                                 <a href="{{ blogs['news'].url }}" class="no-underline hover:underline" title="{{ 'blogs.article.blog' | t }}">{{ 'blogs.article.blog' | t }}</a>

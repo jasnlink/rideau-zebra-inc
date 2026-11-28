@@ -1,4 +1,10 @@
 {
+  "guides_links": {
+    "help": "Aide",
+    "how_to_measure": "Comment mesurer",
+    "how_to_install": "Comment installer",
+    "service_line": "Vous préférez les installer vous-même? Chaque étape est dans notre guide."
+  },
   "install_page": {
     "title": "Comment installer vos stores",
     "breadcrumb": "Comment installer",
@@ -2405,11 +2411,11 @@
       "blinds": {
         "1": {
           "question": "Comment mesurer mes fenêtres\u00a0?",
-          "answer": "Utilisez un ruban à mesurer en acier pour une précision maximale. Mesurez la largeur et la hauteur en trois points et utilisez la plus petite mesure. Notre page produit inclut un guide de mesure complet avec diagrammes pour les montages intérieur et extérieur."
+          "answer": "Utilisez un ruban à mesurer en acier. Mesurez la largeur trois fois, en haut, au milieu et en bas, et commandez la plus étroite; mesurez la hauteur trois fois et commandez la plus longue. La porte-patio fait exception : commandez la hauteur la plus courte, pour que le store dégage le plancher."
         },
         "2": {
           "question": "Puis-je installer les stores moi-même\u00a0?",
-          "answer": "Oui. Chaque commande comprend les supports, vis et ancrages muraux. Marquez l’emplacement des supports, percez les trous pilotes, fixez les supports et clipsez le rail de tête en place."
+          "answer": "Oui. Ce sont deux courtes tâches : poser les supports, puis clipser le store. Il vous faut une perceuse, un tournevis, un ruban à mesurer et un crayon; les supports, les vis et les chevilles sont dans la boîte. Vous préférez ne pas le faire? Nous l’installons pour 60 $ par store à Montréal et sur les Rives-Nord et Sud."
         },
         "3": {
           "question": "Vos stores sont-ils sécuritaires pour les enfants et les animaux\u00a0?",

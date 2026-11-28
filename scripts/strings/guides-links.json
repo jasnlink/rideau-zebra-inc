@@ -1,0 +1,14 @@
+{
+  "en": {
+    "help": "Help",
+    "how_to_measure": "How to measure",
+    "how_to_install": "How to install",
+    "service_line": "Rather put them up yourself? Each step is in our guide."
+  },
+  "fr": {
+    "help": "Aide",
+    "how_to_measure": "Comment mesurer",
+    "how_to_install": "Comment installer",
+    "service_line": "Vous préférez les installer vous-même? Chaque étape est dans notre guide."
+  }
+}

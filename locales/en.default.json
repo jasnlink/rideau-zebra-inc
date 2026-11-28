@@ -1,4 +1,10 @@
 {
+  "guides_links": {
+    "help": "Help",
+    "how_to_measure": "How to measure",
+    "how_to_install": "How to install",
+    "service_line": "Rather put them up yourself? Each step is in our guide."
+  },
   "install_page": {
     "title": "How to install your blinds",
     "breadcrumb": "How to install",
@@ -2398,11 +2404,11 @@
       "blinds": {
         "1": {
           "question": "How do I measure my windows?",
-          "answer": "Use a steel tape measure for accuracy. Measure the width and height at three points and use the smallest measurement. Our product page includes a full measuring guide with diagrams for both inside and outside mounts."
+          "answer": "Use a steel tape. Measure the width three times, at the top, the middle and the bottom, and order the narrowest; measure the height three times and order the longest. A patio door is the exception: order the shortest height, so the blind clears the floor."
         },
         "2": {
           "question": "Can I install the blinds myself?",
-          "answer": "Yes. Each order includes brackets, screws, and drywall anchors. Mark your bracket positions, drill pilot holes, attach the brackets, and clip the headrail into place."
+          "answer": "Yes. It’s two short jobs: put up the brackets, then clip the blind in. You need a drill, a screwdriver, a tape measure and a pencil; the brackets, screws and wall anchors come in the box. Rather not? We install it for $60 a blind in Montreal and on the North and South Shores."
         },
         "3": {
           "question": "Are your blinds child and pet safe?",

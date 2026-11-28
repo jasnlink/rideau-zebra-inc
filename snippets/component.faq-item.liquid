@@ -3,7 +3,7 @@
   question in rz-h4, a plain plus on the right that rotates 45° into an × when open.
   Never the browser's disclosure triangle, never a circled plus/minus.
 
-  Params: question, answer (text)
+  Params: question, answer (text), link_url / link_label (optional: one onward link on its own line)
   Usage:  {% render 'component.faq-item', question: question, answer: answer %}
 {%- endcomment -%}
 <details class="group border-b border-content-tertiary">
@@ -15,5 +15,8 @@
     </summary>
     <div class="pb-6 text-content-secondary leading-relaxed">
         {{ answer }}
+        {%- if link_url != blank -%}
+            <p class="mt-3"><a class="rz-link font-semibold text-content" href="{{ link_url }}">{{ link_label }} <span aria-hidden="true">→</span></a></p>
+        {%- endif -%}
     </div>
 </details>
