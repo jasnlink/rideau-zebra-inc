@@ -6,6 +6,8 @@ import { initYourWindows } from "./rz-ui/your-windows";
 import { initCartWindows } from "./rz-ui/cart-windows";
 import { initCardPrices } from "./rz-ui/card-prices";
 import { initUnitSwitches } from "./rz-ui/unit-switch";
+import { initInstallOptin } from "./rz-ui/install-optin";
+import { store } from "./rz-ui/measure-drawer";
 
 window.addEventListener('DOMContentLoaded', (event) => {
     initHeaderHeight();
@@ -19,6 +21,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     initYourWindows();
     initCardPrices();
     initUnitSwitches();
+    initInstallOptin(document.querySelector('[data-install-optin]'), store);
     initAddCartAction();
     initCharityDonation();
     initAnalytics();
