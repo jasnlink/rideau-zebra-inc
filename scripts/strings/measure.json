@@ -90,7 +90,71 @@
       "height_small": "The shortest blind we make is 20 ½ in (52 cm) high. For a smaller window, call (450) 912-9327.",
       "not_a_size": "Enter a size, like 35 or 35 1/8."
     },
-    "storage_off": "Your windows won’t be saved on this browser."
+    "storage_off": "Your windows won’t be saved on this browser.",
+    "name": {
+      "title": "Which window is this?",
+      "room": "Room",
+      "other": "Other…",
+      "which_room": "Which room?",
+      "which_in": "Which one in the {room}?",
+      "taken": "You already have: {list}.",
+      "which_one": "Which one?",
+      "called": "It’s called {name}.",
+      "name_other": "Name the other {room} window too",
+      "taken_name": "You already have a window called {name}. Pick another.",
+      "rooms": {
+        "living": "Living room",
+        "bedroom": "Bedroom",
+        "kitchen": "Kitchen",
+        "office": "Office",
+        "bathroom": "Bathroom",
+        "dining": "Dining room"
+      },
+      "which": {
+        "left": "Left",
+        "centre": "Centre",
+        "right": "Right",
+        "by-door": "By the door",
+        "big": "Big window",
+        "small": "Small window",
+        "patio-door": "Patio door"
+      },
+      "install": "Have us install it (+ $60)",
+      "install_area": "Montreal, North and South Shores",
+      "install_remembered": "Ticked because you asked us to install your blinds.",
+      "add": "Add this blind to cart, {price}",
+      "save": "Save {name}"
+    },
+    "done": {
+      "in_cart": "{name} is in your cart",
+      "saved": "{name} is measured",
+      "see_cart": "See your cart",
+      "another": "Measure another window",
+      "install_link": "See how an {mount} mount installs",
+      "close": "Close"
+    },
+    "quick": {
+      "title": "Already measured? Enter your windows",
+      "lede": "One block per window. The room and “which one” name it, as in the steps.",
+      "room": "Room",
+      "which": "Which one (optional)",
+      "only_one": "Only one",
+      "covers": "Covers",
+      "window": "Window",
+      "patio": "Patio door",
+      "inside": "Inside",
+      "outside": "Outside",
+      "width": "Width to make",
+      "height": "Height to make",
+      "depth": "Depth",
+      "no_depth": "No depth for outside",
+      "note": "Sizes are the blind’s own: an outside width already includes the overlap.",
+      "add": "Add another window",
+      "guided": "Not sure how to measure? Use the guided steps",
+      "save": "Save {n} windows",
+      "save_one": "Save 1 window",
+      "missing_depth": "Add the frame depth for an inside mount, or switch it to outside."
+    }
   },
   "fr": {
     "head": {
@@ -183,6 +247,70 @@
       "height_small": "Le store le moins haut que nous faisons mesure 20 ½ po (52 cm). Pour une fenêtre plus petite, appelez le (450) 912-9327.",
       "not_a_size": "Entrez une mesure, comme 35 ou 35 1/8."
     },
-    "storage_off": "Vos fenêtres ne seront pas gardées dans ce navigateur."
+    "storage_off": "Vos fenêtres ne seront pas gardées dans ce navigateur.",
+    "name": {
+      "title": "Quelle fenêtre est-ce?",
+      "room": "Pièce",
+      "other": "Autre…",
+      "which_room": "Quelle pièce?",
+      "which_in": "Laquelle dans la pièce « {room} »?",
+      "taken": "Vous avez déjà : {list}.",
+      "which_one": "Laquelle?",
+      "called": "Elle s’appelle {name}.",
+      "name_other": "Nommer aussi l’autre fenêtre de la pièce « {room} »",
+      "taken_name": "Vous avez déjà une fenêtre appelée {name}. Choisissez-en une autre.",
+      "rooms": {
+        "living": "Salon",
+        "bedroom": "Chambre",
+        "kitchen": "Cuisine",
+        "office": "Bureau",
+        "bathroom": "Salle de bain",
+        "dining": "Salle à manger"
+      },
+      "which": {
+        "left": "Gauche",
+        "centre": "Centre",
+        "right": "Droite",
+        "by-door": "Près de la porte",
+        "big": "Grande fenêtre",
+        "small": "Petite fenêtre",
+        "patio-door": "Porte-patio"
+      },
+      "install": "Faites-le installer (+ 60 $)",
+      "install_area": "Montréal, Rive-Nord et Rive-Sud",
+      "install_remembered": "Coché parce que vous nous avez demandé d’installer vos stores.",
+      "add": "Ajouter ce store au panier, {price}",
+      "save": "Enregistrer {name}"
+    },
+    "done": {
+      "in_cart": "{name} est dans votre panier",
+      "saved": "{name} est mesurée",
+      "see_cart": "Voir votre panier",
+      "another": "Mesurer une autre fenêtre",
+      "install_link": "Voir comment s’installe un montage {mount}",
+      "close": "Fermer"
+    },
+    "quick": {
+      "title": "Déjà mesuré? Entrez vos fenêtres",
+      "lede": "Un bloc par fenêtre. La pièce et « laquelle » la nomment, comme dans les étapes.",
+      "room": "Pièce",
+      "which": "Laquelle (facultatif)",
+      "only_one": "La seule",
+      "covers": "Pour",
+      "window": "Fenêtre",
+      "patio": "Porte-patio",
+      "inside": "Intérieur",
+      "outside": "Extérieur",
+      "width": "Largeur à fabriquer",
+      "height": "Hauteur à fabriquer",
+      "depth": "Profondeur",
+      "no_depth": "Pas de profondeur à l’extérieur",
+      "note": "Les mesures sont celles du store : une largeur extérieure comprend déjà le débord.",
+      "add": "Ajouter une autre fenêtre",
+      "guided": "Vous ne savez pas comment mesurer? Suivez les étapes guidées",
+      "save": "Enregistrer {n} fenêtres",
+      "save_one": "Enregistrer 1 fenêtre",
+      "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur."
+    }
   }
 }

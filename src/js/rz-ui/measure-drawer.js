@@ -5,6 +5,12 @@ import { parseLength, formatLength, toInches } from '../rz/units.js';
 import { widthToMake, heightToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN } from '../rz/rules.js';
 import { guideFor } from '../rz/guides.js';
 import { screensFor, resumeAt, nextAfter } from '../rz/flow.js';
+import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms } from '../rz/naming.js';
+import { lineProperties } from '../rz/properties.js';
+import { planAdd } from '../rz/cart-pairs.js';
+import { priceFor } from '../rz/ladder.js';
+import { fitFor } from '../rz/fit.js';
+import { syncCartUI, formatMoney } from '../lib';
 import { loadGuides } from './guide-loader.js';
 import { mountPlayer } from './guide-player.js';
 
@@ -283,10 +289,10 @@ function header() {
   const i = steps.indexOf(state.screen);
   els.step.textContent = i >= 0 ? fmt(H.step, { n: i + 1, total: steps.length }) : '';
   els.bar.innerHTML = i >= 0 ? steps.map((s, j) => `<span class="flex-1 h-1 rounded-full ${j <= i ? 'bg-brand-500' : 'bg-content-light'}"></span>`).join('') : '';
-  const label = d.room ? d.room + (d.which ? ', ' + d.which.charAt(0).toLowerCase() + d.which.slice(1) : '')
+  const label = state.screen === 'quick' ? '' : d.room ? displayName(d)
     : (d.covers === 'patio' ? H.new_patio : H.new_window) + (d.mount ? ' · ' + H[d.mount] : '');
   els.win.textContent = label;
-  const noBack = state.screen === 'ready' || state.screen === 'done';
+  const noBack = state.screen === 'ready' || state.screen === 'done' || state.screen === 'quick';
   els.back.hidden = noBack;
   els.back.classList.toggle('hidden', noBack); // inline-flex would override [hidden]
   els.backLabel.textContent = H.back;
@@ -382,3 +388,210 @@ export function initMeasuring() {
     openMeasuring({ windowId: t.getAttribute('data-window-id') || undefined, startAt: t.getAttribute('data-start-at') || undefined, from: t.getAttribute('data-from') || 'page' });
   });
 }
+
+// ---- adding to the cart ----
+let L = null;
+function orderLabels() {
+  if (!L) { const el = document.getElementById('rz-order-labels'); L = el ? JSON.parse(el.textContent) : null; }
+  return L;
+}
+const root = () => (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+async function cartJson() { return fetch(root() + 'cart.js').then((r) => r.json()); }
+
+// Adds one blind per window (and its installation when asked). A window that already has a blind in the cart
+// has it replaced. Re-reads the cart first, so a change made in another tab is never undone.
+export async function addBlindsToCart(entries, { install }) {
+  const labels = orderLabels();
+  const cart = await cartJson();
+  const plan = planAdd(cart.items, entries.map((e) => ({ windowId: e.win.id, variantId: e.variantId, properties: lineProperties(e.win, labels), install })), labels.install_variant);
+  const post = (url, body) => fetch(root() + url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
+    .then((r) => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
+  if (plan.remove.length) await post('cart/update.js', { updates: Object.fromEntries(plan.remove.map((k) => [k, 0])) });
+  await post('cart/add.js', { items: plan.add });
+  const updated = await cartJson();
+  syncCartUI(updated, true);
+  entries.forEach((e) => store.touch(e.win.id));
+  return updated;
+}
+
+// ---- naming ----
+function others() { return store.list().filter((w) => w.id !== state.draft.id && w.room); }
+function pill(label, attrs, on, taken, count) {
+  return `<button type="button" ${attrs} aria-pressed="${on}" ${taken ? 'disabled' : ''} class="inline-flex items-center min-h-9 px-3 rounded-full text-sm border ${taken ? 'border-dashed border-content-tertiary bg-surface-100 text-content-tertiary' : on ? 'border-brand-500 bg-brand-50 font-semibold' : 'border-content-tertiary bg-surface-white'}">` +
+    `${esc(label)}${count ? `<span class="ml-1.5 inline-flex items-center justify-center min-w-[1.125rem] h-[1.125rem] px-1 rounded-full bg-brand-600 text-surface-white text-xs font-semibold">${count}</span>` : ''}</button>`;
+}
+registerScreen('name', () => {
+  const T = strings().name, d = state.draft;
+  const ui = state.nameUi || (state.nameUi = {});
+  const os = others();
+  const counts = roomCounts(os);
+  const pickLabels = ROOM_PICKS.map((k) => T.rooms[k]);
+  const rooms = [...pickLabels, ...typedRooms(os, pickLabels)];
+  const roomIsPick = d.room && rooms.some((r) => r.toLowerCase() === d.room.toLowerCase());
+  const roomOther = ui.roomOther || (d.room && !roomIsPick);
+  const inRoom = d.room ? os.filter((w) => w.room.toLowerCase() === d.room.toLowerCase()) : [];
+  const taken = d.room ? whichTaken(os, d.room) : [];
+  const whichLabels = whichPicksFor(d.covers).map((k) => T.which[k]);
+  const whichIsPick = d.which && whichLabels.some((l) => l.toLowerCase() === d.which.toLowerCase());
+  const whichOther = ui.whichOther || (d.which && !whichIsPick);
+  const bare = inRoom.find((w) => !w.which);
+  const name = d.room ? displayName(d) : '';
+  const free = !d.room || nameIsFree(os, d, d.id);
+
+  let body = title(T.title) + `<p class="mt-3 text-sm font-medium">${esc(T.room)}</p><div class="mt-2 flex flex-wrap gap-1.5">` +
+    rooms.map((r) => pill(r, `data-room="${esc(r)}"`, !roomOther && d.room && d.room.toLowerCase() === r.toLowerCase(), false, counts[r] || Object.entries(counts).find(([k]) => k.toLowerCase() === r.toLowerCase())?.[1])).join('') +
+    pill(T.other, 'data-room-other', !!roomOther, false) + '</div>';
+  if (roomOther) body += `<div class="mt-3">${textField('room-other', T.which_room, roomOther && !roomIsPick ? d.room || '' : '')}</div>`;
+  if (inRoom.length) {
+    const takenList = taken.filter(Boolean);
+    body += `<p class="mt-4 text-sm font-medium">${esc(fmt(T.which_in, { room: d.room.toLowerCase() }))}</p>` +
+      (takenList.length ? `<p class="text-sm text-content-secondary">${esc(fmt(T.taken, { list: takenList.join(', ') }))}</p>` : '') +
+      '<div class="mt-2 flex flex-wrap gap-1.5">' +
+      whichLabels.map((l) => pill(l, `data-which="${esc(l)}"`, !whichOther && d.which && d.which.toLowerCase() === l.toLowerCase(), taken.includes(l.toLowerCase()) && !(d.which && d.which.toLowerCase() === l.toLowerCase()))).join('') +
+      pill(T.other, 'data-which-other', !!whichOther, false) + '</div>';
+    if (whichOther) body += `<div class="mt-3">${textField('which-other', T.which_one, whichOther && !whichIsPick ? d.which || '' : '')}</div>`;
+  }
+  if (name) body += free ? `<p class="mt-4 text-sm">${esc(fmt(T.called, { name }))}${bare && d.which ? ` <button type="button" class="rz-link font-semibold" data-name-other="${bare.id}">${esc(fmt(T.name_other, { room: d.room.toLowerCase() }))} →</button>` : ''}</p>`
+    : problem(fmt(T.taken_name, { name }));
+
+  const ready = !!d.room && free && (!inRoom.length || !!d.which);
+  let foot;
+  if (state.from === 'product' && state.product) {
+    const on = state.install == null ? store.installPref() : state.install;
+    const step = priceFor(state.product.ladder, toInches(d.width, d.unit));
+    const fit = fitFor({ ...d, next: null }, state.product.ladder, state.product.rules);
+    foot = `<button type="button" data-install aria-pressed="${on}" class="w-full flex gap-3 items-center p-3.5 mb-1 rounded-md border text-left ${on ? 'border-brand-200 bg-brand-50' : 'border-content-light bg-surface-white'}">` +
+      `<span class="w-5 h-5 shrink-0 rounded-full ${on ? 'bg-brand-500' : 'border-2 border-content-tertiary'}"></span><span class="text-sm"><span class="block font-medium">${esc(T.install)}</span><span class="block text-content-secondary">${esc(T.install_area)}</span></span></button>` +
+      (on && store.installPref() ? `<p class="mb-3 text-xs text-content-secondary">${esc(T.install_remembered)}</p>` : '<div class="mb-3"></div>') +
+      primary(fmt(T.add, { price: step ? formatMoney(step.priceCents + (on ? 6000 : 0)) : '' }), ready && step && fit.ok ? 'data-add' : 'data-add disabled');
+  } else foot = primary(fmt(T.save, { name: name || '' }), ready ? 'data-save' : 'data-save disabled');
+
+  return {
+    body,
+    foot,
+    bind() {
+      els.body.querySelectorAll('[data-room]').forEach((b) => b.addEventListener('click', () => { state.nameUi.roomOther = false; save({ room: b.getAttribute('data-room'), which: '' }); render(); }));
+      const ro = els.body.querySelector('[data-room-other]');
+      if (ro) ro.addEventListener('click', () => { state.nameUi.roomOther = true; render(); });
+      els.body.querySelectorAll('[data-which]').forEach((b) => b.addEventListener('click', () => { state.nameUi.whichOther = false; save({ which: b.getAttribute('data-which') }); render(); }));
+      const wo = els.body.querySelector('[data-which-other]');
+      if (wo) wo.addEventListener('click', () => { state.nameUi.whichOther = true; render(); });
+      const rf = els.body.querySelector('[data-text="room-other"]');
+      if (rf) rf.addEventListener('change', () => { const v = rf.value.trim(); if (v) { save({ room: v, which: '' }); render(); } });
+      const wf = els.body.querySelector('[data-text="which-other"]');
+      if (wf) wf.addEventListener('change', () => { const v = wf.value.trim(); if (v) { save({ which: v }); render(); } });
+      const no = els.body.querySelector('[data-name-other]');
+      if (no) no.addEventListener('click', () => openMeasuring({ windowId: no.getAttribute('data-name-other'), startAt: 'name', from: 'page' }));
+      const inst = els.foot.querySelector('[data-install]');
+      if (inst) inst.addEventListener('click', () => { state.install = !(state.install == null ? store.installPref() : state.install); render(); });
+      const add = els.foot.querySelector('[data-add]');
+      if (add) add.addEventListener('click', async () => {
+        add.disabled = true;
+        const step = priceFor(state.product.ladder, toInches(state.draft.width, state.draft.unit));
+        try {
+          await addBlindsToCart([{ win: store.get(state.draft.id), variantId: step.id }], { install: state.install == null ? store.installPref() : state.install });
+          state.added = { priceCents: step.priceCents };
+          go('done');
+        } catch (e) { add.disabled = false; }
+      });
+      const sv = els.foot.querySelector('[data-save]');
+      if (sv) sv.addEventListener('click', () => go('done'));
+    },
+  };
+});
+function textField(name, label, value) {
+  return `<label class="block"><span class="block text-sm font-medium">${esc(label)}</span><input type="text" class="mt-1 rz-input w-full px-3 py-2.5" data-text="${name}" value="${esc(value)}" autocomplete="off"></label>`;
+}
+
+// ---- done ----
+registerScreen('done', () => {
+  const T = strings().done, d = state.draft, labels = orderLabels();
+  const name = displayName(d);
+  const p = state.product;
+  const added = state.from === 'product' && state.added;
+  let body = `<div class="mt-4 flex justify-center"><span class="flex items-center justify-center w-14 h-14 rounded-full bg-brand-50 text-brand-600">${ICON_CHECK.replace('w-4 h-4', 'w-7 h-7')}</span></div>` +
+    `<h2 class="mt-3 text-center font-serif font-bold text-2xl leading-tight">${esc(fmt(added ? T.in_cart : T.saved, { name }))}</h2>`;
+  if (added && p) {
+    body += `<div class="mt-4 flex gap-3 items-center pt-3 border-t border-content-light">${p.image ? `<img src="${esc(p.image)}" alt="" class="w-11 h-11 rounded-md object-cover">` : ''}` +
+      `<span class="text-sm"><span class="block text-content-secondary">${esc(p.title)}</span><span class="block font-medium">${esc(display(d.width, d.unit))} × ${esc(display(d.height, d.unit))} · ${esc(formatMoney(state.added.priceCents))}</span></span></div>`;
+  }
+  if (labels && labels.install_url) {
+    const mountWord = strings().head[d.mount] || d.mount;
+    body += `<p class="mt-4 text-center"><a class="rz-link font-semibold" href="${esc(labels.install_url)}">${esc(fmt(T.install_link, { mount: mountWord }))} →</a></p>`;
+  }
+  const foot = (added ? primary(T.see_cart, 'data-see-cart') : '') +
+    `<button type="button" class="mt-2 rz-btn-md rz-btn-outline w-full" data-another>${esc(T.another)}</button>`;
+  return {
+    body,
+    foot,
+    bind() {
+      const sc = els.foot.querySelector('[data-see-cart]');
+      if (sc) sc.addEventListener('click', () => window.RZDrawer.open('cart-drawer'));
+      els.foot.querySelector('[data-another]').addEventListener('click', () => openMeasuring({ from: state.from, product: state.product }));
+    },
+  };
+});
+
+// ---- quick entry ----
+registerScreen('quick', () => {
+  const T = strings().quick, N = strings().name;
+  const q = state.quick || (state.quick = [{ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }]);
+  const u = state.quickUnit || (state.quickUnit = store.units());
+  const rooms = ROOM_PICKS.map((k) => N.rooms[k]);
+  const opts = (list, val, empty) => (empty != null ? `<option value="">${esc(empty)}</option>` : '') + list.map((l) => `<option ${l === val ? 'selected' : ''}>${esc(l)}</option>`).join('');
+  const sel = (name, i, label, inner) => `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(label)}</span><select class="mt-1 rz-input w-full px-2 py-2.5" data-q="${name}" data-i="${i}">${inner}</select></label>`;
+  const box = (name, i, label, val) => `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(label)}</span><span class="mt-1 flex items-center rz-input px-2"><input type="text" class="min-w-0 grow bg-transparent py-2.5 focus:outline-none" data-q="${name}" data-i="${i}" value="${esc(val)}"><span class="text-content-secondary text-sm">${esc(u === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</span></span></label>`;
+  const blocks = q.map((b, i) => {
+    const roomCtl = b.roomOther ? `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(T.room)}</span><input type="text" class="mt-1 rz-input w-full px-2 py-2.5" data-q="room-text" data-i="${i}" value="${esc(b.room)}"></label>`
+      : sel('room', i, T.room, opts([...rooms, N.other], b.room, ''));
+    const whichCtl = sel('which', i, T.which, opts([...whichPicksFor(b.covers === T.patio ? 'patio' : b.covers).map((k) => N.which[k])], b.which, T.only_one));
+    const coversCtl = sel('covers', i, T.covers, opts([T.window, T.patio], b.covers === 'patio' ? T.patio : T.window));
+    const mount = `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${['inside', 'outside'].map((m) => `<button type="button" data-q="mount" data-i="${i}" data-v="${m}" aria-pressed="${b.mount === m}" class="h-8 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(T[m])}</button>`).join('')}</span>`;
+    const problems = b.problems ? b.problems.map(problem).join('') : '';
+    return `<div class="py-3 border-b border-content-light"><div class="grid grid-cols-3 gap-2">${roomCtl}${whichCtl}${coversCtl}</div>` +
+      `<div class="mt-2">${mount}</div><div class="mt-2 grid grid-cols-3 gap-2 items-end">${box('w', i, T.width, b.w)}${box('h', i, T.height, b.h)}${b.mount === 'inside' ? box('d', i, T.depth, b.d) : `<span class="text-xs text-content-secondary pb-3">${esc(T.no_depth)}</span>`}</div>${problems}</div>`;
+  }).join('');
+  return {
+    body: title(T.title) + `<div class="mt-2 flex items-center justify-between gap-2"><p class="text-sm text-content-secondary">${esc(T.lede)}</p>` +
+      `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100 shrink-0">${['cm', 'in'].map((x) => `<button type="button" data-qunit="${x}" aria-pressed="${u === x}" class="min-w-9 h-7 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(x === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>` +
+      blocks + `<p class="mt-3 text-xs text-content-secondary">${esc(T.note)}</p>` +
+      `<button type="button" class="mt-2 inline-flex items-center gap-2 py-2 text-sm font-semibold" data-qadd>+ ${esc(T.add)}</button>` +
+      `<p><button type="button" class="rz-link text-sm font-semibold" data-qguided>${esc(T.guided)} →</button></p>`,
+    foot: primary(q.length === 1 ? T.save_one : fmt(T.save, { n: q.length }), 'data-qsave'),
+    bind() {
+      const set = (i, k, v) => { q[i][k] = v; };
+      els.body.querySelectorAll('[data-q]').forEach((el) => {
+        const i = +el.getAttribute('data-i'), k = el.getAttribute('data-q');
+        if (k === 'mount') el.addEventListener('click', () => { set(i, 'mount', el.getAttribute('data-v')); render(); });
+        else el.addEventListener('change', () => {
+          if (k === 'room' && el.value === N.other) { q[i].roomOther = true; q[i].room = ''; render(); return; }
+          if (k === 'room-text') set(i, 'room', el.value.trim());
+          else if (k === 'covers') { set(i, 'covers', el.value === T.patio ? 'patio' : 'window'); render(); return; }
+          else set(i, k, el.value);
+        });
+      });
+      els.body.querySelectorAll('[data-qunit]').forEach((b) => b.addEventListener('click', () => { state.quickUnit = b.getAttribute('data-qunit'); setUnits(state.quickUnit); render(); }));
+      els.body.querySelector('[data-qadd]').addEventListener('click', () => { q.push({ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }); render(); });
+      els.body.querySelector('[data-qguided]').addEventListener('click', () => openMeasuring({ from: state.from, product: state.product }));
+      els.foot.querySelector('[data-qsave]').addEventListener('click', () => {
+        const Lm = strings().limits;
+        let bad = false;
+        const parsed = q.map((b) => {
+          const w = parseLength(b.w), h = parseLength(b.h), dp = b.mount === 'inside' ? parseLength(b.d) : null;
+          const problems = [];
+          if (!b.room) problems.push(T.room);
+          if (w == null || h == null) problems.push(Lm.not_a_size);
+          else checkSize({ width: w, height: h, unit: u }).forEach((p) => problems.push(Lm[`${p.field}_${p.problem === 'too-large' ? 'large' : 'small'}`]));
+          if (b.mount === 'inside' && dp == null) problems.push(T.missing_depth);
+          b.problems = problems;
+          if (problems.length) bad = true;
+          return { b, w, h, dp };
+        });
+        if (bad) { render(); return; }
+        parsed.forEach(({ b, w, h, dp }) => store.save({ room: b.room, which: b.which || '', covers: b.covers, mount: b.mount, unit: u, sill: null, width: w, height: h, depth: dp, handle: null, readings: { width: [w], height: [h] }, source: 'quick', next: null }));
+        state.quick = null;
+        window.RZDrawer.close('measure-drawer');
+      });
+    },
+  };
+});

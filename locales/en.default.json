@@ -90,7 +90,71 @@
       "height_small": "The shortest blind we make is 20 ½ in (52 cm) high. For a smaller window, call (450) 912-9327.",
       "not_a_size": "Enter a size, like 35 or 35 1/8."
     },
-    "storage_off": "Your windows won’t be saved on this browser."
+    "storage_off": "Your windows won’t be saved on this browser.",
+    "name": {
+      "title": "Which window is this?",
+      "room": "Room",
+      "other": "Other…",
+      "which_room": "Which room?",
+      "which_in": "Which one in the {room}?",
+      "taken": "You already have: {list}.",
+      "which_one": "Which one?",
+      "called": "It’s called {name}.",
+      "name_other": "Name the other {room} window too",
+      "taken_name": "You already have a window called {name}. Pick another.",
+      "rooms": {
+        "living": "Living room",
+        "bedroom": "Bedroom",
+        "kitchen": "Kitchen",
+        "office": "Office",
+        "bathroom": "Bathroom",
+        "dining": "Dining room"
+      },
+      "which": {
+        "left": "Left",
+        "centre": "Centre",
+        "right": "Right",
+        "by-door": "By the door",
+        "big": "Big window",
+        "small": "Small window",
+        "patio-door": "Patio door"
+      },
+      "install": "Have us install it (+ $60)",
+      "install_area": "Montreal, North and South Shores",
+      "install_remembered": "Ticked because you asked us to install your blinds.",
+      "add": "Add this blind to cart, {price}",
+      "save": "Save {name}"
+    },
+    "done": {
+      "in_cart": "{name} is in your cart",
+      "saved": "{name} is measured",
+      "see_cart": "See your cart",
+      "another": "Measure another window",
+      "install_link": "See how an {mount} mount installs",
+      "close": "Close"
+    },
+    "quick": {
+      "title": "Already measured? Enter your windows",
+      "lede": "One block per window. The room and “which one” name it, as in the steps.",
+      "room": "Room",
+      "which": "Which one (optional)",
+      "only_one": "Only one",
+      "covers": "Covers",
+      "window": "Window",
+      "patio": "Patio door",
+      "inside": "Inside",
+      "outside": "Outside",
+      "width": "Width to make",
+      "height": "Height to make",
+      "depth": "Depth",
+      "no_depth": "No depth for outside",
+      "note": "Sizes are the blind’s own: an outside width already includes the overlap.",
+      "add": "Add another window",
+      "guided": "Not sure how to measure? Use the guided steps",
+      "save": "Save {n} windows",
+      "save_one": "Save 1 window",
+      "missing_depth": "Add the frame depth for an inside mount, or switch it to outside."
+    }
   },
   "guide_player": {
     "step": "Step {n} of {total}",

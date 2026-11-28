@@ -90,7 +90,71 @@
       "height_small": "Le store le moins haut que nous faisons mesure 20 ½ po (52 cm). Pour une fenêtre plus petite, appelez le (450) 912-9327.",
       "not_a_size": "Entrez une mesure, comme 35 ou 35 1/8."
     },
-    "storage_off": "Vos fenêtres ne seront pas gardées dans ce navigateur."
+    "storage_off": "Vos fenêtres ne seront pas gardées dans ce navigateur.",
+    "name": {
+      "title": "Quelle fenêtre est-ce?",
+      "room": "Pièce",
+      "other": "Autre…",
+      "which_room": "Quelle pièce?",
+      "which_in": "Laquelle dans la pièce « {room} »?",
+      "taken": "Vous avez déjà : {list}.",
+      "which_one": "Laquelle?",
+      "called": "Elle s’appelle {name}.",
+      "name_other": "Nommer aussi l’autre fenêtre de la pièce « {room} »",
+      "taken_name": "Vous avez déjà une fenêtre appelée {name}. Choisissez-en une autre.",
+      "rooms": {
+        "living": "Salon",
+        "bedroom": "Chambre",
+        "kitchen": "Cuisine",
+        "office": "Bureau",
+        "bathroom": "Salle de bain",
+        "dining": "Salle à manger"
+      },
+      "which": {
+        "left": "Gauche",
+        "centre": "Centre",
+        "right": "Droite",
+        "by-door": "Près de la porte",
+        "big": "Grande fenêtre",
+        "small": "Petite fenêtre",
+        "patio-door": "Porte-patio"
+      },
+      "install": "Faites-le installer (+ 60 $)",
+      "install_area": "Montréal, Rive-Nord et Rive-Sud",
+      "install_remembered": "Coché parce que vous nous avez demandé d’installer vos stores.",
+      "add": "Ajouter ce store au panier, {price}",
+      "save": "Enregistrer {name}"
+    },
+    "done": {
+      "in_cart": "{name} est dans votre panier",
+      "saved": "{name} est mesurée",
+      "see_cart": "Voir votre panier",
+      "another": "Mesurer une autre fenêtre",
+      "install_link": "Voir comment s’installe un montage {mount}",
+      "close": "Fermer"
+    },
+    "quick": {
+      "title": "Déjà mesuré? Entrez vos fenêtres",
+      "lede": "Un bloc par fenêtre. La pièce et « laquelle » la nomment, comme dans les étapes.",
+      "room": "Pièce",
+      "which": "Laquelle (facultatif)",
+      "only_one": "La seule",
+      "covers": "Pour",
+      "window": "Fenêtre",
+      "patio": "Porte-patio",
+      "inside": "Intérieur",
+      "outside": "Extérieur",
+      "width": "Largeur à fabriquer",
+      "height": "Hauteur à fabriquer",
+      "depth": "Profondeur",
+      "no_depth": "Pas de profondeur à l’extérieur",
+      "note": "Les mesures sont celles du store : une largeur extérieure comprend déjà le débord.",
+      "add": "Ajouter une autre fenêtre",
+      "guided": "Vous ne savez pas comment mesurer? Suivez les étapes guidées",
+      "save": "Enregistrer {n} fenêtres",
+      "save_one": "Enregistrer 1 fenêtre",
+      "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur."
+    }
   },
   "guide_player": {
     "step": "Étape {n} sur {total}",

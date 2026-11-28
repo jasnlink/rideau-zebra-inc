@@ -18,3 +18,16 @@ export function pairLines(windows, items) {
   }
   return pairs;
 }
+
+// What to change in the cart to add these blinds: any line already paired with the same window leaves first
+// (one blind per window), then each blind, and its installation when asked, joins with the window's id.
+export function planAdd(items, entries, installVariantId) {
+  const ids = new Set(entries.map((e) => e.windowId));
+  const remove = items.filter((i) => i.properties && ids.has(i.properties._window)).map((i) => i.key);
+  const add = [];
+  for (const e of entries) {
+    add.push({ id: e.variantId, quantity: 1, properties: e.properties });
+    if (e.install && installVariantId) add.push({ id: installVariantId, quantity: 1, properties: { _window: e.windowId } });
+  }
+  return { remove, add };
+}
