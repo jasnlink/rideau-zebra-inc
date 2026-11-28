@@ -22,3 +22,15 @@ test('the next screen', () => {
   assert.equal(nextAfter({ mount: 'inside' }, 'mount'), 'depth');
   assert.equal(nextAfter({ mount: 'inside' }, 'name'), null);
 });
+
+test('switching a window to an outside mount clears its sizes and resumes at width', async () => {
+  const { toOutside } = await import('./flow.js');
+  const w = toOutside({ id: 'w', room: 'Office', covers: 'window', mount: 'inside', unit: 'cm', depth: 6.2, handle: null, width: 80, height: 120, readings: { width: [80, 80.2, 80.1], height: [120] }, next: null });
+  assert.equal(w.mount, 'outside');
+  assert.equal(w.width, null);
+  assert.equal(w.height, null);
+  assert.equal(w.depth, null);
+  assert.deepEqual(w.readings, { width: [], height: [] });
+  assert.equal(w.next, 'width');
+  assert.equal(w.room, 'Office');
+});

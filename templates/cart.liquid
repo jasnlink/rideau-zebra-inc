@@ -7,18 +7,25 @@
     <h1 class="rz-h1">{{ 'sections.cart.title' | t }}</h1>
 
     {% if cart.empty? %}
-        <div class="mt-10 border-t border-content-tertiary pt-10 max-w-xl">
-            <p class="rz-h4">{{ 'templates.cart.empty_message.title' | t }}</p>
-            <p class="mt-4 text-content-secondary leading-relaxed">{{ 'templates.cart.empty_message.description' | t }}</p>
-            <a href="{{ routes.collections_url }}" class="inline-block mt-8 rz-btn-md rz-btn-primary">{{ 'templates.cart.empty_message.button' | t }}</a>
+        {% comment %} With windows saved on this device, src/js/rz-ui/cart-windows.js shows them here and hides the start. {% endcomment %}
+        <div data-rz-cart-page class="mt-10 max-w-2xl"></div>
+        <div data-rz-cart-empty class="mt-10 border-t border-content-tertiary pt-10 max-w-xl">
+            <p class="rz-h4">{{ 'cart_windows.empty_title' | t }}</p>
+            <p class="mt-4 text-content-secondary leading-relaxed">{{ 'cart_windows.empty_text' | t }}</p>
+            <button type="button" data-measure-open data-from="cart" class="inline-block mt-8 rz-btn-md rz-btn-primary">{{ 'cart_windows.empty_measure' | t }}</button>
+            <button type="button" data-measure-open data-from="cart" data-start-at="quick" class="mt-5 block text-sm font-medium underline underline-offset-4">{{ 'cart_windows.empty_have' | t }} <span aria-hidden="true">→</span></button>
+            <a href="{{ routes.collections_url }}" class="mt-3 block w-fit text-sm font-medium underline underline-offset-4">{{ 'cart_windows.empty_shop' | t }} <span aria-hidden="true">→</span></a>
         </div>
     {% else %}
         <form action="{{ routes.cart_url }}" method="post" class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             {% comment %} First submit button, so Enter in a quantity field updates the cart instead of going to checkout. {% endcomment %}
             <button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">{{ 'sections.cart.update_cart' | t }}</button>
-            <ul class="lg:col-span-8 border-t border-content-tertiary" aria-label="{{ 'sections.cart.caption' | t }}">
+            <div class="lg:col-span-8">
+            {% comment %} Windows by room (src/js/rz-ui/cart-windows.js); it hides the lines it shows with their window. {% endcomment %}
+            <div data-rz-cart-page></div>
+            <ul class="border-t border-content-tertiary" aria-label="{{ 'sections.cart.caption' | t }}">
                 {% for line_item in cart.items %}
-                    <li class="flex gap-4 sm:gap-8 py-8 border-b border-content-light">
+                    <li data-line-key="{{ line_item.key }}" class="flex gap-4 sm:gap-8 py-8 border-b border-content-light">
                         <a href="{{ line_item.url }}" class="block shrink-0 w-24 h-24 sm:w-36 sm:h-36 rounded-md bg-content-light overflow-hidden">
                             {% if line_item.image %}
                                 <img
@@ -66,6 +73,7 @@
                     </li>
                 {% endfor %}
             </ul>
+            </div>
 
             <div class="lg:col-span-4">
                 <div class="lg:sticky rz-sticky-top border-t border-content-tertiary pt-6">
@@ -77,6 +85,7 @@
                         <span>{{ 'sections.cart.taxes_delivery' | t }}</span>
                         <span class="italic">{{ 'sections.cart.calculated_checkout' | t }}</span>
                     </div>
+                    <p data-rz-not-in-order class="mt-4 text-sm text-content-secondary empty:hidden"></p>
                     <button type="submit" name="checkout" data-checkout-button class="mt-6 w-full rz-btn-md rz-btn-primary">{{ 'sections.cart.checkout_now' | t }}</button>
                     <div class="mt-6 flex justify-center gap-6 text-sm">
                         <button type="submit" class="underline underline-offset-4 text-content-secondary hover:text-content">{{ 'sections.cart.update_cart' | t }}</button>

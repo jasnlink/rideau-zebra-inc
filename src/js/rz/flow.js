@@ -20,3 +20,10 @@ export function nextAfter(win, screen) {
   const i = list.indexOf(screen);
   return i >= 0 && i < list.length - 1 ? list[i + 1] : null;
 }
+
+// "Measure Office for an outside mount": outside sizes are taken around the frame, so the inside ones can't be reused.
+export function toOutside(win) {
+  const w = { ...win, mount: 'outside', width: null, height: null, depth: null, handle: null, readings: { width: [], height: [] } };
+  w.next = resumeAt(w);
+  return w;
+}

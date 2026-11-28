@@ -1290,14 +1290,6 @@ select {
        TYPOGRAPHY — Body / Labels
        ---------------------------------------------------------- */
 
-.rz-body-lg {
-  font-size: 1.125rem;
-  line-height: 1.75rem;
-  font-weight: 300;
-  --tw-text-opacity: 1;
-  color: rgb(28 25 23 / var(--tw-text-opacity));
-}
-
 .rz-label {
   font-size: 0.875rem;
   line-height: 1.25rem;

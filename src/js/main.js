@@ -3,11 +3,13 @@ import { updateCartCount } from "./lib";
 import { initAnalytics, trackViewCart } from "./analytics";
 import { initMeasuring } from "./rz-ui/measure-drawer";
 import { initYourWindows } from "./rz-ui/your-windows";
+import { initCartWindows } from "./rz-ui/cart-windows";
 
 window.addEventListener('DOMContentLoaded', (event) => {
     initHeaderHeight();
     initSecurePopover();
     initCharityInfoPopover();
+    initCartWindows(); // before initCart, which renders the cart
     initCart();
     initProductHover();
     initDrawers();

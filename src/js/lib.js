@@ -307,6 +307,11 @@ export function initAddCartAction() {
 
 }
 
+/** The header's count is blinds: not the Orbis donation, not the installation service. */
+function countsAsBlind(item) {
+    return item.variant_id !== 45690314653749 && item.handle !== 'professional-window-blind-installation-service';
+}
+
 /** Gives the header cart link a spoken name that includes the item count. */
 export function setCartLabel(count) {
     document.querySelectorAll('[data-cart-label]').forEach(function(link) {
@@ -334,7 +339,7 @@ export function syncCartUI(cartData, recalcDonation, skipItems) {
     // ── Cart count badge: sum all item quantities, omit donation ──
     var count = 0;
     items.forEach(function(item) {
-        if (item.variant_id !== 45690314653749) count += item.quantity || 0;
+        if (countsAsBlind(item)) count += item.quantity || 0;
     });
     setCartLabel(count);
     document.querySelectorAll('[data-cart-count]').forEach(function(el) {
@@ -515,21 +520,30 @@ function renderCartItems(items) {
     var container = itemsEl.querySelector('.container');
     if (!container) {
         container = document.createElement('div');
-        container.className = 'container mt-4 mb-5 mx-auto flex flex-col gap-y-8';
+        container.className = 'container max-w-2xl mt-4 mb-5 mx-auto flex flex-col gap-y-8';
         itemsEl.appendChild(container);
     }
 
+    // Windows first (src/js/rz-ui/cart-windows.js): it claims each window's blind and installation lines.
+    container.innerHTML = '';
+    var windowsView = window.RZCartWindows ? window.RZCartWindows.render(container, items) : null;
+    var claimed = windowsView ? windowsView.keys : null;
+    var hasWindows = !!(windowsView && windowsView.windows > 0);
+
     // Filter out donation items
     var visibleCount = 0;
+    var inCart = 0;
     for (var i = 0; i < items.length; i++) {
         var item = items[i];
         if (item.variant_id === 45690314653749) continue;
         if (item.product_title && (item.product_title.indexOf('Charity') !== -1 || item.product_title.indexOf('Donation') !== -1)) continue;
+        inCart++;
+        if (claimed && claimed.has(item.key)) continue;
         visibleCount++;
     }
     console.log('[renderCartItems] visible (non-donation) items:', visibleCount);
 
-    if (visibleCount === 0) {
+    if (visibleCount === 0 && !hasWindows) {
         if (emptyEl) emptyEl.classList.remove('hidden');
         if (itemsEl) itemsEl.classList.add('hidden');
         if (summaryEl) summaryEl.classList.add('hidden');
@@ -537,18 +551,17 @@ function renderCartItems(items) {
         return;
     }
 
-    // Show items + summary, hide empty
+    // Show items + summary, hide empty (no checkout without anything in the cart)
     if (emptyEl) emptyEl.classList.add('hidden');
     if (itemsEl) itemsEl.classList.remove('hidden');
-    if (summaryEl) summaryEl.classList.remove('hidden');
-
-    container.innerHTML = '';
+    if (summaryEl) summaryEl.classList.toggle('hidden', inCart === 0);
 
     for (var i = 0; i < items.length; i++) {
         var item = items[i];
-        // Skip donation items
+        // Skip donation items, and the lines shown with their window
         if (item.variant_id === 45690314653749) continue;
         if (item.product_title && (item.product_title.indexOf('Charity') !== -1 || item.product_title.indexOf('Donation') !== -1)) continue;
+        if (claimed && claimed.has(item.key)) continue;
 
         var clone = template.content.firstElementChild.cloneNode(true);
         var line = i + 1; // 1-based, matches Shopify API line numbers (full items array)
@@ -756,7 +769,7 @@ export function updateCartCount() {
         var totalQty = 0;
         if (data.items) {
             data.items.forEach(function(item) {
-                if (item.variant_id !== 45690314653749) totalQty += item.quantity || 0;
+                if (countsAsBlind(item)) totalQty += item.quantity || 0;
             });
         }
         handleCartCount(totalQty);

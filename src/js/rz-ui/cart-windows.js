@@ -1,0 +1,277 @@
+// The cart, organised by window (drawer and cart page): rooms of windows, each with its blind or the blinds that fit.
+// lib.js's renderCartItems asks window.RZCartWindows.render(container, items) first and renders the lines it doesn't
+// claim as before. Windows are saved on the device (store), blinds are cart lines paired by `_window`.
+import { store, openMeasuring, display } from './measure-drawer';
+import { groupCart, orphanInstalls } from '../rz/cart-model.js';
+import { readCatalog, loadLadders } from '../rz/catalog.js';
+import { ORDER_LABELS } from '../rz/order-keys.js';
+import { visibleProperties } from '../rz/properties.js';
+import { displayName } from '../rz/naming.js';
+import { resumeAt, toOutside } from '../rz/flow.js';
+import { toInches } from '../rz/units.js';
+import { formatMoney, syncCartUI } from '../lib';
+
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
+const ARROW = ' <span aria-hidden="true">→</span>';
+const PLUS = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M11 5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5Z"/></svg>';
+const LIST = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M4 6a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm0 6a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm1 5a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z"/></svg>';
+const routeRoot = () => (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
+const mmOf = (v, u) => Math.round(toInches(v, u) * 25.4);
+const need = (depthMinIn) => Math.round((depthMinIn * 25.4) / 5) * 5;
+
+let S = null, catalog = [], ladders = new Map(), laddersLoading = null;
+const views = new Map(); // container → { items, page, model }: the drawer and, on /cart, the page
+const onCartPage = () => !!document.querySelector('[data-rz-cart-page]');
+const persisted = new Set();
+let cleaning = false;
+
+function strings() {
+  if (!S) { const el = document.getElementById('rz-cart-windows-strings'); S = el ? JSON.parse(el.textContent) : null; }
+  return S;
+}
+const nameOf = (win) => (win.room ? displayName(win) : strings().new_window);
+// "Office, Kitchen and Den"; with names that hold commas ("Living room, right"), semicolons keep them apart.
+const listNames = (names) => {
+  if (names.length < 2) return names.join('');
+  const sep = names.some((n) => n.includes(',')) ? '; ' : ', ';
+  return `${names.slice(0, -1).join(sep)} ${strings().and} ${names[names.length - 1]}`;
+};
+const sizeLine = (win, alone) => {
+  const T = strings();
+  const sz = `${display(win.width, win.unit).replace(/\s*(in|po|cm)$/, '')} × ${display(win.height, win.unit)}`;
+  const parts = [];
+  if (!alone && win.which) parts.push(win.which);
+  parts.push(sz, win.mount === 'inside' ? T.inside : T.outside);
+  if (win.covers === 'patio') parts.push(T.patio);
+  return parts.join(' · ');
+};
+const img = (src, size = 64) => src
+  ? `<img src="${esc(src + (src.includes('?') ? '&' : '?') + 'width=' + size * 2)}" alt="" width="${size}" height="${size}" loading="lazy" class="shrink-0 rounded-md object-cover bg-content-light" style="width:${size}px;height:${size}px">`
+  : `<span class="shrink-0 rounded-md bg-content-light" style="width:${size}px;height:${size}px"></span>`;
+const textBtn = (label, attrs) => `<button type="button" class="text-sm font-medium underline underline-offset-2 rz-focus" ${attrs}>${label}</button>`;
+
+// ---- entries ----
+function withBlind(e, alone) {
+  const T = strings(), b = e.blind, n = nameOf(e.win);
+  const total = (b.final_line_price || 0) + (e.install ? e.install.final_line_price || 0 : 0);
+  const props = visibleProperties(b.properties || {});
+  return `<div class="flex gap-3">${img(b.image)}<div class="grow min-w-0">` +
+    `<div class="flex justify-between gap-3"><div class="min-w-0"><div class="text-sm text-content-secondary">${esc(sizeLine(e.win, alone))}</div>` +
+    `<div class="font-medium">${esc(b.product_title)}</div>` +
+    (e.install ? `<div class="text-sm">${esc(fmt(T.installation, { price: formatMoney(e.install.final_line_price, { full: true }) }))}</div>` : '') +
+    `</div><div class="shrink-0 font-medium">${esc(formatMoney(total, { full: true }))}</div></div>` +
+    (props.length ? `<details class="mt-1 text-sm"><summary class="cursor-pointer text-content-secondary rz-focus w-fit">${esc(T.measurements)}</summary>` +
+      `<dl class="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-content-secondary">${props.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="text-content">${esc(v)}</dd>`).join('')}</dl></details>` : '') +
+    `<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">` +
+    textBtn(esc(T.change_sizes), `data-cw-resize="${esc(e.win.id)}"`) +
+    textBtn(esc(T.change_blind), `data-cw-change="${esc(e.win.id)}"`) +
+    textBtn(esc(T.remove_blind), `data-cw-remove="${esc(e.win.id)}" aria-label="${esc(fmt(T.remove_blind_of, { name: n }))}"`) +
+    `</div></div></div>`;
+}
+
+function unfitLine(u, win) {
+  const T = strings(), ladder = ladders.get(u.kind.handle) || [];
+  if (u.reason === 'depth') return fmt(T.unfit_depth, { kind: u.kind.name, need: need(u.kind.depthMinIn), mm: mmOf(win.depth, win.unit) });
+  if (u.reason === 'too-narrow') return fmt(T.unfit_narrow, { kind: u.kind.name, min: ladder.length ? ladder[0].width : '' });
+  return fmt(T.unfit_wide, { kind: u.kind.name, max: ladder.length ? ladder[ladder.length - 1].width : '' });
+}
+
+export function optionsList(e) {
+  const T = strings();
+  if (!e.options || (!e.options.length && !e.unfit.length)) return `<p class="text-sm text-content-secondary">${esc(T.loading)}</p>`;
+  return `<ul class="flex flex-col gap-2">${e.options.map((o) => {
+    const href = `${o.kind.url}${o.kind.url.includes('?') ? '&' : '?'}window=${encodeURIComponent(e.win.id)}`;
+    return `<li><a href="${esc(href)}" class="flex items-center gap-3 rounded-md border border-content-light bg-surface-white p-2 hover:border-brand-300 rz-focus">${img(o.kind.image, 44)}` +
+      `<span class="grow min-w-0"><span class="block font-medium">${esc(o.kind.name)}</span><span class="block text-sm text-content-secondary">${esc(fmt(o.kind.colours === 1 ? T.colours_one : T.colours, { n: o.kind.colours }))}</span></span>` +
+      `<span class="shrink-0 text-sm font-medium">${esc(formatMoney(o.priceCents, { full: true }))}</span></a></li>`;
+  }).join('')}</ul>` +
+    e.unfit.map((u) => `<p class="mt-1 text-xs text-content-secondary">${esc(unfitLine(u, e.win))}</p>`).join('');
+}
+
+function choose(e, alone) {
+  const T = strings();
+  return `<div class="text-sm text-content-secondary">${esc(sizeLine(e.win, alone))}</div>` +
+    `<div class="mt-1 font-medium">${esc(T.choose)}</div><div class="mt-2">${optionsList(e)}</div>`;
+}
+
+function nothingFits(e, alone) {
+  const T = strings(), n = nameOf(e.win);
+  const min = Math.min(...e.unfit.filter((u) => u.reason === 'depth').map((u) => u.kind.depthMinIn), Infinity);
+  const why = Number.isFinite(min)
+    ? fmt(T.nothing_fits, { name: n, mm: mmOf(e.win.depth, e.win.unit), need: need(min) })
+    : e.unfit.map((u) => unfitLine(u, e.win)).join(' ');
+  return `<div class="text-sm text-content-secondary">${esc(sizeLine(e.win, alone))}</div>` +
+    `<div class="mt-2 rounded-md border border-amber-300 bg-amber-50 p-3"><p class="text-sm">${esc(why)}</p>` +
+    (e.win.mount === 'inside' ? `<div class="mt-1">${textBtn(esc(fmt(T.fix_outside, { name: n })) + ARROW, `data-cw-outside="${esc(e.win.id)}"`)}</div>` : '') + `</div>`;
+}
+
+function unfinished(e) {
+  const T = strings(), next = resumeAt(e.win) || 'name';
+  return `<div class="flex items-center justify-between gap-3"><span class="text-sm text-content-secondary">${esc(fmt(T.next_step, { step: T.steps[next] || next }))}</span>` +
+    textBtn(esc(T.continue) + ARROW, `data-cw-continue="${esc(e.win.id)}"`) + `</div>`;
+}
+
+export function renderCartWindows(block, model) {
+  const T = strings();
+  const heading = model.blinds === 1 && model.windows === 1 ? T.heading_one_one : model.blinds === 1 ? T.heading_one_blind : model.windows === 1 ? T.heading_one_window : T.heading;
+  block.innerHTML = (model.windows ? `<p class="text-sm text-content-secondary">${esc(fmt(heading, { blinds: model.blinds, windows: model.windows }))}</p>` : '') +
+    model.rooms.map((r) => {
+      const alone = r.count === 1;
+      return `<section class="mt-5"><h3 class="flex items-baseline justify-between gap-3 pb-2 border-b border-content/10"><span class="font-serif font-bold text-lg">${esc(r.room || T.new_window)}</span>` +
+        `<span class="text-sm text-content-secondary">${esc(fmt(alone ? T.room_count_one : T.room_count, { n: r.count }))}</span></h3>` +
+        `<ul class="flex flex-col">${r.entries.map((e) => {
+          const body = e.state === 'with-blind' ? withBlind(e, alone) : e.state === 'choose' ? choose(e, alone) : e.state === 'nothing-fits' ? nothingFits(e, alone) : unfinished(e);
+          return `<li class="py-4 border-b border-content/10" data-cw-window="${esc(e.win.id)}">${body}</li>`;
+        }).join('')}</ul></section>`;
+    }).join('') +
+    `<div class="mt-4 flex flex-col items-start gap-2">` +
+    `<button type="button" class="inline-flex items-center gap-2 text-sm font-medium rz-focus" data-cw-measure>${PLUS}<span>${esc(T.another)}</span></button>` +
+    `<button type="button" class="inline-flex items-center gap-2 text-sm font-medium rz-focus" data-cw-quick>${LIST}<span>${esc(T.several)}</span></button></div>`;
+}
+
+// ---- cart changes ----
+async function post(url, body) {
+  const r = await fetch(routeRoot() + url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error(url + ' ' + r.status);
+  return r.json();
+}
+async function done(cart) {
+  if (onCartPage()) { location.reload(); return; }
+  syncCartUI(cart, true);
+}
+export async function refreshCart() {
+  const cart = await fetch(routeRoot() + 'cart.js').then((r) => r.json());
+  syncCartUI(cart, false);
+  if (onCartPage()) renderPage(cart);
+  return cart;
+}
+async function removeKeys(keys) {
+  if (!keys.length) return;
+  await done(await post('cart/update.js', { updates: Object.fromEntries(keys.map((k) => [k, 0])) }));
+}
+
+// A blind whose window isn't saved here becomes a window on this device; a line without `_window` gets one.
+async function persistRebuilt(model) {
+  const lineChanges = [];
+  for (const e of model.rooms.flatMap((r) => r.entries)) {
+    if (!e.rebuilt || persisted.has(e.blind.key)) continue;
+    persisted.add(e.blind.key);
+    const { id, ...rest } = e.win;
+    if (id.startsWith('line:')) {
+      const saved = store.save(rest);
+      lineChanges.push({ key: e.blind.key, quantity: e.blind.quantity, properties: { ...e.blind.properties, _window: saved.id } });
+    } else store.save(e.win);
+  }
+  for (const c of lineChanges) await post('cart/change.js', { id: c.key, quantity: c.quantity, properties: c.properties });
+  if (lineChanges.length) await refreshCart();
+}
+
+function claimed(model, orphans) {
+  const keys = new Set(orphans.map((i) => i.key));
+  for (const e of model.rooms.flatMap((r) => r.entries)) {
+    if (e.blind) keys.add(e.blind.key);
+    if (e.install) keys.add(e.install.key);
+  }
+  return keys;
+}
+
+function blockIn(container) {
+  let block = container.querySelector(':scope > [data-rz-cart-windows]');
+  if (!block) {
+    block = document.createElement('div');
+    block.setAttribute('data-rz-cart-windows', '');
+    container.prepend(block);
+  }
+  return block;
+}
+
+function footer(model, items) {
+  const T = strings();
+  document.querySelectorAll('[data-rz-not-in-order]').forEach((el) => {
+    const names = model.notInOrder;
+    el.textContent = !names.length || !model.blinds ? ''
+      : names.length > 3 ? fmt(T.not_in_order_many, { n: names.length, total: model.windows })
+      : fmt(names.length === 1 ? T.not_in_order_one : T.not_in_order, { names: listNames(names) });
+  });
+  const isInstall = (i) => i.handle === 'professional-window-blind-installation-service';
+  const blinds = items.filter((i) => !isInstall(i) && !(i.properties && i.properties.donation_type)).reduce((s, i) => s + (i.quantity || 0), 0);
+  const total = items.reduce((s, i) => s + (i.final_line_price || 0), 0);
+  document.querySelectorAll('[data-checkout-button]').forEach((b) => {
+    if (!b.dataset.cwLabel) b.dataset.cwLabel = b.textContent.trim();
+    b.textContent = blinds ? fmt(blinds === 1 ? T.checkout_one : T.checkout, { n: blinds, total: formatMoney(total, { full: true }) }) : b.dataset.cwLabel;
+  });
+}
+
+function draw(container, items, page) {
+  const view = { items, page, model: null };
+  views.set(container, view);
+  const orphans = orphanInstalls(items);
+  if (orphans.length && !cleaning) {
+    cleaning = true;
+    removeKeys(orphans.map((i) => i.key)).catch(() => {}).finally(() => { cleaning = false; });
+  }
+  const model = groupCart(store.list(), items, catalog, ladders, ORDER_LABELS);
+  view.model = model;
+  const block = blockIn(container);
+  if (model.windows) renderCartWindows(block, model); else block.innerHTML = '';
+  footer(model, items);
+  persistRebuilt(model).catch(() => {});
+  if (!laddersLoading && catalog.length) {
+    laddersLoading = loadLadders(catalog).then((m) => {
+      ladders = m;
+      for (const [c, v] of views) if (c.isConnected) draw(c, v.items, v.page);
+    });
+  }
+  return { keys: claimed(model, orphans), windows: model.windows };
+}
+
+// ---- the cart page (templates/cart.liquid): server-rendered lines, the windows above them ----
+function renderPage(cart) {
+  const host = document.querySelector('[data-rz-cart-page]');
+  if (!host) return;
+  const res = draw(host, cart.items || [], true);
+  document.querySelectorAll('[data-line-key]').forEach((li) => { li.hidden = res.keys.has(li.getAttribute('data-line-key')); });
+  const empty = document.querySelector('[data-rz-cart-empty]');
+  if (empty) empty.hidden = res.windows > 0 || (cart.items || []).length > 0;
+}
+
+function entry(id) {
+  for (const v of views.values()) {
+    const e = v.model && v.model.rooms.flatMap((r) => r.entries).find((x) => x.win.id === id);
+    if (e) return e;
+  }
+  return null;
+}
+
+function onClick(e) {
+  const b = e.target.closest('[data-rz-cart-windows] button, [data-rz-cart-empty] button, #cart-drawer-empty button');
+  if (!b) return;
+  const id = (k) => b.getAttribute(k);
+  if (b.hasAttribute('data-cw-measure')) openMeasuring({ from: 'cart' });
+  else if (b.hasAttribute('data-cw-quick')) openMeasuring({ from: 'cart', startAt: 'quick' });
+  else if (id('data-cw-continue')) openMeasuring({ windowId: id('data-cw-continue'), from: 'cart' });
+  else if (id('data-cw-resize')) openMeasuring({ windowId: id('data-cw-resize'), from: 'cart', startAt: 'width' });
+  else if (id('data-cw-outside')) {
+    const w = store.get(id('data-cw-outside'));
+    if (w) { store.save(toOutside(w)); openMeasuring({ windowId: w.id, from: 'cart', startAt: 'width' }); }
+  } else if (id('data-cw-remove')) {
+    const en = entry(id('data-cw-remove'));
+    if (!en || !en.blind) return;
+    b.disabled = true;
+    removeKeys([en.blind.key, en.install && en.install.key].filter(Boolean)).catch(() => { b.disabled = false; });
+  }
+}
+
+export function initCartWindows() {
+  if (!strings()) return;
+  catalog = readCatalog();
+  window.RZCartWindows = { render: (container, items) => draw(container, items, false) };
+  document.addEventListener('click', onClick);
+  // A window measured, renamed or forgotten (here or in another tab) changes the cart's view.
+  let t = null;
+  store.onChange(() => { clearTimeout(t); t = setTimeout(() => { refreshCart().catch(() => {}); }, 600); });
+  if (document.querySelector('[data-rz-cart-page]')) {
+    fetch(routeRoot() + 'cart.js').then((r) => r.json()).then(renderPage).catch(() => {});
+  }
+}

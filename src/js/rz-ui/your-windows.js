@@ -6,7 +6,7 @@ import { ladderFromVariants, priceFor, productRules } from '../rz/ladder.js';
 import { fitFor } from '../rz/fit.js';
 import { pairLines } from '../rz/cart-pairs.js';
 import { displayName } from '../rz/naming.js';
-import { resumeAt } from '../rz/flow.js';
+import { resumeAt, toOutside } from '../rz/flow.js';
 import { toInches } from '../rz/units.js';
 import { formatMoney, updateCharityDonationAmounts } from '../lib';
 
@@ -178,9 +178,7 @@ function bind() {
     else if (b.dataset.ywOutside) {
       const w = store.get(b.dataset.ywOutside);
       if (!w) return;
-      const changed = { ...w, mount: 'outside', width: null, height: null, depth: null, handle: null, readings: { width: [], height: [] } };
-      changed.next = resumeAt(changed);
-      store.save(changed);
+      store.save(toOutside(w));
       open({ windowId: w.id, startAt: 'width' });
     }
   });
