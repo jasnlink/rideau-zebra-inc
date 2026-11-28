@@ -3,7 +3,7 @@
   "steps": [
     {
       "label": "Measure the depth at the top",
-      "text": "Hold the tape up under the top of the door frame. Put its end against the door's frame and read it at the front edge. Here it reads {depth}. A blind needs {min} there, so it fits inside."
+      "text": "Hold the tape up under the top of the door frame. Put its end against the door’s frame and read it at the front edge. Here it reads {depth}. A blind needs {min} there, and a premium blind {premium}, so any of our blinds fits inside."
     },
     {
       "label": "Check the handle",
@@ -11,7 +11,7 @@
     },
     {
       "label": "Order an inside mount",
-      "text": "Choose an inside mount: your blind hangs inside the frame, in front of the door and clear of the handle. If either reading were less than {min}, you would choose an outside mount instead."
+      "text": "Choose an inside mount: your blind hangs inside the frame, in front of the door and clear of the handle. With less than {premium} at the top, choose a standard blind. If either reading were less than {min}, you would choose an outside mount instead."
     }
   ],
   "values": {
@@ -26,9 +26,13 @@
     "min": {
       "in": "2 ¾ in",
       "cm": "7 cm"
+    },
+    "premium": {
+      "in": "3 ½ in",
+      "cm": "9 cm"
     }
   },
   "copy": {
-    "fits": "Fits"
+    "fits": "Any blind fits"
   }
 }

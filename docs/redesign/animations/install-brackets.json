@@ -19,7 +19,7 @@
     },
     {
       "label": "Drill small holes",
-      "text": "At each pencil dot, drill a small hole straight up into the frame with a {bit} bit. They help the screws go in straight. Hold a screw against the bit and wrap a little painter's tape round the bit at the screw's head: drill each hole until the tape meets the frame. If the top of your frame is drywall rather than wood, drill with a {anchorBit} bit and push in one of the wall anchors from the box first."
+      "text": "At each pencil dot, drill a small hole straight up into the frame with a {bit} bit. They help the screws go in straight. Hold a screw against the bit and wrap a little painter’s tape round the bit at the screw’s head: drill each hole until the tape meets the frame. If the top of your frame is drywall rather than wood, drill with a {anchorBit} bit and push in one of the wall anchors from the box first."
     },
     {
       "label": "Screw in the brackets",
@@ -59,6 +59,6 @@
   "copy": {
     "halfway": "Halfway",
     "flush": "Front lined up",
-    "depthTape": "Tape at the screw's length"
+    "depthTape": "Tape at the screw’s length"
   }
 }

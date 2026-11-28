@@ -6,7 +6,8 @@
   measured. One thing at a time.
     1 The depth at the top (15.7 s): from the room, up under the top of the frame; the tape from the door to
       the front edge reads 5 1/4 in (13.3 cm); its line and value hold, then go; the 2 3/4 in (7 cm) a blind
-      needs shows, tinted on the tape from the door out; then Fits, below the tape.
+      needs shows, tinted on the tape from the door out; then what a premium blind needs (3 1/2 in, 9 cm), a
+      lighter stretch on to its own mark; then Fits, below the tape.
     2 Clear of the handle (11 s): down to the handle; the tape from the handle's front out past the front
       edge reads 3 in (7.6 cm); the close-up shows 2 3/4 in (7 cm) beside it, then Fits past it; its line.
     3 The blind (9.6 s): seen from the handle's side, it comes down in front of the door, clear of the
@@ -21,16 +22,17 @@
   var TX = 50;                           // the depth is measured under the top, over the fixed panel
   var HY = (H.y0 + H.y1) / 2;            // the tape at the handle, halfway up it
 
-  // This door in either unit: 5 1/4 in is 13.3 cm, 3 in is 7.6 cm; a blind needs 2 3/4 in, or 7 cm.
+  // This door in either unit: 5 1/4 in is 13.3 cm, 3 in is 7.6 cm; a blind needs 2 3/4 in, or 7 cm, and at the
+  // top a premium blind needs 3 1/2 in, or 9 cm. Clear of the handle, every blind needs 2 3/4 in.
   var UNITS = {
-    in: { depth: 5.25, depthText: '5 ¼″', clear: 3, clearText: '3″', min: 2.75, minText: '2 ¾″', minIn: 2.75 },
-    cm: { depth: 13.3, depthText: '13.3 cm', clear: 7.6, clearText: '7.6 cm', min: 7, minText: '7 cm', minIn: 7 / 2.54 }
+    in: { depth: 5.25, depthText: '5 ¼″', clear: 3, clearText: '3″', min: 2.75, minText: '2 ¾″', minIn: 2.75, premText: '3 ½″', premIn: 3.5 },
+    cm: { depth: 13.3, depthText: '13.3 cm', clear: 7.6, clearText: '7.6 cm', min: 7, minText: '7 cm', minIn: 7 / 2.54, premText: '9 cm', premIn: 9 / 2.54 }
   };
 
   // ---- step times ----
   // 1 the depth at the top: the beat (tape, close-up, line and value); the line goes; then the room a blind
   //   needs, tinted on the tape from the door out; then Fits. One thing at a time.
-  var LINE_OFF = 11100, NEED = 11800, FITS = 13300, S2 = 15700;
+  var LINE_OFF = 11100, NEED = 11800, PREM = 12800, FITS = 13900, S2 = 15700;
   // 2 clear of the handle: the tape from the handle's front out to the room; the close-up shows the reading,
   //   then the least a blind needs beside it, then Fits; then the line and its value
   var S3 = S2 + 11000;
@@ -76,6 +78,13 @@
         s.face([[TX - 0.5, TOP - 0.004, D.back + 0.03], [TX + 0.5, TOP - 0.004, D.back + 0.03], [TX + 0.5, TOP - 0.004, ze], [TX - 0.5, TOP - 0.004, ze]], [0, -1, 0], { fill: '#818cf8', opacity: zone * 0.45, shade: false, layer: 2.55, sort: false });
         s.line([TX - 0.65, TOP - 0.006, ze], [TX + 0.65, TOP - 0.006, ze], { stroke: '#4f46e5', sw: 1.4, opacity: zone, layer: 2.55, sort: false });
       }
+      // what a premium blind needs: a lighter stretch on to its own mark
+      var zone2 = Z.fade(t, PREM, PREM + 500) * dOp;
+      if (zone2 > 0) {
+        var za = D.back + u.minIn, zp = D.back + u.premIn;
+        s.face([[TX - 0.5, TOP - 0.004, za], [TX + 0.5, TOP - 0.004, za], [TX + 0.5, TOP - 0.004, zp], [TX - 0.5, TOP - 0.004, zp]], [0, -1, 0], { fill: '#818cf8', opacity: zone2 * 0.22, shade: false, layer: 2.55, sort: false });
+        s.line([TX - 0.65, TOP - 0.006, zp], [TX + 0.65, TOP - 0.006, zp], { stroke: '#4f46e5', sw: 1.4, opacity: zone2, layer: 2.55, sort: false });
+      }
     }
     // its line, beside the tape, from the door to the front edge; it goes before the room a blind needs shows
     var lineOp = Z.fade(t, 8800, 8900, LINE_OFF, LINE_OFF + 400);
@@ -104,6 +113,10 @@
     var zm = cam.project([TX, TOP, D.back + u.minIn / 2]);
     var needOp = Z.fade(t, NEED + 300, NEED + 700, S2, S2 + 400), fitsOp = Z.fade(t, FITS, FITS + 400, S2, S2 + 400);
     if (zm && needOp > 0) marks += Z.label(zm[0], zm[1] + 24, u.minText, { opacity: needOp, size: 13 });
+    // the premium label sits above the tape, at its own mark, clear of the standard one below
+    var pm = cam.project([TX, TOP, D.back + u.premIn]);
+    var premOp = Z.fade(t, PREM + 300, PREM + 700, S2, S2 + 400);
+    if (pm && premOp > 0) marks += Z.label(pm[0] + 6, pm[1] - 24, u.premText, { opacity: premOp, size: 13 });
     if (zm && fitsOp > 0) marks += Z.tag(zm[0], zm[1] + 60, copy.fits || 'Fits', { opacity: fitsOp });
 
     // 2: the handle's close-up: the reading, then the least a blind needs beside it, then Fits past it
@@ -121,7 +134,7 @@
     viewBox: '0 0 ' + VW + ' ' + VH,
     durations: DURATIONS,
     units: ['in', 'cm'],
-    title: 'Checking a sliding patio door for an inside mount: under the top of the frame, from the door to the front edge, the tape reads 5 1/4 inches (13.3 cm), more than the 2 3/4 inches (7 cm) a blind needs; from the front of the handle to the front edge it reads 3 inches (7.6 cm), so the blind hangs clear of the handle; the blind then comes down in front of the door, rolls up and stops part way.',
+    title: 'Checking a sliding patio door for an inside mount: under the top of the frame, from the door to the front edge, the tape reads 5 1/4 inches (13.3 cm), more than the 2 3/4 inches (7 cm) a blind needs and the 3 1/2 inches (9 cm) a premium blind needs; from the front of the handle to the front edge it reads 3 inches (7.6 cm), so the blind hangs clear of the handle; the blind then comes down in front of the door, rolls up and stops part way.',
     frame: frame
   };
 })(typeof window !== 'undefined' ? window : globalThis);

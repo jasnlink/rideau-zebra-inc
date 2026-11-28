@@ -19,7 +19,7 @@
     },
     {
       "label": "Drill small holes",
-      "text": "At each pencil dot, drill a hole straight into the wall. Use a {bit} bit for the wall anchors, or the size printed on their bag; into wood, a {woodBit} bit and no anchor. Hold an anchor against the bit and wrap a little painter's tape round the bit at its end: drill each hole until the tape meets the wall."
+      "text": "At each pencil dot, drill a hole straight into the wall. Use a {bit} bit for the wall anchors, or the size printed on their bag; into wood, a {woodBit} bit and no anchor. Hold an anchor against the bit and wrap a little painter’s tape round the bit at its end: drill each hole until the tape meets the wall."
     },
     {
       "label": "Put in the wall anchors",
@@ -63,6 +63,6 @@
   "copy": {
     "halfway": "Halfway",
     "topLine": "Top on the line",
-    "depthTape": "Tape at the anchor's length"
+    "depthTape": "Tape at the anchor’s length"
   }
 }

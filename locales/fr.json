@@ -768,7 +768,7 @@
       "steps": {
         "1": {
           "label": "Mesurez la profondeur en haut",
-          "text": "Tenez le ruban sous le haut du cadre de la porte. Appuyez son bout contre le cadre de la porte et lisez la mesure au bord avant. Ici, il indique {depth}. Un store a besoin de {min} à cet endroit : il entre donc."
+          "text": "Tenez le ruban sous le haut du cadre de la porte. Appuyez son bout contre le cadre de la porte et lisez la mesure au bord avant. Ici, il indique {depth}. Un store a besoin de {min} à cet endroit, et un store haut de gamme, de {premium} : n’importe lequel de nos stores entre."
         },
         "2": {
           "label": "Vérifiez la poignée",
@@ -776,7 +776,7 @@
         },
         "3": {
           "label": "Commandez un montage intérieur",
-          "text": "Choisissez un montage intérieur : votre store est posé dans le cadre, devant la porte et sans toucher la poignée. Si l’une des deux mesures était inférieure à {min}, vous choisiriez plutôt un montage extérieur."
+          "text": "Choisissez un montage intérieur : votre store est posé dans le cadre, devant la porte et sans toucher la poignée. Avec moins de {premium} en haut, choisissez un store standard. Si l’une des deux mesures était inférieure à {min}, vous choisiriez plutôt un montage extérieur."
         }
       },
       "values": {
@@ -791,10 +791,14 @@
         "min": {
           "in": "2 ¾ po",
           "cm": "7 cm"
+        },
+        "premium": {
+          "in": "3 ½ po",
+          "cm": "9 cm"
         }
       },
       "copy": {
-        "fits": "Ça rentre"
+        "fits": "Tous nos stores entrent"
       }
     },
     "measure_patio_inside_width": {
