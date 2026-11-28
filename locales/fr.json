@@ -166,6 +166,42 @@
   "products": {
     "product": {
       "cordless_zebra_blinds": {
+        "order": {
+          "keys": {
+            "room": "Nom de la pièce",
+            "which": "Fenêtre",
+            "covers": "Pour",
+            "mount": "Type de montage",
+            "depth": "Profondeur",
+            "handle": "Dégagement de la poignée",
+            "width_measured": "Largeur mesurée",
+            "width": "Largeur",
+            "height_measured": "Hauteur mesurée",
+            "height": "Hauteur",
+            "sill": "Rebord"
+          },
+          "words": {
+            "inside": "Intérieur",
+            "outside": "Extérieur",
+            "window": "Fenêtre",
+            "patio": "Porte-patio",
+            "yes": "Oui",
+            "no": "Non",
+            "na": "S.O.",
+            "across_trim": "d’un bord à l’autre du cadrage",
+            "across_casing": "d’un bord à l’autre du cadrage",
+            "to_sill": "de la ligne jusqu’au rebord",
+            "to_trim_bottom": "de la ligne jusqu’au bas du cadrage",
+            "to_floor": "de la ligne jusqu’au plancher"
+          },
+          "reasons": {
+            "narrowest": "la plus étroite",
+            "longest": "la plus longue",
+            "shortest": "la plus courte, pour dégager le plancher",
+            "overlap": "{x} de plus que le cadrage de chaque côté",
+            "past_trim": "{x} sous le cadrage"
+          }
+        },
         "have_us_install": "Faites installer vos stores (+ {{ installPrice }} chacun)",
         "highlight_badges": {
           "0": "Expédition à taux fixe vers le reste du Canada et les É.-U.",

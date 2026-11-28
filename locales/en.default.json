@@ -165,6 +165,42 @@
   "products": {
     "product": {
       "cordless_zebra_blinds": {
+        "order": {
+          "keys": {
+            "room": "Room name",
+            "which": "Window",
+            "covers": "Covers",
+            "mount": "Mount Type",
+            "depth": "Depth",
+            "handle": "Handle clearance",
+            "width_measured": "Width measured",
+            "width": "Width",
+            "height_measured": "Height measured",
+            "height": "Height",
+            "sill": "Sill"
+          },
+          "words": {
+            "inside": "Inside",
+            "outside": "Outside",
+            "window": "Window",
+            "patio": "Patio door",
+            "yes": "Yes",
+            "no": "No",
+            "na": "N/A",
+            "across_trim": "across the trim",
+            "across_casing": "across the casing",
+            "to_sill": "line to the sill",
+            "to_trim_bottom": "line to the bottom of the trim",
+            "to_floor": "line to the floor"
+          },
+          "reasons": {
+            "narrowest": "the narrowest",
+            "longest": "the longest",
+            "shortest": "the shortest, to clear the floor",
+            "overlap": "{x} past the trim each side",
+            "past_trim": "{x} past the trim"
+          }
+        },
         "have_us_install": "Have us install your blinds (+ {{ installPrice }} each)",
         "highlight_badges": {
           "0": "Fixed-rate shipping to the rest of Canada and the U.S.",

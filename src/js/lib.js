@@ -1,3 +1,4 @@
+import { visibleProperties } from './rz/properties.js';
 import { rememberCart } from "./analytics";
 export function initAddCartAction() {
 
@@ -628,14 +629,13 @@ function renderCartItems(items) {
         if (propsContainer && item.properties) {
             propsContainer.innerHTML = '';
             var hasProps = false;
-            for (var key in item.properties) {
-                if (key === 'donation_type') continue;
+            visibleProperties(item.properties).forEach(function (entry) {
                 var propDiv = document.createElement('div');
                 propDiv.className = 'text-xs sm:text-sm text-content-secondary';
-                propDiv.textContent = key + ': ' + item.properties[key];
+                propDiv.textContent = entry[0] + ': ' + entry[1];
                 propsContainer.appendChild(propDiv);
                 hasProps = true;
-            }
+            });
             if (!hasProps) propsContainer.style.display = 'none';
         }
 
