@@ -367,6 +367,9 @@ nothing to them is hidden**: the link to the saved window, keyed with `_` (the t
   alone there and move the reason to its own line.
 - The French keys are proposed copy (owner item). New keys go in both locale files.
 - Confirm on a test order that `_Window` stays on the order and out of the confirmation email.
+- The store's Order confirmation template is customized to print every line property, so `_window` would show:
+  it needs the property filter in `docs/redesign/email/notification-changes.md` §1 before the redesign ships
+  (owner pastes it in admin; English and French). The shipping email's install link (§2) is deferred.
 
 ### Installing, specs and the two guide pages (2026-11-28)
 
