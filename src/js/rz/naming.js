@@ -1,0 +1,42 @@
+// Naming a window: a room, then "which one" when the room already has a window.
+
+export const ROOM_PICKS = ['living', 'bedroom', 'kitchen', 'office', 'bathroom', 'dining'];
+export const WHICH_PICKS = ['left', 'centre', 'right', 'by-door', 'big', 'small'];
+
+const fold = (s) => (s || '').trim().toLowerCase();
+
+export function whichPicksFor(covers) {
+  return covers === 'patio' ? [...WHICH_PICKS, 'patio-door'] : WHICH_PICKS;
+}
+
+export function displayName({ room, which }) {
+  const w = (which || '').trim();
+  if (!w) return room;
+  return `${room}, ${w.charAt(0).toLowerCase()}${w.slice(1)}`;
+}
+
+export function whichTaken(windows, room) {
+  return windows.filter((w) => fold(w.room) === fold(room)).map((w) => fold(w.which));
+}
+
+export function nameIsFree(windows, { room, which }, exceptId) {
+  const name = fold(displayName({ room, which }));
+  return !windows.some((w) => w.id !== exceptId && fold(displayName(w)) === name);
+}
+
+export function roomCounts(windows) {
+  const counts = {};
+  for (const w of windows) counts[w.room] = (counts[w.room] || 0) + 1;
+  return counts;
+}
+
+export function typedRooms(windows, pickLabels) {
+  const picks = new Set(pickLabels.map(fold));
+  const seen = new Set();
+  const out = [];
+  for (const w of windows) {
+    const k = fold(w.room);
+    if (!picks.has(k) && !seen.has(k)) { seen.add(k); out.push(w.room); }
+  }
+  return out;
+}
