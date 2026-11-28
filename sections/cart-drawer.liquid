@@ -73,13 +73,14 @@
                     </div>
                 </div>
                 <div id="cart-drawer-summary" class="mt-auto shrink {% if cart.empty? %}hidden{% endif %}" style="background-color: rgba(245,245,245,0.6)">
-                    <div id="cart-drawer-charity" class="transition-opacity duration-300 border-t border-content/10" style="background-color: rgba(229,229,229,0.6)">
+                    <div id="cart-drawer-charity" class="px-4 sm:px-8 transition-opacity duration-300 border-t border-content/10" style="background-color: rgba(229,229,229,0.6)">
                         <div class="max-w-2xl mx-auto py-3">
                             <div data-charity-donation data-charity-context="cart" data-charity-variant-id="45690314653749" data-charity-base-amount="{{ cart.items_subtotal_price }}">
                                 {% comment %} ── State: Donated (compact cart row) ── {% endcomment %}
                                 <div data-charity-state="donated" class="{% if charity_item == nil %}hidden{% endif %} transition-opacity duration-200">
-                                    <div class="flex items-center justify-between gap-x-4 py-1">
-                                        <div class="flex items-center gap-2 min-w-0">
+                                    {% comment %} Phones: the donation and its price on one line, the consent under it. Wider: one line. {% endcomment %}
+                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 py-1">
+                                        <div class="flex items-center gap-2 min-w-0 flex-1">
                                             <span class="flex-shrink-0"><img src="{{ 'partner-logo-orbis.svg' | asset_url }}" alt="Orbis Canada" class="h-4 w-auto"></span>
                                             <span class="text-xs text-content-secondary truncate min-w-0" data-charity-donated-label data-charity-donated-label-template="{{ 'products.product.charity_donation.cart_line_dynamic' | t: type: '__TYPE__' }}">
                                                 {%- if charity_item -%}
@@ -96,6 +97,8 @@
                                                 {%- endif -%}
                                                 {%- endif -%}
                                             </span>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 basis-full sm:basis-auto order-last sm:order-none">
                                             <label class="flex items-center gap-1 cursor-pointer select-none group shrink-0" data-charity-consent-row data-charity-consent-toggle>
                                                 <input type="checkbox" data-charity-consent-checkbox class="sr-only peer" {% if charity_has_consent %}checked{% endif %}>
                                                 <span class="transition-all opacity-20 peer-checked:opacity-100 shrink-0 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 peer-focus-visible:rounded-full">{% render 'icon-success', class: 'h-2.5 w-auto fill-brand-500' %}</span>
@@ -118,7 +121,7 @@
                                 {% comment %} ── State: Select (chips/custom/summary) ── {% endcomment %}
                                 <div data-charity-state="select" class="{% if charity_item %}hidden{% endif %} min-h-[26px] flex flex-col justify-center transition-opacity duration-200">
                                     {% comment %} ── Cart: compact amount selector + consent (right) ── {% endcomment %}
-                                    <div class="flex items-center gap-2 flex-wrap">
+                                    <div class="flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
                                         {% comment %} Row A: chips — compact amount selector {% endcomment %}
                                         <div data-charity-row="chips" class="flex items-center gap-1.5 flex-wrap">
                                             <span class="inline-flex items-center gap-1 text-[11px] text-content-secondary whitespace-nowrap">
@@ -178,7 +181,7 @@
                                         </div>
                                     </div>
                                     {% comment %} Consent + info — always visible, right-aligned {% endcomment %}
-                                    <div class="flex items-center gap-1.5 ml-auto">
+                                    <div class="flex flex-wrap items-center gap-x-1.5 gap-y-1">
                                         <label class="flex items-center gap-1 cursor-pointer select-none group" data-charity-consent-row>
                                             <input type="checkbox" data-charity-consent-checkbox class="sr-only peer">
                                             <span class="transition-all opacity-20 peer-checked:opacity-100 shrink-0 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 peer-focus-visible:rounded-full">{% render 'icon-success', class: 'h-2.5 w-auto fill-brand-500' %}</span>
