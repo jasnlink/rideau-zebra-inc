@@ -45,57 +45,27 @@ donation's type.
 
 ---
 
-## 2. "How to install your blinds →" in the shipping email (deferred, owner's call 2026-11-28)
+## 2. Shipping confirmation: the full template (paste when you choose; the install link was deferred)
 
-**Why:** the box arrives right after the shipping email; a link there puts the guide in front of the shopper when
-they need it. Optional: the guide is also reached from the site's footer, FAQ, product pages and blog.
+**Paste:** [shipping-confirmation.en.liquid](shipping-confirmation.en.liquid) replaces the whole English Shipping
+confirmation code. The French one gets the same treatment once its code is in hand.
 
-**Where:** Shipping confirmation (English and French), right after the section that lists the items in the shipment
-(the `</table>` that closes the "Items in this shipment" section). It only shows when the order has a blind
-(a line with a window link or a mount), so other orders are unchanged. It's a link, not a button, so the email
-keeps one main action.
+This email never printed properties, so nothing private leaked; its problems were for blinds. Checked by rendering a
+shipment with two blinds, an installation and another product, with and without a tracking number. Changes:
 
-English:
+- **Each blind says which window it's for:** "Living room, left · 35 in × 60 in · inside" in place of the internal
+  width step ("35"). With several blinds in one box, that's how the customer matches each to its window, and it
+  gives the mount the install guide asks about. Other products keep their variant.
+- **The installation says which blind it's for** ("For Living room, left"); a donation line, if one is ever
+  shipped, reads its type, not "× 840".
+- **"How to install your blinds →"** (the deferred item): a short section after the items, only when the shipment
+  holds a blind: "Putting up your blinds. Two short jobs: put up the brackets, then clip the blind in. Each blind's
+  mount, inside or outside, is listed under it above." It's a link, not a button, so "View your order" stays the
+  one main action.
+- **"Track your shipment to see the delivery status" only when there's a tracking number.** Local delivery has none,
+  and the sentence pointed at nothing.
+- **Small fixes:** the empty spacer above "View your order" is gone; the contact lines show only when set; the
+  footer adds the phone number.
 
-```liquid
-          {%- comment -%} Rideau Zebra: the installation guide, for orders with a blind. {%- endcomment -%}
-          {%- assign rz_has_blind = false -%}
-          {%- for rz_line in line_items -%}
-            {%- for rz_property in rz_line.properties -%}
-              {%- if rz_property.first == '_window' or rz_property.first == 'Mount Type' or rz_property.first == 'Type de montage' -%}
-                {%- assign rz_has_blind = true -%}
-              {%- endif -%}
-            {%- endfor -%}
-          {%- endfor -%}
-          {%- if rz_has_blind -%}
-          <table class="row section">
-            <tr>
-              <td class="section__cell">
-                <center>
-                  <table class="container">
-                    <tr>
-                      <td>
-                        <h3>Putting up your blinds</h3>
-                        <p>Two short jobs: put up the brackets, then clip the blind in. Your mount is listed under each blind in your order confirmation.</p>
-                        <p><a href="{{ shop.url }}/pages/how-to-install">How to install your blinds →</a></p>
-                      </td>
-                    </tr>
-                  </table>
-                </center>
-              </td>
-            </tr>
-          </table>
-          {%- endif -%}
-```
-
-French (same block; only the words and the link change):
-
-```liquid
-                        <h3>Installer vos stores</h3>
-                        <p>Deux courtes tâches : poser les supports, puis clipser le store. Votre type de montage figure sous chaque store dans votre confirmation de commande.</p>
-                        <p><a href="{{ shop.url }}/fr/pages/how-to-install">Comment installer vos stores →</a></p>
-```
-
-**Before pasting:** look at the Shipping confirmation's own code first (this was written against the Order
-confirmation's markup and class names, which Shopify's default emails share). If its item loop is different, put
-the block after whatever closes the items section.
+If you'd rather not add the install section yet, delete the block between the comment "Rideau Zebra: the
+installation guide" and its `{%- endif -%}`; the rest stands on its own.
