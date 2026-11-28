@@ -1,9 +1,12 @@
 // The cart, organised by window (drawer and cart page): rooms of windows, each with its blind or the blinds that fit.
 // lib.js's renderCartItems asks window.RZCartWindows.render(container, items) first and renders the lines it doesn't
 // claim as before. Windows are saved on the device (store), blinds are cart lines paired by `_window`.
-import { store, openMeasuring, display } from './measure-drawer';
+import { store, openMeasuring, display, addBlindsToCart, setCartHooks } from './measure-drawer';
 import { groupCart, orphanInstalls } from '../rz/cart-model.js';
-import { readCatalog, loadLadders } from '../rz/catalog.js';
+import { readCatalog, loadLadders, loadLadder } from '../rz/catalog.js';
+import { resizePlan } from '../rz/resize.js';
+import { lineProperties } from '../rz/properties.js';
+import { ROOM_PICKS } from '../rz/naming.js';
 import { ORDER_LABELS } from '../rz/order-keys.js';
 import { visibleProperties } from '../rz/properties.js';
 import { displayName } from '../rz/naming.js';
@@ -136,9 +139,13 @@ async function post(url, body) {
   if (!r.ok) throw new Error(url + ' ' + r.status);
   return r.json();
 }
-async function done(cart) {
-  if (onCartPage()) { location.reload(); return; }
+// On /cart the server-rendered parts (subtotal, other lines) need a reload; from inside the measuring drawer it waits
+// until the drawer closes, so its message stays readable.
+let reloadOnClose = false;
+async function done(cart, { quiet = false } = {}) {
+  if (onCartPage() && !quiet) { location.reload(); return; }
   syncCartUI(cart, true);
+  if (onCartPage()) { renderPage(cart); reloadOnClose = true; }
 }
 export async function refreshCart() {
   const cart = await fetch(routeRoot() + 'cart.js').then((r) => r.json());
@@ -146,9 +153,9 @@ export async function refreshCart() {
   if (onCartPage()) renderPage(cart);
   return cart;
 }
-async function removeKeys(keys) {
+async function removeKeys(keys, opts) {
   if (!keys.length) return;
-  await done(await post('cart/update.js', { updates: Object.fromEntries(keys.map((k) => [k, 0])) }));
+  await done(await post('cart/update.js', { updates: Object.fromEntries(keys.map((k) => [k, 0])) }), opts);
 }
 
 // A blind whose window isn't saved here becomes a window on this device; a line without `_window` gets one.
@@ -221,6 +228,7 @@ function draw(container, items, page) {
     laddersLoading = loadLadders(catalog).then((m) => {
       ladders = m;
       for (const [c, v] of views) if (c.isConnected) draw(c, v.items, v.page);
+      document.querySelectorAll('[data-cw-choose]').forEach((el) => { el.outerHTML = chooseHtml(el.getAttribute('data-cw-choose')); });
     });
   }
   return { keys: claimed(model, orphans), windows: model.windows };
@@ -244,6 +252,59 @@ function entry(id) {
   return null;
 }
 
+// ---- the drawer's hooks (measure-drawer.js setCartHooks) ----
+const isInstallLine = (i) => i.handle === 'professional-window-blind-installation-service';
+const orderLabels = () => { const el = document.getElementById('rz-order-labels'); return el ? JSON.parse(el.textContent) : null; };
+async function cartNow() { return fetch(routeRoot() + 'cart.js').then((r) => r.json()); }
+
+// The window as if it had no blind: the blinds that fit it, priced for it (also "Change blind").
+function chooseHtml(id) {
+  const win = store.get(id);
+  if (!win) return '';
+  const e = groupCart([win], [], catalog, ladders, ORDER_LABELS).rooms[0].entries[0];
+  const inner = e.state === 'nothing-fits' ? nothingFits(e, true) : e.state === 'choose' ? optionsList(e) : '';
+  return `<div data-cw-choose="${esc(id)}">${inner}</div>`;
+}
+
+// New sizes or a new name for a window whose blind is in the cart.
+async function syncBlind(id) {
+  const cart = await cartNow();
+  const blind = cart.items.find((i) => !isInstallLine(i) && i.properties && i.properties._window === id);
+  if (!blind) return { action: 'none' };
+  const install = cart.items.find((i) => isInstallLine(i) && i.properties && i.properties._window === id);
+  const win = store.get(id);
+  const ladder = await loadLadder(blind.handle);
+  if (!ladder || !ladder.length) throw new Error('no ladder for ' + blind.handle);
+  const plan = resizePlan(blind, win, ladder);
+  if (plan.action === 'refuse') return { ...plan, blind: blind.product_title, min: ladder[0].width, max: ladder[ladder.length - 1].width };
+  if (plan.action === 'keep') {
+    const updated = await post('cart/change.js', { id: blind.key, quantity: blind.quantity, properties: lineProperties(win, orderLabels()) });
+    await done(updated, { quiet: true });
+  } else {
+    const updated = await addBlindsToCart([{ win, variantId: plan.variantId }], { install: !!install });
+    await done(updated, { quiet: true });
+  }
+  store.touch(id);
+  return { ...plan, same: plan.priceCents === Math.round((blind.final_line_price || 0) / (blind.quantity || 1)) };
+}
+
+async function removeBlind(id) {
+  const cart = await cartNow();
+  await removeKeys(cart.items.filter((i) => i.properties && i.properties._window === id).map((i) => i.key), { quiet: true });
+}
+
+// "See all living room blinds": the room's collection when there is one.
+const ROOM_COLLECTION = { living: 'living-room-blinds', bedroom: 'bedroom-blinds', office: 'home-office-blinds' };
+function roomLink(win) {
+  const M = (() => { const el = document.getElementById('rz-measure-strings'); return el ? JSON.parse(el.textContent) : null; })();
+  const fold = (x) => String(x || '').trim().toLowerCase();
+  if (win.covers === 'patio') return { url: routeRoot() + 'collections/patio-door-blinds', room: M ? fold(M.name.which['patio-door']) : 'patio door' };
+  const key = M && ROOM_PICKS.find((k) => fold(M.name.rooms[k]) === fold(win.room));
+  return key && ROOM_COLLECTION[key]
+    ? { url: routeRoot() + 'collections/' + ROOM_COLLECTION[key], room: fold(win.room) }
+    : { url: routeRoot() + 'collections/all', room: null };
+}
+
 function onClick(e) {
   const b = e.target.closest('[data-rz-cart-windows] button, [data-rz-cart-empty] button, #cart-drawer-empty button');
   if (!b) return;
@@ -252,6 +313,14 @@ function onClick(e) {
   else if (b.hasAttribute('data-cw-quick')) openMeasuring({ from: 'cart', startAt: 'quick' });
   else if (id('data-cw-continue')) openMeasuring({ windowId: id('data-cw-continue'), from: 'cart' });
   else if (id('data-cw-resize')) openMeasuring({ windowId: id('data-cw-resize'), from: 'cart', startAt: 'width' });
+  else if (id('data-cw-change')) {
+    // Change blind: the blinds that fit this window, under it; picking one opens it with the window ticked.
+    const li = b.closest('[data-cw-window]');
+    const open = li.querySelector('[data-cw-choose]');
+    if (open) { open.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+    li.insertAdjacentHTML('beforeend', chooseHtml(id('data-cw-change')).replace('<div data-cw-choose', '<div class="mt-3" data-cw-choose'));
+    b.setAttribute('aria-expanded', 'true');
+  }
   else if (id('data-cw-outside')) {
     const w = store.get(id('data-cw-outside'));
     if (w) { store.save(toOutside(w)); openMeasuring({ windowId: w.id, from: 'cart', startAt: 'width' }); }
@@ -267,6 +336,9 @@ export function initCartWindows() {
   if (!strings()) return;
   catalog = readCatalog();
   window.RZCartWindows = { render: (container, items) => draw(container, items, false) };
+  setCartHooks({ entryFor: entry, syncBlind, removeBlind, chooseHtml, roomLink });
+  const md = document.getElementById('measure-drawer');
+  if (md) md.addEventListener('rz:drawer-close', () => { if (reloadOnClose) location.reload(); });
   document.addEventListener('click', onClick);
   // A window measured, renamed or forgotten (here or in another tab) changes the cart's view.
   let t = null;

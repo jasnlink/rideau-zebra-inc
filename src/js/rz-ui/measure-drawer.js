@@ -225,7 +225,7 @@ const SCREENS = {
           const readingsNow = { ...(state.draft.readings || {}), width: list };
           if (list.every((v) => v != null)) {
             const w = widthToMake({ mount: d.mount, readings: list, unit: u });
-            save({ readings: readingsNow, width: checkSize({ width: w.value, unit: u }).length ? null : w.value });
+            save({ source: 'guided', readings: readingsNow, width: checkSize({ width: w.value, unit: u }).length ? null : w.value });
           } else state.draft.readings = readingsNow;
           renderKeepFocus();
         }));
@@ -269,7 +269,7 @@ const SCREENS = {
           const readingsNow = { ...(state.draft.readings || {}), height: list };
           if (list.every((v) => v != null)) {
             const h = heightToMake({ covers: d.covers, mount: d.mount, sill, readings: list, unit: u });
-            save({ readings: readingsNow, sill: patio ? null : sill, height: checkSize({ height: h.value, unit: u }).length ? null : h.value });
+            save({ source: 'guided', readings: readingsNow, sill: patio ? null : sill, height: checkSize({ height: h.value, unit: u }).length ? null : h.value });
           } else state.draft.readings = readingsNow;
           renderKeepFocus();
         }));
@@ -281,6 +281,11 @@ const SCREENS = {
 
 // Filled in by the naming screen and quick entry (registerScreen).
 export function registerScreen(name, fn) { SCREENS[name] = fn; }
+
+// The cart (cart-windows.js) tells the drawer about a window's blind: { entryFor(id), syncBlind(id), removeBlind(id),
+// chooseHtml(id), roomLink(win) }. Without it the drawer only measures.
+let cartHooks = null;
+export function setCartHooks(h) { cartHooks = h; }
 
 // ---- rendering ----
 function header() {
@@ -332,6 +337,8 @@ function renderKeepFocus() {
 }
 
 export function go(screen) {
+  if (screen !== 'done') state.cartSync = null; // coming back to done after a change syncs its blind again
+  if (screen !== 'name') state.confirmForget = false;
   state.screen = screen;
   render();
   els.body.scrollTop = 0;
@@ -345,6 +352,7 @@ export function openMeasuring({ windowId, startAt, from = 'page', product = null
   state = {
     from,
     product,
+    existing: !!win,
     draft: win ? JSON.parse(JSON.stringify(win)) : { covers: null, mount: null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
   };
   state.screen = startAt || (win ? resumeAt(win) || 'name' : 'ready');
@@ -454,6 +462,15 @@ registerScreen('name', () => {
   if (name) body += free ? `<p class="mt-4 text-sm">${esc(fmt(T.called, { name }))}${bare && d.which ? ` <button type="button" class="rz-link font-semibold" data-name-other="${bare.id}">${esc(fmt(T.name_other, { room: d.room.toLowerCase() }))} →</button>` : ''}</p>`
     : problem(fmt(T.taken_name, { name }));
 
+  if (state.existing && d.id && store.get(d.id)) {
+    const forgetName = displayName(store.get(d.id)) || name;
+    body += state.confirmForget
+      ? `<div class="mt-6 rounded-md border border-content-light p-3" role="alertdialog" aria-labelledby="rz-forget-q"><p id="rz-forget-q" class="text-sm font-medium">${esc(fmt(T.forget_confirm, { name: forgetName }))}</p>` +
+        `<div class="mt-3 flex flex-wrap gap-2"><button type="button" class="rz-btn-sm rz-btn-outline text-danger border-danger" data-forget-yes>${esc(fmt(T.forget_yes, { name: forgetName }))}</button>` +
+        `<button type="button" class="rz-btn-sm rz-btn-outline" data-forget-no>${esc(T.keep)}</button></div></div>`
+      : `<p class="mt-6"><button type="button" class="text-sm text-content-secondary underline underline-offset-2 rz-focus" data-forget>${esc(fmt(T.forget, { name: forgetName }))}</button></p>`;
+  }
+
   const ready = !!d.room && free && (!inRoom.length || !!d.which);
   let foot;
   if (state.from === 'product' && state.product) {
@@ -496,9 +513,27 @@ registerScreen('name', () => {
       });
       const sv = els.foot.querySelector('[data-save]');
       if (sv) sv.addEventListener('click', () => go('done'));
+      const fg = els.body.querySelector('[data-forget]');
+      if (fg) fg.addEventListener('click', () => {
+        // With a blind in the cart, ask first; without, forget at once.
+        if (cartHooks && cartHooks.entryFor(state.draft.id) && cartHooks.entryFor(state.draft.id).blind) { state.confirmForget = true; render(); }
+        else forget(false);
+      });
+      const fy = els.body.querySelector('[data-forget-yes]');
+      if (fy) fy.addEventListener('click', () => { fy.disabled = true; forget(true); });
+      const fn = els.body.querySelector('[data-forget-no]');
+      if (fn) fn.addEventListener('click', () => { state.confirmForget = false; render(); });
     },
   };
 });
+async function forget(withBlind) {
+  const id = state.draft.id;
+  try { if (withBlind && cartHooks) await cartHooks.removeBlind(id); } catch (e) { /* the window stays; the cart shows the blind */ return; }
+  store.remove(id);
+  window.RZDrawer.close('measure-drawer');
+  if (state.from === 'cart') window.RZDrawer.open('cart-drawer');
+}
+
 function textField(name, label, value) {
   return `<label class="block"><span class="block text-sm font-medium">${esc(label)}</span><input type="text" class="mt-1 rz-input w-full px-3 py-2.5" data-text="${name}" value="${esc(value)}" autocomplete="off"></label>`;
 }
@@ -515,11 +550,31 @@ registerScreen('done', () => {
     body += `<div class="mt-4 flex gap-3 items-center pt-3 border-t border-content-light">${p.image ? `<img src="${esc(p.image)}" alt="" class="w-11 h-11 rounded-md object-cover">` : ''}` +
       `<span class="text-sm"><span class="block text-content-secondary">${esc(p.title)}</span><span class="block font-medium">${esc(display(d.width, d.unit))} × ${esc(display(d.height, d.unit))} · ${esc(formatMoney(state.added.priceCents))}</span></span></div>`;
   }
-  if (labels && labels.install_url) {
+  const entry = !added && cartHooks ? cartHooks.entryFor(d.id) : null;
+  if (entry && entry.blind) {
+    // Its blind in the cart takes the new sizes (and name); a new width step swaps the variant.
+    if (!state.cartSync) {
+      state.cartSync = { action: 'pending' };
+      cartHooks.syncBlind(d.id).then((r) => { state.cartSync = r; }, () => { state.cartSync = { action: 'error' }; })
+        .then(() => { if (state.screen === 'done') render(); });
+    }
+    const r = state.cartSync;
+    const size = `${display(d.width, d.unit)} × ${display(d.height, d.unit)}`;
+    body += r.action === 'pending' ? `<p class="mt-4 text-sm text-center text-content-secondary" role="status">${esc(T.updating)}</p>`
+      : r.action === 'keep' || r.action === 'swap' ? `<p class="mt-4 text-sm text-center" role="status">${esc(fmt(r.action === 'keep' || r.same ? T.updated_same : T.updated_new, { size, price: formatMoney(r.priceCents, { full: true }) }))}</p>`
+      : r.action === 'refuse' ? `<p class="mt-4 px-3 py-2.5 rounded-md border border-amber-300 bg-amber-50 text-sm" role="status">${esc(fmt(r.reason === 'too-narrow' ? T.refused_narrow : T.refused_wide, r))}</p>`
+      : r.action === 'error' ? problem(T.update_failed) : '';
+  } else if (state.from === 'cart' && cartHooks && !added) {
+    const link = cartHooks.roomLink(d);
+    body += `<div class="mt-5 pt-4 border-t border-content-light"><p class="text-sm text-content-secondary text-center">${esc(display(d.width, d.unit))} × ${esc(display(d.height, d.unit))}</p>` +
+      `<p class="mt-3 font-medium">${esc(T.choose)}</p><div class="mt-2" data-choose>${cartHooks.chooseHtml(d.id)}</div>` +
+      `<p class="mt-3"><a class="rz-link font-semibold" href="${esc(link.url)}">${esc(link.room ? fmt(T.see_all, { room: link.room }) : T.see_all_any)} →</a></p></div>`;
+  }
+  if (labels && labels.install_url && !(state.from === 'cart' && !entry)) {
     const mountWord = strings().head[d.mount] || d.mount;
     body += `<p class="mt-4 text-center"><a class="rz-link font-semibold" href="${esc(labels.install_url)}">${esc(fmt(T.install_link, { mount: mountWord }))} →</a></p>`;
   }
-  const foot = (added ? primary(T.see_cart, 'data-see-cart') : '') +
+  const foot = (added ? primary(T.see_cart, 'data-see-cart') : state.from === 'cart' ? `<button type="button" class="rz-btn-md rz-btn-primary w-full" data-see-cart>${esc(T.back_to_cart)}</button>` : '') +
     `<button type="button" class="mt-2 rz-btn-md rz-btn-outline w-full" data-another>${esc(T.another)}</button>`;
   return {
     body,

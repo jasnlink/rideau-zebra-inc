@@ -229,7 +229,11 @@
       "install_area": "Montreal, North and South Shores",
       "install_remembered": "Ticked because you asked us to install your blinds.",
       "add": "Add this blind to cart, {price}",
-      "save": "Save {name}"
+      "save": "Save {name}",
+      "forget": "Forget {name}",
+      "forget_confirm": "Forget {name}? Its blind leaves your cart too.",
+      "forget_yes": "Forget {name} and its blind",
+      "keep": "Keep it"
     },
     "done": {
       "in_cart": "{name} is in your cart",
@@ -237,7 +241,17 @@
       "see_cart": "See your cart",
       "another": "Measure another window",
       "install_link": "See how an {mount} mount installs",
-      "close": "Close"
+      "close": "Close",
+      "updating": "Updating its blind in your cart…",
+      "updated_same": "Its blind in your cart is updated too: {size}. Still {price}.",
+      "updated_new": "Its blind in your cart is updated too: {size}. Now {price}.",
+      "refused_narrow": "{blind} is made from {min} in wide, so its blind in your cart keeps its old size.",
+      "refused_wide": "{blind} is made up to {max} in wide, so its blind in your cart keeps its old size.",
+      "update_failed": "We couldn’t update its blind in your cart. Try Change sizes again, or call (450) 912-9327.",
+      "choose": "Choose its blind",
+      "see_all": "See all {room} blinds",
+      "see_all_any": "See all blinds",
+      "back_to_cart": "Back to your cart"
     },
     "quick": {
       "title": "Already measured? Enter your windows",

@@ -229,7 +229,11 @@
       "install_area": "Montréal, Rive-Nord et Rive-Sud",
       "install_remembered": "Coché parce que vous nous avez demandé d’installer vos stores.",
       "add": "Ajouter ce store au panier, {price}",
-      "save": "Enregistrer {name}"
+      "save": "Enregistrer {name}",
+      "forget": "Oublier {name}",
+      "forget_confirm": "Oublier {name}? Son store quitte aussi votre panier.",
+      "forget_yes": "Oublier {name} et son store",
+      "keep": "Le garder"
     },
     "done": {
       "in_cart": "{name} est dans votre panier",
@@ -237,7 +241,17 @@
       "see_cart": "Voir votre panier",
       "another": "Mesurer une autre fenêtre",
       "install_link": "Voir comment s’installe un montage {mount}",
-      "close": "Fermer"
+      "close": "Fermer",
+      "updating": "Mise à jour de son store dans votre panier…",
+      "updated_same": "Son store dans votre panier est mis à jour aussi : {size}. Toujours {price}.",
+      "updated_new": "Son store dans votre panier est mis à jour aussi : {size}. Maintenant {price}.",
+      "refused_narrow": "{blind} est fabriqué à partir de {min} po de large; son store dans votre panier garde donc ses anciennes mesures.",
+      "refused_wide": "{blind} est fabriqué jusqu’à {max} po de large; son store dans votre panier garde donc ses anciennes mesures.",
+      "update_failed": "Nous n’avons pas pu mettre à jour son store dans votre panier. Réessayez Modifier les mesures, ou appelez le (450) 912-9327.",
+      "choose": "Choisissez son store",
+      "see_all": "Voir tous les stores pour {room}",
+      "see_all_any": "Voir tous les stores",
+      "back_to_cart": "Retour à votre panier"
     },
     "quick": {
       "title": "Déjà mesuré? Entrez vos fenêtres",
