@@ -1,0 +1,674 @@
+{%- comment -%}
+  Rideau Zebra: Order confirmation (French). Paste in Settings → Notifications → Order confirmation → Edit code (French).
+  Changes from the version in use on 2026-11-28 are listed in docs/redesign/email/notification-changes.md.
+{%- endcomment -%}
+{%- comment -%} Does the order have a made-to-measure blind? Blinds carry a mount (and, from the redesign, a window link). {%- endcomment -%}
+{%- assign rz_has_blind = false -%}
+{%- for rz_line in line_items -%}
+  {%- for rz_property in rz_line.properties -%}
+    {%- if rz_property.first == '_window' or rz_property.first == 'Mount Type' or rz_property.first == 'Type de montage' -%}
+      {%- assign rz_has_blind = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{% capture email_title %}Merci pour votre commande{% endcapture %}
+{% capture email_body %}
+  {% if requires_shipping %}
+    {% case delivery_method %}
+      {% when 'pick-up' %}
+        <p>{% if customer.first_name != blank %}Bonjour {{ customer.first_name }}, nous vous{% else %}Nous vous{% endif %} écrirons lorsque votre commande sera prête pour le ramassage.</p>
+      {% when 'local' %}
+        <p>{% if customer.first_name != blank %}Bonjour {{ customer.first_name }}, nous préparons{% else %}Nous préparons{% endif %} la livraison de votre commande.</p>
+      {% else %}
+        <p>{% if customer.first_name != blank %}Bonjour {{ customer.first_name }}, nous préparons{% else %}Nous préparons{% endif %} l’envoi de votre commande. Nous vous écrirons quand elle sera en route.</p>
+    {% endcase %}
+    {% if rz_has_blind %}
+      <p>Vos stores sont fabriqués sur mesure, ce qui prend 1 à 2 semaines.</p>
+    {% endif %}
+    {% if delivery_instructions != blank %}
+      <p><b>Informations sur la livraison :</b> {{ delivery_instructions }}</p>
+    {% endif %}
+    {% if consolidated_estimated_delivery_time %}
+      <p>Date de livraison estimée <b>{{ consolidated_estimated_delivery_time }}</b></p>
+    {% endif %}
+  {% endif %}
+{% endcapture %}
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="stylesheet" type="text/css" href="/assets/notifications/styles.css">
+  <style>
+    .button__cell { background: {{ shop.email_accent_color }}; }
+    a, a:hover, a:active, a:visited { color: {{ shop.email_accent_color }}; }
+  </style>
+</head>
+
+  <body>
+    <table class="body">
+      <tr>
+        <td>
+          <table class="header row">
+  <tr>
+    <td class="header__cell">
+      <center>
+
+        <table class="container">
+          <tr>
+            <td>
+
+              <table class="row">
+                <tr>
+                  <td class="shop-name__cell">
+                    {%- if shop.email_logo_url %}
+                      <img src="{{shop.email_logo_url}}" alt="{{ shop.name }}" width="{{ shop.email_logo_width }}">
+                    {%- else %}
+                      <h1 class="shop-name__text">
+                        <a href="{{shop.url}}">{{ shop.name }}</a>
+                      </h1>
+                    {%- endif %}
+                  </td>
+                    <td class="order-number__cell">
+                      <span class="order-number__text">
+                        Commande {{ order_name }}
+                      </span>
+                    </td>
+                </tr>
+                {%- if shop.phone != blank or shop.email != blank %}
+                <tr>
+                  <td>
+                    <p style="margin-top:8px;"><strong>CONTACT</strong></p>
+                    {%- if shop.phone != blank %}<p style="margin:0;">{{ shop.phone }}</p>{% endif %}
+                    {%- if shop.email != blank %}<p style="margin:0;">{{ shop.email }}</p>{% endif %}
+                  </td>
+                </tr>
+                {%- endif %}
+              </table>
+
+            </td>
+          </tr>
+        </table>
+
+      </center>
+    </td>
+  </tr>
+</table>
+
+          <table class="row content">
+  <tr>
+    <td class="content__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+
+            <h2>{{ email_title }}</h2>
+            {{ email_body }}
+            {% assign transaction_count = transactions | size %}
+  {% if transaction_count > 0 %}
+    {% for transaction in transactions %}
+      {% if transaction.show_buyer_pending_payment_instructions? %}
+        <p> {{transaction.buyer_pending_payment_notice}} </p>
+        <p>
+        <table class="row">
+          <tr>
+            {% for instruction in transaction.buyer_pending_payment_instructions %}
+              <td>{{ instruction.header }}</td>
+            {% endfor %}
+            <td>Montant</td>
+          </tr>
+          <tr>
+            {% for instruction in transaction.buyer_pending_payment_instructions %}
+              <td>{{ instruction.value }}</td>
+            {% endfor %}
+            <td>{{transaction.amount | money}}</td>
+          </tr>
+        </table>
+        </p>
+      {% endif %}
+    {% endfor%}
+  {% endif %}
+
+            {% if order_status_url %}
+              <table class="row actions">
+                <tr>
+                  <td class="actions__cell">
+                    <table class="button main-action-cell">
+                      <tr>
+                        <td class="button__cell"><a href="{{ order_status_url }}" class="button__text">Afficher votre commande</a></td>
+                      </tr>
+                    </table>
+                    {% if shop.url %}
+                      <table class="link secondary-action-cell">
+                        <tr>
+                          <td class="link__cell">ou <a href="{{ shop.url }}">Visitez notre boutique</a></td>
+                        </tr>
+                      </table>
+                    {% endif %}
+                  </td>
+                </tr>
+              </table>
+            {% else %}
+              {% if shop.url %}
+    <table class="row actions">
+      <tr>
+        <td class="actions__cell">
+          <table class="button main-action-cell">
+            <tr>
+              <td class="button__cell"><a href="{{ shop.url }}" class="button__text">Visitez notre boutique</a></td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+{% endif %}
+
+            {% endif %}
+
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+
+          {% assign gift_card_line_item = line_items | where: "gift_card" %}
+          {% if gift_card_line_item.first %}
+            <table class="row section">
+  <tr>
+    <td class="section__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+              <h3>Carte-cadeau</h3>
+            </td>
+          </tr>
+        </table>
+        <table class="container">
+          <tr>
+            <td>
+
+              <p>Vous recevrez des courriels distincts pour toutes les cartes-cadeaux.</p>
+
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+          {% endif %}
+
+          <table class="row section">
+  <tr>
+    <td class="section__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+              <h3>Résumé de la commande</h3>
+            </td>
+          </tr>
+        </table>
+        <table class="container">
+          <tr>
+            <td>
+
+
+<table class="row">
+  {% for line in subtotal_line_items %}
+  {%- comment -%}
+    What this line is: a blind (has a mount: its measurements replace the internal width-step variant), an
+    installation for a blind (only a window link: say which window), or the Orbis donation (its quantity is the amount
+    in cents: show its type, not "× 840").
+  {%- endcomment -%}
+  {%- assign rz_window = '' -%}
+  {%- assign rz_measured = false -%}
+  {%- assign rz_donation = '' -%}
+  {%- for rz_property in line.properties -%}
+    {%- if rz_property.first == '_window' -%}{%- assign rz_window = rz_property.last -%}{%- endif -%}
+    {%- if rz_property.first == 'Mount Type' or rz_property.first == 'Type de montage' or rz_property.first == 'Room name' or rz_property.first == 'Nom de la pièce' -%}{%- assign rz_measured = true -%}{%- endif -%}
+    {%- if rz_property.first == 'donation_type' -%}{%- assign rz_donation = rz_property.last -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign rz_for = '' -%}
+  {%- if rz_window != '' and rz_measured == false -%}
+    {%- for rz_other in line_items -%}
+      {%- assign rz_other_window = '' -%}{%- assign rz_other_room = '' -%}{%- assign rz_other_which = '' -%}
+      {%- for rz_property in rz_other.properties -%}
+        {%- if rz_property.first == '_window' -%}{%- assign rz_other_window = rz_property.last -%}{%- endif -%}
+        {%- if rz_property.first == 'Room name' or rz_property.first == 'Nom de la pièce' -%}{%- assign rz_other_room = rz_property.last -%}{%- endif -%}
+        {%- if rz_property.first == 'Window' or rz_property.first == 'Fenêtre' -%}{%- assign rz_other_which = rz_property.last -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if rz_other_window == rz_window and rz_other_room != '' -%}
+        {%- assign rz_for = rz_other_room -%}
+        {%- if rz_other_which != '' -%}{%- assign rz_which_first = rz_other_which | slice: 0 | downcase -%}{%- assign rz_which_rest = rz_other_which | slice: 1, 200 -%}{%- assign rz_for = rz_for | append: ', ' | append: rz_which_first | append: rz_which_rest -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  <tr class="order-list__item">
+    <td class="order-list__item__cell">
+      <table>
+        <td>
+          {% if line.image %}
+            <img src="{{ line | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
+          {% endif %}
+        </td>
+        <td class="order-list__product-description-cell">
+          {% if line.product.title %}
+            {% assign line_title = line.product.title %}
+          {% else %}
+            {% assign line_title = line.title %}
+          {% endif %}
+
+          {% if rz_donation != '' %}
+            <span class="order-list__item-title">{{ line_title }}</span><br/>
+            <span class="order-list__item-variant">{{ rz_donation }}</span><br/>
+          {% else %}
+            <span class="order-list__item-title">{{ line_title }}&nbsp;&times;&nbsp;{{ line.quantity }}</span><br/>
+
+            {% if line.variant.title != 'Default Title' and rz_measured == false and rz_window == '' %}
+              <span class="order-list__item-variant">{{ line.variant.title }}</span><br/>
+            {% endif %}
+
+            {% if rz_for != '' %}
+              <span class="order-list__item-variant">Pour {{ rz_for }}</span><br/>
+            {% endif %}
+
+            {%- comment -%} What the shopper entered; private properties (the window link, Orbis consent) stay out, as at checkout. {%- endcomment -%}
+            {% for property in line.properties %}
+              {%- assign rz_first_char = property.first | slice: 0 -%}
+              {%- if property.last != blank and rz_first_char != '_' and property.first != 'donation_type' -%}
+                <span class="order-list__item-variant">{{ property.first }} : {{ property.last }}</span><br/>
+              {%- endif -%}
+            {% endfor %}
+          {% endif %}
+
+          {% if line.selling_plan_allocation %}
+            <span class="order-list__item-variant">{{ line.selling_plan_allocation.selling_plan.name }}</span><br/>
+          {% endif %}
+
+          {% if line.refunded_quantity > 0 %}
+            <span class="order-list__item-refunded">Remboursé</span>
+          {% endif %}
+
+          {% if line.discount_allocations %}
+            {% for discount_allocation in line.discount_allocations %}
+              {% if discount_allocation.discount_application.target_selection != 'all' %}
+                <span class="order-list__item-discount-allocation">
+                  <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+                  <span>
+                    {{ discount_allocation.discount_application.title | upcase }}
+                    (-{{ discount_allocation.amount | money }})
+                  </span>
+                </span>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </td>
+          <td class="order-list__price-cell">
+            {% if line.original_line_price != line.final_line_price %}
+              <del class="order-list__item-original-price">{{ line.original_line_price | money }}</del>
+            {% endif %}
+            <p class="order-list__item-price">
+              {% if line.final_line_price > 0 %}
+                {{ line.final_line_price | money }}
+              {% else %}
+                Gratuit
+              {% endif %}
+            </p>
+          </td>
+      </table>
+    </td>
+  </tr>{% endfor %}
+</table>
+
+            <table class="row subtotal-lines">
+  <tr>
+    <td class="subtotal-spacer"></td>
+    <td>
+      <table class="row subtotal-table">
+        {% for discount_application in discount_applications %}
+          {% if discount_application.target_selection == 'all' %}
+            {% capture discount_title %}
+              {% if discount_application.title %}
+                {{ discount_application.title | upcase }}
+              {% else %}
+                Réduction
+              {% endif %}
+            {% endcapture %}
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Réduction</span>
+        <span class="subtotal-line__discount">
+          <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+          <span class="subtotal-line__discount-title">{{ discount_title }}</span>
+        </span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>-{{ discount_application.total_allocated_amount | money }}</strong>
+  </td>
+</tr>
+
+          {% endif %}
+        {% endfor %}
+
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Sous-total</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{{ subtotal_price | money }}</strong>
+  </td>
+</tr>
+
+        {% if delivery_method == 'pick-up' %}
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Ramassage</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{% if shipping_price > 0 %}{{ shipping_price | money }}{% else %}Gratuit{% endif %}</strong>
+  </td>
+</tr>
+
+        {% else %}
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Expédition</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{% if shipping_price > 0 %}{{ shipping_price | money }}{% else %}Gratuit{% endif %}</strong>
+  </td>
+</tr>
+
+        {% endif %}
+
+        {% if total_duties %}
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Droits</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{{ total_duties | money }}</strong>
+  </td>
+</tr>
+
+        {% endif %}
+
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Taxes</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{{ tax_price | money }}</strong>
+  </td>
+</tr>
+
+
+        {% if total_tip and total_tip > 0 %}
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Pourboire</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{{ total_tip | money }}</strong>
+  </td>
+</tr>
+
+        {% endif %}
+      </table>
+      {% assign transaction_size = 0 %}
+      {% assign transaction_amount = 0 %}
+      {% for transaction in transactions %}
+        {% if transaction.status == "success" %}
+        {% unless transaction.kind == "authorization" or transaction.kind == "void" %}
+          {% assign transaction_size = transaction_size | plus: 1 %}
+          {% assign transaction_amount = transaction_amount | plus: transaction.amount %}
+        {% endunless %}
+        {% endif %}
+      {% endfor %}
+      <table class="row subtotal-table subtotal-table--total">
+      {% if payment_terms %}
+        {% assign due_at_date = payment_terms.next_payment.due_at | date: "%b %d, %Y" %}
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Montant total payé aujourd’hui</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{{ transaction_amount | money_with_currency }}</strong>
+  </td>
+</tr>
+
+        <div class="payment-terms">
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total dû {{ due_at_date }}</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{{ payment_terms.next_payment.amount_due | money_with_currency }}</strong>
+  </td>
+</tr>
+
+        </div>
+      {% else %}
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Total</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{{ total_price | money_with_currency }}</strong>
+  </td>
+</tr>
+
+      {% endif %}
+      </table>
+
+      {% if total_discounts > 0 %}
+        <p class="total-discount">
+          Vous avez économisé <span class="total-discount--amount">{{ total_discounts | money }}</span>
+        </p>
+      {% endif %}
+
+      {% unless payment_terms %}
+      {% if transaction_size > 1 or transaction_amount < total_price %}
+        <table class="row subtotal-table">
+          <tr><td colspan="2" class="subtotal-table__line"></td></tr>
+          <tr><td colspan="2" class="subtotal-table__small-space"></td></tr>
+
+          {% for transaction in transactions %}
+            {% if transaction.status == "success" and transaction.kind == "capture" or transaction.kind == "sale" %}
+              {% if transaction.payment_details.credit_card_company %}
+                {% capture transaction_name %}{{ transaction.payment_details.credit_card_company }} (se terminant par {{ transaction.payment_details.credit_card_last_four_digits }}){% endcapture %}
+              {% else %}
+                {% capture transaction_name %}{{ transaction.gateway_display_name }}{% endcapture %}
+              {% endif %}
+
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>{{transaction_name}}</span>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>{{ transaction.amount | money }}</strong>
+  </td>
+</tr>
+
+            {% endif %}
+            {% if transaction.kind == 'refund' %}
+              {% if transaction.payment_details.credit_card_company %}
+                {% assign refund_method_title = transaction.payment_details.credit_card_company %}
+              {% else %}
+                {% assign refund_method_title = transaction.gateway %}
+              {% endif %}
+
+
+<tr class="subtotal-line">
+  <td class="subtotal-line__title">
+    <p>
+      <span>Remboursement</span>
+        <br>
+        <small>{{ refund_method_title | capitalize }}</small>
+    </p>
+  </td>
+  <td class="subtotal-line__value">
+    <strong>- {{ transaction.amount | money }}</strong>
+  </td>
+</tr>
+
+            {% endif %}
+          {% endfor %}
+        </table>
+      {% endif %}
+      {% endunless %}
+    </td>
+  </tr>
+</table>
+
+
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+
+          <table class="row section">
+  <tr>
+    <td class="section__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+              <h3>Informations client</h3>
+            </td>
+          </tr>
+        </table>
+        <table class="container">
+          <tr>
+            <td>
+
+            <table class="row">
+              <tr>
+                {% if requires_shipping and shipping_address %}
+                <td class="customer-info__item">
+                  <h4>Adresse d'expédition</h4>
+                  {{ shipping_address | format_address }}
+                </td>
+                {% endif %}
+                {% if billing_address %}
+                <td class="customer-info__item">
+                  <h4>Adresse de facturation</h4>
+                  {{ billing_address | format_address }}
+                </td>
+                {% endif %}
+              </tr>
+            </table>
+            <table class="row">
+              <tr>
+                {% if requires_shipping and shipping_address %}
+                <td class="customer-info__item">
+                  <h4>Mode d'expédition</h4>
+                  <p>{{ shipping_method.title }}</p>
+                </td>
+                {% endif %}
+                {% if transaction_size > 0 %}
+                <td class="customer-info__item">
+                  <h4>Moyen de paiement</h4>
+                  {% for transaction in transactions %}
+                    {% if transaction.status == "success" or transaction.status == "pending" %}
+                      {% if transaction.kind == "capture" or transaction.kind == "sale" %}
+                        {% if transaction.payment_details.credit_card_company %}
+                            <p class="customer-info__item-content">
+                              <img src="{{ transaction.payment_details.credit_card_company | payment_icon_png_url  }}" class="customer-info__item-credit" height="24" alt="{{ transaction.payment_details.credit_card_company }}">
+                              <span>se terminant par {{ transaction.payment_details.credit_card_last_four_digits }}</span>
+                            </p>
+                          {% elsif transaction.gateway_display_name == "Gift card" %}
+                          <p class="customer-info__item-content">
+                            <img src="{{ transaction.gateway_display_name | downcase | replace: ' ', '-'  | payment_type_img_url }}" class="customer-info__item-credit" height="24">
+                          se terminant par {{ transaction.payment_details.gift_card.last_four_characters | upcase }}<br />
+                            &emsp;&emsp;&emsp;&nbsp;Solde de la carte-cadeau : {{ transaction.payment_details.gift_card.balance |  money }}
+                          </p>
+                          {% else %}
+                              <p class="customer-info__item-content">
+                              {{ transaction.gateway_display_name }}
+                              </p>
+                          {% endif %}
+                  {% endif %}
+                    {% endif %}
+                  {% endfor %}
+                </td>
+                {% endif %}
+              </tr>
+            </table>
+
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+
+          <table class="row footer">
+  <tr>
+    <td class="footer__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+
+              <p class="disclaimer__subtext">Si vous avez des questions, répondez à ce courriel ou écrivez-nous à <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>{% if shop.phone != blank %}, ou appelez-nous au {{ shop.phone }}{% endif %}.</p>
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+
+<img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" class="spacer" height="1" />
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

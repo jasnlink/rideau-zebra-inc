@@ -12,7 +12,12 @@ property under each item).
 ## 1. Order confirmation: the full template (needed before the redesign ships)
 
 **Paste:** [order-confirmation.en.liquid](order-confirmation.en.liquid) replaces the whole English Order
-confirmation code. The French template needs the same changes; send its code and it gets the same treatment.
+confirmation code, and [order-confirmation.fr.liquid](order-confirmation.fr.liquid) the French one.
+
+The French version has the same changes, plus fixes of its own: "Tip" was untranslated (now "Pourboire"); the refund
+line used a verb, "Rembourser" (now "Remboursement"); "e-mail" becomes "courriel", as on the site; a space before
+each property's colon ("Nom de la pièce : Salon"). It already had the "Afficher votre commande" button; the empty
+spacer above it is gone, as in English.
 
 Checked by rendering it with a sample order (a blind with its measurements, its installation, an Orbis donation).
 What changed from the version in use on 2026-11-28, and why:
