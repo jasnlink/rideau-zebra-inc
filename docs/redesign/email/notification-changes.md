@@ -4,44 +4,39 @@ Shopify's Admin API can't edit notification templates, so these are pasted by ha
 Customer notifications → (the email) → Edit code. Each email has a template per language; do the English and the
 French one.
 
-Based on the English **Order confirmation** template as it is on 2026-11-28 (customized: it lists every line
+Based on the English **Order confirmation** template as it was on 2026-11-28 (customized: it listed every line
 property under each item).
 
 ---
 
-## 1. Hide the private properties (needed before the redesign ships)
+## 1. Order confirmation: the full template (needed before the redesign ships)
 
-**Why:** the new blinds carry a hidden `_window` property (the link between a cart line and the shopper's saved
-window), and the Orbis line carries `_orbis_tax_receipt_consent` and `donation_type`. The current template prints
-every property, so the email would show "_window: w_8f3a2c" under each blind. The spec says only data that means
-nothing to the shopper is hidden, and checkout already hides properties that start with `_`; the emails should
-match. Everything the shopper entered (Room name, Window, Mount Type, Width…) still shows.
+**Paste:** [order-confirmation.en.liquid](order-confirmation.en.liquid) replaces the whole English Order
+confirmation code. The French template needs the same changes; send its code and it gets the same treatment.
 
-**Where:** Order confirmation (English and French), and any other template you customized the same way (check the
-Shipping confirmation and Order edited emails for a `line.properties` loop).
+Checked by rendering it with a sample order (a blind with its measurements, its installation, an Orbis donation).
+What changed from the version in use on 2026-11-28, and why:
 
-Find:
+- **Private properties stay out.** The old loop printed every property, so customers would have seen
+  "_window: w_8f3a2c" under each blind and "_orbis_tax_receipt_consent: true" on the donation. Now anything starting
+  with `_` is skipped, as at checkout, and so is `donation_type`. Everything the shopper entered still shows (Room
+  name, Window, Mount Type, Depth, Width measured, Width, Height…), styled like the variant line.
+- **Blinds don't show their width step.** The variant title ("35") is an internal price step, confusing next to the
+  real sizes; it's hidden on lines that carry measurements (or a window link). Other products still show theirs.
+- **The installation says which blind it's for:** "For Living room, left", from the blind with the same window link.
+- **The Orbis donation reads "1% of your order"**, not "Orbis donation × 840" (its quantity is the amount in cents).
+- **"View your order" is back** as the main button, with "or Visit our store" under it. The old template left an
+  empty spacer where Shopify puts it. Drop it if that was deliberate.
+- **Made to measure:** orders with a blind add "Your blinds are made to your measurements, which takes 1 to 2
+  weeks." under the greeting.
+- **Copy:** "Thank you for your order" (no exclamation mark); "Hi Marie," only when there's a first name; pickup reads
+  "Hi Marie, we'll email you when your order is ready for pickup."; free shipping or pickup reads "Free" instead of
+  "$0.00"; the footer adds the phone number.
+- **Fixes:** the message was a paragraph inside a paragraph (broken HTML); a quantity check that could never be true
+  (`line.quantity < line.quantity`) and a count assigned twice are gone; the contact lines only show when set.
 
-```liquid
-            {% for property in line.properties %}
-                <div>{{ property.first }}: {{ property.last }}</div>
-            {% endfor %}
-```
-
-Replace with:
-
-```liquid
-            {% for property in line.properties %}
-              {%- comment -%} Private properties (the window link, Orbis consent) and the donation's internal type stay out of the email, as at checkout. {%- endcomment -%}
-              {%- assign rz_first_char = property.first | slice: 0 -%}
-              {%- if property.last != blank and rz_first_char != '_' and property.first != 'donation_type' -%}
-                <div>{{ property.first }}: {{ property.last }}</div>
-              {%- endif -%}
-            {% endfor %}
-```
-
-**Check:** the test order (Plan 3 Task 8) shows each blind's measurements, no `_window`, and the Orbis line without
-its internal fields.
+**Check:** the test order (Plan 3 Task 8): each blind's measurements, no `_window`, the installation's "For …", the
+donation's type.
 
 ---
 
