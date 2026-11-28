@@ -202,8 +202,8 @@
       {%- when '_window' -%}{%- assign rz_window = rz_property.last -%}
       {%- when 'Room name', 'Nom de la pièce' -%}{%- assign rz_room = rz_property.last -%}{%- assign rz_measured = true -%}
       {%- when 'Window', 'Fenêtre' -%}{%- assign rz_which = rz_property.last -%}
-      {%- when 'Width', 'Largeur' -%}{%- assign rz_width = rz_property.last | split: ',' | first -%}
-      {%- when 'Height', 'Hauteur' -%}{%- assign rz_height = rz_property.last | split: ',' | first -%}
+      {%- when 'Width', 'Largeur' -%}{%- assign rz_width = rz_property.last | split: ', ' | first -%}
+      {%- when 'Height', 'Hauteur' -%}{%- assign rz_height = rz_property.last | split: ', ' | first -%}
       {%- when 'Mount Type', 'Type de montage' -%}{%- assign rz_measured = true -%}{%- assign rz_mount = rz_property.last | downcase -%}
       {%- when 'donation_type' -%}{%- assign rz_donation = rz_property.last -%}
     {%- endcase -%}

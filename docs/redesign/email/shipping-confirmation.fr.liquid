@@ -1,0 +1,361 @@
+{%- comment -%}
+  Rideau Zebra: Shipping confirmation (French). Paste in Settings → Notifications → Shipping confirmation → Edit code (French).
+  Changes from the version in use on 2026-11-28 are listed in docs/redesign/email/notification-changes.md.
+{%- endcomment -%}
+{%- comment -%} Does this shipment hold a made-to-measure blind? Blinds carry a mount (and, from the redesign, a window link). {%- endcomment -%}
+{%- assign rz_has_blind = false -%}
+{%- for rz_line in fulfillment.fulfillment_line_items -%}
+  {%- for rz_property in rz_line.line_item.properties -%}
+    {%- if rz_property.first == '_window' or rz_property.first == 'Mount Type' or rz_property.first == 'Type de montage' -%}
+      {%- assign rz_has_blind = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endfor -%}
+
+{% if fulfillment.item_count == item_count %}
+  {% capture email_title %}Votre commande est en route{% endcapture %}
+{% elsif fulfillment.item_count > 1 %}
+  {% if fulfillment_status == 'fulfilled' %}
+    {% capture email_title %}Les derniers articles de votre commande sont en route{% endcapture %}
+  {% else %}
+    {% capture email_title %}Certains articles de votre commande sont en route{% endcapture %}
+  {% endif %}
+{% else %}
+  {% if fulfillment_status == 'fulfilled' %}
+    {% capture email_title %}Le dernier article de votre commande est en route{% endcapture %}
+  {% else %}
+    {% capture email_title %}Un article de votre commande est en route{% endcapture %}
+  {% endif %}
+{% endif %}
+{%- comment -%} "Track your shipment" only when there is something to track (local delivery has no tracking number). {%- endcomment -%}
+{% capture email_body %}{{ email_title }}.{% if fulfillment.tracking_numbers.size > 0 %} Suivez votre envoi pour connaître son statut de livraison.{% endif %}{% endcapture %}
+
+{% capture email_emphasis %}Date de livraison estimée : <strong>{{fulfillment.estimated_delivery_at | date: format: 'date'}}</strong>{% endcapture %}
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="stylesheet" type="text/css" href="/assets/notifications/styles.css">
+  <style>
+    .button__cell { background: {{ shop.email_accent_color }}; }
+    a, a:hover, a:active, a:visited { color: {{ shop.email_accent_color }}; }
+  </style>
+</head>
+
+  <body>
+
+    <table class="body">
+      <tr>
+        <td>
+          <table class="header row">
+  <tr>
+    <td class="header__cell">
+      <center>
+
+        <table class="container">
+          <tr>
+            <td>
+
+              <table class="row">
+                <tr>
+                  <td class="shop-name__cell">
+                    {%- if shop.email_logo_url %}
+                      <img src="{{shop.email_logo_url}}" alt="{{ shop.name }}" width="{{ shop.email_logo_width }}">
+                    {%- else %}
+                      <h1 class="shop-name__text">
+                        <a href="{{shop.url}}">{{ shop.name }}</a>
+                      </h1>
+                    {%- endif %}
+                  </td>
+
+                    <td class="order-number__cell">
+                      <span class="order-number__text">
+                        Commande {{ order_name }}
+                      </span>
+                    </td>
+                </tr>
+                {%- if shop.phone != blank or shop.email != blank %}
+                <tr>
+                  <td>
+                    <p style="margin-top:8px;"><strong>CONTACT</strong></p>
+                    {%- if shop.phone != blank %}<p style="margin:0;">{{ shop.phone }}</p>{% endif %}
+                    {%- if shop.email != blank %}<p style="margin:0;">{{ shop.email }}</p>{% endif %}
+                  </td>
+                </tr>
+                {%- endif %}
+              </table>
+
+            </td>
+          </tr>
+        </table>
+
+      </center>
+    </td>
+  </tr>
+</table>
+
+          <table class="row content">
+  <tr>
+    <td class="content__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+
+            <h2>{{ email_title }}</h2>
+            <p>{{ email_body }}</p>
+            {% if fulfillment.estimated_delivery_at %}
+              <p>{{ email_emphasis }}</p>
+            {% endif %}
+            {% if order_status_url %}
+              <table class="row actions">
+  <tr>
+    <td class="actions__cell">
+      <table class="button main-action-cell">
+        <tr>
+          <td class="button__cell"><a href="{{ order_status_url }}" class="button__text">Afficher votre commande</a></td>
+        </tr>
+      </table>
+      {% if shop.url %}
+    <table class="link secondary-action-cell">
+      <tr>
+        <td class="link__cell">ou <a href="{{ shop.url }}">Visitez notre boutique</a></td>
+      </tr>
+    </table>
+{% endif %}
+
+    </td>
+  </tr>
+</table>
+
+            {% else %}
+              {% if shop.url %}
+    <table class="row actions">
+      <tr>
+        <td class="actions__cell">
+          <table class="button main-action-cell">
+            <tr>
+              <td class="button__cell"><a href="{{ shop.url }}" class="button__text">Visitez notre boutique</a></td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+{% endif %}
+
+            {% endif %}
+            {% if fulfillment.tracking_numbers.size > 0 %}
+  <p class="disclaimer__subtext">
+    <br/>
+    {% if fulfillment.tracking_numbers.size == 1 and fulfillment.tracking_company and fulfillment.tracking_url %}
+      Numéro de suivi {{ fulfillment.tracking_company }} : <a href="{{ fulfillment.tracking_url }}">{{ fulfillment.tracking_numbers.first }}</a>
+    {% elsif fulfillment.tracking_numbers.size == 1 %}
+      Numéro de suivi : {{ fulfillment.tracking_numbers.first }}
+    {% else %}
+      Numéros de suivi :<br />
+      {% for tracking_number in fulfillment.tracking_numbers %}
+        {{ tracking_number }}<br />
+      {% endfor %}
+    {% endif %}
+  </p>
+{% endif %}
+
+
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+
+          <table class="row section">
+  <tr>
+    <td class="section__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+              <h3>Articles dans cet envoi</h3>
+            </td>
+          </tr>
+        </table>
+        <table class="container">
+          <tr>
+            <td>
+
+
+<table class="row">
+  {% for line in fulfillment.fulfillment_line_items %}
+  {%- comment -%}
+    What this line is: a blind (its window's name and size replace the internal width-step variant, so each blind in
+    the box can be matched to its window), an installation (only a window link: say which window), or the Orbis
+    donation (its quantity is the amount in cents).
+  {%- endcomment -%}
+  {%- assign rz_window = '' -%}{%- assign rz_room = '' -%}{%- assign rz_which = '' -%}
+  {%- assign rz_width = '' -%}{%- assign rz_height = '' -%}{%- assign rz_mount = '' -%}{%- assign rz_measured = false -%}{%- assign rz_donation = '' -%}
+  {%- for rz_property in line.line_item.properties -%}
+    {%- case rz_property.first -%}
+      {%- when '_window' -%}{%- assign rz_window = rz_property.last -%}
+      {%- when 'Room name', 'Nom de la pièce' -%}{%- assign rz_room = rz_property.last -%}{%- assign rz_measured = true -%}
+      {%- when 'Window', 'Fenêtre' -%}{%- assign rz_which = rz_property.last -%}
+      {%- when 'Width', 'Largeur' -%}{%- assign rz_width = rz_property.last | split: ', ' | first -%}
+      {%- when 'Height', 'Hauteur' -%}{%- assign rz_height = rz_property.last | split: ', ' | first -%}
+      {%- when 'Mount Type', 'Type de montage' -%}{%- assign rz_measured = true -%}{%- assign rz_mount = rz_property.last | downcase -%}
+      {%- when 'donation_type' -%}{%- assign rz_donation = rz_property.last -%}
+    {%- endcase -%}
+  {%- endfor -%}
+  {%- comment -%} "Living room, left · 35 in × 60 in · inside" {%- endcomment -%}
+  {%- assign rz_label = rz_room -%}
+  {%- if rz_which != '' -%}
+    {%- assign rz_which_first = rz_which | slice: 0 | downcase -%}{%- assign rz_which_rest = rz_which | slice: 1, 200 -%}
+    {%- assign rz_label = rz_label | append: ', ' | append: rz_which_first | append: rz_which_rest -%}
+  {%- endif -%}
+  {%- if rz_width != '' and rz_height != '' -%}
+    {%- if rz_label != '' -%}{%- assign rz_label = rz_label | append: ' · ' -%}{%- endif -%}
+    {%- assign rz_label = rz_label | append: rz_width | append: ' × ' | append: rz_height -%}
+  {%- endif -%}
+  {%- if rz_mount != '' -%}{%- assign rz_label = rz_label | append: ' · ' | append: rz_mount -%}{%- endif -%}
+  {%- assign rz_for = '' -%}
+  {%- if rz_window != '' and rz_measured == false -%}
+    {%- for rz_other in line_items -%}
+      {%- assign rz_other_window = '' -%}{%- assign rz_other_room = '' -%}{%- assign rz_other_which = '' -%}
+      {%- for rz_property in rz_other.properties -%}
+        {%- if rz_property.first == '_window' -%}{%- assign rz_other_window = rz_property.last -%}{%- endif -%}
+        {%- if rz_property.first == 'Room name' or rz_property.first == 'Nom de la pièce' -%}{%- assign rz_other_room = rz_property.last -%}{%- endif -%}
+        {%- if rz_property.first == 'Window' or rz_property.first == 'Fenêtre' -%}{%- assign rz_other_which = rz_property.last -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if rz_other_window == rz_window and rz_other_room != '' -%}
+        {%- assign rz_for = rz_other_room -%}
+        {%- if rz_other_which != '' -%}{%- assign rz_which_first = rz_other_which | slice: 0 | downcase -%}{%- assign rz_which_rest = rz_other_which | slice: 1, 200 -%}{%- assign rz_for = rz_for | append: ', ' | append: rz_which_first | append: rz_which_rest -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  <tr class="order-list__item">
+    <td class="order-list__item__cell">
+      <table>
+        <td>
+          {% if line.line_item.image %}
+            <img src="{{ line.line_item | img_url: 'compact_cropped' }}" align="left" width="60" height="60" class="order-list__product-image"/>
+          {% endif %}
+        </td>
+        <td class="order-list__product-description-cell">
+          {% if line.line_item.product.title %}
+            {% assign line_title = line.line_item.product.title %}
+          {% else %}
+            {% assign line_title = line.line_item.title %}
+          {% endif %}
+
+          {% if line.quantity < line.line_item.quantity %}
+            {% capture line_display %}{{ line.quantity }} sur {{ line.line_item.quantity }}{% endcapture %}
+          {% else %}
+            {% assign line_display = line.line_item.quantity %}
+          {% endif %}
+
+          {% if rz_donation != '' %}
+            <span class="order-list__item-title">{{ line_title }}</span><br/>
+            <span class="order-list__item-variant">{{ rz_donation }}</span><br/>
+          {% else %}
+            <span class="order-list__item-title">{{ line_title }}&nbsp;&times;&nbsp;{{ line_display }}</span><br/>
+
+            {% if rz_label != '' %}
+              <span class="order-list__item-variant">{{ rz_label }}</span><br/>
+            {% elsif line.line_item.variant.title != 'Default Title' and rz_measured == false and rz_window == '' %}
+              <span class="order-list__item-variant">{{ line.line_item.variant.title }}</span><br/>
+            {% endif %}
+
+            {% if rz_for != '' %}
+              <span class="order-list__item-variant">Pour {{ rz_for }}</span><br/>
+            {% endif %}
+          {% endif %}
+
+          {% if line.line_item.selling_plan_allocation %}
+            <span class="order-list__item-variant">{{ line.line_item.selling_plan_allocation.selling_plan.name }}</span><br/>
+          {% endif %}
+
+          {% if line.line_item.refunded_quantity > 0 %}
+            <span class="order-list__item-refunded">Remboursé</span>
+          {% endif %}
+
+          {% if line.line_item.discount_allocations %}
+            {% for discount_allocation in line.line_item.discount_allocations %}
+              {% if discount_allocation.discount_application.target_selection != 'all' %}
+                <span class="order-list__item-discount-allocation">
+                  <img src="{{ 'notifications/discounttag.png' | shopify_asset_url }}" width="18" height="18" class="discount-tag-icon" />
+                  <span>
+                    {{ discount_allocation.discount_application.title | upcase }}
+                    (-{{ discount_allocation.amount | money }})
+                  </span>
+                </span>
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        </td>
+      </table>
+    </td>
+  </tr>{% endfor %}
+</table>
+
+
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+
+          {%- comment -%} Rideau Zebra: the installation guide, for shipments with a blind. {%- endcomment -%}
+          {%- if rz_has_blind -%}
+          <table class="row section">
+  <tr>
+    <td class="section__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+              <h3>Installer vos stores</h3>
+            </td>
+          </tr>
+        </table>
+        <table class="container">
+          <tr>
+            <td>
+              <p>Deux courtes tâches : poser les supports, puis clipser le store. Le montage de chaque store, intérieur ou extérieur, est indiqué sous celui-ci plus haut.</p>
+              <p><a href="{{ shop.url }}/fr/pages/how-to-install">Comment installer vos stores →</a></p>
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+          {%- endif -%}
+
+          <table class="row footer">
+  <tr>
+    <td class="footer__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+
+              <p class="disclaimer__subtext">Si vous avez des questions, répondez à ce courriel ou écrivez-nous à <a href="mailto:{{ shop.email }}">{{ shop.email }}</a>{% if shop.phone != blank %}, ou appelez-nous au {{ shop.phone }}{% endif %}.</p>
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+
+<img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" class="spacer" height="1" />
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

@@ -48,7 +48,12 @@ donation's type.
 ## 2. Shipping confirmation: the full template (paste when you choose; the install link was deferred)
 
 **Paste:** [shipping-confirmation.en.liquid](shipping-confirmation.en.liquid) replaces the whole English Shipping
-confirmation code. The French one gets the same treatment once its code is in hand.
+confirmation code, and [shipping-confirmation.fr.liquid](shipping-confirmation.fr.liquid) the French one.
+
+The French version has the same changes, plus fixes of its own: the partial-shipment count said "1 of 2" (now
+"1 sur 2"); the tracking line read "Canada Post numéro de suivi:" (now "Numéro de suivi Canada Post :"); "e-mail"
+becomes "courriel"; the body said "en transit" under a title that says "en route" (now both "en route"); a double
+space is gone.
 
 This email never printed properties, so nothing private leaked; its problems were for blinds. Checked by rendering a
 shipment with two blinds, an installation and another product, with and without a tracking number. Changes:
@@ -65,7 +70,7 @@ shipment with two blinds, an installation and another product, with and without 
 - **"Track your shipment to see the delivery status" only when there's a tracking number.** Local delivery has none,
   and the sentence pointed at nothing.
 - **Small fixes:** the empty spacer above "View your order" is gone; the contact lines show only when set; the
-  footer adds the phone number.
+  footer adds the phone number. A size keeps its decimal comma ("88,6 cm") when the reason after it is dropped.
 
 If you'd rather not add the install section yet, delete the block between the comment "Rideau Zebra: the
 installation guide" and its `{%- endif -%}`; the rest stands on its own.
