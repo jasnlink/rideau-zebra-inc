@@ -6,25 +6,29 @@
       "text": "Tenez le ruban sous le haut du cadre de la fenêtre. Appuyez son bout contre la fenêtre et lisez la mesure au bord avant du cadre. Ici, il indique {depth}."
     },
     {
-      "label": "Comparez avec {min}",
-      "text": "Un store a besoin de {min} à cet endroit. Vous avez {depth}, c’est plus : le store entre dans le cadre."
+      "label": "Comparez avec {min} et {premium}",
+      "text": "Un store a besoin de {min} à cet endroit, et un store haut de gamme, de {premium}. Vous avez {depth}, plus que les deux : n’importe lequel de nos stores entre dans le cadre."
     },
     {
       "label": "Commandez un montage intérieur",
-      "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {min}, vous choisiriez plutôt un montage extérieur."
+      "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {premium}, choisissez un store standard pour un montage intérieur. Avec moins de {min}, choisissez plutôt un montage extérieur."
     }
   ],
   "values": {
     "depth": {
-      "in": "3 ⅜ po",
-      "cm": "8,6 cm"
+      "in": "3 ¾ po",
+      "cm": "9,5 cm"
     },
     "min": {
       "in": "2 ¾ po",
       "cm": "7 cm"
+    },
+    "premium": {
+      "in": "3 ½ po",
+      "cm": "9 cm"
     }
   },
   "copy": {
-    "fits": "Ça rentre"
+    "fits": "Tous nos stores entrent"
   }
 }

@@ -7,7 +7,8 @@
       the frame, from the window to the front edge, with the reading beside it.
     2 Compare (6.3 s): the close-up comes back and slides to show the least a blind needs (2 3/4 in / 7 cm)
       next to the reading; the tape up to that mark is tinted, on the close-up and on the tape in the frame.
-      The outline of a blind's top shows on that stretch for a while, then goes. It fits.
+      The outline of a blind's top shows on that stretch for a while, then goes. Then a second, lighter mark
+      shows what a premium blind needs (3 1/2 in / 9 cm). The reading is past both: any blind fits.
     3 Decide (7.3 s): the camera comes back out and shows where the blind they order will hang.
   Pace shared by all the guides: camera from the room 3.5 s, tape 1.5 s, close-up held 2.5 s, summary line
   0.8 s then held 1.5 s, at least 1 s still at the end of every step.
@@ -20,10 +21,11 @@
   var TAPE_X = 21; // the tape runs front to back under the top of the frame, 21 in from the left side
   var DURATIONS = [11200, 6300, 7300]; // steps end at 11.2, 17.5 and 24.8 s
 
-  // The same frame in either unit: 3 3/8 in is 86 mm. The least a standard blind needs: 2 3/4 in, or 7 cm.
+  // The same frame in either unit: 3 3/4 in is 95 mm, deep enough for every blind. The least a standard blind
+  // needs: 2 3/4 in, or 7 cm; a premium blind: 3 1/2 in, or 9 cm.
   var UNITS = {
-    in: { reading: 3.375, text: '3 ⅜″', min: 2.75, minText: '2 ¾″', minIn: 2.75 },
-    cm: { reading: 8.6, text: '8.6 cm', min: 7, minText: '7 cm', minIn: 7 / 2.54 }
+    in: { reading: 3.75, text: '3 ¾″', min: 2.75, minText: '2 ¾″', minIn: 2.75, min2: 3.5, min2Text: '3 ½″', min2In: 3.5 },
+    cm: { reading: 9.5, text: '9.5 cm', min: 7, minText: '7 cm', minIn: 7 / 2.54, min2: 9, min2Text: '9 cm', min2In: 9 / 2.54 }
   };
 
   var shots = [
@@ -59,6 +61,13 @@
         var zEnd = W.back + u.minIn;
         s.face([[x0, top - 0.004, W.back + 0.03], [x1, top - 0.004, W.back + 0.03], [x1, top - 0.004, zEnd], [x0, top - 0.004, zEnd]], [0, -1, 0], { fill: '#818cf8', opacity: zoneOp * 0.45, shade: false, layer: 5, sort: false });
         s.line([x0 - 0.15, top - 0.006, zEnd], [x1 + 0.15, top - 0.006, zEnd], { stroke: '#4f46e5', sw: 1.4, opacity: zoneOp, layer: 5, sort: false });
+      }
+      // what a premium blind needs: a lighter stretch on to its own mark
+      var zone2Op = Z.fade(t, 14000, 14500) * tapeOp;
+      if (zone2Op > 0) {
+        var zA = W.back + u.minIn, zB = W.back + u.min2In;
+        s.face([[x0, top - 0.004, zA], [x1, top - 0.004, zA], [x1, top - 0.004, zB], [x0, top - 0.004, zB]], [0, -1, 0], { fill: '#818cf8', opacity: zone2Op * 0.22, shade: false, layer: 5, sort: false });
+        s.line([x0 - 0.15, top - 0.006, zB], [x1 + 0.15, top - 0.006, zB], { stroke: '#4f46e5', sw: 1.4, opacity: zone2Op, layer: 5, sort: false });
       }
       // marks every 1/4 in (or 1/2 cm) from the hook, longer at the inch (or cm)
       var step = units === 'cm' ? 0.5 / 2.54 : 0.25, every = units === 'cm' ? 2 : 4;
@@ -114,9 +123,10 @@
       marks += Z.zoom(zx, zy, {
         id: 'mid', unit: units === 'cm' ? 'cm' : 'in', reading: u.reading, text: u.text, center: center,
         from: at, dir: Z.dirOf(cam, [TAPE_X, top, W.front - 1], [TAPE_X, top, W.front]),
-        min: u.min, minText: u.minText, minOp: Z.fade(t, 12500, 13000), opacity: zoomOp
+        min: u.min, minText: u.minText, minOp: Z.fade(t, 12500, 13000),
+        min2: u.min2, min2Text: u.min2Text, min2Op: Z.fade(t, 14000, 14500), opacity: zoomOp
       });
-      var fitsOp = Z.fade(t, 13800, 14200, 17500, 17900);
+      var fitsOp = Z.fade(t, 14800, 15200, 17500, 17900);
       if (fitsOp > 0) marks += Z.tag(zx, zy + 74, copy.fits || 'Fits', { opacity: fitsOp });
     }
     return out + marks;
@@ -126,7 +136,7 @@
     viewBox: '0 0 ' + VW + ' ' + VH,
     durations: DURATIONS,
     units: ['in', 'cm'],
-    title: 'Checking the window frame is deep enough for an inside mount: under the top of the frame, from the window to the front edge, the tape reads 3 3/8 inches (8.6 cm); a blind needs 2 3/4 inches (7 cm), so it fits and hangs inside the frame.',
+    title: 'Checking the window frame is deep enough for an inside mount: under the top of the frame, from the window to the front edge, the tape reads 3 3/4 inches (9.5 cm); a blind needs 2 3/4 inches (7 cm) and a premium blind 3 1/2 inches (9 cm), so any blind fits and hangs inside the frame.',
     frame: frame
   };
 })(typeof window !== 'undefined' ? window : globalThis);

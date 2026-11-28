@@ -69,7 +69,7 @@
     "steps": {
       "measure_inside_depth": {
         "title": "Y a-t-il de la place en haut?",
-        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
+        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm), ou 3 ½ po (90 mm) pour un store haut de gamme. Moins de 2 ¾ po? Choisissez un montage extérieur."
       },
       "measure_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -97,7 +97,7 @@
       },
       "measure_patio_inside_depth": {
         "title": "Y a-t-il de la place en haut et devant la poignée?",
-        "rule": "Mesurez la profondeur sous le haut du cadre, puis de l’avant de la poignée jusqu’au bord avant du cadre. Les deux demandent au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
+        "rule": "Mesurez la profondeur sous le haut du cadre, puis de l’avant de la poignée jusqu’au bord avant du cadre. Les deux demandent au moins 2 ¾ po (70 mm); en haut, un store haut de gamme demande 3 ½ po (90 mm). Moins de 2 ¾ po? Choisissez un montage extérieur."
       },
       "measure_patio_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -519,26 +519,30 @@
           "text": "Tenez le ruban sous le haut du cadre de la fenêtre. Appuyez son bout contre la fenêtre et lisez la mesure au bord avant du cadre. Ici, il indique {depth}."
         },
         "2": {
-          "label": "Comparez avec {min}",
-          "text": "Un store a besoin de {min} à cet endroit. Vous avez {depth}, c’est plus : le store entre dans le cadre."
+          "label": "Comparez avec {min} et {premium}",
+          "text": "Un store a besoin de {min} à cet endroit, et un store haut de gamme, de {premium}. Vous avez {depth}, plus que les deux : n’importe lequel de nos stores entre dans le cadre."
         },
         "3": {
           "label": "Commandez un montage intérieur",
-          "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {min}, vous choisiriez plutôt un montage extérieur."
+          "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {premium}, choisissez un store standard pour un montage intérieur. Avec moins de {min}, choisissez plutôt un montage extérieur."
         }
       },
       "values": {
         "depth": {
-          "in": "3 ⅜ po",
-          "cm": "8,6 cm"
+          "in": "3 ¾ po",
+          "cm": "9,5 cm"
         },
         "min": {
           "in": "2 ¾ po",
           "cm": "7 cm"
+        },
+        "premium": {
+          "in": "3 ½ po",
+          "cm": "9 cm"
         }
       },
       "copy": {
-        "fits": "Ça rentre"
+        "fits": "Tous nos stores entrent"
       }
     },
     "measure_inside_width": {

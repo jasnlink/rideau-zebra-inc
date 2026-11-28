@@ -6,25 +6,29 @@
       "text": "Hold the tape up under the top of the window frame. Put its end against the window, and read it at the front edge of the frame. Here it reads {depth}."
     },
     {
-      "label": "Compare with {min}",
-      "text": "A blind needs {min} there. You have {depth}, which is more, so a blind fits inside the frame."
+      "label": "Compare with {min} and {premium}",
+      "text": "A blind needs {min} there, and a premium blind {premium}. You have {depth}, more than both, so any of our blinds fits inside the frame."
     },
     {
       "label": "Order an inside mount",
-      "text": "Choose an inside mount: your blind will hang right here, inside the frame. If you had less than {min}, you would choose an outside mount instead."
+      "text": "Choose an inside mount: your blind will hang right here, inside the frame. With less than {premium}, choose a standard blind for an inside mount. With less than {min}, choose an outside mount instead."
     }
   ],
   "values": {
     "depth": {
-      "in": "3 ⅜ in",
-      "cm": "8.6 cm"
+      "in": "3 ¾ in",
+      "cm": "9.5 cm"
     },
     "min": {
       "in": "2 ¾ in",
       "cm": "7 cm"
+    },
+    "premium": {
+      "in": "3 ½ in",
+      "cm": "9 cm"
     }
   },
   "copy": {
-    "fits": "Fits"
+    "fits": "Any blind fits"
   }
 }

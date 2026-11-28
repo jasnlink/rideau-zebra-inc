@@ -251,7 +251,8 @@
   // across (o.flip puts them on the other edge). The numbers and the reading stay upright, as you would read them.
   // o: unit 'in' | 'cm', reading (in that unit), text (the reading as words), center (the value in the middle
   //    of the close-up; slide it to bring another mark into view), min and minText (the least a blind needs:
-  //    the tape up to there is tinted, with a dashed line at it), minOp, from (the screen point where the tape
+  //    the tape up to there is tinted, with a dashed line at it), minOp, min2, min2Text and min2Op (a second,
+  //    larger need, such as a premium blind's: lighter tint from min to it, its own dashed line), from (the screen point where the tape
   //    is read: a hairline joins it to the close-up), dir, flip, opacity, id, w (length along the tape).
   function zoom(cx, cy, o) {
     var w = o.w || 216;
@@ -269,6 +270,7 @@
     var bh = Math.max(34, Math.round(21 + extV(mw, CAP) + 4)); // the blade, wide enough for its numbers
     var top = 23;
     if (o.min !== undefined) top = Math.max(top, Math.round(extV(textWidth(o.minText || '', 12), 9) + 10));
+    if (o.min2 !== undefined) top = Math.max(top, Math.round(extV(textWidth(o.min2Text || '', 12), 9) + 10));
     var h = top + bh + 17, x0 = -w / 2, y0 = -h / 2, by = y0 + top;
     var X = function (v) { return (v - center) * sub * px; };
     var id = 'rz-zoom-' + (o.id || 'a');
@@ -295,6 +297,15 @@
         '</g>';
       var mtw = textWidth(o.minText || '', 12), mq = P(xm - 5 - extU(mtw, 9) / 2, y0 + 4 + extV(mtw, 9) / 2);
       minText = '<text opacity="' + mop + '" x="' + round(mq[0]) + '" y="' + round(mq[1] + 4.5) + '" text-anchor="middle" font-family="' + FONT + '" font-size="12" font-weight="600" fill="#4338ca">' + esc(o.minText || '') + '</text>';
+    }
+    if (o.min2 !== undefined && o.min !== undefined && (o.min2Op || 0) > 0) {
+      var xa = round(X(o.min)), xb = round(X(o.min2)), mop2 = round(o.min2Op * 100) / 100;
+      minPart += '<g opacity="' + mop2 + '">' +
+        '<rect x="' + xa + '" y="' + by + '" width="' + Math.max(0, xb - xa) + '" height="' + bh + '" fill="#6366f1" opacity=".08"/>' +
+        '<line x1="' + xb + '" y1="' + (y0 + 4) + '" x2="' + xb + '" y2="' + (by + bh) + '" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="3 2.5"/>' +
+        '</g>';
+      var m2w = textWidth(o.min2Text || '', 12), m2q = P(xb - 5 - extU(m2w, 9) / 2, y0 + 4 + extV(m2w, 9) / 2);
+      minText += '<text opacity="' + mop2 + '" x="' + round(m2q[0]) + '" y="' + round(m2q[1] + 4.5) + '" text-anchor="middle" font-family="' + FONT + '" font-size="12" font-weight="600" fill="#4338ca">' + esc(o.min2Text || '') + '</text>';
     }
     var xr = round(X(o.reading));
     // the hairline from where the tape is read to the nearest point of the close-up
