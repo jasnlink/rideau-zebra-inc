@@ -49,7 +49,13 @@
     "empty_shop": "Shop all blinds",
     "loading": "Finding the blinds that fit…",
     "not_in_order_many": "{n} of your {total} windows aren’t in this order. They stay measured for later.",
-    "card_for": "for your {name}"
+    "card_for": "for your {name}",
+    "mismatch": "Its blind is still {line}; you measured {win}.",
+    "mismatch_unfinished": "Its blind is still {line}; {name} isn’t finished measuring.",
+    "mismatch_narrow": "This blind is made from {min} in wide.",
+    "mismatch_wide": "This blind is made up to {max} in wide.",
+    "keep": "Keep {size}",
+    "update": "Update its blind to {size}"
   },
   "fr": {
     "heading": "{blinds} stores pour {windows} fenêtres mesurées",
@@ -101,6 +107,12 @@
     "empty_shop": "Voir tous les stores",
     "loading": "Recherche des stores qui conviennent…",
     "not_in_order_many": "{n} de vos {total} fenêtres ne sont pas dans cette commande. Leurs mesures restent gardées pour plus tard.",
-    "card_for": "pour {name}"
+    "card_for": "pour {name}",
+    "mismatch": "Son store est toujours de {line}; vous avez mesuré {win}.",
+    "mismatch_unfinished": "Son store est toujours de {line}; les mesures de {name} ne sont pas terminées.",
+    "mismatch_narrow": "Ce store est fabriqué à partir de {min} po de large.",
+    "mismatch_wide": "Ce store est fabriqué jusqu’à {max} po de large.",
+    "keep": "Garder {size}",
+    "update": "Mettre son store à {size}"
   }
 }

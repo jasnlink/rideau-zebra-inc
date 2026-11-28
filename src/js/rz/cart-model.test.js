@@ -157,3 +157,21 @@ test('a window rebuilt from a line writes clean properties when it is added agai
     assert.equal(p.Height, '60 in');
   }
 });
+
+test('a window and its blind agree when the line carries the window\'s sizes', async () => {
+  const { blindMismatch } = await import('./cart-model.js');
+  const line = { key: 'k', properties: { _window: 'w', 'Mount Type': 'Inside', Width: '35 in, the narrowest', Height: '60 in, the longest', Depth: '3 ¼ in (83 mm)' } };
+  assert.equal(blindMismatch(win('w', 'Den', '', { width: 35, height: 60 }), line, L), null);
+  // the same sizes in centimetres, and a French line
+  const cm = { key: 'c', properties: { _window: 'w', 'Type de montage': 'Intérieur', Largeur: '88,9 cm, la plus étroite', Hauteur: '152,4 cm' } };
+  assert.equal(blindMismatch(win('w', 'Den', '', { unit: 'cm', width: 88.9, height: 152.4 }), cm, L), null);
+});
+
+test('new sizes, or a new mount, on the window but not on its blind are a mismatch', async () => {
+  const { blindMismatch } = await import('./cart-model.js');
+  const line = { key: 'k', properties: { _window: 'w', 'Mount Type': 'Inside', Width: '35 in, the narrowest', Height: '60 in, the longest' } };
+  assert.deepEqual(blindMismatch(win('w', 'Den', '', { width: 40, height: 60 }), line, L), { line: { width: 35, height: 60, unit: 'in', mount: 'inside' } });
+  assert.ok(blindMismatch(win('w', 'Den', '', { mount: 'outside', width: 35, height: 60 }), line, L));
+  // an unfinished window (sizes cleared while re-measuring) doesn't match its blind either
+  assert.ok(blindMismatch(win('w', 'Den', '', { width: null, height: null, next: 'width' }), line, L));
+});

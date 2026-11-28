@@ -261,7 +261,13 @@
     "empty_shop": "Shop all blinds",
     "loading": "Finding the blinds that fit…",
     "not_in_order_many": "{n} of your {total} windows aren’t in this order. They stay measured for later.",
-    "card_for": "for your {name}"
+    "card_for": "for your {name}",
+    "mismatch": "Its blind is still {line}; you measured {win}.",
+    "mismatch_unfinished": "Its blind is still {line}; {name} isn’t finished measuring.",
+    "mismatch_narrow": "This blind is made from {min} in wide.",
+    "mismatch_wide": "This blind is made up to {max} in wide.",
+    "keep": "Keep {size}",
+    "update": "Update its blind to {size}"
   },
   "catalog_kinds": {
     "zebra_standard": "Cordless Zebra",
@@ -317,7 +323,8 @@
     "order_line": "{name}: {price}",
     "order_total": "{n} blinds, {total}",
     "order_total_one": "1 blind, {total}",
-    "add_failed": "We couldn’t add these blinds to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327."
+    "add_failed": "We couldn’t add these blinds to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327.",
+    "still": "Its blind in your cart is still {size}."
   },
   "measure": {
     "head": {

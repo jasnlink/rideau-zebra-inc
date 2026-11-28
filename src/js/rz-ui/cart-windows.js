@@ -1,8 +1,8 @@
 // The cart, organised by window (drawer and cart page): rooms of windows, each with its blind or the blinds that fit.
 // lib.js's renderCartItems asks window.RZCartWindows.render(container, items) first and renders the lines it doesn't
 // claim as before. Windows are saved on the device (store), blinds are cart lines paired by `_window`.
-import { store, openMeasuring, display, addBlindsToCart, setCartHooks } from './measure-drawer';
-import { groupCart, orphanInstalls } from '../rz/cart-model.js';
+import { store, openMeasuring, display, addBlindsToCart, setCartHooks, current } from './measure-drawer';
+import { groupCart, orphanInstalls, blindMismatch, rebuildWindow } from '../rz/cart-model.js';
 import { readCatalog, loadLadders, loadLadder } from '../rz/catalog.js';
 import { resizePlan } from '../rz/resize.js';
 import { lineProperties } from '../rz/properties.js';
@@ -40,6 +40,7 @@ const listNames = (names) => {
   const sep = names.some((n) => n.includes(',')) ? '; ' : ', ';
   return `${names.slice(0, -1).join(sep)} ${strings().and} ${names[names.length - 1]}`;
 };
+const sizeText = (w) => `${display(w.width, w.unit).replace(/\s*(in|po|cm)$/, '')} × ${display(w.height, w.unit)}`;
 const sizeLine = (win, alone) => {
   const T = strings();
   const sz = `${display(win.width, win.unit).replace(/\s*(in|po|cm)$/, '')} × ${display(win.height, win.unit)}`;
@@ -59,18 +60,47 @@ function withBlind(e, alone) {
   const T = strings(), b = e.blind, n = nameOf(e.win);
   const total = (b.final_line_price || 0) + (e.install ? e.install.final_line_price || 0 : 0);
   const props = visibleProperties(b.properties || {});
+  // The cart shows what will be made: the line's sizes. When the window was measured differently since, say so.
+  const mm = blindMismatch(e.win, b, ORDER_LABELS);
+  const made = mm ? { ...e.win, ...mm.line, mount: mm.line.mount || e.win.mount } : e.win;
   return `<div class="flex gap-3">${img(b.image)}<div class="grow min-w-0">` +
-    `<div class="flex justify-between gap-3"><div class="min-w-0"><div class="text-sm text-content-secondary">${esc(sizeLine(e.win, alone))}</div>` +
+    `<div class="flex justify-between gap-3"><div class="min-w-0"><div class="text-sm text-content-secondary">${esc(sizeLine(made, alone))}</div>` +
     `<div class="font-medium">${esc(b.product_title)}</div>` +
     (e.install ? `<div class="text-sm">${esc(fmt(T.installation, { price: formatMoney(e.install.final_line_price, { full: true }) }))}</div>` : '') +
     `</div><div class="shrink-0 font-medium">${esc(formatMoney(total, { full: true }))}</div></div>` +
     (props.length ? `<details class="mt-1 text-sm"><summary class="cursor-pointer text-content-secondary rz-focus w-fit">${esc(T.measurements)}</summary>` +
       `<dl class="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-content-secondary">${props.map(([k, v]) => `<dt>${esc(k)}</dt><dd class="text-content">${esc(v)}</dd>`).join('')}</dl></details>` : '') +
+    (mm ? mismatchBox(e, mm) : '') +
     `<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">` +
     textBtn(esc(T.change_sizes), `data-cw-resize="${esc(e.win.id)}"`) +
     textBtn(esc(T.change_blind), `data-cw-change="${esc(e.win.id)}"`) +
     textBtn(esc(T.remove_blind), `data-cw-remove="${esc(e.win.id)}" aria-label="${esc(fmt(T.remove_blind_of, { name: n }))}"`) +
     `</div></div></div>`;
+}
+
+// Its blind is still 35 × 60 in; you measured 40 × 60 in. Why it wasn't updated (when its ladder says), and the ways
+// out: Update its blind (when it can be made at the new size), Change blind, or Keep the blind's size.
+const blindLadders = new Map(); // blind handle → ladder (loaded on demand)
+function mismatchBox(e, mm) {
+  const T = strings(), w = e.win, line = sizeText(mm.line);
+  const done = !w.next && w.width != null && w.height != null;
+  let why = '', canUpdate = done;
+  const ladder = blindLadders.get(e.blind.handle);
+  if (done && ladder === undefined) {
+    blindLadders.set(e.blind.handle, null);
+    loadLadder(e.blind.handle).then((l) => { blindLadders.set(e.blind.handle, l || []); redrawAll(); });
+  } else if (done && ladder && ladder.length) {
+    const plan = resizePlan(e.blind, w, ladder);
+    if (plan.action === 'refuse') {
+      canUpdate = false;
+      why = ' ' + fmt(plan.reason === 'too-narrow' ? T.mismatch_narrow : T.mismatch_wide, { min: ladder[0].width, max: ladder[ladder.length - 1].width });
+    }
+  }
+  const text = done ? fmt(T.mismatch, { line, win: sizeText(w) }) : fmt(T.mismatch_unfinished, { line, name: nameOf(w) });
+  return `<div class="mt-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm" role="status"><p>${esc(text + why)}</p>` +
+    `<div class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">` +
+    (canUpdate ? textBtn(esc(fmt(T.update, { size: sizeText(w) })), `data-cw-update="${esc(w.id)}"`) : '') +
+    textBtn(esc(fmt(T.keep, { size: line })), `data-cw-keep="${esc(w.id)}"`) + `</div></div>`;
 }
 
 function unfitLine(u, win) {
@@ -253,6 +283,10 @@ function entry(id) {
   return null;
 }
 
+function redrawAll() {
+  for (const [c, v] of views) if (c.isConnected) draw(c, v.items, v.page);
+}
+
 // ---- the drawer's hooks (measure-drawer.js setCartHooks) ----
 const isInstallLine = (i) => i.handle === 'professional-window-blind-installation-service';
 const orderLabels = () => { const el = document.getElementById('rz-order-labels'); return el ? JSON.parse(el.textContent) : null; };
@@ -289,6 +323,15 @@ async function syncBlind(id) {
   return { ...plan, same: plan.priceCents === Math.round((blind.final_line_price || 0) / (blind.quantity || 1)) };
 }
 
+async function syncIfChanged(id) {
+  const win = store.get(id);
+  if (!win || win.next || win.width == null || win.height == null) return;
+  const cart = await cartNow();
+  const blind = cart.items.find((i) => !isInstallLine(i) && i.properties && i.properties._window === id);
+  if (!blind || !blindMismatch(win, blind, ORDER_LABELS)) return;
+  await syncBlind(id);
+}
+
 async function removeBlind(id) {
   const cart = await cartNow();
   await removeKeys(cart.items.filter((i) => i.properties && i.properties._window === id).map((i) => i.key), { quiet: true });
@@ -314,7 +357,17 @@ function onClick(e) {
   else if (b.hasAttribute('data-cw-quick')) openMeasuring({ from: 'cart', startAt: 'quick' });
   else if (id('data-cw-continue')) openMeasuring({ windowId: id('data-cw-continue'), from: 'cart' });
   else if (id('data-cw-resize')) openMeasuring({ windowId: id('data-cw-resize'), from: 'cart', startAt: 'width' });
-  else if (id('data-cw-change')) {
+  else if (id('data-cw-update')) {
+    b.disabled = true;
+    syncBlind(id('data-cw-update')).catch(() => { b.disabled = false; });
+  } else if (id('data-cw-keep')) {
+    // Put the window back to the size its blind is made at.
+    const en = entry(id('data-cw-keep'));
+    if (!en || !en.blind) return;
+    const l = rebuildWindow(en.blind, ORDER_LABELS);
+    store.save({ ...en.win, width: l.width, height: l.height, unit: l.unit, mount: l.mount || en.win.mount,
+      depth: l.mount === 'outside' ? null : (l.depth != null ? l.depth : en.win.depth), readings: { width: [], height: [] }, source: 'cart', next: null });
+  } else if (id('data-cw-change')) {
     // Change blind: the blinds that fit this window, under it; picking one opens it with the window ticked.
     const li = b.closest('[data-cw-window]');
     const open = li.querySelector('[data-cw-choose]');
@@ -339,7 +392,14 @@ export function initCartWindows() {
   window.RZCartWindows = { render: (container, items) => draw(container, items, false) };
   setCartHooks({ entryFor: entry, syncBlind, removeBlind, chooseHtml, roomLink });
   const md = document.getElementById('measure-drawer');
-  if (md) md.addEventListener('rz:drawer-close', () => { if (reloadOnClose) location.reload(); });
+  // Closing the drawer part-way through Change sizes: the blind takes the window's new sizes now, not only on the
+  // last screen. If it can't (out of its range, or the window isn't finished), the cart's yellow line says so.
+  if (md) md.addEventListener('rz:drawer-close', async () => {
+    const st = current();
+    const wid = st && st.draft && st.draft.id;
+    if (wid && st.screen !== 'done') { try { await syncIfChanged(wid); } catch (e) { /* the yellow line shows it */ } }
+    if (reloadOnClose) location.reload();
+  });
   document.addEventListener('click', onClick);
   // A window measured, renamed or forgotten (here or in another tab) changes the cart's view.
   let t = null;

@@ -5,6 +5,8 @@ import { store, openMeasuring, addBlindsToCart, display } from './measure-drawer
 import { ladderFromVariants, priceFor, productRules } from '../rz/ladder.js';
 import { fitFor } from '../rz/fit.js';
 import { pairLines } from '../rz/cart-pairs.js';
+import { blindMismatch } from '../rz/cart-model.js';
+import { ORDER_LABELS } from '../rz/order-keys.js';
 import { displayName } from '../rz/naming.js';
 import { resumeAt, toOutside } from '../rz/flow.js';
 import { toInches } from '../rz/units.js';
@@ -50,7 +52,13 @@ function startTicks(list) {
   return new Set(first ? [first.w.id] : []);
 }
 
-function picked() { return rows().filter((r) => r.step && ticked.has(r.w.id)); }
+function picked() { return ticked ? rows().filter((r) => r.step && ticked.has(r.w.id)) : []; } // nothing until the cart has loaded
+
+// The blind in the cart made at other sizes than the window now has: say so (amber, "check this").
+function stillNote(r) {
+  const mm = r.blind && blindMismatch(r.w, r.blind, ORDER_LABELS);
+  return mm ? `<span class="mt-1 block rounded px-2 py-1 bg-amber-50 border border-amber-300 text-xs">${esc(fmt(T.still, { size: `${bare(mm.line.width, mm.line.unit)} × ${display(mm.line.height, mm.line.unit)}` }))}</span>` : '';
+}
 
 function blindLine(r, on) {
   const img = (src, faded) => src ? `<img src="${esc(src)}" alt="" width="44" height="44" loading="lazy" class="w-11 h-11 rounded-md object-cover shrink-0${faded ? ' opacity-40' : ''}">` : '';
@@ -58,10 +66,10 @@ function blindLine(r, on) {
   if (on && old) {
     return `<div class="flex items-center gap-2 text-sm"><span class="text-content-secondary">${esc(T.replaces)}</span></div>` +
       `<div class="mt-1 flex items-center gap-2 text-sm">${img(old.image, true)}<s class="text-content-secondary">${esc(old.product_title)}</s>` +
-      `<span aria-hidden="true">→</span>${img(product.image)}<span>${esc(product.title)}</span></div>`;
+      `<span aria-hidden="true">→</span>${img(product.image)}<span>${esc(product.title)}</span></div>` + stillNote(r);
   }
   if (on) return `<div class="flex items-center gap-2 text-sm">${img(product.image)}<span><span class="text-content-secondary">${esc(T.picked)}</span><br>${esc(product.title)}</span></div>`;
-  if (old) return `<div class="flex items-center gap-2 text-sm">${img(old.image)}<span><span class="text-content-secondary">${esc(T.in_cart)}</span><br>${esc(old.product_title)}</span></div>`;
+  if (old) return `<div class="flex items-center gap-2 text-sm">${img(old.image)}<span><span class="text-content-secondary">${esc(T.in_cart)}</span><br>${esc(old.product_title)}</span></div>` + stillNote(r);
   return '';
 }
 
@@ -72,7 +80,7 @@ function row(r) {
   if (fit.reason === 'unfinished') {
     const next = resumeAt(w) || 'name';
     return `<li class="flex items-center gap-2 rounded-md border border-dashed border-content-tertiary p-3">` +
-      `<div class="grow min-w-0"><div class="font-medium">${esc(n)}</div><div class="text-sm text-content-secondary">${esc(fmt(T.next_step, { step: T.steps[next] || next }))}</div></div>` +
+      `<div class="grow min-w-0"><div class="font-medium">${esc(n)}</div><div class="text-sm text-content-secondary">${esc(fmt(T.next_step, { step: T.steps[next] || next }))}</div>${stillNote(r)}</div>` +
       `<button type="button" class="text-sm font-medium underline underline-offset-2 rz-focus" data-yw-continue="${esc(w.id)}">${esc(T.continue)}${ARROW}</button></li>`;
   }
   const line = `${sizes(w)} · ${w.mount === 'inside' ? T.inside : T.outside}${w.covers === 'patio' ? ' · ' + T.patio : ''}`;

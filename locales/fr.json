@@ -261,7 +261,13 @@
     "empty_shop": "Voir tous les stores",
     "loading": "Recherche des stores qui conviennent…",
     "not_in_order_many": "{n} de vos {total} fenêtres ne sont pas dans cette commande. Leurs mesures restent gardées pour plus tard.",
-    "card_for": "pour {name}"
+    "card_for": "pour {name}",
+    "mismatch": "Son store est toujours de {line}; vous avez mesuré {win}.",
+    "mismatch_unfinished": "Son store est toujours de {line}; les mesures de {name} ne sont pas terminées.",
+    "mismatch_narrow": "Ce store est fabriqué à partir de {min} po de large.",
+    "mismatch_wide": "Ce store est fabriqué jusqu’à {max} po de large.",
+    "keep": "Garder {size}",
+    "update": "Mettre son store à {size}"
   },
   "catalog_kinds": {
     "zebra_standard": "Store zébré sans cordon",
@@ -317,7 +323,8 @@
     "order_line": "{name} : {price}",
     "order_total": "{n} stores, {total}",
     "order_total_one": "1 store, {total}",
-    "add_failed": "Nous n’avons pas pu ajouter ces stores à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327."
+    "add_failed": "Nous n’avons pas pu ajouter ces stores à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
+    "still": "Son store dans votre panier est toujours de {size}."
   },
   "measure": {
     "head": {
