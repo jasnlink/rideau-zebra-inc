@@ -1,0 +1,132 @@
+// The cart, organised by window: saved windows plus /cart.js lines plus the catalog of kinds, as rooms of entries.
+// Each entry is one window in one of four states: with-blind, choose, nothing-fits, unfinished.
+// A blind line whose window isn't saved here (another device, cleared storage, an older line) is rebuilt from its
+// properties and shows as a window of its own (rebuilt: true), so nothing in the cart goes unseen.
+import { isInstall } from './cart-pairs.js';
+import { fitFor } from './fit.js';
+import { priceFor } from './ladder.js';
+import { displayName } from './naming.js';
+import { parseLength, toInches } from './units.js';
+
+const isDonation = (item) => !!(item.properties && (item.properties.donation_type || item.properties._orbis_tax_receipt_consent));
+const fold = (s) => String(s || '').trim().toLowerCase();
+
+// A value from either language's key.
+function prop(item, labelsByLocale, key) {
+  const p = item.properties || {};
+  for (const L of Object.values(labelsByLocale || {})) {
+    const k = L.keys && L.keys[key];
+    if (k && p[k] != null && p[k] !== '') return String(p[k]);
+  }
+  return null;
+}
+function isWord(value, labelsByLocale, word) {
+  return Object.values(labelsByLocale || {}).some((L) => L.words && fold(L.words[word]) === fold(value));
+}
+// "35 ¼ in, the narrowest" → { value: 35.25, unit: 'in' }; "88,6 cm" → 88.6 cm; "N/A" → null.
+function size(text) {
+  const m = String(text || '').match(/^\s*([\d\s.,\/⅛¼⅜½⅝¾⅞]+?)\s*(in|po|cm)\b/);
+  if (!m) return null;
+  const value = parseLength(m[1]);
+  return value == null ? null : { value, unit: m[2] === 'cm' ? 'cm' : 'in' };
+}
+const inUnit = (s, unit) => (s ? (s.unit === unit ? s.value : unit === 'cm' ? Math.round(s.value * 2.54 * 10) / 10 : s.value / 2.54) : null);
+
+export function rebuildWindow(item, labelsByLocale) {
+  const p = item.properties || {};
+  const width = size(prop(item, labelsByLocale, 'width'));
+  const height = size(prop(item, labelsByLocale, 'height'));
+  const unit = (width || height || { unit: 'in' }).unit;
+  const mountText = prop(item, labelsByLocale, 'mount');
+  const coversText = prop(item, labelsByLocale, 'covers');
+  const depthText = prop(item, labelsByLocale, 'depth');
+  // Depth reads "3 ¼ in (83 mm)" or "83 mm" or "5 cm"; keep it in the window's unit.
+  let depth = size(depthText);
+  if (!depth && depthText) {
+    const mm = depthText.match(/(\d+(?:[.,]\d+)?)\s*mm/);
+    if (mm) depth = { value: parseFloat(mm[1].replace(',', '.')) / 10, unit: 'cm' };
+  }
+  const mount = isWord(mountText, labelsByLocale, 'outside') ? 'outside' : isWord(mountText, labelsByLocale, 'inside') ? 'inside' : null;
+  return {
+    id: p._window || `line:${item.key}`,
+    room: prop(item, labelsByLocale, 'room') || '',
+    which: prop(item, labelsByLocale, 'which') || '',
+    covers: isWord(coversText, labelsByLocale, 'patio') ? 'patio' : 'window',
+    mount,
+    unit,
+    width: inUnit(width, unit),
+    height: inUnit(height, unit),
+    depth: mount === 'inside' ? inUnit(depth, unit) : null,
+    readings: { width: [], height: [] },
+    source: 'cart',
+    next: null,
+  };
+}
+
+export function orphanInstalls(items) {
+  const withBlind = new Set(items.filter((i) => !isInstall(i) && i.properties && i.properties._window).map((i) => i.properties._window));
+  return items.filter((i) => isInstall(i) && i.properties && i.properties._window && !withBlind.has(i.properties._window));
+}
+
+function nameOf(win) {
+  return win.room ? displayName(win) : '';
+}
+
+export function groupCart(windows, items, catalog, ladders, labelsByLocale) {
+  const saved = new Map(windows.map((w) => [w.id, w]));
+  const blinds = new Map(); // window id → line
+  const installs = new Map();
+  const rebuilt = new Map();
+  const others = [];
+  for (const item of items) {
+    const id = item.properties && item.properties._window;
+    if (isInstall(item)) {
+      if (id) installs.set(id, item); else others.push(item);
+      continue;
+    }
+    if (isDonation(item)) { others.push(item); continue; }
+    const looksLikeBlind = id || prop(item, labelsByLocale, 'room') != null || prop(item, labelsByLocale, 'width') != null;
+    if (!looksLikeBlind) { others.push(item); continue; }
+    const win = id && saved.has(id) ? saved.get(id) : rebuildWindow(item, labelsByLocale);
+    if (!saved.has(win.id)) rebuilt.set(win.id, win);
+    blinds.set(win.id, item);
+  }
+
+  const entryFor = (win) => {
+    if (blinds.has(win.id)) {
+      const e = { win, state: 'with-blind', blind: blinds.get(win.id) };
+      if (installs.has(win.id)) e.install = installs.get(win.id);
+      if (rebuilt.has(win.id)) e.rebuilt = true;
+      return e;
+    }
+    if (win.next || win.width == null || win.height == null) return { win, state: 'unfinished' };
+    const options = [], unfit = [];
+    for (const kind of catalog) {
+      const ladder = ladders.get(kind.handle);
+      if (!ladder || !ladder.length) continue; // not loaded: left out quietly
+      const fit = fitFor(win, ladder, { depthMinIn: kind.depthMinIn });
+      if (fit.ok) options.push({ kind, priceCents: priceFor(ladder, toInches(win.width, win.unit)).priceCents });
+      else unfit.push({ kind, reason: fit.reason });
+    }
+    return { win, state: !options.length && unfit.length ? 'nothing-fits' : 'choose', options, unfit };
+  };
+
+  const all = [...windows, ...rebuilt.values()];
+  const rooms = [];
+  const byRoom = new Map();
+  for (const win of all) {
+    const key = fold(win.room);
+    if (!byRoom.has(key)) { const r = { room: win.room || '', count: 0, entries: [] }; byRoom.set(key, r); rooms.push(r); }
+    const r = byRoom.get(key);
+    r.entries.push(entryFor(win));
+    r.count++;
+  }
+  const entries = rooms.flatMap((r) => r.entries);
+  return {
+    rooms,
+    blinds: entries.filter((e) => e.state === 'with-blind').length,
+    windows: entries.length,
+    notInOrder: entries.filter((e) => e.state !== 'with-blind').map((e) => nameOf(e.win)).filter(Boolean),
+    others,
+  };
+}

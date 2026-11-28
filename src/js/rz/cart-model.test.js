@@ -1,0 +1,131 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { groupCart, rebuildWindow, orphanInstalls } from './cart-model.js';
+
+const L = {
+  en: { keys: { room: 'Room name', which: 'Window', covers: 'Covers', mount: 'Mount Type', depth: 'Depth', width: 'Width', height: 'Height', sill: 'Sill' },
+    words: { inside: 'Inside', outside: 'Outside', window: 'Window', patio: 'Patio door', yes: 'Yes', no: 'No' } },
+  fr: { keys: { room: 'Nom de la pièce', which: 'Fenêtre', covers: 'Pour', mount: 'Type de montage', depth: 'Profondeur', width: 'Largeur', height: 'Hauteur', sill: 'Rebord' },
+    words: { inside: 'Intérieur', outside: 'Extérieur', window: 'Fenêtre', patio: 'Porte-patio', yes: 'Oui', no: 'Non' } },
+};
+const INSTALL = 'professional-window-blind-installation-service';
+const T = 1000;
+const win = (id, room, which, extra = {}) => ({ id, room, which, covers: 'window', mount: 'inside', unit: 'in', depth: 3.25, width: 35, height: 60, next: null, changedAt: T, ...extra });
+const blind = (key, w, extra = {}) => ({ key, handle: 'cordless-zebra-white', product_title: 'Cordless Zebra - Snow White', final_line_price: 20500, properties: { _window: w }, ...extra });
+const install = (key, w) => ({ key, handle: INSTALL, final_line_price: 6000, properties: { _window: w } });
+const steps = (from, to, cents) => Array.from({ length: to - from + 1 }, (_, i) => ({ width: from + i, id: 1000 + from + i, priceCents: cents + i * 100 }));
+
+const catalog = [
+  { handle: 'zebra', name: 'Cordless Zebra', colours: 4, tier: 'standard', rooms: ['living'], depthMinIn: 2.75 },
+  { handle: 'blackout', name: 'Blackout Zebra', colours: 3, tier: 'standard', rooms: ['bedroom'], depthMinIn: 2.75 },
+  { handle: 'roller', name: 'Blackout Roller', colours: 2, tier: 'standard', rooms: ['bedroom'], depthMinIn: 2.75 },
+  { handle: 'premium', name: 'Premium Zebra', colours: 5, tier: 'premium', rooms: ['office'], depthMinIn: 3.5 },
+];
+const ladders = new Map([
+  ['zebra', steps(10, 90, 14500)],
+  ['blackout', steps(12, 90, 18000)],
+  ['roller', steps(12, 90, 17000)],
+  ['premium', steps(12, 90, 21600)],
+]);
+
+// The board's cart: Living room left/centre/right, Bedroom, Office 62 mm, Kitchen unfinished.
+const windows = [
+  win('w_l', 'Living room', 'Left'),
+  win('w_c', 'Living room', 'Centre'),
+  win('w_r', 'Living room', 'Right'),
+  win('w_b', 'Bedroom', '', { width: 28, height: 52 }),
+  win('w_o', 'Office', '', { depth: 6.2, unit: 'cm', width: 80, height: 120 }),
+  win('w_k', 'Kitchen', '', { width: null, height: null, next: 'width' }),
+];
+const items = [blind('k1', 'w_l'), install('k2', 'w_l'), blind('k3', 'w_c'), blind('k4', 'w_b')];
+
+const find = (model, id) => model.rooms.flatMap((r) => r.entries).find((e) => e.win.id === id);
+
+test('every window gets its state', () => {
+  const m = groupCart(windows, items, catalog, ladders, L);
+  assert.equal(find(m, 'w_l').state, 'with-blind');
+  assert.equal(find(m, 'w_c').state, 'with-blind');
+  assert.equal(find(m, 'w_r').state, 'choose');
+  assert.equal(find(m, 'w_b').state, 'with-blind');
+  assert.equal(find(m, 'w_o').state, 'nothing-fits');
+  assert.equal(find(m, 'w_k').state, 'unfinished');
+});
+
+test('counts blinds against measured windows, rooms with their counts', () => {
+  const m = groupCart(windows, items, catalog, ladders, L);
+  assert.equal(m.blinds, 3);
+  assert.equal(m.windows, 6);
+  assert.deepEqual(m.rooms.map((r) => [r.room, r.count]), [['Living room', 3], ['Bedroom', 1], ['Office', 1], ['Kitchen', 1]]);
+});
+
+test('a window with a blind carries the blind and its installation', () => {
+  const e = find(groupCart(windows, items, catalog, ladders, L), 'w_l');
+  assert.equal(e.blind.key, 'k1');
+  assert.equal(e.install.key, 'k2');
+});
+
+test('a window without a blind lists what fits, priced for it, and what does not with the reason', () => {
+  const e = find(groupCart(windows, items, catalog, ladders, L), 'w_r');
+  assert.deepEqual(e.options.map((o) => [o.kind.handle, o.priceCents]), [['zebra', 14500 + 25 * 100], ['blackout', 18000 + 23 * 100], ['roller', 17000 + 23 * 100]]);
+  assert.deepEqual(e.unfit.map((u) => [u.kind.handle, u.reason]), [['premium', 'depth']]);
+});
+
+test('nothing fits a 62 mm frame inside', () => {
+  const e = find(groupCart(windows, items, catalog, ladders, L), 'w_o');
+  assert.equal(e.options.length, 0);
+  assert.deepEqual(e.unfit.map((u) => u.reason), ['depth', 'depth', 'depth', 'depth']);
+});
+
+test('names the windows that are not in this order', () => {
+  const m = groupCart(windows, items, catalog, ladders, L);
+  assert.deepEqual(m.notInOrder, ['Living room, right', 'Office', 'Kitchen']);
+});
+
+test('a kind whose ladder did not load is left out quietly', () => {
+  const partial = new Map([...ladders].filter(([h]) => h !== 'blackout'));
+  const e = find(groupCart(windows, items, catalog, partial, L), 'w_r');
+  assert.deepEqual(e.options.map((o) => o.kind.handle), ['zebra', 'roller']);
+});
+
+test('lines that are not blinds for a window are passed through as others', () => {
+  const other = { key: 'k9', handle: 'gift-card', properties: {} };
+  const donation = { key: 'k8', handle: 'orbis', properties: { donation_type: '1% of your order' } };
+  const m = groupCart(windows, [...items, other, donation], catalog, ladders, L);
+  assert.deepEqual(m.others.map((i) => i.key), ['k9', 'k8']);
+});
+
+test('a French-keyed blind with no window rebuilds one and shows under its room', () => {
+  const line = { key: 'k7', handle: 'zebra', properties: { 'Nom de la pièce': 'Salon', 'Fenêtre': 'Gauche', 'Pour': 'Fenêtre', 'Type de montage': 'Intérieur', 'Profondeur': '3 ¼ in (83 mm)', 'Largeur': '35 in, la plus étroite', 'Hauteur': '60 in, la plus longue' } };
+  const w = rebuildWindow(line, L);
+  assert.equal(w.room, 'Salon');
+  assert.equal(w.which, 'Gauche');
+  assert.equal(w.covers, 'window');
+  assert.equal(w.mount, 'inside');
+  assert.equal(w.width, 35);
+  assert.equal(w.height, 60);
+  assert.equal(w.unit, 'in');
+  assert.equal(w.depth, 3.25);
+  const m = groupCart([], [line], catalog, ladders, L);
+  assert.equal(m.rooms[0].room, 'Salon');
+  assert.equal(m.rooms[0].entries[0].state, 'with-blind');
+  assert.equal(m.rooms[0].entries[0].rebuilt, true);
+  assert.equal(m.blinds, 1);
+});
+
+test('rebuilds older lines in centimetres with a decimal comma', () => {
+  const w = rebuildWindow({ key: 'k', properties: { 'Room name': 'Test room', 'Mount Type': 'Outside', Width: '88,6 cm', Height: '120 cm', Depth: 'N/A' } }, L);
+  assert.equal(w.mount, 'outside');
+  assert.equal(w.unit, 'cm');
+  assert.equal(w.width, 88.6);
+  assert.equal(w.height, 120);
+  assert.equal(w.depth, null);
+});
+
+test('a line whose window was forgotten on this device keeps its id when rebuilt', () => {
+  const w = rebuildWindow({ key: 'k', properties: { _window: 'w_gone', 'Room name': 'Den', Width: '30 in', Height: '40 in', 'Mount Type': 'Inside', Depth: '3 in (76 mm)' } }, L);
+  assert.equal(w.id, 'w_gone');
+});
+
+test('an installation whose blind is gone is an orphan', () => {
+  assert.deepEqual(orphanInstalls([blind('k1', 'w_l'), install('k2', 'w_l'), install('k5', 'w_x')]).map((i) => i.key), ['k5']);
+});
