@@ -31,3 +31,9 @@ export function planAdd(items, entries, installVariantId) {
   }
   return { remove, add };
 }
+
+// The lines planAdd removed, as cart/add.js items, to put back as they were when the add that replaces them fails.
+export function restoreItems(items, keys) {
+  const gone = new Set(keys);
+  return items.filter((i) => gone.has(i.key)).map((i) => ({ id: i.variant_id, quantity: i.quantity, properties: { ...(i.properties || {}) } }));
+}

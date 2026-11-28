@@ -34,3 +34,13 @@ test('switching a window to an outside mount clears its sizes and resumes at wid
   assert.equal(w.next, 'width');
   assert.equal(w.room, 'Office');
 });
+
+test('a window keeps its unit once anything is measured', async () => {
+  const { unitLocked } = await import('./flow.js');
+  assert.equal(unitLocked({ unit: 'cm', readings: { width: [], height: [] } }), false);
+  assert.equal(unitLocked({ unit: 'cm', width: 88.6 }), true);
+  assert.equal(unitLocked({ unit: 'cm', height: 120 }), true);
+  assert.equal(unitLocked({ unit: 'cm', depth: 8.3 }), true);
+  assert.equal(unitLocked({ unit: 'cm', handle: 5 }), true);
+  assert.equal(unitLocked({ unit: 'cm', readings: { width: [88.6], height: [] } }), true);
+});

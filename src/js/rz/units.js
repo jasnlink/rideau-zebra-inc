@@ -7,7 +7,8 @@ const CM_PER_IN = 2.54;
 // "35", "35.125", "35,5", "35 1/8", "35⅛", "35 ⅛", "7/8" -> a positive number, or null.
 export function parseLength(text) {
   if (typeof text !== 'string') return null;
-  let s = text.trim().replace(',', '.');
+  // People type the unit or an inch mark after the number: 35", 35 in, 35 1/8 in, 88,6 cm, 35 po.
+  let s = text.trim().replace(/\s*(?:"|″|''|in\.?|inches|inch|po|pouces?|cm)$/i, '').trim().replace(',', '.');
   if (!s) return null;
   let extra = 0;
   const last = s.slice(-1);

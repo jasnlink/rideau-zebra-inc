@@ -27,5 +27,5 @@ export async function loadLadders(catalog) {
 
 export function readCatalog() {
   const el = typeof document !== 'undefined' && document.getElementById('rz-catalog');
-  return el ? JSON.parse(el.textContent) : [];
+  try { return el ? JSON.parse(el.textContent) : []; } catch (e) { return []; } // no suggestions rather than no cart
 }

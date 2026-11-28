@@ -70,3 +70,16 @@ test('installation choice and units', () => {
   s.setUnits('in');
   assert.equal(createStore({ storage }).units(), 'in');
 });
+
+test('a browser that blocks site data (reading localStorage throws) still gets a working store in memory', () => {
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('SecurityError'); } });
+  try {
+    const s = createStore();
+    assert.equal(s.available, false);
+    const w = s.save({ room: 'Den' });
+    assert.equal(s.get(w.id).room, 'Den');
+  } finally {
+    if (had) Object.defineProperty(globalThis, 'localStorage', had); else delete globalThis.localStorage;
+  }
+});

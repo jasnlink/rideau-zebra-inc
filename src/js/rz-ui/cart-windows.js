@@ -171,7 +171,8 @@ async function persistRebuilt(model) {
     } else store.save(e.win);
   }
   for (const c of lineChanges) await post('cart/change.js', { id: c.key, quantity: c.quantity, properties: c.properties });
-  if (lineChanges.length) await refreshCart();
+  // The change gives the line a new key; /cart's server-rendered rows only match after a reload.
+  if (lineChanges.length) { if (onCartPage()) location.reload(); else await refreshCart(); }
 }
 
 function claimed(model, orphans) {

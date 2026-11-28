@@ -143,3 +143,17 @@ test('a card is priced for the most recently used window that fits', async () =>
   assert.equal(bestWindowFor([ws[1]], ladder, rules), null);
   assert.equal(bestWindowFor([], ladder, rules), null);
 });
+
+test('a window rebuilt from a line writes clean properties when it is added again', async () => {
+  const { lineProperties } = await import('./properties.js');
+  const full = JSON.parse((await import('node:fs')).readFileSync(new URL('../../../locales/en.default.json', import.meta.url), 'utf8')).products.product.cordless_zebra_blinds.order;
+  for (const mount of ['Inside', 'Outside']) {
+    const w = rebuildWindow({ key: 'k', properties: { _window: 'w_x', 'Room name': 'Den', 'Mount Type': mount, Depth: '3 ¼ in (83 mm)', Width: '35 in, the narrowest', Height: '60 in, the longest', Sill: 'No' } }, L);
+    const p = lineProperties(w, full);
+    const text = JSON.stringify(p);
+    assert.doesNotMatch(text, /undefined|NaN|" in"/, mount);
+    assert.equal(p['Width measured'], undefined, mount);
+    assert.equal(p.Width, '35 in');
+    assert.equal(p.Height, '60 in');
+  }
+});

@@ -11,21 +11,26 @@ import { initMeasurePage } from "./rz-ui/measure-page";
 import { initInstallPage } from "./rz-ui/install-page";
 import { store } from "./rz-ui/measure-drawer";
 
+function safely(init) {
+    try { init(); } catch (e) { console.error(e); }
+}
+
 window.addEventListener('DOMContentLoaded', (event) => {
     initHeaderHeight();
     initSecurePopover();
     initCharityInfoPopover();
-    initCartWindows(); // before initCart, which renders the cart
+    // The windows features start one by one, so a failure in one never stops the cart or Add to cart.
+    safely(initCartWindows); // before initCart, which renders the cart
     initCart();
     initProductHover();
     initDrawers();
-    initMeasuring();
-    initYourWindows();
-    initCardPrices();
-    initUnitSwitches();
-    initInstallOptin(document.querySelector('[data-install-optin]'), store);
-    initMeasurePage();
-    initInstallPage();
+    safely(initMeasuring);
+    safely(initYourWindows);
+    safely(initCardPrices);
+    safely(initUnitSwitches);
+    safely(() => initInstallOptin(document.querySelector('[data-install-optin]'), store));
+    safely(initMeasurePage);
+    safely(initInstallPage);
     initAddCartAction();
     initCharityDonation();
     initAnalytics();

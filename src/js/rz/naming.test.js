@@ -31,3 +31,15 @@ test('room counts and typed rooms', () => {
   assert.deepEqual(roomCounts(ws), { 'Living room': 2, Sunroom: 1 });
   assert.deepEqual(typedRooms(ws, ['Living room', 'Bedroom']), ['Sunroom']);
 });
+
+test('quick entry: a room already used needs "which one", and no two windows share a name', async () => {
+  const { quickNameProblems } = await import('./naming.js');
+  const saved = [{ id: 'a', room: 'Kitchen', which: '' }, { id: 'b', room: 'Living room', which: 'Left' }];
+  assert.deepEqual(quickNameProblems([
+    { room: 'Bedroom', which: '' },        // fine
+    { room: 'Bedroom', which: '' },        // second Bedroom, no which
+    { room: 'kitchen', which: '' },        // room already saved, no which
+    { room: 'Living room', which: 'left' },// same name as a saved window
+    { room: 'Living room', which: 'Right' },// fine
+  ], saved), [null, 'which', 'which', 'taken', null]);
+});

@@ -316,7 +316,8 @@
     "short_many": "Add {n} blinds",
     "order_line": "{name}: {price}",
     "order_total": "{n} blinds, {total}",
-    "order_total_one": "1 blind, {total}"
+    "order_total_one": "1 blind, {total}",
+    "add_failed": "We couldn’t add these blinds to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327."
   },
   "measure": {
     "head": {
@@ -342,7 +343,9 @@
       "tool_paper": "Paper to write each number down.",
       "units": "Measure in",
       "note": "Stand at the window: each step shows you where to hold the tape. Your answers are saved as you go, so you can stop and finish later, on any page.",
-      "next": "Start: inside or outside"
+      "next": "Start: inside or outside",
+      "unit_locked_in": "Measured in inches",
+      "unit_locked_cm": "Measured in centimetres"
     },
     "mount": {
       "title": "Inside or outside the frame?",
@@ -446,7 +449,8 @@
       "forget": "Forget {name}",
       "forget_confirm": "Forget {name}? Its blind leaves your cart too.",
       "forget_yes": "Forget {name} and its blind",
-      "keep": "Keep it"
+      "keep": "Keep it",
+      "add_failed": "We couldn’t add this blind to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327."
     },
     "done": {
       "in_cart": "{name} is in your cart",
@@ -486,7 +490,9 @@
       "guided": "Not sure how to measure? Use the guided steps",
       "save": "Save {n} windows",
       "save_one": "Save 1 window",
-      "missing_depth": "Add the frame depth for an inside mount, or switch it to outside."
+      "missing_depth": "Add the frame depth for an inside mount, or switch it to outside.",
+      "need_which": "You already have a {room} window. Pick “Which one” so each has its own name.",
+      "name_taken": "You already have a window called {name}. Pick another “Which one”."
     }
   },
   "guide_player": {

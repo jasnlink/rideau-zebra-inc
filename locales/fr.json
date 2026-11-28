@@ -316,7 +316,8 @@
     "short_many": "Ajouter {n} stores",
     "order_line": "{name} : {price}",
     "order_total": "{n} stores, {total}",
-    "order_total_one": "1 store, {total}"
+    "order_total_one": "1 store, {total}",
+    "add_failed": "Nous n’avons pas pu ajouter ces stores à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327."
   },
   "measure": {
     "head": {
@@ -342,7 +343,9 @@
       "tool_paper": "Du papier pour noter chaque mesure.",
       "units": "Mesurer en",
       "note": "Placez-vous devant la fenêtre : chaque étape vous montre où tenir le ruban. Vos réponses sont gardées au fur et à mesure; vous pouvez arrêter et finir plus tard, sur n’importe quelle page.",
-      "next": "Commencer : intérieur ou extérieur"
+      "next": "Commencer : intérieur ou extérieur",
+      "unit_locked_in": "Mesurée en pouces",
+      "unit_locked_cm": "Mesurée en centimètres"
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
@@ -446,7 +449,8 @@
       "forget": "Oublier {name}",
       "forget_confirm": "Oublier {name}? Son store quitte aussi votre panier.",
       "forget_yes": "Oublier {name} et son store",
-      "keep": "Le garder"
+      "keep": "Le garder",
+      "add_failed": "Nous n’avons pas pu ajouter ce store à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327."
     },
     "done": {
       "in_cart": "{name} est dans votre panier",
@@ -486,7 +490,9 @@
       "guided": "Vous ne savez pas comment mesurer? Suivez les étapes guidées",
       "save": "Enregistrer {n} fenêtres",
       "save_one": "Enregistrer 1 fenêtre",
-      "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur."
+      "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur.",
+      "need_which": "Vous avez déjà une fenêtre dans la pièce {room}. Choisissez « Laquelle » pour que chacune ait son nom.",
+      "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à « Laquelle »."
     }
   },
   "guide_player": {

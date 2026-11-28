@@ -4,10 +4,10 @@ import { createStore } from '../rz/store.js';
 import { parseLength, formatLength, toInches } from '../rz/units.js';
 import { widthToMake, heightToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN } from '../rz/rules.js';
 import { guideFor } from '../rz/guides.js';
-import { screensFor, resumeAt, nextAfter } from '../rz/flow.js';
-import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms } from '../rz/naming.js';
+import { screensFor, resumeAt, nextAfter, unitLocked } from '../rz/flow.js';
+import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, quickNameProblems } from '../rz/naming.js';
 import { lineProperties } from '../rz/properties.js';
-import { planAdd } from '../rz/cart-pairs.js';
+import { planAdd, restoreItems } from '../rz/cart-pairs.js';
 import { priceFor } from '../rz/ladder.js';
 import { fitFor } from '../rz/fit.js';
 import { syncCartUI, formatMoney } from '../lib';
@@ -44,7 +44,7 @@ export function display(value, unit) {
 export function setUnits(u) {
   store.setUnits(u);
   document.documentElement.setAttribute('data-units', u);
-  if (state && state.draft && !state.draft.width && !state.draft.depth) state.draft.unit = u;
+  if (state && state.draft && !unitLocked(state.draft)) state.draft.unit = u;
   if (player) player.setUnits(u);
 }
 
@@ -65,7 +65,22 @@ function tile(key, label, desc, on, svgId) {
     `<span class="block w-full aspect-[6/5] overflow-hidden rounded-md bg-surface-white" data-frame="${svgId || ''}"></span>` +
     `<span class="mt-1.5 text-sm font-medium">${esc(label)}</span>` + (desc ? `<span class="text-xs text-content-secondary leading-snug">${esc(desc)}</span>` : '') + '</button>';
 }
+// What the shopper typed in each size field (kept across re-renders, so a typo stays visible with its message).
+const okSize = (v) => v != null && v > 0;
+function rawBad(name) {
+  const t = state.raw && state.raw[name];
+  return t != null && t.trim() !== '' && !okSize(parseLength(t));
+}
+// "Enter a size, like 35 or 35 1/8." under a screen's fields when one holds something that isn't a size, or after
+// Next with a field still empty.
+function sizeNote(prefix, values) {
+  const bad = values.some((v, i) => rawBad(`${prefix}${i}`) || (state.tried && !okSize(v)));
+  return bad ? problem(strings().limits.not_a_size) : '';
+}
 function field(name, label, value, unit, invalid) {
+  const raw = state.raw && state.raw[name];
+  if (raw != null) value = raw;
+  invalid = invalid || rawBad(name);
   return `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(label)}</span>` +
     `<span class="mt-1 flex items-center rz-input px-3 ${invalid ? 'border-danger' : ''}">` +
     `<input type="text" inputmode="text" autocomplete="off" class="min-w-0 grow bg-transparent py-2.5 focus:outline-none" data-field="${name}" value="${esc(value)}">` +
@@ -113,7 +128,7 @@ function readings(name, count) {
   return Array.from({ length: count }, (_, i) => list[i]);
 }
 function parsedFields(prefix, count) {
-  return [...els.body.querySelectorAll(`[data-field^="${prefix}"]`)].slice(0, count).map((i) => parseLength(i.value));
+  return [...els.body.querySelectorAll(`[data-field^="${prefix}"]`)].slice(0, count).map((i) => { const v = parseLength(i.value); return okSize(v) ? v : null; });
 }
 
 const SCREENS = {
@@ -127,7 +142,9 @@ const SCREENS = {
         `<p class="mt-5 text-sm font-medium">${esc(T.need)}</p>` +
         `<ul class="mt-2 flex flex-col gap-1.5 text-sm">${[T.tool_tape, T.tool_pencil, T.tool_paper].map((t) => `<li class="flex gap-2 text-content">${ICON_CHECK.replace('class="', 'class="text-brand-600 ')}<span>${esc(t)}</span></li>`).join('')}</ul>` +
         `<div class="mt-5 flex items-center justify-between"><span class="text-sm font-medium">${esc(T.units)}</span>` +
-        `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${['cm', 'in'].map((u) => `<button type="button" data-unit="${u}" aria-pressed="${(d.unit || store.units()) === u}" class="min-w-9 h-7 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(u === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>` +
+        (unitLocked(d)
+          ? `<span class="text-sm text-content-secondary">${esc(d.unit === 'cm' ? T.unit_locked_cm : T.unit_locked_in)}</span></div>`
+          : `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${['cm', 'in'].map((u) => `<button type="button" data-unit="${u}" aria-pressed="${(d.unit || store.units()) === u}" class="min-w-9 h-7 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(u === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>`) +
         `<p class="mt-4 px-3 py-2.5 rounded-md bg-brand-50 text-sm">${esc(T.note)}</p>` +
         (store.available ? '' : `<p class="mt-3 text-sm text-content-secondary">${esc(strings().storage_off)}</p>`),
       foot: primary(T.next, 'data-next'),
@@ -135,7 +152,7 @@ const SCREENS = {
         els.body.querySelectorAll('[data-group="covers"] [data-choice]').forEach((b) => b.addEventListener('click', () => {
           state.draft.covers = b.getAttribute('data-choice'); render();
         }));
-        els.body.querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => { setUnits(b.getAttribute('data-unit')); state.draft.unit = b.getAttribute('data-unit'); render(); }));
+        els.body.querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => { setUnits(b.getAttribute('data-unit')); render(); }));
         els.foot.querySelector('[data-next]').addEventListener('click', () => {
           save({ covers: state.draft.covers || 'window', unit: state.draft.unit || store.units() });
           go('mount');
@@ -182,19 +199,26 @@ const SCREENS = {
           `<button type="button" class="mt-2 rz-btn-sm rz-btn-outline" data-outside>${esc(T.use_outside)}</button>`;
     }
     return {
-      body: title(patio ? T.title_patio : T.title) + '<div class="mt-3" data-guide></div>' + fieldsHtml + `<div data-result>${result}</div>` +
+      body: title(patio ? T.title_patio : T.title) + '<div class="mt-3" data-guide></div>' + fieldsHtml + sizeNote('depth-', patio ? [d.depth, d.handle] : [d.depth]) + `<div data-result>${result}</div>` +
         `<p class="mt-1.5 text-sm text-content-secondary">${esc(T.premium)}</p>`,
-      foot: primary(T.next, ok ? 'data-next' : 'data-next disabled'),
+      foot: primary(T.next, 'data-next'),
       guide: guideFor({ covers: d.covers, mount: 'inside', sill: d.sill, screen: 'depth' }),
       bind() {
         const onInput = () => {
           const [depth, handle] = parsedFields('depth-', patio ? 2 : 1);
-          if (depth != null && (!patio || handle != null)) { save({ depth, handle: patio ? handle : null }); renderKeepFocus(); }
+          if (depth != null && (!patio || handle != null)) save({ depth, handle: patio ? handle : null });
+          else { state.draft.depth = depth; state.draft.handle = patio ? handle : null; }
+          renderKeepFocus();
         };
         els.body.querySelectorAll('[data-field^="depth-"]').forEach((i) => i.addEventListener('change', onInput));
         const out = els.body.querySelector('[data-outside]');
         if (out) out.addEventListener('click', () => { save({ mount: 'outside', depth: null, handle: null }); go('width'); });
-        els.foot.querySelector('[data-next]').addEventListener('click', () => go('width'));
+        els.foot.querySelector('[data-next]').onclick = () => {
+          onInput();
+          const c = state.draft.depth != null && (!patio || state.draft.handle != null)
+            && checkDepth({ covers: d.covers, depth: state.draft.depth, handle: state.draft.handle, unit: u, minIn }).fits;
+          if (c) go('width'); else { state.tried = true; renderKeepFocus(); }
+        };
       },
     };
   },
@@ -216,20 +240,23 @@ const SCREENS = {
     const ttl = inside ? (patio ? T.title_door : T.title) : (patio ? T.title_casing : T.title_trim);
     return {
       body: title(ttl) + '<div class="mt-3" data-guide></div>' +
-        `<div class="mt-3 grid ${inside ? 'grid-cols-3' : 'grid-cols-1'} gap-2">${inputs}</div><div data-result>${result}</div>`,
-      foot: primary(T.next, ok ? 'data-next' : 'data-next disabled'),
+        `<div class="mt-3 grid ${inside ? 'grid-cols-3' : 'grid-cols-1'} gap-2">${inputs}</div>${sizeNote('width-', vals)}<div data-result>${result}</div>`,
+      foot: primary(T.next, 'data-next'),
       guide: guideFor({ covers: d.covers, mount: d.mount, sill: d.sill, screen: 'width' }),
       bind() {
-        els.body.querySelectorAll('[data-field^="width-"]').forEach((i) => i.addEventListener('change', () => {
+        const commit = () => {
           const list = parsedFields('width-', n);
           const readingsNow = { ...(state.draft.readings || {}), width: list };
           if (list.every((v) => v != null)) {
             const w = widthToMake({ mount: d.mount, readings: list, unit: u });
             save({ source: 'guided', readings: readingsNow, width: checkSize({ width: w.value, unit: u }).length ? null : w.value });
-          } else state.draft.readings = readingsNow;
-          renderKeepFocus();
-        }));
-        els.foot.querySelector('[data-next]').addEventListener('click', () => go('height'));
+          } else { state.draft.readings = readingsNow; state.draft.width = null; }
+        };
+        els.body.querySelectorAll('[data-field^="width-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderKeepFocus(); }));
+        els.foot.querySelector('[data-next]').onclick = () => {
+          commit();
+          if (state.draft.width != null) go('height'); else { state.tried = true; renderKeepFocus(); }
+        };
       },
     };
   },
@@ -256,24 +283,27 @@ const SCREENS = {
     const ttl = inside ? (patio ? T.title_door : T.title) : T.title_outside;
     return {
       body: title(ttl) + sillSwitch + '<div class="mt-3" data-guide></div>' +
-        `<div class="mt-3 grid ${inside ? 'grid-cols-3' : 'grid-cols-1'} gap-2">${inputs}</div><div data-result>${result}</div>`,
-      foot: primary(T.next, ok ? 'data-next' : 'data-next disabled'),
+        `<div class="mt-3 grid ${inside ? 'grid-cols-3' : 'grid-cols-1'} gap-2">${inputs}</div>${sizeNote('height-', vals)}<div data-result>${result}</div>`,
+      foot: primary(T.next, 'data-next'),
       guide: guideFor({ covers: d.covers, mount: d.mount, sill, screen: 'height' }),
       bind() {
         els.body.querySelectorAll('[data-sill]').forEach((b) => b.addEventListener('click', () => {
           save({ sill: b.getAttribute('data-sill') === 'true', height: null, readings: { ...(state.draft.readings || {}), height: [] } });
           render();
         }));
-        els.body.querySelectorAll('[data-field^="height-"]').forEach((i) => i.addEventListener('change', () => {
+        const commit = () => {
           const list = parsedFields('height-', n);
           const readingsNow = { ...(state.draft.readings || {}), height: list };
           if (list.every((v) => v != null)) {
             const h = heightToMake({ covers: d.covers, mount: d.mount, sill, readings: list, unit: u });
             save({ source: 'guided', readings: readingsNow, sill: patio ? null : sill, height: checkSize({ height: h.value, unit: u }).length ? null : h.value });
-          } else state.draft.readings = readingsNow;
-          renderKeepFocus();
-        }));
-        els.foot.querySelector('[data-next]').addEventListener('click', () => go('name'));
+          } else { state.draft.readings = readingsNow; state.draft.height = null; }
+        };
+        els.body.querySelectorAll('[data-field^="height-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderKeepFocus(); }));
+        els.foot.querySelector('[data-next]').onclick = () => {
+          commit();
+          if (state.draft.height != null) go('name'); else { state.tried = true; renderKeepFocus(); }
+        };
       },
     };
   },
@@ -311,6 +341,7 @@ function render() {
   stopPlayer();
   els.body.innerHTML = sc.body;
   els.foot.innerHTML = sc.foot || '';
+  els.foot.dataset.src = sc.foot || '';
   els.foot.hidden = !sc.foot;
   sc.bind && sc.bind();
   if (sc.guide) playGuide(els.body.querySelector('[data-guide]'), sc.guide);
@@ -328,7 +359,8 @@ function renderKeepFocus() {
   const newGuide = tmp.querySelector('[data-guide]');
   if (guide && newGuide) newGuide.replaceWith(guide);
   els.body.replaceChildren(...tmp.childNodes);
-  els.foot.innerHTML = sc.foot || '';
+  // Keep the footer when it hasn't changed: a tap on Next that blurred a field must land on the same button.
+  if (els.foot.dataset.src !== (sc.foot || '')) { els.foot.innerHTML = sc.foot || ''; els.foot.dataset.src = sc.foot || ''; }
   sc.bind && sc.bind();
   if (active) {
     const el = els.body.querySelector(`[data-field="${active}"]`);
@@ -339,6 +371,9 @@ function renderKeepFocus() {
 export function go(screen) {
   if (screen !== 'done') state.cartSync = null; // coming back to done after a change syncs its blind again
   if (screen !== 'name') state.confirmForget = false;
+  state.raw = {};
+  state.tried = false;
+  state.addError = false;
   state.screen = screen;
   render();
   els.body.scrollTop = 0;
@@ -375,6 +410,10 @@ function init() {
     back: root.querySelector('[data-measure-back]'),
     backLabel: root.querySelector('[data-measure-back-label]'),
   };
+  els.body.addEventListener('input', (e) => {
+    const f = e.target.closest('[data-field]');
+    if (f) { state.raw = state.raw || {}; state.raw[f.getAttribute('data-field')] = f.value; }
+  });
   els.back.addEventListener('click', () => {
     const list = screensFor(state.draft);
     const i = list.indexOf(state.screen);
@@ -415,7 +454,15 @@ export async function addBlindsToCart(entries, { install }) {
   const post = (url, body) => fetch(root() + url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
     .then((r) => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
   if (plan.remove.length) await post('cart/update.js', { updates: Object.fromEntries(plan.remove.map((k) => [k, 0])) });
-  await post('cart/add.js', { items: plan.add });
+  try {
+    await post('cart/add.js', { items: plan.add });
+  } catch (e) {
+    // The new blind couldn't be added (sold out, network…): put back what was removed for it, show the cart as it is.
+    const back = restoreItems(cart.items, plan.remove);
+    if (back.length) await post('cart/add.js', { items: back }).catch(() => {});
+    syncCartUI(await cartJson(), true);
+    throw e;
+  }
   const updated = await cartJson();
   syncCartUI(updated, true);
   entries.forEach((e) => store.touch(e.win.id));
@@ -472,6 +519,10 @@ registerScreen('name', () => {
   }
 
   const ready = !!d.room && free && (!inRoom.length || !!d.which);
+  state.nameReady = ready;
+  if (state.addError) body += problem(T.add_failed);
+  // A name being typed counts once the button is tapped (it commits first), so the button stays live while typing.
+  const typing = !!(ui.roomOther || ui.whichOther);
   let foot;
   if (state.from === 'product' && state.product) {
     const on = state.install == null ? store.installPref() : state.install;
@@ -480,8 +531,8 @@ registerScreen('name', () => {
     foot = `<button type="button" data-install aria-pressed="${on}" class="w-full flex gap-3 items-center p-3.5 mb-1 rounded-md border text-left ${on ? 'border-brand-200 bg-brand-50' : 'border-content-light bg-surface-white'}">` +
       `<span class="w-5 h-5 shrink-0 rounded-full ${on ? 'bg-brand-500' : 'border-2 border-content-tertiary'}"></span><span class="text-sm"><span class="block font-medium">${esc(T.install)}</span><span class="block text-content-secondary">${esc(T.install_area)}</span></span></button>` +
       (on && store.installPref() ? `<p class="mb-3 text-xs text-content-secondary">${esc(T.install_remembered)}</p>` : '<div class="mb-3"></div>') +
-      primary(fmt(T.add, { price: step ? formatMoney(step.priceCents + (on ? 6000 : 0)) : '' }), ready && step && fit.ok ? 'data-add' : 'data-add disabled');
-  } else foot = primary(fmt(T.save, { name: name || '' }), ready ? 'data-save' : 'data-save disabled');
+      primary(fmt(T.add, { price: step ? formatMoney(step.priceCents + (on ? 6000 : 0)) : '' }), (ready || typing) && step && fit.ok ? 'data-add' : 'data-add disabled');
+  } else foot = primary(fmt(T.save, { name: name || '' }), ready || typing ? 'data-save' : 'data-save disabled');
 
   return {
     body,
@@ -501,18 +552,27 @@ registerScreen('name', () => {
       if (no) no.addEventListener('click', () => openMeasuring({ windowId: no.getAttribute('data-name-other'), startAt: 'name', from: 'page' }));
       const inst = els.foot.querySelector('[data-install]');
       if (inst) inst.addEventListener('click', () => { state.install = !(state.install == null ? store.installPref() : state.install); render(); });
+      // Commit a typed room / "which one" before acting on Save or Add; act only when the name is complete and free.
+      const commitTyped = () => {
+        let changed = false;
+        if (rf) { const v = rf.value.trim(); if (v && v !== state.draft.room) { save({ room: v, which: '' }); changed = true; } }
+        if (wf) { const v = wf.value.trim(); if (v && v !== state.draft.which) { save({ which: v }); changed = true; } }
+        if (changed) render();
+        return state.nameReady;
+      };
       const add = els.foot.querySelector('[data-add]');
       if (add) add.addEventListener('click', async () => {
+        if (!commitTyped()) return;
         add.disabled = true;
         const step = priceFor(state.product.ladder, toInches(state.draft.width, state.draft.unit));
         try {
           await addBlindsToCart([{ win: store.get(state.draft.id), variantId: step.id }], { install: state.install == null ? store.installPref() : state.install });
           state.added = { priceCents: step.priceCents };
           go('done');
-        } catch (e) { add.disabled = false; }
+        } catch (e) { state.addError = true; render(); }
       });
       const sv = els.foot.querySelector('[data-save]');
-      if (sv) sv.addEventListener('click', () => go('done'));
+      if (sv) sv.addEventListener('click', () => { if (commitTyped()) go('done'); });
       const fg = els.body.querySelector('[data-forget]');
       if (fg) fg.addEventListener('click', () => {
         // With a blind in the cart, ask first; without, forget at once.
@@ -631,10 +691,13 @@ registerScreen('quick', () => {
       els.foot.querySelector('[data-qsave]').addEventListener('click', () => {
         const Lm = strings().limits;
         let bad = false;
-        const parsed = q.map((b) => {
+        const names = quickNameProblems(q.map((b) => ({ room: b.room, which: b.which || '' })), store.list().filter((w) => w.room));
+        const parsed = q.map((b, i) => {
           const w = parseLength(b.w), h = parseLength(b.h), dp = b.mount === 'inside' ? parseLength(b.d) : null;
           const problems = [];
           if (!b.room) problems.push(T.room);
+          else if (names[i] === 'which') problems.push(fmt(T.need_which, { room: b.room.toLowerCase() }));
+          else if (names[i] === 'taken') problems.push(fmt(T.name_taken, { name: displayName(b) }));
           if (w == null || h == null) problems.push(Lm.not_a_size);
           else checkSize({ width: w, height: h, unit: u }).forEach((p) => problems.push(Lm[`${p.field}_${p.problem === 'too-large' ? 'large' : 'small'}`]));
           if (b.mount === 'inside' && dp == null) problems.push(T.missing_depth);

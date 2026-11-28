@@ -15,7 +15,9 @@ function depthText(win) {
 export function lineProperties(win, L) {
   const { keys: K, words: W, reasons: R } = L;
   const unit = win.unit;
-  const quick = win.source === 'quick';
+  // Without the readings behind them (quick entry, or a window rebuilt from a cart line) only the sizes are written.
+  const has = (list) => Array.isArray(list) && list.length > 0;
+  const quick = win.source === 'quick' || !(win.readings && has(win.readings.width) && has(win.readings.height));
   const x = formatLength(OVERLAP[unit], unit);
   const reasonText = (reason) => ({
     narrowest: R.narrowest, longest: R.longest, shortest: R.shortest,
@@ -33,8 +35,8 @@ export function lineProperties(win, L) {
   out[K.depth] = win.mount === 'inside' && win.depth != null ? depthText(win) : W.na;
   if (win.covers === 'patio' && win.mount === 'inside' && win.handle != null) out[K.handle] = formatLength(win.handle, unit);
 
-  const wr = (win.readings && win.readings.width) || [win.width];
-  const hr = (win.readings && win.readings.height) || [win.height];
+  const wr = win.readings && has(win.readings.width) ? win.readings.width : [win.width];
+  const hr = win.readings && has(win.readings.height) ? win.readings.height : [win.height];
   const w = widthToMake({ mount: win.mount, readings: wr, unit, quick });
   const h = heightToMake({ covers: win.covers, mount: win.mount, sill: win.sill, readings: hr, unit, quick });
 

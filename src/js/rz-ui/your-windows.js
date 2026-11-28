@@ -215,7 +215,14 @@ export function initYourWindows() {
     async add() {
       const sel = picked();
       const install = document.getElementById('install-check');
-      const cart = await addBlindsToCart(sel.map((r) => ({ win: r.w, variantId: r.step.id })), { install: !!(install && install.checked) });
+      let cart;
+      try {
+        cart = await addBlindsToCart(sel.map((r) => ({ win: r.w, variantId: r.step.id })), { install: !!(install && install.checked) });
+      } catch (e) {
+        say(T.add_failed);
+        refresh();
+        throw e;
+      }
       cartItems = cart.items || [];
       const names = sel.map((r) => name(r.w)).join('; ');
       ticked = new Set();

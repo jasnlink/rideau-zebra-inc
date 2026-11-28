@@ -18,7 +18,12 @@ function probe(storage) {
   }
 }
 
-export function createStore({ storage = globalThis.localStorage, now = Date.now, newId = randomId } = {}) {
+// Reading window.localStorage itself throws when the browser blocks site data.
+function deviceStorage() {
+  try { return globalThis.localStorage; } catch (e) { return null; }
+}
+
+export function createStore({ storage = deviceStorage(), now = Date.now, newId = randomId } = {}) {
   const available = !!storage && probe(storage);
   const memory = {};
   const read = (k) => {

@@ -40,3 +40,17 @@ export function typedRooms(windows, pickLabels) {
   }
   return out;
 }
+
+// Quick entry names several windows at once: a room already used (saved, or by an earlier block) needs its
+// "which one", and a full name already in use is taken. One entry per block: null, 'which' or 'taken'.
+export function quickNameProblems(blocks, windows) {
+  const earlier = [];
+  return blocks.map((b) => {
+    const all = [...windows, ...earlier];
+    let problem = null;
+    if (!nameIsFree(all, b)) problem = (b.which || '').trim() ? 'taken' : 'which';
+    else if (!(b.which || '').trim() && all.some((w) => fold(w.room) === fold(b.room))) problem = 'which';
+    earlier.push({ id: `q${earlier.length}`, room: b.room, which: b.which || '' });
+    return problem;
+  });
+}

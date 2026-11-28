@@ -20,3 +20,13 @@ test('converts', () => {
   assert.equal(toInches(254, 'cm'), 100);
   assert.equal(fromInches(10, 'cm'), 25.4);
 });
+
+test('sizes typed with their unit or an inch mark still read', () => {
+  assert.equal(parseLength('35"'), 35);
+  assert.equal(parseLength('35 ″'), 35);
+  assert.equal(parseLength('35 in'), 35);
+  assert.equal(parseLength('35 1/8 in'), 35.125);
+  assert.equal(parseLength('88,6 cm'), 88.6);
+  assert.equal(parseLength('35 po'), 35);
+  assert.equal(parseLength('in'), null);
+});

@@ -71,6 +71,6 @@
   {%- assign name = name_key | t -%}
   {%- if name contains 'translation missing' -%}{%- assign name = first.title -%}{%- endif -%}
   {%- unless forloop.first -%},{%- endunless -%}
-  {"group":{{ g | json }},"handle":{{ first.handle | json }},"name":{{ name | json }},"colours":{{ colours }},"tier":{{ tier | json }},"rooms":{{ rooms | remove_first: ',' | split: ',' | json }},"depthMinIn":{% if tier == 'premium' %}3.5{% else %}2.75{% endif %},"url":{{ first.url | json }},"image":{{ first.featured_image | image_url: width: 128 | json }}}
+  {"group":{{ g | json }},"handle":{{ first.handle | json }},"name":{{ name | json }},"colours":{{ colours }},"tier":{{ tier | json }},"rooms":{{ rooms | remove_first: ',' | split: ',' | json }},"depthMinIn":{% if tier == 'premium' %}3.5{% else %}2.75{% endif %},"url":{{ first.url | json }},"image":{% if first.featured_image %}{{ first.featured_image | image_url: width: 128 | json }}{% else %}null{% endif %}}
 {%- endfor -%}
 ]</script>

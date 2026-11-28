@@ -23,7 +23,9 @@
       "tool_paper": "Paper to write each number down.",
       "units": "Measure in",
       "note": "Stand at the window: each step shows you where to hold the tape. Your answers are saved as you go, so you can stop and finish later, on any page.",
-      "next": "Start: inside or outside"
+      "next": "Start: inside or outside",
+      "unit_locked_in": "Measured in inches",
+      "unit_locked_cm": "Measured in centimetres"
     },
     "mount": {
       "title": "Inside or outside the frame?",
@@ -127,7 +129,8 @@
       "forget": "Forget {name}",
       "forget_confirm": "Forget {name}? Its blind leaves your cart too.",
       "forget_yes": "Forget {name} and its blind",
-      "keep": "Keep it"
+      "keep": "Keep it",
+      "add_failed": "We couldn’t add this blind to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327."
     },
     "done": {
       "in_cart": "{name} is in your cart",
@@ -167,7 +170,9 @@
       "guided": "Not sure how to measure? Use the guided steps",
       "save": "Save {n} windows",
       "save_one": "Save 1 window",
-      "missing_depth": "Add the frame depth for an inside mount, or switch it to outside."
+      "missing_depth": "Add the frame depth for an inside mount, or switch it to outside.",
+      "need_which": "You already have a {room} window. Pick “Which one” so each has its own name.",
+      "name_taken": "You already have a window called {name}. Pick another “Which one”."
     }
   },
   "fr": {
@@ -194,7 +199,9 @@
       "tool_paper": "Du papier pour noter chaque mesure.",
       "units": "Mesurer en",
       "note": "Placez-vous devant la fenêtre : chaque étape vous montre où tenir le ruban. Vos réponses sont gardées au fur et à mesure; vous pouvez arrêter et finir plus tard, sur n’importe quelle page.",
-      "next": "Commencer : intérieur ou extérieur"
+      "next": "Commencer : intérieur ou extérieur",
+      "unit_locked_in": "Mesurée en pouces",
+      "unit_locked_cm": "Mesurée en centimètres"
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
@@ -298,7 +305,8 @@
       "forget": "Oublier {name}",
       "forget_confirm": "Oublier {name}? Son store quitte aussi votre panier.",
       "forget_yes": "Oublier {name} et son store",
-      "keep": "Le garder"
+      "keep": "Le garder",
+      "add_failed": "Nous n’avons pas pu ajouter ce store à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327."
     },
     "done": {
       "in_cart": "{name} est dans votre panier",
@@ -338,7 +346,9 @@
       "guided": "Vous ne savez pas comment mesurer? Suivez les étapes guidées",
       "save": "Enregistrer {n} fenêtres",
       "save_one": "Enregistrer 1 fenêtre",
-      "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur."
+      "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur.",
+      "need_which": "Vous avez déjà une fenêtre dans la pièce {room}. Choisissez « Laquelle » pour que chacune ait son nom.",
+      "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à « Laquelle »."
     }
   }
 }

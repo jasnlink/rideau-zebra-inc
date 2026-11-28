@@ -34,3 +34,16 @@ test('without installation, only the blind is added', () => {
   assert.deepEqual(plan.remove, []);
   assert.deepEqual(plan.add, [{ id: 12, quantity: 1, properties: { _window: 'w_c' } }]);
 });
+
+test('lines removed for a replacement can be put back as they were if the add fails', async () => {
+  const { restoreItems } = await import('./cart-pairs.js');
+  const items = [
+    { key: 'k1', variant_id: 135, quantity: 1, handle: 'zebra', properties: { _window: 'w_a', Width: '35 in' } },
+    { key: 'k2', variant_id: 99, quantity: 1, handle: 'professional-window-blind-installation-service', properties: { _window: 'w_a' } },
+    { key: 'k3', variant_id: 140, quantity: 1, handle: 'zebra', properties: { _window: 'w_b' } },
+  ];
+  assert.deepEqual(restoreItems(items, ['k1', 'k2']), [
+    { id: 135, quantity: 1, properties: { _window: 'w_a', Width: '35 in' } },
+    { id: 99, quantity: 1, properties: { _window: 'w_a' } },
+  ]);
+});

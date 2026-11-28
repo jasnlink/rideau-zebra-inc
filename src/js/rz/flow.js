@@ -27,3 +27,11 @@ export function toOutside(win) {
   w.next = resumeAt(w);
   return w;
 }
+
+// Once anything is measured, a window's numbers belong to its unit: switching units then changes only the site's
+// preference, never how the saved numbers are read.
+export function unitLocked(win) {
+  const r = win.readings || {};
+  return win.width != null || win.height != null || win.depth != null || win.handle != null
+    || !!((r.width && r.width.length) || (r.height && r.height.length));
+}
