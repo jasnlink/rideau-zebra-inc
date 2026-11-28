@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { guideFor, installGuides } from './guides.js';
+import { guideFor, installGuides, fillValues } from './guides.js';
 
 const g = (covers, mount, screen, sill = true) => guideFor({ covers, mount, sill, screen });
 
@@ -31,4 +31,10 @@ test('patio door, outside', () => {
 test('install guides per mount', () => {
   assert.deepEqual(installGuides('inside'), ['install-brackets', 'install-clip-in']);
   assert.deepEqual(installGuides('outside'), ['install-outside', 'install-clip-in-outside']);
+});
+test('captions fill in the example values in the chosen unit', () => {
+  const values = { top: { in: '34 ⅞ in', cm: '88.6 cm' } };
+  assert.equal(fillValues('Here it reads {top}.', values, 'cm'), 'Here it reads 88.6 cm.');
+  assert.equal(fillValues('Here it reads {top}.', values, 'in'), 'Here it reads 34 ⅞ in.');
+  assert.equal(fillValues('Unknown {nope} stays.', values, 'in'), 'Unknown {nope} stays.');
 });

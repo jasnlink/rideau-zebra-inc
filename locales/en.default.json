@@ -1,4 +1,12 @@
 {
+  "guide_player": {
+    "step": "Step {n} of {total}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "next": "Next step",
+    "replay": "Replay all steps",
+    "show": "Show step {n}: {label}"
+  },
   "guide_animations": {
     "measure_inside_depth": {
       "title": "Inside mount: is there room at the top?",

@@ -13,3 +13,8 @@ export function guideFor({ covers, mount, sill, screen }) {
 export function installGuides(mount) {
   return mount === 'outside' ? ['install-outside', 'install-clip-in-outside'] : ['install-brackets', 'install-clip-in'];
 }
+
+// A guide's caption with its example values ({top}, {depth}…) in the chosen unit.
+export function fillValues(text, values, units) {
+  return text.replace(/\{(\w+)\}/g, (m, k) => (values && values[k] ? values[k][units] : m));
+}

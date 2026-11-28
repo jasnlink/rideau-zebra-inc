@@ -1,0 +1,110 @@
+// The approved guide player (docs/redesign/animations/preview.template.html), as a module.
+// Caption above the drawing (aria-live, "Step n of N"), the drawing left clean, a numbered button per step
+// (its label is the step's name), Pause / Resume and "Replay all steps". It draws the last frame first and plays
+// once, either at once or when half of it is in view. With reduced motion, steps are still pictures.
+import { guidesData } from './guide-loader.js';
+import { fillValues } from '../rz/guides.js';
+
+const ICON_PAUSE = '<svg viewBox="0 0 16 16" class="w-3 h-3" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 16 16" class="w-3 h-3" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+const ICON_REPLAY = '<svg viewBox="0 0 16 16" class="w-3 h-3" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><polyline points="3,1.5 3,5 6.5,5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const DEFAULT_STRINGS = { step: 'Step {n} of {total}', pause: 'Pause', resume: 'Resume', next: 'Next step', replay: 'Replay all steps', show: 'Show step {n}: {label}' };
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {} }) {
+  const S = { ...DEFAULT_STRINGS, ...(guidesData().player || {}), ...strings };
+  const words = guidesData().guides[id];
+  const scene = window.RZScenes && window.RZScenes[id];
+  if (!words || !scene) return { play() {}, stop() {}, setUnits() {}, destroy() {} };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = words.steps.length;
+  const starts = [], ends = [];
+  scene.durations.reduce((acc, d) => { starts.push(acc); ends.push(acc + d); return acc + d; }, 0);
+  const TOTAL = ends[N - 1];
+  let u = units;
+
+  root.innerHTML =
+    '<div class="rounded-lg border border-content/10 bg-surface-white overflow-hidden">' +
+      '<div class="px-4 py-3 bg-surface-100 border-b border-content/10 min-h-[5.75rem]" aria-live="polite">' +
+        '<span class="block text-xs font-semibold uppercase tracking-widest text-content-secondary" data-count></span>' +
+        '<p class="mt-1 text-sm font-normal leading-snug" data-caption></p>' +
+      '</div>' +
+      `<svg viewBox="${scene.viewBox}" class="block w-full h-auto" role="img" aria-label="${esc(words.title)}"><g data-scene></g></svg>` +
+      '<div class="flex items-center justify-between gap-1 px-2 pt-1.5 pb-2.5">' +
+        '<div class="flex gap-1" data-steps>' +
+          words.steps.map((s, i) => `<button type="button" class="w-6 h-6 rounded-full border border-content-light text-xs font-medium text-content-secondary aria-[current=step]:bg-content aria-[current=step]:border-content aria-[current=step]:text-content-inverse" aria-label="${esc(S.show.replace('{n}', i + 1).replace('{label}', fillValues(s.label, words.values, u)))}">${i + 1}</button>`).join('') +
+        '</div>' +
+        '<div class="flex gap-1">' +
+          '<button type="button" class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-content-light text-xs whitespace-nowrap" data-toggle></button>' +
+          `<button type="button" class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-content-light text-xs whitespace-nowrap" data-replay>${ICON_REPLAY}<span>${esc(S.replay)}</span></button>` +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  const stage = root.querySelector('[data-scene]');
+  const count = root.querySelector('[data-count]');
+  const caption = root.querySelector('[data-caption]');
+  const toggle = root.querySelector('[data-toggle]');
+  const replay = root.querySelector('[data-replay]');
+  const buttons = [...root.querySelectorAll('[data-steps] button')];
+
+  let t = TOTAL, stopAt = TOTAL, playing = false, last = null, shown = -1, started = false, raf = 0, io = null;
+  const stepAt = (ms) => { for (let i = 0; i < N; i++) if (ms <= ends[i]) return i; return N - 1; };
+  const atBoundary = (ms) => ms === 0 || ends.includes(ms);
+
+  function render(force) {
+    stage.innerHTML = scene.frame(t, words.copy || {}, u);
+    const i = stepAt(t);
+    if (i !== shown || force) {
+      shown = i;
+      count.textContent = S.step.replace('{n}', i + 1).replace('{total}', N);
+      caption.textContent = fillValues(words.steps[i].text, words.values, u);
+      buttons.forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+    }
+    const atEnd = t >= TOTAL;
+    toggle.innerHTML = playing ? `${ICON_PAUSE}<span>${esc(S.pause)}</span>`
+      : `${ICON_PLAY}<span>${esc(reduce || atBoundary(t) ? S.next : S.resume)}</span>`;
+    toggle.hidden = atEnd;
+    replay.hidden = reduce;
+  }
+  function frame(now) {
+    if (!playing) return;
+    if (last !== null) t += now - last;
+    last = now;
+    if (t >= stopAt) { t = stopAt; playing = false; }
+    render();
+    if (playing) raf = requestAnimationFrame(frame);
+  }
+  function run(from, until) {
+    started = true;
+    if (reduce) { t = until; playing = false; render(); return; }
+    t = from; stopAt = until; playing = true; last = null;
+    render();
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() { playing = false; cancelAnimationFrame(raf); render(); }
+
+  buttons.forEach((b, i) => b.addEventListener('click', () => run(starts[i], ends[i])));
+  toggle.addEventListener('click', () => {
+    if (playing) { stop(); return; }
+    const next = Math.min(N - 1, stepAt(t) + (atBoundary(t) && t > 0 ? 1 : 0));
+    run(t, ends[next]);
+  });
+  replay.addEventListener('click', () => run(0, TOTAL));
+
+  render(true);
+  const play = () => { if (!reduce) run(0, TOTAL); };
+  if (start === 'now') play();
+  else {
+    io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { io.disconnect(); io = null; if (!started) play(); }
+    }, { threshold: 0.5 });
+    io.observe(root);
+  }
+  return {
+    play,
+    stop,
+    setUnits(next) { u = next; render(true); },
+    destroy() { stop(); if (io) io.disconnect(); root.innerHTML = ''; },
+  };
+}

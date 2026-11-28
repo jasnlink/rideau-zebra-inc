@@ -1,4 +1,12 @@
 {
+  "guide_player": {
+    "step": "Étape {n} sur {total}",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "next": "Étape suivante",
+    "replay": "Revoir toutes les étapes",
+    "show": "Voir l’étape {n} : {label}"
+  },
   "guide_animations": {
     "measure_inside_depth": {
       "title": "Montage intérieur : y a-t-il assez de place en haut?",
