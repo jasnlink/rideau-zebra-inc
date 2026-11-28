@@ -1,4 +1,81 @@
 {
+  "measure_page": {
+    "title": "Comment mesurer vos fenêtres",
+    "breadcrumb": "Comment mesurer",
+    "lede": "Placez-vous à la fenêtre avec un ruban à mesurer en acier. Chaque étape montre où le tenir et quel chiffre garder. En mesurant avec nous, chaque chiffre est gardé au fur et à mesure, et chaque store affiche ensuite son prix pour votre fenêtre.",
+    "measure": "Mesurer une fenêtre",
+    "have": "Déjà mesuré? Entrez vos mesures",
+    "covering": "Que voulez-vous couvrir?",
+    "window": "Une fenêtre",
+    "patio": "Une porte-patio",
+    "mount": "Montage",
+    "inside": "Intérieur",
+    "outside": "Extérieur",
+    "bottom": "En bas",
+    "sill": "Un rebord",
+    "no_sill": "Pas de rebord",
+    "unit": "Mesurer en",
+    "tools": "Il vous faut un ruban à mesurer en acier (un ruban en tissu s’étire), un crayon et du papier.",
+    "inside_title": "Montage intérieur",
+    "inside_text": "Le store se place dans le cadre, pour un look net et intégré. Il demande 2 ¾ po (70 mm) de profondeur en haut; les stores haut de gamme demandent 3 ½ po (90 mm).",
+    "outside_title": "Montage extérieur",
+    "outside_text": "Le store se pose au mur par-dessus la fenêtre, un peu plus large que le cadrage. Il convient à tous les cadres.",
+    "step": "Étape {n}",
+    "ready_title": "Prêt à mesurer les vôtres?",
+    "ready_text": "Nous gardons chaque chiffre au fur et à mesure; vous pouvez arrêter et finir plus tard.",
+    "sill_hint": "Pas de rebord? Changez « En bas » plus haut : vous mesurerez à partir du bas plat du cadre.",
+    "no_sill_hint": "Vous avez un rebord? Changez « En bas » plus haut : vous mesurerez à partir du rebord.",
+    "steps": {
+      "measure_inside_depth": {
+        "title": "Y a-t-il de la place en haut?",
+        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
+      },
+      "measure_inside_width": {
+        "title": "Mesurez la largeur trois fois",
+        "rule": "En haut, au milieu et en bas, à l’intérieur du cadre. Notez les trois et commandez la plus étroite, pour que le store ne frotte jamais."
+      },
+      "measure_inside_height": {
+        "title": "Mesurez la hauteur trois fois",
+        "rule": "À gauche, au milieu et à droite, du rebord jusqu’au haut du cadre. Commandez la plus longue, pour que le store couvre toute la fenêtre."
+      },
+      "measure_inside_height_no_sill": {
+        "title": "Mesurez la hauteur trois fois",
+        "rule": "À gauche, au milieu et à droite, du bas plat du cadre jusqu’en haut. Commandez la plus longue, pour que le store couvre toute la fenêtre."
+      },
+      "measure_outside_width": {
+        "title": "Mesurez le cadrage d’un bord à l’autre",
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 ½ po (6 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
+      },
+      "measure_outside_height": {
+        "title": "Marquez le haut, puis mesurez vers le bas",
+        "rule": "Tracez une ligne légère 2 ½ po (6 cm) au-dessus du cadrage, là où le store sera posé, et mesurez de cette ligne jusqu’au haut du rebord. Commandez cette hauteur."
+      },
+      "measure_outside_height_no_sill": {
+        "title": "Marquez le haut, puis mesurez vers le bas",
+        "rule": "Tracez une ligne légère 2 ½ po (6 cm) au-dessus du cadrage et mesurez de cette ligne jusqu’au bas du cadrage. Ajoutez 2 ½ po (6 cm), pour que le store couvre aussi le cadrage."
+      },
+      "measure_patio_inside_depth": {
+        "title": "Y a-t-il de la place en haut et devant la poignée?",
+        "rule": "Mesurez la profondeur sous le haut du cadre, puis de l’avant de la poignée jusqu’au bord avant du cadre. Les deux demandent au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
+      },
+      "measure_patio_inside_width": {
+        "title": "Mesurez la largeur trois fois",
+        "rule": "En haut, au milieu et en bas, juste au-dessus du plancher, à l’intérieur du cadre de porte. Commandez la plus étroite, pour que le store ne frotte jamais."
+      },
+      "measure_patio_inside_height": {
+        "title": "Mesurez la hauteur trois fois",
+        "rule": "À gauche, au milieu et à droite, du plancher jusqu’au haut du cadre. Commandez la plus courte, pour que le store dégage le plancher partout."
+      },
+      "measure_patio_outside_width": {
+        "title": "Mesurez le cadrage d’un bord à l’autre",
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 ½ po (6 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
+      },
+      "measure_patio_outside_height": {
+        "title": "Marquez le haut, puis mesurez jusqu’au plancher",
+        "rule": "Tracez une ligne légère 2 ½ po (6 cm) au-dessus du cadrage, là où le store sera posé, et mesurez du plancher jusqu’à cette ligne. Commandez cette hauteur."
+      }
+    }
+  },
   "about": {
     "title": "À propos de ce store",
     "highlights": {

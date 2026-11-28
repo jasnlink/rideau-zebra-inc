@@ -1,0 +1,12 @@
+{%- comment -%}
+  A small two-way choice on the guide pages (What are you covering, Mount, At the bottom): pill buttons with
+  aria-pressed, read by src/js/rz-ui/measure-page.js / install-page.js. Params: name, label, a / a_label, b / b_label,
+  pressed ('a' or 'b').
+{%- endcomment -%}
+<div data-choice-group="{{ name }}">
+    <p class="text-sm font-semibold">{{ label }}</p>
+    <span class="mt-1.5 inline-flex p-0.5 rounded-full border border-content-light bg-surface-100" role="group" aria-label="{{ label | escape }}">
+        <button type="button" data-choice="{{ name }}" data-v="{{ a }}" aria-pressed="{% if pressed == 'a' %}true{% else %}false{% endif %}" class="h-8 px-3 rounded-full text-sm text-content-secondary aria-pressed:text-content aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm rz-focus">{{ a_label }}</button>
+        <button type="button" data-choice="{{ name }}" data-v="{{ b }}" aria-pressed="{% if pressed == 'b' %}true{% else %}false{% endif %}" class="h-8 px-3 rounded-full text-sm text-content-secondary aria-pressed:text-content aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm rz-focus">{{ b_label }}</button>
+    </span>
+</div>
