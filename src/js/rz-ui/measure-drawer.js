@@ -489,7 +489,6 @@ registerScreen('name', () => {
   const whichLabels = whichPicksFor(d.covers).map((k) => T.which[k]);
   const whichIsPick = d.which && whichLabels.some((l) => l.toLowerCase() === d.which.toLowerCase());
   const whichOther = ui.whichOther || (d.which && !whichIsPick);
-  const bare = inRoom.find((w) => !w.which);
   const name = d.room ? displayName(d) : '';
   const free = !d.room || nameIsFree(os, d, d.id);
 
@@ -497,16 +496,18 @@ registerScreen('name', () => {
     rooms.map((r) => pill(r, `data-room="${esc(r)}"`, !roomOther && d.room && d.room.toLowerCase() === r.toLowerCase(), false, counts[r] || Object.entries(counts).find(([k]) => k.toLowerCase() === r.toLowerCase())?.[1])).join('') +
     pill(T.other, 'data-room-other', !!roomOther, false) + '</div>';
   if (roomOther) body += `<div class="mt-3">${textField('room-other', T.which_room, roomOther && !roomIsPick ? d.room || '' : '')}</div>`;
-  if (inRoom.length) {
+  // "Which one" is offered for every window, so a kitchen's first window can already be "Kitchen, above the sink".
+  // It's needed once the room has another window; for the room's only window it may stay empty.
+  if (d.room) {
     const takenList = taken.filter(Boolean);
-    body += `<p class="mt-4 text-sm font-medium">${esc(fmt(T.which_in, { room: d.room.toLowerCase() }))}</p>` +
+    body += `<p class="mt-4 text-sm font-medium">${esc(fmt(inRoom.length ? T.which_in : T.which_optional, { room: d.room.toLowerCase() }))}</p>` +
       (takenList.length ? `<p class="text-sm text-content-secondary">${esc(fmt(T.taken, { list: takenList.join(', ') }))}</p>` : '') +
       '<div class="mt-2 flex flex-wrap gap-1.5">' +
       whichLabels.map((l) => pill(l, `data-which="${esc(l)}"`, !whichOther && d.which && d.which.toLowerCase() === l.toLowerCase(), taken.includes(l.toLowerCase()) && !(d.which && d.which.toLowerCase() === l.toLowerCase()))).join('') +
       pill(T.other, 'data-which-other', !!whichOther, false) + '</div>';
     if (whichOther) body += `<div class="mt-3">${textField('which-other', T.which_one, whichOther && !whichIsPick ? d.which || '' : '')}</div>`;
   }
-  if (name) body += free ? `<p class="mt-4 text-sm">${esc(fmt(T.called, { name }))}${bare && d.which ? ` <button type="button" class="rz-link font-semibold" data-name-other="${bare.id}">${esc(fmt(T.name_other, { room: d.room.toLowerCase() }))} →</button>` : ''}</p>`
+  if (name) body += free ? `<p class="mt-4 text-sm">${esc(fmt(T.called, { name }))}</p>`
     : problem(fmt(T.taken_name, { name }));
 
   if (state.existing && d.id && store.get(d.id)) {
@@ -541,15 +542,17 @@ registerScreen('name', () => {
       els.body.querySelectorAll('[data-room]').forEach((b) => b.addEventListener('click', () => { state.nameUi.roomOther = false; save({ room: b.getAttribute('data-room'), which: '' }); render(); }));
       const ro = els.body.querySelector('[data-room-other]');
       if (ro) ro.addEventListener('click', () => { state.nameUi.roomOther = true; render(); });
-      els.body.querySelectorAll('[data-which]').forEach((b) => b.addEventListener('click', () => { state.nameUi.whichOther = false; save({ which: b.getAttribute('data-which') }); render(); }));
+      els.body.querySelectorAll('[data-which]').forEach((b) => b.addEventListener('click', () => {
+        // Tapping the chosen pick again clears it (a room's only window may go without one).
+        const v = b.getAttribute('data-which');
+        state.nameUi.whichOther = false; save({ which: (d.which || '').toLowerCase() === v.toLowerCase() ? '' : v }); render();
+      }));
       const wo = els.body.querySelector('[data-which-other]');
       if (wo) wo.addEventListener('click', () => { state.nameUi.whichOther = true; render(); });
       const rf = els.body.querySelector('[data-text="room-other"]');
       if (rf) rf.addEventListener('change', () => { const v = rf.value.trim(); if (v) { save({ room: v, which: '' }); render(); } });
       const wf = els.body.querySelector('[data-text="which-other"]');
       if (wf) wf.addEventListener('change', () => { const v = wf.value.trim(); if (v) { save({ which: v }); render(); } });
-      const no = els.body.querySelector('[data-name-other]');
-      if (no) no.addEventListener('click', () => openMeasuring({ windowId: no.getAttribute('data-name-other'), startAt: 'name', from: 'page' }));
       const inst = els.foot.querySelector('[data-install]');
       if (inst) inst.addEventListener('click', () => { state.install = !(state.install == null ? store.installPref() : state.install); render(); });
       // Commit a typed room / "which one" before acting on Save or Add; act only when the name is complete and free.

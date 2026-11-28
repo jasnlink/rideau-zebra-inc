@@ -1,12 +1,13 @@
-// Naming a window: a room, then "which one" when the room already has a window.
+// Naming a window: a room, then "which one", offered for every window (optional for a room's only window).
 
 export const ROOM_PICKS = ['living', 'bedroom', 'kitchen', 'office', 'bathroom', 'dining'];
-export const WHICH_PICKS = ['left', 'centre', 'right', 'by-door', 'big', 'small'];
+// Most common first: a pair, then a third, then windows that don't match.
+export const WHICH_PICKS = ['left', 'right', 'centre', 'big', 'small', 'by-door'];
 
 const fold = (s) => (s || '').trim().toLowerCase();
 
 export function whichPicksFor(covers) {
-  return covers === 'patio' ? [...WHICH_PICKS, 'patio-door'] : WHICH_PICKS;
+  return covers === 'patio' ? ['patio-door', ...WHICH_PICKS] : WHICH_PICKS;
 }
 
 export function displayName({ room, which }) {

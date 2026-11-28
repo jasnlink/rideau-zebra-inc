@@ -6,8 +6,10 @@ const W = (id, room, which = '') => ({ id, room, which });
 
 test('picks', () => {
   assert.deepEqual(ROOM_PICKS, ['living', 'bedroom', 'kitchen', 'office', 'bathroom', 'dining']);
-  assert.deepEqual(WHICH_PICKS, ['left', 'centre', 'right', 'by-door', 'big', 'small']);
-  assert.deepEqual(whichPicksFor('patio'), [...WHICH_PICKS, 'patio-door']);
+  // Most common first: a pair (left, right), then a third, then unmatched windows.
+  assert.deepEqual(WHICH_PICKS, ['left', 'right', 'centre', 'big', 'small', 'by-door']);
+  // Measuring a patio door: "Patio door" leads ("Kitchen, patio door").
+  assert.deepEqual(whichPicksFor('patio'), ['patio-door', ...WHICH_PICKS]);
   assert.deepEqual(whichPicksFor('window'), WHICH_PICKS);
 });
 test('display names', () => {

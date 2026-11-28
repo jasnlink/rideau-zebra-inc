@@ -223,14 +223,18 @@ drawer" below). The guide shows how; the screen asks for the numbers and does th
    - **Room:** quick picks (Living room, Bedroom, Kitchen, Office, Bathroom, Dining room), and always last,
      "Other…". Other opens a text field, "Which room?"; a typed room joins the picks for the next window. Rooms that
      already have windows show a count.
-   - **The room's first window** is named after the room alone ("Living room", "Sunroom").
-   - **Another window in the same room:** a second row, "Which one in the living room?", says which ones exist. Its
-     picks are Left, Centre, Right, By the door, Big window, Small window, and always last, "Other…", which opens a
-     text field, "Which one?" ("Above the sink"). Picks already used are greyed out. **No numbered names**
-     ("Window 3" is gone): the shopper describes the window.
+   - **Which one, for every window** (changed 2026-11-28, owner's call: kitchens have patio doors and several
+     windows, and going back to rename an earlier window was confusing). Once a room is picked, a second row asks
+     which one. For the room's first window it's optional: "Which one in the kitchen? Pick one if the room has more
+     than one window."; left empty, the window is named after the room alone ("Kitchen"). Once the room has a
+     window, it's required: "Which one in the living room?", and it says which ones exist. Picks, most common
+     first: Left, Right, Centre, Big window, Small window, By the door; measuring a patio door puts Patio door
+     first. Always last, "Other…", which opens a text field, "Which one?" ("Above the sink"). Picks already used
+     are greyed out; tapping the chosen pick again clears it. **No numbered names** ("Window 3" is gone): the
+     shopper describes the window.
    - A line under the picks shows the result: "It's called Living room, right."
-   - Names are unique. If the room's first window is still just "Kitchen", a link offers "Name the other kitchen
-     window too".
+   - Names are unique. There is no link back to rename an earlier window: a room's first window stays "Kitchen"
+     unless the shopper names it, and the second must say which one.
    - Room and which one are stored and sent apart (see In the order), and shown joined: "Living room, right".
    - **The last button depends on where measuring started** (2026-11-28). From a product page it adds the blind,
      with the installation choice on this screen: "Add Living room, right to cart, $189". From the cart it saves the
