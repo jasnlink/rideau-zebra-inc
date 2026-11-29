@@ -1,4 +1,129 @@
 {
+  "catalogue": {
+    "title": "Catalog",
+    "subtitle": "Every blind, shade and curtain we make, by collection.",
+    "back": "Catalog",
+    "more_title": "More collections",
+    "more_text": "Every other blind, shade and curtain we make.",
+    "promise": {
+      "measure": "Made to measure in 1 to 2 weeks",
+      "shipping": "Free shipping across Canada",
+      "pickup": "Free pickup in Montreal or Longueuil"
+    },
+    "promise_short": {
+      "measure": "Made to measure",
+      "shipping": "Free shipping",
+      "pickup": "Free pickup"
+    },
+    "pick_sub_room": "{n} blinds for {room}.",
+    "pick_sub_need": "{hint}. {n} products.",
+    "find_title": "Find your blinds",
+    "find_sub": "Pick the room, or what you need.",
+    "by_room": "By room",
+    "what_you_need": "What you need",
+    "collections": "Collections",
+    "show_everything": "Show everything",
+    "show_everything_hint": "Every collection, every color",
+    "all": "All",
+    "all_label": "All blinds: back to the catalog",
+    "result_room": "{n} for {room}",
+    "result_need": "{n} for “{need}”",
+    "none_title": "Nothing fits all of those",
+    "none_text": "Clear a choice to see more, or text a photo of the room to (450) 912-9327 and we’ll suggest one.",
+    "browse": "Browse",
+    "browse_title": "Browse the catalog",
+    "you_are_in": "You’re in {name}.",
+    "close": "Close",
+    "colors": "{n} colors",
+    "color_one": "1 color",
+    "blinds": "{n} blinds",
+    "blind_one": "1 blind",
+    "products": "{n} products",
+    "product_one": "1 product",
+    "other": "Other products",
+    "groups": {
+      "zebra-blinds-light-filtering": {
+        "name": "Zebra blinds",
+        "short": "Zebra",
+        "line": "Sheer and opaque bands that soften the daylight."
+      },
+      "zebra-blinds-motorized": {
+        "name": "Motorized zebra blinds",
+        "short": "Motorized",
+        "line": "The same four colors, raised with a remote."
+      },
+      "zebra-blinds-blackout": {
+        "name": "Blackout zebra blinds",
+        "short": "Blackout zebra",
+        "line": "Bands that darken the room, for bedrooms."
+      },
+      "roller-shades-blackout": {
+        "name": "Solid blackout shades",
+        "short": "Solid blackout",
+        "line": "One solid fabric, no bands."
+      },
+      "zebra-blinds-premium": {
+        "name": "Premium zebra blinds",
+        "short": "Premium",
+        "line": "For living rooms and offices."
+      },
+      "curtains": {
+        "name": "Curtains",
+        "short": "Curtains",
+        "line": "A sheer curtain on its own track, for a soft, airy room."
+      },
+      "outdoor": {
+        "name": "Outdoor",
+        "short": "Outdoor",
+        "line": "For the patio and the campsite."
+      }
+    },
+    "rooms": {
+      "bedroom": {
+        "label": "Bedroom",
+        "result": "the bedroom"
+      },
+      "living": {
+        "label": "Living room",
+        "result": "the living room"
+      },
+      "office": {
+        "label": "Home office",
+        "result": "the home office"
+      },
+      "patio": {
+        "label": "Patio door",
+        "result": "a patio door"
+      }
+    },
+    "needs": {
+      "sleep": {
+        "label": "Sleep in, even in summer",
+        "short": "Sleep in",
+        "hint": "Blackout for bedrooms"
+      },
+      "privacy": {
+        "label": "Daylight with privacy",
+        "short": "Daylight",
+        "hint": "Zebra bands you shift to let light in"
+      },
+      "reach": {
+        "label": "Windows you can’t reach",
+        "short": "Hard to reach",
+        "hint": "Motorized, raised with a remote"
+      },
+      "bright": {
+        "label": "A bright, airy room",
+        "short": "Bright, airy",
+        "hint": "Light whites and the sheer curtain"
+      },
+      "budget": {
+        "label": "Under $150",
+        "short": "Under $150",
+        "hint": "Blinds that start under $150"
+      }
+    }
+  },
   "guides_links": {
     "help": "Help",
     "how_to_measure": "How to measure",

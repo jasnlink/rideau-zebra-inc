@@ -1,0 +1,27 @@
+{%- comment -%}
+  The catalogue's data as JSON (#rz-catalogue): its collections in page order ("groups"), the rooms and needs you can
+  pick ("picks", each one a store collection), and the phone order. Every list carries product handles only.
+  Images: the collection's own image, else its first product's photo. Read by src/js/rz/catalogue.js.
+  Usage: {% render 'rz-catalogue-data' %}
+{%- endcomment -%}
+{%- assign rz_group_handles = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains,outdoor' | split: ',' -%}
+{%- assign rz_pick_ids = 'bedroom,living,office,patio,sleep,privacy,reach,bright,budget' | split: ',' -%}
+{%- assign rz_pick_handles = 'bedroom-blinds,living-room-blinds,home-office-blinds,patio-door-blinds,blackout-blinds,daylight-privacy-blinds,zebra-blinds-motorized,bright-airy-rooms,blinds-under-150' | split: ',' -%}
+<script type="application/json" id="rz-catalogue">{"groups":[
+  {%- for h in rz_group_handles -%}
+    {%- assign c = collections[h] -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"id":{{ h | json }},"handle":{{ h | json }},"url":{{ routes.collections_url | append: '/' | append: h | json }},"image":
+    {%- if c.image -%}{{ c.image | image_url: width: 160 | json }}{%- elsif c.products.first.featured_image -%}{{ c.products.first.featured_image | image_url: width: 160 | json }}{%- else -%}null{%- endif -%}
+    ,"products":[{%- for p in c.products -%}{{ p.handle | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+  {%- endfor -%}
+],"picks":[
+  {%- for id in rz_pick_ids -%}
+    {%- assign h = rz_pick_handles[forloop.index0] -%}
+    {%- assign c = collections[h] -%}
+    {%- unless forloop.first -%},{%- endunless -%}
+    {"id":{{ id | json }},"kind":{% if forloop.index0 < 4 %}"room"{% else %}"need"{% endif %},"handle":{{ h | json }},"url":{{ routes.collections_url | append: '/' | append: h | json }},"title":{{ c.title | json }},"image":
+    {%- if c.image -%}{{ c.image | image_url: width: 160 | json }}{%- elsif c.products.first.featured_image -%}{{ c.products.first.featured_image | image_url: width: 160 | json }}{%- else -%}null{%- endif -%}
+    ,"products":[{%- for p in c.products -%}{{ p.handle | json }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}
+  {%- endfor -%}
+],"chipOrder":["bedroom","living","sleep","privacy","office","patio","budget","reach","bright"]}</script>

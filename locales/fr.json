@@ -1,4 +1,129 @@
 {
+  "catalogue": {
+    "title": "Catalogue",
+    "subtitle": "Tous nos stores, toiles et rideaux, par collection.",
+    "back": "Catalogue",
+    "more_title": "Autres collections",
+    "more_text": "Tous nos autres stores, toiles et rideaux.",
+    "promise": {
+      "measure": "Sur mesure en 1 à 2 semaines",
+      "shipping": "Livraison gratuite partout au Canada",
+      "pickup": "Cueillette gratuite à Montréal ou Longueuil"
+    },
+    "promise_short": {
+      "measure": "Sur mesure",
+      "shipping": "Livraison gratuite",
+      "pickup": "Cueillette gratuite"
+    },
+    "pick_sub_room": "{n} stores pour {room}.",
+    "pick_sub_need": "{hint}. {n} produits.",
+    "find_title": "Trouvez vos stores",
+    "find_sub": "Choisissez la pièce, ou ce qu’il vous faut.",
+    "by_room": "Par pièce",
+    "what_you_need": "Ce qu’il vous faut",
+    "collections": "Collections",
+    "show_everything": "Tout afficher",
+    "show_everything_hint": "Toutes les collections, toutes les couleurs",
+    "all": "Tout",
+    "all_label": "Tous les stores : retour au catalogue",
+    "result_room": "{n} pour {room}",
+    "result_need": "{n} pour « {need} »",
+    "none_title": "Rien ne correspond à tout cela",
+    "none_text": "Retirez un choix pour en voir plus, ou textez une photo de la pièce au (450) 912-9327 et nous vous en suggérerons un.",
+    "browse": "Parcourir",
+    "browse_title": "Parcourir le catalogue",
+    "you_are_in": "Vous êtes dans {name}.",
+    "close": "Fermer",
+    "colors": "{n} couleurs",
+    "color_one": "1 couleur",
+    "blinds": "{n} stores",
+    "blind_one": "1 store",
+    "products": "{n} produits",
+    "product_one": "1 produit",
+    "other": "Autres produits",
+    "groups": {
+      "zebra-blinds-light-filtering": {
+        "name": "Stores zébrés",
+        "short": "Zébrés",
+        "line": "Des bandes voilées et opaques qui adoucissent la lumière du jour."
+      },
+      "zebra-blinds-motorized": {
+        "name": "Stores zébrés motorisés",
+        "short": "Motorisés",
+        "line": "Les mêmes quatre couleurs, relevées avec une télécommande."
+      },
+      "zebra-blinds-blackout": {
+        "name": "Stores zébrés occultants",
+        "short": "Zébrés occultants",
+        "line": "Des bandes qui assombrissent la pièce, pour les chambres."
+      },
+      "roller-shades-blackout": {
+        "name": "Toiles occultantes unies",
+        "short": "Toiles occultantes",
+        "line": "Un seul tissu uni, sans bandes."
+      },
+      "zebra-blinds-premium": {
+        "name": "Stores zébrés haut de gamme",
+        "short": "Haut de gamme",
+        "line": "Pour les salons et les bureaux."
+      },
+      "curtains": {
+        "name": "Rideaux",
+        "short": "Rideaux",
+        "line": "Un rideau voilé sur son propre rail, pour une pièce douce et aérée."
+      },
+      "outdoor": {
+        "name": "Extérieur",
+        "short": "Extérieur",
+        "line": "Pour le patio et le camping."
+      }
+    },
+    "rooms": {
+      "bedroom": {
+        "label": "Chambre",
+        "result": "la chambre"
+      },
+      "living": {
+        "label": "Salon",
+        "result": "le salon"
+      },
+      "office": {
+        "label": "Bureau",
+        "result": "le bureau"
+      },
+      "patio": {
+        "label": "Porte-patio",
+        "result": "une porte-patio"
+      }
+    },
+    "needs": {
+      "sleep": {
+        "label": "Dormir tard, même l’été",
+        "short": "Dormir tard",
+        "hint": "Occultants pour les chambres"
+      },
+      "privacy": {
+        "label": "Lumière et intimité",
+        "short": "Lumière",
+        "hint": "Des bandes zébrées qu’on décale pour laisser entrer la lumière"
+      },
+      "reach": {
+        "label": "Fenêtres difficiles d’accès",
+        "short": "Difficiles d’accès",
+        "hint": "Motorisés, relevés avec une télécommande"
+      },
+      "bright": {
+        "label": "Une pièce claire et aérée",
+        "short": "Clair, aéré",
+        "hint": "Des blancs lumineux et le rideau voilé"
+      },
+      "budget": {
+        "label": "Moins de 150 $",
+        "short": "Moins de 150 $",
+        "hint": "Des stores à partir de moins de 150 $"
+      }
+    }
+  },
   "guides_links": {
     "help": "Aide",
     "how_to_measure": "Comment mesurer",
