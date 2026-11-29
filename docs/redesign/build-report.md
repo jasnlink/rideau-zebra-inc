@@ -211,6 +211,30 @@ page links there.
   in, the curtain can get the same order flow as the blinds (measure, then the price for those sizes).
 - French copy is proposed.
 
+## Plan 7: ordering a curtain (2026-11-29)
+
+`docs/superpowers/plans/2026-11-29-7-curtain-order-flow.md`. A curtain now orders like a blind, on the new product
+page: "Measure for a curtain" asks where the track goes (wall or ceiling), the width across the trim, then the drop;
+the price comes from the track's width (the trim plus 8 in / 20 cm each side); the drop (the reading less ½ in / 1 cm)
+doesn't change the price. The window card, buy bar, cart and emails say "curtain"; blinds and curtains never offer
+each other's windows. Checked on a local page built from the theme's snippets, in English and French, desktop and
+390 px; the live preview is still owed (it needs your Shopify sign-in).
+
+**What the store needs from you, in this order:**
+1. **Enter the curtain's sizes:** one variant per inch of track width, each titled with the width in whole inches
+   ("58", not "58 in"), with its price. Today's one variant ("3.6 m wide x 304 cm…") is not read as a size, so until
+   then the page shows no price and says "This curtain can't be ordered online yet. Call or text (450) 912-9327…".
+2. **Switch the curtain to the new product page** (template `v2`). That changes the live store: I'll ask before doing it.
+
+**To confirm:**
+- The curtain's longest drop: 120 in (304.8 cm), from today's 304 cm curtain.
+- The curtain's shortest drop: the blinds' 52 cm (20 ½ in).
+- No installation offer for curtains (the installation service puts up blinds).
+- The curtain page has no "About" section yet: the blind's (cordless, cassette, brackets, install) doesn't apply.
+  Tell me what to say about the curtain (fabric, track, what's in the box) and it gets its own.
+- A curtain and a blind on the same window need different names ("Living room" and "Living room, big window").
+- French copy is proposed.
+
 ## Deferred minors (from the final review, not fixed)
 
 - drawer's add label hard-codes $60 (6000) instead of the service price; buying-area total leaves installation out.
