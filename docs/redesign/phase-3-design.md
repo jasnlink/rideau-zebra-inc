@@ -46,6 +46,8 @@ When they reverse something, replace its line. The dated sections below keep the
   leads with the collections (hers first, marked), on a room's with the rooms and needs (2026-11-29).
 - On phones, off the main catalogue (or with a pick on), the bar starts with an "‹ All" tile back to the whole catalogue;
   the head's "‹ Catalog" link and "Show everything" are desktop only (2026-11-29).
+- Browse opens right under whatever is above it: under the bar while the bar shows, under the header at the top of
+  the catalogue; its close button is the 32 px icon-button variant (2026-11-29).
 - Browse adapts to the address: "You're in Blackout zebra blinds." under its title; on a collection's address the
   collections come first, hers marked with the brand-50 fill and a check (2026-11-29).
 - After the collections, on every catalogue address: "What our customers say" (the rating once, the three Google quotes
