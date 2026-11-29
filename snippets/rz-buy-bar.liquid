@@ -59,9 +59,9 @@
 
 {%- if part == 'top' -%}
   {% render 'rz-buy-bar-strings' %}
-  <div data-buy-bar="top" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="absolute inset-x-0 top-full z-20 border-b border-content-light bg-surface-50/95 backdrop-blur shadow-[0_8px_16px_-12px_rgba(28,25,23,0.35)]">
-    <div class="rz-container py-2.5 flex items-center gap-5">
-      <div class="flex-[0_1_auto] min-w-[120px] max-w-[300px] flex items-center gap-3">
+  <div data-buy-bar="top" data-from-cents="{{ product.selected_or_first_available_variant.price }}" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="absolute inset-x-0 top-full z-20 border-b border-content-light bg-surface-50/95 backdrop-blur shadow-[0_8px_16px_-12px_rgba(28,25,23,0.35)]">
+    <div class="rz-container py-2.5 flex items-center gap-3 xl:gap-5">
+      <div class="hidden xl:flex flex-[0_1_auto] min-w-[120px] max-w-[300px] items-center gap-3">
         {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 88, height: 88, crop: 'center' | image_tag: alt: '', width: 44, height: 44, loading: 'lazy', class: 'h-11 w-11 shrink-0 rounded-md object-cover bg-surface-200' }}{%- endif -%}
         <div class="min-w-0">
           <p title="{{ short_name | escape }}" class="font-serif font-bold text-base leading-tight truncate">{{ short_name }}</p>
@@ -83,7 +83,7 @@
             {%- assign cname = cname | t -%}
             {%- capture fill -%}{%- if item.metafields.custom_filters.texture != blank -%}background: url('{{ item.metafields.custom_filters.texture | image_url: width: 64 }}') center / cover no-repeat, {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- else -%}background: {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- endif -%}{%- endcapture -%}
             {%- if item.id == product.id -%}
-              <a href="{{ item.url }}" data-bb-color aria-current="true" class="inline-flex items-center gap-1.5 h-9 max-w-[200px] pl-1 pr-3 rounded-full border border-brand-500 bg-brand-50 text-brand-700 text-[13px] font-medium no-underline whitespace-nowrap">
+              <a href="{{ item.url }}" data-bb-color aria-current="true" class="inline-flex items-center gap-1.5 h-9 max-w-[160px] xl:max-w-[200px] pl-1 pr-3 rounded-full border border-brand-500 bg-brand-50 text-brand-700 text-[13px] font-medium no-underline whitespace-nowrap">
                 <span class="h-[26px] w-[26px] shrink-0 rounded-full border border-content-tertiary" style="{{ fill }}" aria-hidden="true"></span><span class="truncate">{{ cname }}</span>
               </a>
             {%- elsif shown < others_cap -%}
@@ -103,9 +103,9 @@
       <div class="flex-1 min-w-0"></div>
       <div class="shrink-0 text-right leading-snug" aria-live="polite">
         <p data-bb-price class="text-lg whitespace-nowrap">{{ bar_price }}</p>
-        <p data-bb-sub class="mt-0.5 ml-auto max-w-[280px] text-xs text-content-secondary data-[tone=good]:text-green-700 data-[tone=bad]:text-red-700">{{ 'buy_bar.reassure' | t }}</p>
+        <p data-bb-sub class="hidden xl:block mt-0.5 ml-auto max-w-[240px] text-xs text-content-secondary data-[tone=good]:text-green-700 data-[tone=bad]:text-red-700">{{ 'buy_bar.reassure' | t }}</p>
       </div>
-      <button type="button" data-bb-action class="shrink-0 inline-flex items-center gap-2 min-h-11 px-5 rounded-md bg-content text-content-inverse text-sm font-medium uppercase tracking-wide whitespace-nowrap hover:bg-brand-500 transition-colors">
+      <button type="button" data-bb-action class="shrink-0 inline-flex items-center gap-2 min-h-11 px-4 xl:px-5 rounded-md bg-content text-content-inverse text-sm font-medium uppercase tracking-wide whitespace-nowrap hover:bg-brand-500 transition-colors">
         {{ spinner }}<span data-bb-icon>{%- if windows -%}{{ ruler }}{%- else -%}{{ cart_icon }}{%- endif -%}</span><span data-bb-label>{{ bar_label }}</span>
       </button>
     </div>
@@ -117,7 +117,7 @@
     {%- endif -%}
   </div>
 {%- else -%}
-  <div data-buy-bar="bottom" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="fixed inset-x-0 bottom-0 z-30 border-t border-content-light bg-surface-50/95 backdrop-blur shadow-[0_-8px_16px_-12px_rgba(28,25,23,0.35)] pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
+  <div data-buy-bar="bottom" data-from-cents="{{ product.selected_or_first_available_variant.price }}" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="fixed inset-x-0 bottom-0 z-30 border-t border-content-light bg-surface-50/95 backdrop-blur shadow-[0_-8px_16px_-12px_rgba(28,25,23,0.35)] pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
     {%- if count > 0 -%}
       <div id="bb-tray-bottom" data-bb-tray hidden class="absolute inset-x-0 bottom-full px-4 pt-3.5 pb-4 border-t border-content-light bg-surface-white shadow-[0_-12px_24px_-12px_rgba(28,25,23,0.35)]">
         <div class="flex items-center justify-between gap-3">
@@ -164,7 +164,7 @@
       {%- else -%}
         <span></span>
       {%- endif -%}
-      <button type="button" data-bb-action class="shrink-0 inline-flex items-center gap-1.5 h-10 px-3.5 rounded-md bg-content text-content-inverse text-[13px] font-medium uppercase tracking-wide whitespace-nowrap">
+      <button type="button" data-bb-action class="shrink-0 inline-flex items-center gap-1.5 h-10 px-3.5 max-[379px]:px-3 rounded-md bg-content text-content-inverse text-[13px] max-[379px]:text-xs max-[379px]:[&_[data-bb-icon]]:hidden font-medium uppercase tracking-wide whitespace-nowrap">
         {{ spinner }}<span data-bb-icon>{%- if windows -%}{{ ruler }}{%- else -%}{{ cart_icon }}{%- endif -%}</span><span data-bb-short>{{ bar_label }}</span>
       </button>
     </div>

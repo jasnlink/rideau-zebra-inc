@@ -5,7 +5,9 @@
     "more": "{n} autres couleurs",
     "all": "Couleurs · {n}",
     "close": "Fermer",
-    "reassure": "Livraison gratuite au Canada · Retours sous 30 jours"
+    "reassure": "Livraison gratuite au Canada · Retours sous 30 jours",
+    "simple_added": "Ajouté à votre panier.",
+    "simple_failed": "Impossible d’ajouter cet article au panier. Réessayez, ou appelez au (450) 912-9327."
   },
   "buy": {
     "promises": {

@@ -93,3 +93,35 @@ test('no colors, one color', () => {
   assert.deepEqual(colorSlots(0, 0, 4), { shown: [], rest: 0 });
   assert.deepEqual(colorSlots(1, 0, 4), { shown: [0], rest: 0 });
 });
+
+import { barShows } from './buy-bar.js';
+
+const TS = { ...T, simple_added: 'Added to your cart.', simple_failed: 'We couldn’t add this to your cart. Try again, or call (450) 912-9327.' };
+
+test('curtains while adding: the spinner state, nothing to press', () => {
+  const v = buyView({ ...base, windows: false, fromCents: 9900, phase: 'adding' }, TS, money);
+  assert.equal(v.state, 'adding');
+  assert.equal(v.label, 'Add to cart');
+  assert.equal(v.action, 'none');
+});
+
+test('curtains added: green line', () => {
+  const v = buyView({ ...base, windows: false, fromCents: 9900, phase: 'added' }, TS, money);
+  assert.equal(v.tone, 'good');
+  assert.equal(v.sub, 'Added to your cart.');
+  assert.equal(v.lead, 'Added to your cart.');
+});
+
+test('curtains failed: red line, add again', () => {
+  const v = buyView({ ...base, windows: false, fromCents: 9900, phase: 'failed' }, TS, money);
+  assert.equal(v.tone, 'bad');
+  assert.equal(v.sub, TS.simple_failed);
+  assert.equal(v.action, 'add');
+});
+
+test('barShows once the main button has gone under the header, not just off the screen', () => {
+  assert.equal(barShows(120, 113), false); // still below the header's bottom: visible
+  assert.equal(barShows(100, 113), true);  // tucked under the header: out of reach
+  assert.equal(barShows(-400, 113), true);
+  assert.equal(barShows(2400, 113), false); // far below, not reached yet
+});

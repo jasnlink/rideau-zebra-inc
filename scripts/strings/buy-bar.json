@@ -5,7 +5,9 @@
     "more": "{n} more colors",
     "all": "Colors · {n}",
     "close": "Close",
-    "reassure": "Free shipping across Canada · 30-day returns"
+    "reassure": "Free shipping across Canada · 30-day returns",
+    "simple_added": "Added to your cart.",
+    "simple_failed": "We couldn’t add this to your cart. Try again, or call (450) 912-9327."
   },
   "fr": {
     "region": "Commander ce store",
@@ -13,6 +15,8 @@
     "more": "{n} autres couleurs",
     "all": "Couleurs · {n}",
     "close": "Fermer",
-    "reassure": "Livraison gratuite au Canada · Retours sous 30 jours"
+    "reassure": "Livraison gratuite au Canada · Retours sous 30 jours",
+    "simple_added": "Ajouté à votre panier.",
+    "simple_failed": "Impossible d’ajouter cet article au panier. Réessayez, ou appelez au (450) 912-9327."
   }
 }

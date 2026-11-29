@@ -40,6 +40,9 @@ export function initAddCartAction() {
 
         enableLoading(targetElement);
         initAnimation(targetElement)
+        // Plain adds (no "Your windows"): the buy bar shows the progress too (src/js/rz-ui/buy-bar.js)
+        const tellBar = (phase) => { if (!yourWindows) document.dispatchEvent(new CustomEvent('rz:buy-state', { detail: { windows: false, phase } })); };
+        tellBar('adding');
 
         let formData = {
             'items': productIds.map((productId) => ({ 'id': parseInt(productId), 'quantity': 1 }))
@@ -166,8 +169,10 @@ export function initAddCartAction() {
             }
             disableLoading(targetElement);
             playAnimation();
+            tellBar('added');
         })
         .catch((error) => {
+            tellBar('failed');
             pushGtagAddErrorEvent(productIds, targetElement)
             disableLoading(targetElement, true);
             console.error('Error adding to cart.', error)

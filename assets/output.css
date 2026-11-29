@@ -2647,16 +2647,16 @@ html[data-units="in"] .u-cm {
   max-width: 48rem;
 }
 
-.max-w-\[200px\] {
-  max-width: 200px;
+.max-w-\[160px\] {
+  max-width: 160px;
+}
+
+.max-w-\[240px\] {
+  max-width: 240px;
 }
 
 .max-w-\[260px\] {
   max-width: 260px;
-}
-
-.max-w-\[280px\] {
-  max-width: 280px;
 }
 
 .max-w-\[300px\] {
@@ -3392,10 +3392,6 @@ html[data-units="in"] .u-cm {
 
 .gap-4 {
   gap: 1rem;
-}
-
-.gap-5 {
-  gap: 1.25rem;
 }
 
 .gap-6 {
@@ -6186,6 +6182,18 @@ html .rz-container {
   color: rgb(21 128 61 / var(--tw-text-opacity));
 }
 
+@media (max-width: 379px) {
+  .max-\[379px\]\:px-3 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .max-\[379px\]\:text-xs {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+}
+
 @media (min-width: 640px) {
   .sm\:left-8 {
     left: 2rem;
@@ -6768,6 +6776,18 @@ html .rz-container {
     left: max(2rem,calc((100% - 1280px) / 2 + 2rem));
   }
 
+  .xl\:block {
+    display: block;
+  }
+
+  .xl\:flex {
+    display: flex;
+  }
+
+  .xl\:max-w-\[200px\] {
+    max-width: 200px;
+  }
+
   .xl\:flex-grow {
     flex-grow: 1;
   }
@@ -6780,6 +6800,10 @@ html .rz-container {
     gap: 3rem;
   }
 
+  .xl\:gap-5 {
+    gap: 1.25rem;
+  }
+
   .xl\:gap-x-12 {
     -moz-column-gap: 3rem;
          column-gap: 3rem;
@@ -6788,6 +6812,11 @@ html .rz-container {
   .xl\:gap-x-6 {
     -moz-column-gap: 1.5rem;
          column-gap: 1.5rem;
+  }
+
+  .xl\:px-5 {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 
   .xl\:px-6 {
@@ -6813,4 +6842,10 @@ html .rz-container {
 
 .\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker {
   display: none;
+}
+
+@media (max-width: 379px) {
+  .max-\[379px\]\:\[\&_\[data-bb-icon\]\]\:hidden [data-bb-icon] {
+    display: none;
+  }
 }

@@ -2,7 +2,7 @@
 // kept to the end of the page. Its words come from the windows module's state ("rz:buy-state") through buyView, so the
 // bar and the main button always say the same thing. "Add" presses the main button: adding, Orbis, errors and the
 // cart drawer stay in one place, and a second tap while adding does nothing (RZYourWindows.ready()).
-import { buyView } from '../rz/buy-bar.js';
+import { buyView, barShows } from '../rz/buy-bar.js';
 import { formatMoney } from '../lib';
 
 const RULER = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15.5 15.5 3l5.5 5.5L8.5 21zM7 11.5l1.8 1.8M10 8.5l1.8 1.8M13 5.5l1.8 1.8"/></svg>';
@@ -21,7 +21,7 @@ export function initBuyBar() {
   const bottom = bars.find((b) => b.getAttribute('data-buy-bar') === 'bottom');
   const html = document.documentElement;
   const B = readJSON('rz-buy-bar-strings') || {};
-  const T = Object.assign({}, readJSON('rz-your-windows-strings') || {}, { reassure: B.reassure, add_to_cart: mainBtn ? (mainBtn.querySelector('[data-add-state="default"]') || mainBtn).textContent.trim() : '' });
+  const T = Object.assign({}, readJSON('rz-your-windows-strings') || {}, { reassure: B.reassure, simple_added: B.simple_added, simple_failed: B.simple_failed, add_to_cart: mainBtn ? (mainBtn.querySelector('[data-add-state="default"]') || mainBtn).textContent.trim() : '' });
   let view = null;
 
   // ── Visibility: once the main button is above the screen (scrolled past), until it comes back
@@ -33,11 +33,21 @@ export function initBuyBar() {
     if (on) html.setAttribute('data-rz-buy-bar', ''); else html.removeAttribute('data-rz-buy-bar');
     if (!on) closeTrays(false);
   }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      entries.forEach((e) => setShown(!e.isIntersecting && e.boundingClientRect.bottom < 0));
-    }).observe(anchor);
-  }
+  // Re-checked on every (throttled) scroll, resize, load and back-navigation: an observer alone misses a jump that
+  // steps over the button (a restored scroll position, a long smooth scroll to the reviews).
+  const header = document.getElementById('main-header');
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+    setShown(barShows(anchor.getBoundingClientRect().bottom, headerBottom));
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  window.addEventListener('load', queue);
+  window.addEventListener('pageshow', queue);
+  check();
   // The page keeps room for the phone bar at its end (input.css reads --rz-buy-bar-h)
   if (bottom && 'ResizeObserver' in window) {
     new ResizeObserver(() => html.style.setProperty('--rz-buy-bar-h', bottom.getBoundingClientRect().height + 'px')).observe(bottom);
@@ -65,7 +75,11 @@ export function initBuyBar() {
       bar.querySelectorAll('[data-bb-action]').forEach((el) => el.setAttribute('aria-busy', busy ? 'true' : 'false'));
     });
   }
-  document.addEventListener('rz:buy-state', (e) => render(e.detail));
+  const fromCents = Number(bars[0].getAttribute('data-from-cents')) || 0;
+  document.addEventListener('rz:buy-state', (e) => {
+    const d = e.detail || {};
+    render(d.windows === false ? { n: 0, totalCents: 0, names: [], partial: null, fromCents, ...d } : d);
+  });
   if (window.RZYourWindows && window.RZYourWindows.state) render(window.RZYourWindows.state());
 
   // ── The button: the next step

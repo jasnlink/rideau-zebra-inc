@@ -5,7 +5,9 @@
     "more": "{n} more colors",
     "all": "Colors · {n}",
     "close": "Close",
-    "reassure": "Free shipping across Canada · 30-day returns"
+    "reassure": "Free shipping across Canada · 30-day returns",
+    "simple_added": "Added to your cart.",
+    "simple_failed": "We couldn’t add this to your cart. Try again, or call (450) 912-9327."
   },
   "buy": {
     "promises": {

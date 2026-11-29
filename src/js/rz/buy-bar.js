@@ -28,8 +28,14 @@ export function buyView(s, T, money) {
   const from = { price: fill(T.from, { price: money(s.fromCents, { full: true }) }), priceShort: fill(T.from, { price: money(s.fromCents) }) };
   const quiet = { tone: 'quiet', sub: T.reassure, lead: null, rest: '' };
   switch (state) {
-    case 'simple':
-      return { state, price: money(s.fromCents, { full: true }), priceShort: money(s.fromCents), ...quiet, label: T.add_to_cart, short: T.add_to_cart, action: 'add' };
+    case 'simple': {
+      // Curtains (no windows flow): the main button's own add, with its progress in the bar too
+      const p = { price: money(s.fromCents, { full: true }), priceShort: money(s.fromCents), label: T.add_to_cart, short: T.add_to_cart };
+      if (s.phase === 'adding') return { state: 'adding', ...p, ...quiet, action: 'none' };
+      if (s.phase === 'added') return { state: 'added', ...p, tone: 'good', sub: T.simple_added, lead: T.simple_added, rest: '', action: 'add' };
+      if (s.phase === 'failed') return { state: 'failed', ...p, priceShort: '', tone: 'bad', sub: T.simple_failed, lead: T.simple_failed, rest: '', action: 'add' };
+      return { state, ...p, ...quiet, action: 'add' };
+    }
     case 'continue': {
       const steps = T.steps || {};
       const next = fill(T.next_step, { step: steps[s.partial.step] || s.partial.step });
@@ -67,4 +73,9 @@ export function colorSlots(count, current, places) {
   const others = all.filter((i) => i !== current).slice(0, places - 2);
   const shown = [current].concat(others);
   return { shown, rest: count - shown.length };
+}
+
+// The bar shows once the main button's bottom has gone under the header (out of reach), not only off the screen.
+export function barShows(anchorBottom, headerBottom) {
+  return anchorBottom < headerBottom;
 }
