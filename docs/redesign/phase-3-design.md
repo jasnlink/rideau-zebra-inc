@@ -37,9 +37,11 @@ When they reverse something, replace its line. The dated sections below keep the
 - "Find your blinds" on desktop: the left panel, one card in three parts: the rooms as the Catalog menu's photo tiles,
   what you need as a hairline list (brand-50 fill and a check on the pick), then the collections in the same list
   (2026-11-29).
-- On phones and tablets: the collections as round photo icons under the title, then one row of shortcut chips (rooms,
-  then needs) ending in a filter button that opens the full lists. Scrolled past the icons, they shrink into one small
-  row stuck under the header with the chips under it, and the promo bar shows only at the very top (2026-11-29).
+- On phones and tablets: the collections as round photo icons under the title, then one bar of chips, the rooms and
+  needs mixed in the most common order (Bedroom, Living room, Sleep in, Daylight with privacy, Home office, Patio
+  door, Under $150, Windows you can't reach, A bright, airy room), ending in a button that opens the full menu
+  (rooms, needs, collections). Scrolled past the icons, only that bar stays, stuck under the header; the promo bar
+  shows only at the very top (2026-11-29).
 - The phone menu and the catalogue's chips are one set of picks: the same groups, order and names. On the catalogue a
   menu pick turns its chip on and closes the menu; from another page it opens the catalogue with that chip on
   (2026-11-29).
