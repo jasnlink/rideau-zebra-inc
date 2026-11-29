@@ -527,8 +527,8 @@
       "wide": "Ce rideau est fabriqué jusqu’à {max} po de large.",
       "waiting": "Mesurée pour un rideau.",
       "see": "Voir les rideaux",
-      "heading": "{n} dans cette commande pour {windows} fenêtres mesurées",
-      "heading_one_window": "{n} dans cette commande pour 1 fenêtre mesurée",
+      "heading": "Dans cette commande : {n} de vos {windows} fenêtres mesurées",
+      "heading_one_window": "Dans cette commande : {n} sur 1 fenêtre mesurée",
       "checkout": "Passer la commande, {n} articles, {total}",
       "checkout_one": "Passer la commande, 1 article, {total}"
     }
@@ -815,7 +815,9 @@
       "not_online": "Ce rideau ne peut pas encore être commandé en ligne. Appelez ou textez le (450) 912-9327 et nous le ferons à vos mesures.",
       "fit_wide": "Notre plus large rail mesure {max} po. Pour une fenêtre plus large, appelez le (450) 912-9327.",
       "fit_narrow": "Notre plus étroit rail mesure {min} po. Pour une fenêtre plus petite, appelez le (450) 912-9327.",
-      "add": "Ajouter ce rideau au panier, {price}"
+      "add": "Ajouter ce rideau au panier, {price}",
+      "done_choose": "Choisir son rideau",
+      "done_see": "Voir les rideaux"
     }
   },
   "guide_player": {

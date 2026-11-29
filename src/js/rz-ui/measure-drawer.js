@@ -569,7 +569,8 @@ registerScreen('name', () => {
       : fit.reason === 'too-narrow' ? fmt(C.fit_narrow, { min: lad[0].width })
       : fit.reason === 'too-wide' ? fmt(C.fit_wide, { max: lad[lad.length - 1].width })
       : fmt(C.drop_large, { max: display(d.unit === 'cm' ? Math.round(CURTAIN_DROP_MAX_IN * 25.4) / 10 : CURTAIN_DROP_MAX_IN, d.unit) });
-    if (why) body += problem(why);
+    // Amber, as on the window card: something to check or call about, not an error.
+    if (why) body += `<p class="mt-4 px-3 py-2.5 rounded-md border border-amber-300 bg-amber-50 text-sm" role="status">${esc(why)}</p>`;
     foot = primary(fmt(C.add, { price: step && fit.ok ? formatMoney(step.priceCents) : '' }).replace(/,\s*$/, ''), (ready || typing) && step && fit.ok ? 'data-add' : 'data-add disabled');
   } else if (state.from === 'product' && state.product) {
     const on = state.install == null ? store.installPref() : state.install;
@@ -674,6 +675,12 @@ registerScreen('done', () => {
       : r.action === 'keep' || r.action === 'swap' ? `<p class="mt-4 text-sm text-center" role="status">${esc(fmt(r.action === 'keep' || r.same ? T.updated_same : T.updated_new, { size, price: formatMoney(r.priceCents, { full: true }) }))}</p>`
       : r.action === 'refuse' ? `<p class="mt-4 px-3 py-2.5 rounded-md border border-amber-300 bg-amber-50 text-sm" role="status">${esc(fmt(r.reason === 'too-narrow' ? T.refused_narrow : T.refused_wide, r))}</p>`
       : r.action === 'error' ? problem(T.update_failed) : '';
+  } else if (state.from === 'cart' && cartHooks && !added && d.mount === 'curtain') {
+    // The cart's choices are blinds: a curtain is chosen on the curtains' page.
+    const C = strings().curtain;
+    body += `<div class="mt-5 pt-4 border-t border-content-light"><p class="text-sm text-content-secondary text-center">${esc(display(d.width, d.unit))} × ${esc(display(d.height, d.unit))}</p>` +
+      `<p class="mt-3 font-medium">${esc(C.done_choose)}</p>` +
+      `<p class="mt-2"><a class="rz-link font-semibold" href="${esc(root() + 'collections/curtains')}">${esc(C.done_see)} →</a></p></div>`;
   } else if (state.from === 'cart' && cartHooks && !added) {
     const link = cartHooks.roomLink(d);
     body += `<div class="mt-5 pt-4 border-t border-content-light"><p class="text-sm text-content-secondary text-center">${esc(display(d.width, d.unit))} × ${esc(display(d.height, d.unit))}</p>` +

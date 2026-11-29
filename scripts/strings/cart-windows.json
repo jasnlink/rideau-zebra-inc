@@ -69,8 +69,8 @@
       "wide": "This curtain is made up to {max} in wide.",
       "waiting": "Measured for a curtain.",
       "see": "See the curtains",
-      "heading": "{n} in this order for {windows} measured windows",
-      "heading_one_window": "{n} in this order for 1 measured window",
+      "heading": "In this order: {n} of {windows} measured windows",
+      "heading_one_window": "In this order: {n} of 1 measured window",
       "checkout": "Check out, {n} items, {total}",
       "checkout_one": "Check out, 1 item, {total}"
     }
@@ -145,8 +145,8 @@
       "wide": "Ce rideau est fabriqué jusqu’à {max} po de large.",
       "waiting": "Mesurée pour un rideau.",
       "see": "Voir les rideaux",
-      "heading": "{n} dans cette commande pour {windows} fenêtres mesurées",
-      "heading_one_window": "{n} dans cette commande pour 1 fenêtre mesurée",
+      "heading": "Dans cette commande : {n} de vos {windows} fenêtres mesurées",
+      "heading_one_window": "Dans cette commande : {n} sur 1 fenêtre mesurée",
       "checkout": "Passer la commande, {n} articles, {total}",
       "checkout_one": "Passer la commande, 1 article, {total}"
     }

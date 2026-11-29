@@ -90,11 +90,16 @@ function row(r) {
   }
   const line = w.mount === 'curtain' ? `${sizes(w)} · ${w.track === 'ceiling' ? T.track_ceiling : T.track_wall}`
     : `${sizes(w)} · ${w.mount === 'inside' ? T.inside : T.outside}${w.covers === 'patio' ? ' · ' + T.patio : ''}`;
+  if (fit.reason === 'not-online') {
+    // The card says it once, above the list: each window is just its sizes (kept for when it can be ordered).
+    return `<li class="flex items-start gap-2 rounded-md border border-content-light p-3">` +
+      `<div class="grow min-w-0"><div class="font-medium">${esc(n)}</div><div class="text-sm text-content-secondary">${esc(line)}</div>` +
+      `${blindLine(r, false) ? '<div class="mt-2">' + blindLine(r, false) + '</div>' : ''}</div>${edit}</li>`;
+  }
   if (!fit.ok) {
     const lo = product.ladder[0], hi = product.ladder[product.ladder.length - 1];
     const why = fit.reason === 'depth'
       ? fmt(T.fit_depth, { name: n, mm: mm(w.depth, w.unit), need: Math.round((product.rules.depthMinIn * 25.4) / 5) * 5 })
-      : fit.reason === 'not-online' ? T.not_online
       : fit.reason === 'too-long' ? fmt(T.fit_long, { name: n, max: display(w.unit === 'cm' ? Math.round(CURTAIN_DROP_MAX_IN * 25.4) / 10 : CURTAIN_DROP_MAX_IN, w.unit) })
       : fit.reason === 'too-narrow' ? fmt(T.fit_narrow, { name: n, min: lo ? lo.width : '' })
       : fmt(T.fit_wide, { name: n, max: hi ? hi.width : '' });
