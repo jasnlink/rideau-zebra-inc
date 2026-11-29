@@ -1,0 +1,449 @@
+{%- comment -%}
+  The catalogue: every collection stacked, a "Find your blinds" panel on desktop, and on phones every pick laid out as
+  photo icons that become a bar of photo chips (with a Browse menu) once scrolled past. One page for three addresses:
+    /collections                 focus and pick blank: the whole catalogue
+    /collections/<group handle>  focus = that group: it comes first, under the page head
+    /collections/<pick handle>   pick = that room or need: only what it shows, server-rendered
+  The picked state is styled from aria-current alone, so src/js/rz-ui/catalogue.js only flips attributes.
+  The address decides: a group's handle (or an older collection's, mapped below) sets the focus, a pick's handle sets
+  the pick, anything else shows the whole catalogue.
+  Params: handle (the collection's handle, blank on /collections)
+  Usage: {% render 'rz-catalogue', handle: collection.handle %}
+{%- endcomment -%}
+{%- liquid
+  assign group_ids = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains,outdoor' | split: ','
+  assign pick_ids = 'bedroom,living,office,patio,sleep,privacy,reach,bright,budget' | split: ','
+  assign pick_handles = 'bedroom-blinds,living-room-blinds,home-office-blinds,patio-door-blinds,blackout-blinds,daylight-privacy-blinds,zebra-blinds-motorized,bright-airy-rooms,blinds-under-150' | split: ','
+  assign chip_order = 'bedroom,living,sleep,privacy,office,patio,budget,reach,bright' | split: ','
+  assign room_ids = 'bedroom,living,office,patio' | split: ','
+  assign need_ids = 'sleep,privacy,reach,bright,budget' | split: ','
+
+  comment
+    Older collections in the store point at the new ones.
+  endcomment
+  assign h = handle | default: ''
+  case h
+    when 'motorized-cordless-zebra-blinds'
+      assign h = 'zebra-blinds-motorized'
+    when 'opaque-blinds'
+      assign h = 'roller-shades-blackout'
+    when 'premium-zebra-blinds'
+      assign h = 'zebra-blinds-premium'
+    when 'zebra-blinds', 'standard-zebra-blinds'
+      assign h = 'zebra-blinds-light-filtering'
+  endcase
+  assign focus = ''
+  assign pick = ''
+  if group_ids contains h
+    assign focus = h
+  else
+    for ph in pick_handles
+      if ph == h
+        assign pick = pick_ids[forloop.index0]
+      endif
+    endfor
+  endif
+
+  assign pick_handle = ''
+  assign pick_kind = ''
+  if pick != blank
+    for id in pick_ids
+      if id == pick
+        assign pick_handle = pick_handles[forloop.index0]
+        if forloop.index0 < 4
+          assign pick_kind = 'room'
+        else
+          assign pick_kind = 'need'
+        endif
+      endif
+    endfor
+  endif
+  if pick_handle == blank
+    assign pick = ''
+  endif
+
+  assign pick_set = '|'
+  if pick != blank
+    for p in collections[pick_handle].products
+      assign pick_set = pick_set | append: p.handle | append: '|'
+    endfor
+  endif
+
+  comment
+    Group order: the focused group first on its own address.
+  endcomment
+  assign order = group_ids | join: ','
+  if focus != blank and group_ids contains focus
+    assign order = focus
+    for g in group_ids
+      if g != focus
+        assign order = order | append: ',' | append: g
+      endif
+    endfor
+  else
+    assign focus = ''
+  endif
+  assign order = order | split: ','
+
+  comment
+    Every product that belongs to a group, to find the ones that don't.
+  endcomment
+  assign grouped = '|'
+  for g in group_ids
+    for p in collections[g].products
+      assign grouped = grouped | append: p.handle | append: '|'
+    endfor
+  endfor
+
+  comment
+    The page head.
+  endcomment
+  assign pick_count = 0
+  if pick != blank
+    for p in collections[pick_handle].products
+      assign pick_count = pick_count | plus: 1
+    endfor
+    assign head_title = collections[pick_handle].title
+    if pick_kind == 'room'
+      assign room_key = 'catalogue.rooms.' | append: pick | append: '.result'
+      assign room_word = room_key | t
+      assign head_sub = 'catalogue.pick_sub_room' | t | replace: '{n}', pick_count | replace: '{room}', room_word
+    else
+      assign hint_key = 'catalogue.needs.' | append: pick | append: '.hint'
+      assign hint_word = hint_key | t
+      assign head_sub = 'catalogue.pick_sub_need' | t | replace: '{hint}', hint_word | replace: '{n}', pick_count
+    endif
+    assign head_count = ''
+  elsif focus != blank
+    assign name_key = 'catalogue.groups.' | append: focus | append: '.name'
+    assign line_key = 'catalogue.groups.' | append: focus | append: '.line'
+    assign head_title = name_key | t
+    assign head_sub = line_key | t
+    assign n = collections[focus].products_count
+    if focus == 'outdoor'
+      assign head_count = 'catalogue.products' | t | replace: '{n}', n
+    elsif n == 1
+      assign head_count = 'catalogue.color_one' | t
+    else
+      assign head_count = 'catalogue.colors' | t | replace: '{n}', n
+    endif
+  else
+    assign head_title = 'catalogue.title' | t
+    assign head_sub = 'catalogue.subtitle' | t
+    assign head_count = ''
+  endif
+  assign off_main = false
+  if focus != blank or pick != blank
+    assign off_main = true
+  endif
+-%}
+
+{%- capture grid_icon -%}<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>{%- endcapture -%}
+{%- capture check_icon -%}<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>{%- endcapture -%}
+{%- capture chevron_left -%}<svg class="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M15.7 5.3a1 1 0 0 1 0 1.4L10.4 12l5.3 5.3a1 1 0 0 1-1.4 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.4 0Z"/></svg>{%- endcapture -%}
+{%- capture chair_icon -%}<svg class="h-1/2 w-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 20l3-8h6l3 8M8 12l-2-6M16 12l2-6M5 16h14"/></svg>{%- endcapture -%}
+{%- capture arrow -%}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}{%- endcapture -%}
+
+<div data-rz-catalogue data-rz-focus="{{ focus }}" data-rz-pick-initial="{{ pick }}">
+  {% render 'rz-catalogue-data' %}
+  {% render 'rz-catalogue-strings' %}
+
+  {%- comment -%} ── The page head: named after the address ── {%- endcomment -%}
+  <div class="rz-container pt-8 pb-6 lg:pt-10 lg:pb-9 flex flex-wrap items-end justify-center lg:justify-between gap-x-8 gap-y-4 text-center lg:text-left">
+    <div class="flex-1 basis-full lg:basis-[420px] min-w-0">
+      {%- if off_main -%}
+        <a href="{{ routes.collections_url }}" class="hidden lg:inline-flex items-center gap-1 mb-2 text-sm font-medium text-content-secondary hover:text-content" data-rz-back>{{ chevron_left }}{{ 'catalogue.back' | t }}</a>
+      {%- endif -%}
+      <h1 class="rz-h1 lg:text-[40px]" data-rz-head-title>{{ head_title }}</h1>
+      <p class="mt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-base lg:text-lg text-content-secondary">
+        <span data-rz-head-sub data-rz-result>{{ head_sub }}</span>
+        <span class="whitespace-nowrap{% if head_count == blank %} hidden{% endif %}" data-rz-head-count>{{ head_count }}</span>
+        <span class="hidden lg:inline" data-rz-show-all-wrap><a href="{{ routes.collections_url }}" data-rz-show-all class="rz-link font-semibold text-content{% if pick == blank %} hidden{% endif %}">{{ 'catalogue.show_everything' | t }}</a></span>
+      </p>
+    </div>
+    <ul class="flex flex-wrap justify-center lg:justify-start gap-x-4 lg:gap-x-5 gap-y-1.5 text-[13px] lg:text-sm text-content-secondary" aria-label="{{ 'catalogue.promise.measure' | t }}">
+      {%- assign promise_keys = 'measure,shipping,pickup' | split: ',' -%}
+      {%- for k in promise_keys -%}
+        {%- assign full = 'catalogue.promise.' | append: k -%}
+        {%- assign short = 'catalogue.promise_short.' | append: k -%}
+        <li class="inline-flex items-center gap-1.5">
+          <svg class="h-4 w-4 shrink-0 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            {%- case k -%}
+              {%- when 'measure' -%}<path d="M3 15.5 15.5 3l5.5 5.5L8.5 21z"/><path d="M7 11.5l1.8 1.8M10 8.5l1.8 1.8M13 5.5l1.8 1.8"/>
+              {%- when 'shipping' -%}<path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>
+              {%- else -%}<path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>
+            {%- endcase -%}
+          </svg>
+          <span class="hidden lg:inline">{{ full | t }}</span><span class="lg:hidden">{{ short | t }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  {%- comment -%} ── Phones and tablets, on the whole catalogue only: every pick laid out as photo icons ── {%- endcomment -%}
+  {%- unless off_main -%}
+    <section class="lg:hidden border-t border-content-light rz-gradient-surface-white" aria-labelledby="rz-find-title" data-rz-top-icons>
+      <div class="flex items-center justify-between gap-3 px-4 sm:px-8 pt-4 pb-3">
+        <h2 id="rz-find-title" class="font-serif font-bold text-xl leading-tight">{{ 'catalogue.find_title' | t }}</h2>
+        <button type="button" data-rz-browse aria-expanded="false" aria-controls="rz-browse-panel" class="shrink-0 inline-flex items-center gap-1.5 h-9 px-3 rounded-md border border-content bg-surface-white text-[13px] font-medium uppercase tracking-wide">{{ grid_icon }}{{ 'catalogue.browse' | t }}</button>
+      </div>
+      <div class="relative">
+        <ul class="scrollbar-hide grid grid-rows-2 grid-flow-col auto-cols-[76px] gap-x-1 gap-y-3.5 overflow-x-auto px-4 sm:px-8 pt-1 pb-4 list-none">
+          {%- for id in chip_order -%}
+            {%- assign i = pick_ids | join: ',' | split: id | first | split: ',' | size -%}
+            {%- assign h = pick_handles[i] -%}
+            {%- assign c = collections[h] -%}
+            {%- if room_ids contains id -%}{%- assign label_key = 'catalogue.rooms.' | append: id | append: '.label' -%}{%- else -%}{%- assign label_key = 'catalogue.needs.' | append: id | append: '.short' -%}{%- endif -%}
+            <li class="flex"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}"{% if id == pick %} aria-current="true"{% endif %} class="group w-full flex flex-col items-center gap-1.5 no-underline">
+              <span class="h-14 w-14 rounded-full overflow-hidden bg-content-light/40 shadow-sm ring-0 group-aria-[current=true]:ring-2 group-aria-[current=true]:ring-brand-500">
+                {%- assign img = c.image | default: c.products.first.featured_image -%}
+                {%- if img -%}{{ img | image_url: width: 112, height: 112, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'h-full w-full object-cover' }}{%- endif -%}
+              </span>
+              <span class="text-xs font-medium leading-tight text-center group-aria-[current=true]:text-brand-700">{{ label_key | t }}</span>
+            </a></li>
+          {%- endfor -%}
+          <li class="row-span-2 justify-self-center w-px mt-1 mb-[18px] bg-content-light" aria-hidden="true"></li>
+          {%- for g in group_ids -%}
+            {%- assign c = collections[g] -%}
+            {%- assign short_key = 'catalogue.groups.' | append: g | append: '.short' -%}
+            <li class="flex"><a href="#{{ g }}" data-rz-jump="{{ g }}" class="w-full flex flex-col items-center gap-1.5 no-underline" data-rz-group-link="{{ g }}">
+              <span class="h-14 w-14 rounded-full overflow-hidden bg-surface-200 shadow-sm flex items-center justify-center text-content-secondary">
+                {%- assign img = c.image | default: c.products.first.featured_image -%}
+                {%- if img -%}{{ img | image_url: width: 112, height: 112, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'h-full w-full object-cover' }}{%- else -%}{{ chair_icon }}{%- endif -%}
+              </span>
+              <span class="text-xs font-medium leading-tight text-center">{{ short_key | t }}</span>
+            </a></li>
+          {%- endfor -%}
+        </ul>
+        <span class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-r from-transparent to-surface-50" aria-hidden="true"></span>
+      </div>
+    </section>
+    <span data-rz-top-icons-end aria-hidden="true" class="block h-px"></span>
+  {%- endunless -%}
+
+  <div data-rz-scope>
+    {%- comment -%}
+      ── Phones and tablets: the bar. On the whole catalogue it's fixed under the header once the icons are scrolled past
+      (catalogue-scroll.js shows it); on a group's or pick's address it sits right under the head and sticks there.
+      It tucks 1px under the header (one layer below it), so the header's own bottom border is the line between them
+      and no sliver of the page ever shows through at a fractional height.
+    {%- endcomment -%}
+    <div data-rz-bar{% unless off_main %} hidden{% endunless %} class="lg:hidden z-[19] flex items-stretch border-b border-content-light bg-surface-50/95 backdrop-blur shadow-[0_8px_16px_-12px_rgba(28,25,23,0.35)] {% if off_main %}sticky{% else %}fixed inset-x-0{% endif %} top-[calc(var(--rz-header-h)-1px)]">
+      <div class="relative flex-1 min-w-0">
+        <ul class="scrollbar-hide grid grid-rows-[repeat(2,32px)] grid-flow-col auto-cols-max gap-1.5 overflow-x-auto py-2 pl-4 sm:pl-8 pr-5 list-none" aria-label="{{ 'catalogue.find_title' | t }}">
+          {%- if off_main -%}
+            <li class="row-span-2 flex"><a href="{{ routes.collections_url }}" data-rz-all class="w-12 flex flex-col items-center justify-center gap-0.5 rounded-md border border-content-light bg-surface-white text-xs font-semibold no-underline" aria-label="{{ 'catalogue.all_label' | t }}">{{ chevron_left }}{{ 'catalogue.all' | t }}</a></li>
+            <li class="row-span-2 w-px my-0.5 mx-1 bg-content-light" aria-hidden="true"></li>
+          {%- endif -%}
+          {%- capture bar_groups -%}
+            {%- for g in order -%}
+              {%- assign c = collections[g] -%}
+              {%- assign short_key = 'catalogue.groups.' | append: g | append: '.short' -%}
+              <li class="flex"><a href="#{{ g }}" data-rz-jump="{{ g }}"{% if g == focus %} aria-current="page"{% endif %} class="group inline-flex items-center gap-1.5 h-8 pl-[3px] pr-2.5 rounded-full border border-content-light bg-surface-white text-[13px] font-medium whitespace-nowrap no-underline aria-[current=page]:border-brand-500 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700">
+                <span class="h-6 w-6 rounded-full overflow-hidden bg-surface-200 flex items-center justify-center text-content-secondary group-aria-[current=page]:ring-[1.5px] group-aria-[current=page]:ring-brand-500">
+                  {%- assign img = c.image | default: c.products.first.featured_image -%}
+                  {%- if img -%}{{ img | image_url: width: 48, height: 48, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'h-full w-full object-cover' }}{%- else -%}{{ chair_icon }}{%- endif -%}
+                </span>{{ short_key | t }}<span class="font-light text-content-secondary" data-rz-group-count="{{ g }}">{{ c.products_count }}</span></a></li>
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- capture bar_picks -%}
+            {%- for id in chip_order -%}
+              {%- assign i = pick_ids | join: ',' | split: id | first | split: ',' | size -%}
+              {%- assign h = pick_handles[i] -%}
+              {%- assign c = collections[h] -%}
+              {%- if room_ids contains id -%}{%- assign label_key = 'catalogue.rooms.' | append: id | append: '.label' -%}{%- else -%}{%- assign label_key = 'catalogue.needs.' | append: id | append: '.short' -%}{%- endif -%}
+              <li class="flex"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}"{% if id == pick %} aria-current="true"{% endif %} class="group inline-flex items-center gap-1.5 h-8 pl-[3px] pr-2.5 rounded-full border border-content-light bg-surface-white text-[13px] font-medium whitespace-nowrap no-underline aria-[current=true]:border-brand-500 aria-[current=true]:bg-brand-50 aria-[current=true]:text-brand-700">
+                <span class="h-6 w-6 rounded-full overflow-hidden bg-surface-200 group-aria-[current=true]:ring-[1.5px] group-aria-[current=true]:ring-brand-500">
+                  {%- assign img = c.image | default: c.products.first.featured_image -%}
+                  {%- if img -%}{{ img | image_url: width: 48, height: 48, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'h-full w-full object-cover' }}{%- endif -%}
+                </span>{{ label_key | t }}</a></li>
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- capture bar_rule -%}<li class="row-span-2 w-px my-0.5 mx-1 bg-content-light" aria-hidden="true"></li>{%- endcapture -%}
+          {%- if focus != blank -%}{{ bar_groups }}{{ bar_rule }}{{ bar_picks }}{%- else -%}{{ bar_picks }}{{ bar_rule }}{{ bar_groups }}{%- endif -%}
+        </ul>
+        <span class="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-r from-transparent to-surface-50" aria-hidden="true"></span>
+      </div>
+      <button type="button" data-rz-browse aria-expanded="false" aria-controls="rz-browse-panel" class="shrink-0 w-16 flex flex-col items-center justify-center gap-1 border-l border-content-light bg-surface-white text-[11px] font-semibold uppercase tracking-wider">
+        <span class="h-8 w-8 rounded-full bg-content text-content-inverse flex items-center justify-center">{{ grid_icon }}</span>{{ 'catalogue.browse' | t }}
+      </button>
+    </div>
+
+    {%- comment -%} ── The body: the desktop panel beside the groups ── {%- endcomment -%}
+    <div id="catalog-top" class="rz-container pt-8 lg:pt-0 pb-16 lg:pb-32 flex flex-wrap items-start gap-x-12 gap-y-8 scroll-mt-24">
+      {%- comment -%} Desktop: one card, three parts: rooms, needs, collections {%- endcomment -%}
+      <aside class="hidden lg:block w-80 shrink-0 rz-cat-panel" aria-labelledby="rz-panel-title">
+        <div class="rz-card px-6 pt-6 pb-3">
+          <h2 id="rz-panel-title" class="font-serif font-bold text-2xl leading-tight">{{ 'catalogue.find_title' | t }}</h2>
+          <p class="mt-2 text-sm text-content-secondary">{{ 'catalogue.find_sub' | t }}</p>
+          <h3 class="rz-overline !text-xs mt-6 mb-2.5">{{ 'catalogue.by_room' | t }}</h3>
+          <ul class="grid grid-cols-2 gap-2 list-none">
+            {%- for id in room_ids -%}
+              {%- assign h = pick_handles[forloop.index0] -%}
+              {%- assign c = collections[h] -%}
+              {%- assign label_key = 'catalogue.rooms.' | append: id | append: '.label' -%}
+              <li class="flex"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}"{% if id == pick %} aria-current="true"{% endif %} class="relative flex-1 flex flex-col justify-end aspect-[3/2] rounded-md overflow-hidden px-3 py-2.5 bg-content-secondary text-content-inverse no-underline outline-offset-2 aria-[current=true]:outline aria-[current=true]:outline-[3px] aria-[current=true]:outline-brand-500">
+                {%- assign img = c.image | default: c.products.first.featured_image -%}
+                {%- if img -%}{{ img | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', class: 'absolute inset-0 h-full w-full object-cover' }}{%- endif -%}
+                <span class="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-content/75" aria-hidden="true"></span>
+                <span class="relative font-serif font-bold text-[17px] leading-tight">{{ label_key | t }}</span>
+                <span class="relative mt-0.5 text-[13px]">{{ 'catalogue.blinds' | t | replace: '{n}', c.products_count }}</span>
+              </a></li>
+            {%- endfor -%}
+          </ul>
+          <h3 class="rz-overline !text-xs mt-6 mb-1">{{ 'catalogue.what_you_need' | t }}</h3>
+          <ul class="list-none">
+            <li class="flex border-t border-content-light"><a href="{{ routes.collections_url }}" data-rz-pick="all"{% if pick == blank %} aria-current="true"{% endif %} class="group flex-1 flex items-center justify-between gap-3 min-h-11 my-[3px] -mx-2 px-2 py-1.5 rounded-md no-underline aria-[current=true]:bg-brand-50">
+              <span class="flex flex-col gap-0.5 min-w-0"><span class="text-[15px] font-medium leading-snug group-aria-[current=true]:text-brand-700">{{ 'catalogue.show_everything' | t }}</span><span class="text-[13px] font-light leading-snug text-content-secondary">{{ 'catalogue.show_everything_hint' | t }}</span></span>
+              <span class="shrink-0 text-sm font-light text-content-secondary group-aria-[current=true]:hidden">{{ collections['all'].products_count }}</span><span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500">{{ check_icon }}</span>
+            </a></li>
+            {%- for id in need_ids -%}
+              {%- assign i = 4 | plus: forloop.index0 -%}
+              {%- assign h = pick_handles[i] -%}
+              {%- assign label_key = 'catalogue.needs.' | append: id | append: '.label' -%}
+              {%- assign hint_key = 'catalogue.needs.' | append: id | append: '.hint' -%}
+              <li class="flex border-t border-content-light"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}"{% if id == pick %} aria-current="true"{% endif %} class="group flex-1 flex items-center justify-between gap-3 min-h-11 my-[3px] -mx-2 px-2 py-1.5 rounded-md no-underline aria-[current=true]:bg-brand-50">
+                <span class="flex flex-col gap-0.5 min-w-0"><span class="text-[15px] font-medium leading-snug group-aria-[current=true]:text-brand-700">{{ label_key | t }}</span><span class="text-[13px] font-light leading-snug text-content-secondary">{{ hint_key | t }}</span></span>
+                <span class="shrink-0 text-sm font-light text-content-secondary group-aria-[current=true]:hidden">{{ collections[h].products_count }}</span><span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500">{{ check_icon }}</span>
+              </a></li>
+            {%- endfor -%}
+          </ul>
+          <h3 id="rz-panel-coll" class="rz-overline !text-xs mt-6 mb-1">{{ 'catalogue.collections' | t }}</h3>
+          <nav aria-labelledby="rz-panel-coll"><ul class="list-none">
+            {%- for g in group_ids -%}
+              {%- assign name_key = 'catalogue.groups.' | append: g | append: '.name' -%}
+              <li class="border-t border-content-light"><a href="#{{ g }}" data-rz-jump="{{ g }}"{% if g == focus %} aria-current="page"{% endif %} class="flex items-center justify-between gap-3 min-h-10 my-[3px] -mx-2 px-2 py-1.5 rounded-md text-[15px] font-medium no-underline aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700" data-rz-group-link="{{ g }}">
+                <span>{{ name_key | t }}</span><span class="inline-flex items-center gap-2 text-sm font-light text-content-secondary"><span data-rz-group-count="{{ g }}">{{ collections[g].products_count }}</span>{{ arrow }}</span>
+              </a></li>
+            {%- endfor -%}
+          </ul></nav>
+        </div>
+      </aside>
+
+      <div class="flex-[999_1_560px] min-w-0">
+        <div data-rz-none class="border-t border-content-tertiary pt-8 mb-16" hidden>
+          <h2 class="rz-h2">{{ 'catalogue.none_title' | t }}</h2>
+          <p class="mt-2 text-content-secondary">{{ 'catalogue.none_text' | t }}</p>
+        </div>
+        <div class="flex flex-col gap-16 lg:gap-24">
+          {%- for g in order -%}
+            {%- assign c = collections[g] -%}
+            {%- assign name_key = 'catalogue.groups.' | append: g | append: '.name' -%}
+            {%- assign line_key = 'catalogue.groups.' | append: g | append: '.line' -%}
+            {%- assign shown = 0 -%}
+            {%- for p in c.products -%}
+              {%- assign probe = '|' | append: p.handle | append: '|' -%}
+              {%- if pick == blank or pick_set contains probe -%}{%- assign shown = shown | plus: 1 -%}{%- endif -%}
+            {%- endfor -%}
+            <section id="{{ g }}" data-rz-group="{{ g }}" aria-labelledby="{{ g }}-title" class="min-w-0 scroll-mt-40"{% if shown == 0 %} hidden{% endif %}>
+              {%- if focus != blank and forloop.index == 2 -%}
+                <h2 class="rz-h2">{{ 'catalogue.more_title' | t }}</h2>
+                <p class="mt-2 mb-10 text-content-secondary">{{ 'catalogue.more_text' | t }}</p>
+              {%- endif -%}
+              <div class="{% if g == focus %}sr-only{% else %}border-t border-content-tertiary pt-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-2{% endif %}">
+                <div class="flex-1 basis-80">
+                  <h2 id="{{ g }}-title" class="rz-h2">{{ name_key | t }}</h2>
+                  <p class="mt-2 max-w-xl text-content-secondary">{{ line_key | t }}</p>
+                </div>
+                <p class="text-sm text-content-secondary" data-rz-group-count="{{ g }}">
+                  {%- if g == 'outdoor' -%}{{ 'catalogue.products' | t | replace: '{n}', shown }}{%- elsif shown == 1 -%}{{ 'catalogue.color_one' | t }}{%- else -%}{{ 'catalogue.colors' | t | replace: '{n}', shown }}{%- endif -%}
+                </p>
+              </div>
+              <ul class="{% if g == focus %}mt-0{% else %}mt-8{% endif %} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 list-none">
+                {%- for p in c.products -%}
+                  {%- assign probe = '|' | append: p.handle | append: '|' -%}
+                  <li data-rz-card="{{ p.handle }}"{% unless pick == blank or pick_set contains probe %} hidden{% endunless %}>{% render 'product-card', product: p %}</li>
+                {%- endfor -%}
+              </ul>
+            </section>
+          {%- endfor -%}
+          {%- comment -%} Anything the store sells that no group holds still shows {%- endcomment -%}
+          {%- assign others = 0 -%}
+          {%- for p in collections['all'].products -%}
+            {%- assign probe = '|' | append: p.handle | append: '|' -%}
+            {%- unless grouped contains probe -%}{%- assign others = others | plus: 1 -%}{%- endunless -%}
+          {%- endfor -%}
+          {%- if others > 0 and pick == blank -%}
+            <section id="other-products" data-rz-group="other" aria-labelledby="other-products-title" class="min-w-0">
+              <div class="border-t border-content-tertiary pt-8"><h2 id="other-products-title" class="rz-h2">{{ 'catalogue.other' | t }}</h2></div>
+              <ul class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 list-none">
+                {%- for p in collections['all'].products -%}
+                  {%- assign probe = '|' | append: p.handle | append: '|' -%}
+                  {%- unless grouped contains probe -%}<li data-rz-card="{{ p.handle }}">{% render 'product-card', product: p %}</li>{%- endunless -%}
+                {%- endfor -%}
+              </ul>
+            </section>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+  <span data-rz-groups-end aria-hidden="true" class="block h-px"></span>
+
+  {%- comment -%}
+    ── Browse (phones and tablets): one panel, placed by catalogue.js right under whatever is above it (the bar while it
+    shows, else the header), over a dim backdrop. On a group's address the collections come first.
+  {%- endcomment -%}
+  <div data-rz-browse-backdrop class="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-content/45" hidden></div>
+  <div id="rz-browse-panel" role="region" aria-labelledby="rz-browse-title" class="lg:hidden fixed inset-x-0 z-30 max-h-[72vh] overflow-y-auto rz-gradient-surface-white border-b border-content-light shadow-2xl px-4 sm:px-8 pt-4 pb-5" hidden>
+    <div class="flex items-center justify-between gap-4">
+      <h2 id="rz-browse-title" class="font-serif font-bold text-[22px] leading-tight">{{ 'catalogue.browse_title' | t }}</h2>
+      <button type="button" data-rz-browse-close aria-label="{{ 'catalogue.close' | t }}" class="rz-icon-btn !p-0 h-8 w-8 -m-1 shrink-0">{% render 'icon-close', class: 'h-3.5 w-3.5 fill-content-inverse' %}</button>
+    </div>
+    {%- if off_main -%}
+      {%- if focus != blank -%}{%- assign here_key = 'catalogue.groups.' | append: focus | append: '.name' -%}{%- assign here_name = here_key | t -%}{%- else -%}{%- assign here_name = head_title -%}{%- endif -%}
+      <p class="mt-1.5 text-sm text-content-secondary">{{ 'catalogue.you_are_in' | t | replace: '{name}', '<strong class="font-semibold text-content">NAME</strong>' | replace: 'NAME', here_name }}</p>
+    {%- endif -%}
+    {%- capture browse_groups -%}
+      <h3 class="rz-overline !text-xs mt-5 mb-1">{{ 'catalogue.collections' | t }}</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 list-none">
+        {%- for g in order -%}
+          {%- assign c = collections[g] -%}
+          {%- assign name_key = 'catalogue.groups.' | append: g | append: '.name' -%}
+          {%- assign line_key = 'catalogue.groups.' | append: g | append: '.line' -%}
+          <li class="border-t border-content-light"><a href="#{{ g }}" data-rz-jump="{{ g }}"{% if g == focus %} aria-current="page"{% endif %} class="group flex items-center gap-3 min-h-[60px] my-1 -mx-2 px-2 py-1.5 rounded-md no-underline aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700">
+            <span class="h-12 w-12 shrink-0 rounded-full overflow-hidden bg-surface-200 flex items-center justify-center text-content-secondary">
+              {%- assign img = c.image | default: c.products.first.featured_image -%}
+              {%- if img -%}{{ img | image_url: width: 96, height: 96, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'h-full w-full object-cover' }}{%- else -%}{{ chair_icon }}{%- endif -%}
+            </span>
+            <span class="flex-1 min-w-0 flex flex-col gap-0.5"><span class="text-[15px] font-medium">{{ name_key | t }}</span><span class="text-[13px] font-light text-content-secondary">{{ line_key | t }}</span></span>
+            <span class="shrink-0 inline-flex items-center gap-2 text-sm font-light text-content-secondary"><span data-rz-group-count="{{ g }}">{{ c.products_count }}</span><span class="group-aria-[current=page]:hidden">{{ arrow }}</span><span class="hidden group-aria-[current=page]:inline text-brand-500">{{ check_icon }}</span></span>
+          </a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endcapture -%}
+    {%- if focus != blank -%}{{ browse_groups }}{%- endif -%}
+    <h3 class="rz-overline !text-xs mt-5 mb-2.5">{{ 'catalogue.by_room' | t }}</h3>
+    <ul class="grid grid-cols-2 sm:grid-cols-4 gap-2 list-none">
+      {%- for id in room_ids -%}
+        {%- assign h = pick_handles[forloop.index0] -%}
+        {%- assign c = collections[h] -%}
+        {%- assign label_key = 'catalogue.rooms.' | append: id | append: '.label' -%}
+        <li class="flex"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}"{% if id == pick %} aria-current="true"{% endif %} class="relative flex-1 flex flex-col justify-end aspect-[16/10] rounded-md overflow-hidden px-3 py-2.5 bg-content-secondary text-content-inverse no-underline outline-offset-2 aria-[current=true]:outline aria-[current=true]:outline-[3px] aria-[current=true]:outline-brand-500">
+          {%- assign img = c.image | default: c.products.first.featured_image -%}
+          {%- if img -%}{{ img | image_url: width: 400 | image_tag: alt: '', loading: 'lazy', class: 'absolute inset-0 h-full w-full object-cover' }}{%- endif -%}
+          <span class="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-content/75" aria-hidden="true"></span>
+          <span class="relative font-serif font-bold text-[17px] leading-tight">{{ label_key | t }}</span>
+          <span class="relative text-xs">{{ 'catalogue.blinds' | t | replace: '{n}', c.products_count }}</span>
+        </a></li>
+      {%- endfor -%}
+    </ul>
+    <h3 class="rz-overline !text-xs mt-5 mb-1">{{ 'catalogue.what_you_need' | t }}</h3>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 list-none">
+      {%- for id in need_ids -%}
+        {%- assign i = 4 | plus: forloop.index0 -%}
+        {%- assign h = pick_handles[i] -%}
+        {%- assign c = collections[h] -%}
+        {%- assign label_key = 'catalogue.needs.' | append: id | append: '.label' -%}
+        {%- assign hint_key = 'catalogue.needs.' | append: id | append: '.hint' -%}
+        <li class="flex border-t border-content-light"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}"{% if id == pick %} aria-current="true"{% endif %} class="group flex-1 flex items-center gap-3 min-h-[60px] my-1 -mx-2 px-2 py-1.5 rounded-md no-underline aria-[current=true]:bg-brand-50">
+          {%- assign img = c.image | default: c.products.first.featured_image -%}
+          <span class="h-12 w-12 shrink-0 rounded-md overflow-hidden bg-surface-200">{%- if img -%}{{ img | image_url: width: 96, height: 96, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'h-full w-full object-cover' }}{%- endif -%}</span>
+          <span class="flex-1 min-w-0 flex flex-col gap-0.5"><span class="text-[15px] font-medium leading-snug group-aria-[current=true]:text-brand-700">{{ label_key | t }}</span><span class="text-[13px] font-light leading-snug text-content-secondary">{{ hint_key | t }}</span></span>
+          <span class="shrink-0 text-sm font-light text-content-secondary group-aria-[current=true]:hidden">{{ c.products_count }}</span><span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500">{{ check_icon }}</span>
+        </a></li>
+      {%- endfor -%}
+    </ul>
+    {%- if focus == blank -%}{{ browse_groups }}{%- endif -%}
+  </div>
+</div>

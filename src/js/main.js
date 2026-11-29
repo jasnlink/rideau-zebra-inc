@@ -37,12 +37,13 @@ window.addEventListener('DOMContentLoaded', (event) => {
 });
 
 // Keeps the CSS variable --rz-header-h equal to the sticky header's real height
-// (announcement bar + nav), so sticky offsets and full-height bands use one value.
+// (announcement bar + nav), so sticky offsets and full-height bands use one value. Unrounded: a rounded-down
+// value leaves a sliver of the page showing between the header and whatever sits under it.
 function initHeaderHeight() {
     const header = document.getElementById('main-header')
     if (!header) return
     const root = document.documentElement
-    const update = () => root.style.setProperty('--rz-header-h', Math.round(header.getBoundingClientRect().height) + 'px')
+    const update = () => root.style.setProperty('--rz-header-h', header.getBoundingClientRect().height + 'px')
     update()
     if ('ResizeObserver' in window) new ResizeObserver(update).observe(header)
 }

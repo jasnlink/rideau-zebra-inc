@@ -548,6 +548,13 @@
     .scrollbar-hide::-webkit-scrollbar {
         display: none;
     }
+    /* The catalogue's desktop panel stays in view only where the whole card fits on screen */
+    @media (min-width: 1024px) and (min-height: 1080px) {
+        .rz-cat-panel {
+            position: sticky;
+            top: calc(var(--rz-header-h) + 24px);
+        }
+    }
     /* ── Subtle background gradients — depth without decoration ── */
     .rz-gradient-surface {
         background: linear-gradient(180deg, theme('colors.gradient.surface-top') 0%, theme('colors.surface.100') 50%, theme('colors.gradient.surface-bottom') 100%);
