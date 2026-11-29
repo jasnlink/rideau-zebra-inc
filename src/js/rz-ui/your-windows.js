@@ -11,6 +11,7 @@ import { displayName } from '../rz/naming.js';
 import { resumeAt, toOutside } from '../rz/flow.js';
 import { toInches } from '../rz/units.js';
 import { formatMoney, updateCharityDonationAmounts } from '../lib';
+import { mainLabel } from '../rz/buy-bar.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
@@ -21,6 +22,8 @@ const RULER = '<svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path
 const PLUS = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M11 5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5Z"/></svg>';
 
 let T, H, P, root, product, ticked = null, cartItems = [];
+// The add's progress, for the buy bar and the main button: idle → adding → added | failed (back to idle on the next change).
+let phase = 'idle', lastAdded = { n: 0, names: [] };
 
 const name = (w) => (w.room ? displayName(w) : w.covers === 'patio' ? H.new_patio : H.new_window);
 const bare = (v, u) => display(v, u).replace(/\s*(in|po|cm)$/, '');
@@ -137,21 +140,50 @@ function render() {
   updateBuyArea();
 }
 
+// The buy state the main button and the buy bar share (src/js/rz/buy-bar.js reads it).
+function partialRow() { return rows().find((r) => r.fit.reason === 'unfinished') || null; }
+function buyState() {
+  const sel = picked();
+  const part = partialRow();
+  const after = phase === 'added' || phase === 'failed' ? lastAdded : null;
+  return {
+    n: after ? after.n : sel.length,
+    totalCents: after ? after.totalCents : sel.reduce((s, r) => s + r.step.priceCents, 0),
+    fromCents: product.ladder.length ? product.ladder[0].priceCents : 0,
+    names: after ? after.names : sel.map((r) => name(r.w)),
+    partial: part ? { id: part.w.id, name: name(part.w), step: resumeAt(part.w) || 'name' } : null,
+    phase, windows: true,
+  };
+}
+
 function updateBuyArea() {
   const sel = picked();
   const total = sel.reduce((s, r) => s + r.step.priceCents, 0);
   const n = sel.length;
+  const st = buyState();
   document.querySelectorAll('[data-rz-windows]').forEach((btn) => {
     const label = btn.querySelector('[data-add-state="default"]');
     const compact = btn.hasAttribute('data-rz-windows-compact');
-    if (label) label.textContent = !n ? btn.getAttribute('data-rz-windows-label')
-      : compact ? fmt(n === 1 ? T.short_one : T.short_many, { n }) : fmt(n === 1 ? T.add_one : T.add_many, { n });
+    // Windows measured but none ticked: the button keeps its own words, and a tap says to tick one.
+    const waiting = !n && rows().some((r) => r.step);
+    if (label) label.textContent = waiting ? btn.getAttribute('data-rz-windows-label')
+      : compact && n ? fmt(n === 1 ? T.short_one : T.short_many, { n }) : mainLabel({ ...st, n, phase: 'idle' }, T);
     const loading = btn.querySelector('[data-add-state="loading"]');
     if (loading && label) loading.textContent = label.textContent;
   });
   const from = product.ladder.length ? fmt(T.from, { price: formatMoney(product.ladder[0].priceCents, { full: true }) }) : '';
   document.querySelectorAll('[data-yw-price]').forEach((el) => { el.textContent = n ? formatMoney(total, { full: true }) : from; });
   if (total > 0) updateCharityDonationAmounts(total);
+  document.dispatchEvent(new CustomEvent('rz:buy-state', { detail: st }));
+}
+
+function setPhase(p) { phase = p; updateBuyArea(); }
+
+// The next measuring step: the window left half-measured, else a new one.
+function measureNext() {
+  const part = partialRow();
+  setPhase('idle');
+  open(part ? { windowId: part.w.id } : {});
 }
 
 function say(text) {
@@ -164,13 +196,14 @@ async function refresh() {
   render();
 }
 
-function open(opts) { openMeasuring({ from: 'product', product, ...opts }); }
+function open(opts) { if (phase !== 'adding') phase = 'idle'; openMeasuring({ from: 'product', product, ...opts }); }
 
 function bind() {
   root.addEventListener('change', (e) => {
     const t = e.target.closest('[data-yw-tick]');
     if (!t) return;
     if (t.checked) ticked.add(t.value); else ticked.delete(t.value);
+    phase = 'idle';
     say('');
     render();
     const again = root.querySelector(`[data-yw-tick][value="${CSS.escape(t.value)}"]`);
@@ -215,25 +248,33 @@ export function initYourWindows() {
   window.RZYourWindows = {
     // Can Add to cart go ahead? If not, it says what's missing.
     ready() {
+      if (phase === 'adding') return false; // a second tap while adding adds nothing
       if (picked().length) return true;
-      say(rows().some((r) => r.step) ? T.pick_one : T.missing);
+      if (rows().some((r) => r.step)) say(T.pick_one);
+      else measureNext(); // nothing measured yet: the button measures first
       return false;
     },
+    measureNext,
+    state: () => buyState(),
     variantIds: () => picked().map((r) => String(r.step.id)),
     async add() {
       const sel = picked();
       const install = document.getElementById('install-check');
       let cart;
+      lastAdded = { n: sel.length, totalCents: sel.reduce((t, r) => t + r.step.priceCents, 0), names: sel.map((r) => name(r.w)) };
+      setPhase('adding');
       try {
         cart = await addBlindsToCart(sel.map((r) => ({ win: r.w, variantId: r.step.id })), { install: !!(install && install.checked) });
       } catch (e) {
         say(T.add_failed);
+        phase = 'failed';
         refresh();
         throw e;
       }
       cartItems = cart.items || [];
       const names = sel.map((r) => name(r.w)).join('; ');
       ticked = new Set();
+      phase = 'added';
       render();
       say(fmt(sel.length === 1 ? T.added_one : T.added, { n: sel.length, names }));
       return cart;
