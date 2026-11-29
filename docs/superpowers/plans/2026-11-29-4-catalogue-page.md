@@ -63,7 +63,7 @@ Images: a collection's own image when it has one, otherwise its first product's 
   - `pickFromSearch(search: string, cat) -> string|null`: a known pick id from `?pick=`, else null.
   - `visibleFor(cat, pickId: string|null) -> { pick: string|null, handles: Set<string>|null, groups: [{id, shown, total}], shown: number, total: number }`
 - Produces the locale block `catalogue`:
-  - `title` ("Catalog"); `subtitle` (the mockup's line)
+  - `title` ("Catalog"); `subtitle` ("Every blind, shade and curtain we make, by collection."); `back` ("Catalog"); `more_title` ("More collections"); `more_text`; `promise.{measure,shipping,pickup}` and `promise_short.{…}`; `pick_sub_room` ("{n} blinds for {room}.")
   - `find_title` ("Find your blinds"); `find_sub` ("Pick the room, or what you need.")
   - `by_room`, `what_you_need`, `collections`
   - `show_everything`; `result_room` ("{n} for {room}"); `result_need` ("{n} for “{need}”")
@@ -133,7 +133,11 @@ test('a pick with no products shows nothing, an unknown one everything', () => {
 
 Markup follows the mockup exactly.
 
-- **Title:** `rz-h1` centred, then the subtitle.
+- **Page head** (named after the address):
+  - `/collections`: "Catalog", "Every blind, shade and curtain we make, by collection."
+  - A group: its name, its line and "2 colors"; "‹ Catalog" above.
+  - A pick: the store collection's title ("Bedroom blinds"), "5 blinds for the bedroom." and "Show everything"; "‹ Catalog" above. The browser title follows the h1.
+  - Desktop: left-aligned (`rz-h1` at 40 px), the promise on the right as one line of three with small icons (Made to measure in 1 to 2 weeks · Free shipping across Canada · Free pickup in Montreal or Longueuil). Phones: centred, the promise shortened to one line (Made to measure · Free shipping · Free pickup). About 180 px on desktop instead of 300.
 - **Desktop (lg+):**
   - The left column (320 px) holds one card in three parts: By room (2×2 photo tiles, 3:2, serif name and "5 blinds"), What you need (hairline rows; the pick gets the brand-50 fill, brand-700 label and a check in place of its count), Collections (hairline rows, count, arrow).
   - The column is sticky only at `min-height: 1080px` (`lg:[@media(min-height:1080px)]:sticky top-6` or a plain CSS rule in `input.css`).
@@ -144,12 +148,13 @@ Markup follows the mockup exactly.
   - Title on phones: 32 px above, 24 px below, subtitle at 16 px.
 - **Groups:** a section per group: the rule, serif `rz-h2` name, its line, "4 colors", then the existing `product-card` grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`). Then "Other products" if any product is in no group.
 - **Server pick:** when `pick` is set, cards not in it get `hidden`, their counts read from the pick, and the result line shows. Group sections left empty get `hidden`.
-- **Server focus:** every group section has `id="<group id>"`, and the root carries `data-rz-focus="<group id>"`. Task 3 scrolls to it on load when there's no hash.
+- **A group's address:** that group renders first; its own section heading is left out (the page head says it) and its cards start right under the head; the next section opens with "More collections" (serif `rz-h2`) and "Every other blind, shade and curtain we make."; its row in the desktop panel and its icon and chip on phones are marked (`aria-current="page"`, brand-50 fill).
+- **Older collections** in the store map to the new ones by handle: `motorized-cordless-zebra-blinds` → the motorized group, `opaque-blinds` → solid blackout, `premium-zebra-blinds` → premium, `zebra-blinds` and `standard-zebra-blinds` → the zebra group, `frontpage` and `all` → the whole catalogue.
 - **Help strip:** the existing "Not sure which color?" card, as in the mockup.
 
 - [ ] **Step 1:** Build the snippet and the three template renders. Rebuild Tailwind.
 - [ ] **Step 2:** Run `shopify theme check` on the changed files (via `bin/shopify`). Expected: 0 errors.
-- [ ] **Step 3:** In the browser, check `/collections`, `/collections/zebra-blinds-blackout` and `/collections/bedroom-blinds` with the script blocked (DevTools "Disable JavaScript"), at 1440 and 390:
+- [ ] **Step 3:** In the browser, check `/collections`, `/collections/zebra-blinds-blackout` (the head names it, its blinds first, then "More collections") and `/collections/bedroom-blinds` ("Bedroom blinds", 5 blinds) with the script blocked (DevTools "Disable JavaScript"), at 1440 and 390:
   - All seven groups, in order.
   - The bedroom URL shows 5 blinds and "5 for the bedroom".
   - The blackout URL lands at its section.

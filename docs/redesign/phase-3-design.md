@@ -33,6 +33,14 @@ When they reverse something, replace its line. The dated sections below keep the
 
 **Collection**
 - One page with every collection stacked, one under the next (2026-11-26).
+- The page head names the address and stays compact: "Catalog", a collection's name, or a room or need's store
+  title ("Bedroom blinds"), with one line under it (what it is, or "5 blinds for the bedroom · Show everything") and
+  "‹ Catalog" above it off the main catalogue. Desktop: left-aligned over the panel and the blinds, the promise as one
+  line of three on the right (made to measure in 1 to 2 weeks, free shipping across Canada, free pickup in Montreal or
+  Longueuil). Phones: centred, the promise shortened to one line (2026-11-29).
+- One collection's address opens with that collection first, under the page head (its own heading folds into it),
+  then "More collections" with the rest; it is marked in the panel. This replaces "scrolled to its section"
+  (2026-11-29).
 - "Find your blinds" offers ready-made shortcuts, one pick at a time, each one a collection in the store (2026-11-26).
 - "Find your blinds" on desktop: the left panel, one card in three parts: the rooms as the Catalog menu's photo tiles,
   what you need as a hairline list (brand-50 fill and a check on the pick), then the collections in the same list
@@ -410,8 +418,8 @@ The collection page no longer hides collections behind clicks. The Cordless / Mo
 - **Getting around:** see the collections card below.
 - **Title:** "Catalog", matching the header link. Proposed subline: "Every blind, shade and curtain we make, by
   collection. Made to measure in 1 to 2 weeks, delivered to your door or picked up in Montreal."
-- **For the build:** each collection's own URL shows this same page scrolled to its section, so links and SEO keep
-  working.
+- **For the build:** each collection's own URL shows this same page with that collection first (changed 2026-11-29,
+  see the Settled list), so links and SEO keep working.
 - **Open items:** the camping chair's photo and price come from the store (placeholder in the mockup), and the Outdoor
   line "For the patio and the campsite." is proposed copy.
 - **Frames:** collection 7,800 at 1440 and 12,100 at 390.
