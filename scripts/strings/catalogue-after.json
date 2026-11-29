@@ -1,0 +1,190 @@
+{
+  "en": {
+    "compare": {
+      "title_all": "Compare our blinds",
+      "title_group": "How {name} compare",
+      "title_pick": "Compare the {name}",
+      "intro": "Every collection side by side: the light it gives, how it opens, its colors and what an inside mount needs.",
+      "collection": "Collection",
+      "light": "Light",
+      "opens": "Opens",
+      "colors": "Colors",
+      "depth": "Inside mount needs",
+      "depth_short": "Inside mount",
+      "from": "From",
+      "see": "See it",
+      "from_price": "From {price}",
+      "see_them": "See them",
+      "see_one": "See it",
+      "here": "You’re here",
+      "groups": {
+        "zebra-blinds-light-filtering": {
+          "light": "Softens the daylight",
+          "opens": "Cordless, by hand",
+          "depth": "70 mm (2 ¾ in)"
+        },
+        "zebra-blinds-motorized": {
+          "light": "Softens the daylight",
+          "opens": "Remote control",
+          "depth": "70 mm (2 ¾ in)"
+        },
+        "zebra-blinds-blackout": {
+          "light": "Darkens the room",
+          "opens": "Cordless, by hand",
+          "depth": "70 mm (2 ¾ in)"
+        },
+        "roller-shades-blackout": {
+          "light": "Darkens the room, one solid fabric",
+          "opens": "Cordless, by hand",
+          "depth": "70 mm (2 ¾ in)"
+        },
+        "zebra-blinds-premium": {
+          "light": "Softens the daylight",
+          "opens": "Cordless, by hand",
+          "depth": "90 mm (3 ½ in)"
+        },
+        "curtains": {
+          "light": "Filters it softly",
+          "opens": "Slides on its track",
+          "depth": "Its own track"
+        }
+      }
+    },
+    "reviews": {
+      "title": "What our customers say",
+      "rating": "5.0 from {n} Google reviews",
+      "stars": "5.0 out of 5 stars",
+      "source": "Google review",
+      "press": "As mentioned by"
+    },
+    "steps": {
+      "title": "How ordering works",
+      "pill": "Most orders arrive within 3 weeks",
+      "s1_title": "Pick your blind and color",
+      "s1_text": "Soften the daylight or darken the room, then choose the color that suits it.",
+      "s2_title": "Measure and see your price",
+      "s2_text": "Our guide shows where to hold the tape, and your price updates as you go. It takes about 5 minutes.",
+      "cta_all": "Choose your blinds",
+      "cta_group": "See the {name}",
+      "cta_pick": "See the {n} {name}"
+    },
+    "faq": {
+      "title": "Questions about {name}",
+      "all_name": "our blinds",
+      "more": "Another question? Call or text"
+    },
+    "guides": {
+      "title": "Guides for choosing and fitting",
+      "all": "See all articles",
+      "guide": "Guide",
+      "article": "Article",
+      "measure_title": "How to measure your windows",
+      "measure_line": "Each step animated, inside or outside mount, in inches or cm.",
+      "install_title": "How to install your blinds",
+      "install_line": "Two short jobs: put up the brackets, then clip the blind in.",
+      "line_living": "What works in a living room, from light to privacy.",
+      "line_move": "Moving in? What to measure, order and fit, in order.",
+      "line_basics": "The types, the mounts and what to pick for each room."
+    },
+    "seo": {
+      "home": "Home",
+      "title": "Zebra and blackout blinds made to measure | Rideau Zebra",
+      "description": "Zebra, blackout and premium blinds and curtains, made to measure. Most orders arrive within 3 weeks. Free shipping across Canada, free pickup in Montreal."
+    },
+    "menu_all": "See the whole catalog"
+  },
+  "fr": {
+    "compare": {
+      "title_all": "Comparez nos stores",
+      "title_group": "Les {name} comparés",
+      "title_pick": "Comparez les {name}",
+      "intro": "Chaque collection côte à côte : la lumière qu’elle donne, comment elle s’ouvre, ses couleurs et ce qu’une pose intérieure demande.",
+      "collection": "Collection",
+      "light": "Lumière",
+      "opens": "Ouverture",
+      "colors": "Couleurs",
+      "depth": "Pose intérieure",
+      "depth_short": "Pose intérieure",
+      "from": "À partir de",
+      "see": "Voir",
+      "from_price": "À partir de {price}",
+      "see_them": "Les voir",
+      "see_one": "Le voir",
+      "here": "Vous y êtes",
+      "groups": {
+        "zebra-blinds-light-filtering": {
+          "light": "Adoucit la lumière du jour",
+          "opens": "Sans cordon, à la main",
+          "depth": "70 mm (2 ¾ po)"
+        },
+        "zebra-blinds-motorized": {
+          "light": "Adoucit la lumière du jour",
+          "opens": "Télécommande",
+          "depth": "70 mm (2 ¾ po)"
+        },
+        "zebra-blinds-blackout": {
+          "light": "Assombrit la pièce",
+          "opens": "Sans cordon, à la main",
+          "depth": "70 mm (2 ¾ po)"
+        },
+        "roller-shades-blackout": {
+          "light": "Assombrit la pièce, un seul tissu plein",
+          "opens": "Sans cordon, à la main",
+          "depth": "70 mm (2 ¾ po)"
+        },
+        "zebra-blinds-premium": {
+          "light": "Adoucit la lumière du jour",
+          "opens": "Sans cordon, à la main",
+          "depth": "90 mm (3 ½ po)"
+        },
+        "curtains": {
+          "light": "Filtre en douceur",
+          "opens": "Glisse sur son rail",
+          "depth": "Son propre rail"
+        }
+      }
+    },
+    "reviews": {
+      "title": "Ce que disent nos clients",
+      "rating": "5,0 selon {n} avis Google",
+      "stars": "5,0 sur 5 étoiles",
+      "source": "Avis Google",
+      "press": "Ils parlent de nous"
+    },
+    "steps": {
+      "title": "Comment commander",
+      "pill": "La plupart des commandes arrivent en moins de 3 semaines",
+      "s1_title": "Choisissez votre store et sa couleur",
+      "s1_text": "Adoucissez la lumière du jour ou assombrissez la pièce, puis choisissez la couleur qui lui va.",
+      "s2_title": "Mesurez et voyez votre prix",
+      "s2_text": "Notre guide montre où tenir le ruban, et votre prix se met à jour au fil des étapes. Comptez environ 5 minutes.",
+      "cta_all": "Choisissez vos stores",
+      "cta_group": "Voir les {name}",
+      "cta_pick": "Voir les {n} {name}"
+    },
+    "faq": {
+      "title": "Questions sur {name}",
+      "all_name": "nos stores",
+      "more": "Une autre question ? Appelez ou textez au"
+    },
+    "guides": {
+      "title": "Guides pour choisir et installer",
+      "all": "Voir tous les articles",
+      "guide": "Guide",
+      "article": "Article",
+      "measure_title": "Comment mesurer vos fenêtres",
+      "measure_line": "Chaque étape animée, pose intérieure ou extérieure, en pouces ou en cm.",
+      "install_title": "Comment installer vos stores",
+      "install_line": "Deux petits travaux : posez les supports, puis clipsez le store.",
+      "line_living": "Ce qui convient à un salon, de la lumière à l’intimité.",
+      "line_move": "Vous emménagez ? Quoi mesurer, commander et installer, dans l’ordre.",
+      "line_basics": "Les types, les poses et quoi choisir pour chaque pièce."
+    },
+    "seo": {
+      "home": "Accueil",
+      "title": "Stores zébrés et opaques sur mesure | Rideau Zebra",
+      "description": "Stores zébrés, opaques et haut de gamme et rideaux, sur mesure. La plupart des commandes arrivent en moins de 3 semaines. Livraison gratuite au Canada."
+    },
+    "menu_all": "Voir tout le catalogue"
+  }
+}

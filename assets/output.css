@@ -5450,6 +5450,13 @@ html[data-units="in"] .u-cm {
   }
 }
 
+/* On the catalogue, hidden means hidden: a display class (flex, grid) would otherwise win over [hidden] */
+
+[data-rz-catalogue] [hidden],
+    [data-rz-menu-picks] [hidden] {
+  display: none !important;
+}
+
 /* A collection a room or need leaves empty stays listed, faded, with its 0 */
 
 [data-rz-empty] {

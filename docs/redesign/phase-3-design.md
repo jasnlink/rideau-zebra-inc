@@ -60,8 +60,8 @@ When they reverse something, replace its line. The dated sections below keep the
   (2026-11-29).
 - After the collections, the full order, each band alternating white and grey: Compare the types (a table, the current
   collection highlighted; only matching collections on a room or need), What our customers say with "As mentioned by"
-  logos, How ordering works with "Most orders arrive within 3 weeks" (no date; step 3 says we call or email to confirm the
-  details, then make it, and email when it's on its way), the FAQ, Help (book a call, call or text,
+  logos, How ordering works with "Most orders arrive within 3 weeks" (no date; step 3 is the home page's own "We do the
+  rest", word for word: taken care of, without the detail), the FAQ, Help (book a call, call or text,
   email, the showroom; it replaces the small "Not sure which color?" card), Guides (how to measure, how to install,
   the article that fits). Every section ends in a next step. The page's SEO: one h1 per address, a crawlable link for
   every pick and collection, breadcrumbs, product list and FAQ structured data, no review stars markup (2026-11-29).

@@ -216,10 +216,9 @@
     <div data-rz-bar{% unless off_main %} hidden{% endunless %} class="lg:hidden z-[19] flex items-stretch border-b border-content-light bg-surface-50/95 backdrop-blur shadow-[0_8px_16px_-12px_rgba(28,25,23,0.35)] {% if off_main %}sticky{% else %}fixed inset-x-0{% endif %} top-[calc(var(--rz-header-h)-1px)]">
       <div class="relative flex-1 min-w-0">
         <ul class="scrollbar-hide grid grid-rows-[repeat(2,32px)] grid-flow-col auto-cols-max gap-1.5 overflow-x-auto py-2 pl-4 sm:pl-8 pr-5 list-none" aria-label="{{ 'catalogue.find_title' | t }}">
-          {%- if off_main -%}
-            <li class="row-span-2 flex"><a href="{{ routes.collections_url }}" data-rz-all class="w-12 flex flex-col items-center justify-center gap-0.5 rounded-md border border-content-light bg-surface-white text-xs font-semibold no-underline" aria-label="{{ 'catalogue.all_label' | t }}">{{ chevron_left }}{{ 'catalogue.all' | t }}</a></li>
-            <li class="row-span-2 w-px my-0.5 mx-1 bg-content-light" aria-hidden="true"></li>
-          {%- endif -%}
+          {%- comment -%} "‹ All": off the main catalogue, or once a pick is on (catalogue.js shows it) {%- endcomment -%}
+            <li class="row-span-2 flex" data-rz-all-wrap{% unless off_main %} hidden{% endunless %}><a href="{{ routes.collections_url }}" data-rz-all class="w-12 flex flex-col items-center justify-center gap-0.5 rounded-md border border-content-light bg-surface-white text-xs font-semibold no-underline" aria-label="{{ 'catalogue.all_label' | t }}">{{ chevron_left }}{{ 'catalogue.all' | t }}</a></li>
+            <li data-rz-all-wrap{% unless off_main %} hidden{% endunless %} class="row-span-2 w-px my-0.5 mx-1 bg-content-light" aria-hidden="true"></li>
           {%- capture bar_groups -%}
             {%- for g in order -%}
               {%- assign c = collections[g] -%}
@@ -346,21 +345,53 @@
               </ul>
             </section>
           {%- endfor -%}
-          {%- comment -%} Anything the store sells that no group holds still shows {%- endcomment -%}
-          {%- assign others = 0 -%}
-          {%- for p in collections['all'].products -%}
-            {%- assign probe = '|' | append: p.handle | append: '|' -%}
-            {%- unless grouped contains probe -%}{%- assign others = others | plus: 1 -%}{%- endunless -%}
-          {%- endfor -%}
-          {%- if others > 0 and pick == blank -%}
-            <section id="other-products" data-rz-group="other" aria-labelledby="other-products-title" class="min-w-0">
+          {%- comment -%}
+            Anything the store sells that no group holds still shows, at the end: from the store's "all" collection, and
+            under a pick also the pick's own products, so a pick never counts a blind it doesn't show.
+          {%- endcomment -%}
+          {%- liquid
+            assign other_seen = '|'
+            assign others_shown = 0
+            assign other_sources = 'all,PICK' | split: ','
+            capture other_cards
+              for src in other_sources
+                assign src_handle = src
+                if src == 'PICK'
+                  assign src_handle = pick_handle
+                endif
+                if src_handle == blank
+                  continue
+                endif
+                for p in collections[src_handle].products
+                  assign probe = '|' | append: p.handle | append: '|'
+                  if grouped contains probe or other_seen contains probe
+                    continue
+                  endif
+                  assign other_seen = other_seen | append: p.handle | append: '|'
+                  assign shows = true
+                  if pick != blank
+                    unless pick_set contains probe
+                      assign shows = false
+                    endunless
+                  endif
+                  if shows
+                    assign others_shown = others_shown | plus: 1
+                  endif
+                  echo '<li data-rz-card="' | append: p.handle | append: '"'
+                  unless shows
+                    echo ' hidden'
+                  endunless
+                  echo '>'
+                  render 'product-card', product: p
+                  echo '</li>'
+                endfor
+              endfor
+            endcapture
+          -%}
+          {%- if other_seen != '|' -%}
+            <section id="other-products" data-rz-group="other" aria-labelledby="other-products-title" class="min-w-0"{% if others_shown == 0 %} hidden{% endif %}>
               <div class="border-t border-content-tertiary pt-8"><h2 id="other-products-title" class="rz-h2">{{ 'catalogue.other' | t }}</h2></div>
-              <ul class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 list-none">
-                {%- for p in collections['all'].products -%}
-                  {%- assign probe = '|' | append: p.handle | append: '|' -%}
-                  {%- unless grouped contains probe -%}<li data-rz-card="{{ p.handle }}">{% render 'product-card', product: p %}</li>{%- endunless -%}
-                {%- endfor -%}
-              </ul>
+              <ul class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 list-none">{{ other_cards }}</ul>
             </section>
           {%- endif -%}
         </div>

@@ -189,7 +189,7 @@ Markup follows the mockup exactly.
    - "5.0 from 10 Google reviews"; the three quotes from `component.reviews`, as written; "Read all reviews on Google →" (the store's Google review link).
    - Then "As mentioned by" with the six press logos already in `assets/partner-logo-*` (28 px tall, 22 px on phones).
 3. **How ordering works** (white):
-   - The three steps (copy from the mockup). Step 3, "We confirm, make and deliver it": "We call or email you to confirm the details, make it to your measurements, then email you when it's ready for pickup or on its way, with tracking when it ships."
+   - The three steps (copy from the mockup). Step 3 is the home page's own, word for word: "We do the rest" / "We call or email you to confirm the details, then make your blinds and deliver them to your door, ready to install." (`templates.homepage.how_to_order.step_3`).
    - A brand-50 pill with a clock icon: "Most orders arrive within 3 weeks". No calendar date anywhere (settled 2026-11-29).
    - A contextual link back up: "See the bedroom blinds" / "See the blackout zebra blinds" / "Choose your blinds", to `#catalog-top`.
 4. **The FAQ** (grey): as in Task 2.

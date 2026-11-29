@@ -140,6 +140,7 @@
                   assign low = p.price_min
                 endif
               endfor
+              assign low_money = low | money_without_trailing_zeros
               assign n = c.products_count
               assign img = c.image | default: c.products.first.featured_image
             -%}
@@ -154,7 +155,7 @@
               <td class="py-3 pr-4 text-content-secondary">{{ opens_key | t }}</td>
               <td class="py-3 pr-4 text-content-secondary whitespace-nowrap">{% if n == 1 %}{{ 'catalogue.color_one' | t }}{% else %}{{ 'catalogue.colors' | t | replace: '{n}', n }}{% endif %}</td>
               <td class="py-3 pr-4 text-content-secondary whitespace-nowrap">{{ depth_key | t }}</td>
-              <td class="py-3 pr-4 whitespace-nowrap">{{ 'catalogue_after.compare.from_price' | t | replace: '{price}', low | money_without_trailing_zeros }}</td>
+              <td class="py-3 pr-4 whitespace-nowrap">{{ 'catalogue_after.compare.from_price' | t | replace: '{price}', low_money }}</td>
               <td class="py-3 whitespace-nowrap text-right">
                 {%- if g == focus -%}
                   <span class="text-sm font-semibold text-brand-700">{{ 'catalogue_after.compare.here' | t }}</span>
@@ -183,6 +184,7 @@
               assign low = p.price_min
             endif
           endfor
+          assign low_money = low | money_without_trailing_zeros
           assign n = c.products_count
           assign img = c.image | default: c.products.first.featured_image
         -%}
@@ -198,7 +200,7 @@
             <dt class="text-content-secondary">{{ 'catalogue_after.compare.depth_short' | t }}</dt><dd>{{ depth_key | t }}</dd>
           </dl>
           <p class="mt-auto pt-1 flex items-center justify-between gap-3 text-sm">
-            <span class="font-medium">{{ 'catalogue_after.compare.from_price' | t | replace: '{price}', low | money_without_trailing_zeros }}</span>
+            <span class="font-medium">{{ 'catalogue_after.compare.from_price' | t | replace: '{price}', low_money }}</span>
             {%- if g == focus -%}
               <span class="font-semibold text-brand-700">{{ 'catalogue_after.compare.here' | t }}</span>
             {%- else -%}
@@ -261,9 +263,11 @@
       </p>
     </div>
     <ol class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 list-none">
+      {%- comment -%} Step 3 is the home page's own "We do the rest", word for word: taken care of, without the detail {%- endcomment -%}
       {%- for i in (1..3) -%}
         {%- assign t_key = 'catalogue_after.steps.s' | append: i | append: '_title' -%}
         {%- assign x_key = 'catalogue_after.steps.s' | append: i | append: '_text' -%}
+        {%- if i == 3 -%}{%- assign t_key = 'templates.homepage.how_to_order.step_3.title' -%}{%- assign x_key = 'templates.homepage.how_to_order.step_3.description' -%}{%- endif -%}
         <li class="border-t border-content-tertiary pt-6">
           <p class="rz-overline !text-[13px] text-content-secondary">{{ 'templates.homepage.how_to_order.step_label' | t: step: i }}</p>
           <h3 class="mt-2 rz-h4">{{ t_key | t }}</h3>

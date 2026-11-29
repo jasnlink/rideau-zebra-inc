@@ -37,8 +37,16 @@ export function initCatalogueScroll(root) {
     }
     if (!scrolled && promo) promoH = promo.getBoundingClientRect().height || promoH;
     const headerBottom = header.getBoundingClientRect().bottom;
-    scrolled = nextScrolled(scrolled, mark.getBoundingClientRect().bottom, headerBottom, promoH);
-    if (scrolled) html.setAttribute('data-rz-scrolled', ''); else html.removeAttribute('data-rz-scrolled');
+    const markBefore = mark.getBoundingClientRect().bottom;
+    const was = scrolled;
+    scrolled = nextScrolled(scrolled, markBefore, headerBottom, promoH);
+    if (scrolled !== was) {
+      if (scrolled) html.setAttribute('data-rz-scrolled', ''); else html.removeAttribute('data-rz-scrolled');
+      // The promo strip leaving (or coming back) changes the header's height in the flow. Browsers with scroll
+      // anchoring keep the page still on their own; where one doesn't (iOS Safari), put it back so nothing jumps.
+      const moved = mark.getBoundingClientRect().bottom - markBefore;
+      if (Math.abs(moved) > 1) window.scrollBy(0, moved);
+    }
     if (fixedBar) {
       const barH = bar.hidden ? 86 : bar.getBoundingClientRect().height;
       const endTop = end ? end.getBoundingClientRect().top : Infinity;

@@ -19,6 +19,8 @@ export function initCatalogue() {
   const S = readJSON('rz-catalogue-strings');
   const focus = root.getAttribute('data-rz-focus') || '';
   const baseUrl = root.getAttribute('data-rz-base-url') || location.pathname;
+  // On a collection's or room's address "‹ All" is always there; on /collections only once a pick is on
+  const offMain = !!(focus || root.getAttribute('data-rz-pick-initial'));
   const all = (sel) => Array.from(document.querySelectorAll(sel));
 
   let current = null;
@@ -32,7 +34,8 @@ export function initCatalogue() {
     v.groups.forEach((g) => { shownBy[g.id] = g.shown; });
     all('[data-rz-group]').forEach((sec) => {
       const id = sec.getAttribute('data-rz-group');
-      sec.hidden = id === 'other' ? !!v.pick : shownBy[id] === 0;
+      // "Other products" holds what no group does: it shows while any of its cards does
+      sec.hidden = id === 'other' ? !sec.querySelector('[data-rz-card]:not([hidden])') : shownBy[id] === 0;
     });
     // Counts: numbers in the panel, chips and Browse; "4 colors" under each section title
     all('[data-rz-group-count]').forEach((el) => {
@@ -58,7 +61,9 @@ export function initCatalogue() {
     set('[data-rz-head-sub]', head.sub);
     all('[data-rz-head-count]').forEach((el) => { el.textContent = head.count; el.classList.toggle('hidden', !head.count); });
     all('[data-rz-show-all]').forEach((el) => el.classList.toggle('hidden', !v.pick));
-    all('[data-rz-none]').forEach((el) => { el.hidden = !(v.pick && v.shown === 0); });
+    all('[data-rz-all-wrap]').forEach((el) => { el.hidden = !(offMain || v.pick); });
+    const anyCard = all('[data-rz-card]').some((li) => !li.hidden);
+    all('[data-rz-none]').forEach((el) => { el.hidden = !(v.pick && !anyCard); });
   }
 
   function scrollToFirstGroup() {
@@ -85,6 +90,8 @@ export function initCatalogue() {
 
   document.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return; // a new tab keeps its own address
+    const allTile = e.target.closest && e.target.closest('[data-rz-all]');
+    if (allTile && root.contains(allTile) && !offMain && current) { e.preventDefault(); pick(null); return; }
     const el = e.target.closest && e.target.closest('[data-rz-pick], [data-rz-menu-jump]');
     if (!el) return;
     const inMenu = !!el.closest('[data-rz-menu-picks]');
