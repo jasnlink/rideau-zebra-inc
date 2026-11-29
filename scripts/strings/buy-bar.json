@@ -1,0 +1,18 @@
+{
+  "en": {
+    "region": "Order this blind",
+    "colors": "Color",
+    "more": "{n} more colors",
+    "all": "Colors · {n}",
+    "close": "Close",
+    "reassure": "Free shipping across Canada · 30-day returns"
+  },
+  "fr": {
+    "region": "Commander ce store",
+    "colors": "Couleur",
+    "more": "{n} autres couleurs",
+    "all": "Couleurs · {n}",
+    "close": "Fermer",
+    "reassure": "Livraison gratuite au Canada · Retours sous 30 jours"
+  }
+}

@@ -571,6 +571,25 @@
     [data-rz-empty] {
         opacity: 0.45;
     }
+    /* The product page's buy bar: hidden means hidden; desktop and tablets get the top one, phones the bottom one */
+    [data-buy-bar][hidden],
+    [data-buy-bar] [hidden] {
+        display: none !important;
+    }
+    @media (max-width: 1023px) {
+        [data-buy-bar="top"] {
+            display: none !important;
+        }
+        /* Room at the page's end so the fixed bar never hides the footer's last lines */
+        html[data-rz-buy-bar] body {
+            padding-bottom: var(--rz-buy-bar-h, 0px);
+        }
+    }
+    @media (min-width: 1024px) {
+        [data-buy-bar="bottom"] {
+            display: none !important;
+        }
+    }
     /* The catalogue's desktop panel stays in view only where the whole card fits on screen */
     @media (min-width: 1024px) and (min-height: 1080px) {
         .rz-cat-panel {

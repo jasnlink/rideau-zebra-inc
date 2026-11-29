@@ -396,6 +396,8 @@
         </div>
     </div>
 </div>
+{%- comment -%} Phones: the buy bar at the bottom (the desktop one hangs from the header) {%- endcomment -%}
+{% render 'rz-buy-bar', part: 'bottom', product: product %}
 {% render 'product.section.info' %}
 {% comment %} ── 3-step ordering process ── {% endcomment %}
 {% render 'component.how-to-order' %}

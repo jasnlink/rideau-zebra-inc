@@ -1,4 +1,12 @@
 {
+  "buy_bar": {
+    "region": "Commander ce store",
+    "colors": "Couleur",
+    "more": "{n} autres couleurs",
+    "all": "Couleurs · {n}",
+    "close": "Fermer",
+    "reassure": "Livraison gratuite au Canada · Retours sous 30 jours"
+  },
   "buy": {
     "promises": {
       "measure": "Sur mesure, la plupart des commandes en moins de 3 semaines",

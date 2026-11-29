@@ -1,0 +1,172 @@
+{%- comment -%}
+  The product page's buy bar: for the shopper who has decided. Their color and the next step, always in reach.
+  Desktop and tablets (part: 'top', rendered in the header, so it hangs flush under it); phones (part: 'bottom', fixed
+  at the bottom with the safe area added). Both start hidden; src/js/rz-ui/buy-bar.js shows them once the main button
+  has scrolled away and fills their words from the windows module's state (src/js/rz/buy-bar.js), in the measuring
+  flow's own words. A color is a real link to that color's product; the measured windows come along.
+  Colors: the same set and order as component.color-selector (the color-group: tag). Desktop names the current one
+  and shows up to six more; past that, five and "+N". Phones fit four; past that, the current, two more and "+N".
+  Params: part ('top' | 'bottom'), product
+  Usage: {% render 'rz-buy-bar', part: 'top', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign windows = false
+  for tag in product.tags
+    if tag == 'product-type:zebra-blinds' or tag == 'product-type:opaque-blinds'
+      assign windows = true
+    endif
+  endfor
+  assign short_name = product.title | split: ' - ' | first
+  capture from_price
+    render 'price', cents: product.price_min
+  endcapture
+  assign price_slot = '{price' | append: '}'
+  if windows
+    assign bar_price = 'your_windows.from' | t | replace: price_slot, from_price
+    assign bar_label = 'your_windows.measure' | t
+  else
+    capture bar_price
+      render 'price', cents: product.selected_or_first_available_variant.price
+    endcapture
+    assign bar_label = 'products.product.add_to_cart' | t
+  endif
+
+  comment
+    The colors: every product sharing this one's color-group: tag, as the color step lists them.
+  endcomment
+  assign group_tag = ''
+  for tag in product.tags
+    if tag contains 'color-group:'
+      assign group_tag = tag
+      break
+    endif
+  endfor
+  assign count = 0
+  if group_tag != blank
+    for item in collections.all.products
+      if item.tags contains group_tag and item.metafields.custom.color_key_name.value != blank
+        assign count = count | plus: 1
+      endif
+    endfor
+  endif
+  if count < 2
+    assign count = 0
+  endif
+-%}
+{%- capture ruler -%}<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15.5 15.5 3l5.5 5.5L8.5 21zM7 11.5l1.8 1.8M10 8.5l1.8 1.8M13 5.5l1.8 1.8"/></svg>{%- endcapture -%}
+{%- capture cart_icon -%}<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h2.2l2.2 10.5h10.4L20 7.5H6.6M9 19.5a1 1 0 1 0 0 .01M17 19.5a1 1 0 1 0 0 .01"/></svg>{%- endcapture -%}
+{%- capture spinner -%}<span data-bb-spinner hidden class="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-content-inverse/35 border-t-content-inverse animate-spin" aria-hidden="true"></span>{%- endcapture -%}
+
+{%- if part == 'top' -%}
+  {% render 'rz-buy-bar-strings' %}
+  <div data-buy-bar="top" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="absolute inset-x-0 top-full z-20 border-b border-content-light bg-surface-50/95 backdrop-blur shadow-[0_8px_16px_-12px_rgba(28,25,23,0.35)]">
+    <div class="rz-container py-2.5 flex items-center gap-5">
+      <div class="flex-[0_1_auto] min-w-[120px] max-w-[300px] flex items-center gap-3">
+        {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 88, height: 88, crop: 'center' | image_tag: alt: '', width: 44, height: 44, loading: 'lazy', class: 'h-11 w-11 shrink-0 rounded-md object-cover bg-surface-200' }}{%- endif -%}
+        <div class="min-w-0">
+          <p title="{{ short_name | escape }}" class="font-serif font-bold text-base leading-tight truncate">{{ short_name }}</p>
+          {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
+          {%- assign review_count = review_count | strip | plus: 0 -%}
+          {%- assign review_label = 'products.reviews.review_count' | t: count: review_count -%}
+          <div class="mt-0.5 whitespace-nowrap">{% render 'component.star-rating', rating: 5.0, label: review_label, size_class: 'h-3 w-3', text_class: 'text-[13px]' %}</div>
+        </div>
+      </div>
+      {%- if count > 0 -%}
+        <div role="group" aria-label="{{ 'buy_bar.colors' | t }}" class="shrink-0 flex items-center gap-1.5">
+          {%- assign shown = 0 -%}
+          {%- assign others_cap = 6 -%}
+          {%- assign others = count | minus: 1 -%}
+          {%- if others > others_cap -%}{%- assign others_cap = 5 -%}{%- endif -%}
+          {%- for item in collections.all.products -%}
+            {%- unless item.tags contains group_tag and item.metafields.custom.color_key_name.value != blank -%}{%- continue -%}{%- endunless -%}
+            {%- capture cname -%}products.product.cordless_zebra_blinds.color_selector.options.{{ item.metafields.custom.color_key_name.value }}{%- endcapture -%}
+            {%- assign cname = cname | t -%}
+            {%- capture fill -%}{%- if item.metafields.custom_filters.texture != blank -%}background: url('{{ item.metafields.custom_filters.texture | image_url: width: 64 }}') center / cover no-repeat, {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- else -%}background: {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- endif -%}{%- endcapture -%}
+            {%- if item.id == product.id -%}
+              <a href="{{ item.url }}" data-bb-color aria-current="true" class="inline-flex items-center gap-1.5 h-9 max-w-[200px] pl-1 pr-3 rounded-full border border-brand-500 bg-brand-50 text-brand-700 text-[13px] font-medium no-underline whitespace-nowrap">
+                <span class="h-[26px] w-[26px] shrink-0 rounded-full border border-content-tertiary" style="{{ fill }}" aria-hidden="true"></span><span class="truncate">{{ cname }}</span>
+              </a>
+            {%- elsif shown < others_cap -%}
+              {%- assign shown = shown | plus: 1 -%}
+              <a href="{{ item.url }}" data-bb-color aria-label="{{ cname | escape }}" class="group relative inline-flex items-center justify-center h-9 w-9 rounded-full border border-content-light bg-surface-white">
+                <span class="h-[26px] w-[26px] rounded-full border border-content-tertiary" style="{{ fill }}" aria-hidden="true"></span>
+                <span class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1.5 px-2 py-1 rounded bg-content text-content-inverse text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" aria-hidden="true">{{ cname }}</span>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- assign rest = others | minus: shown -%}
+          {%- if rest > 0 -%}
+            <button type="button" data-bb-more aria-expanded="false" aria-controls="bb-tray-top" aria-label="{{ 'buy_bar.more' | t | replace: '{n}', rest | escape }}" class="h-9 w-9 rounded-full border border-content-light bg-surface-white aria-expanded:bg-brand-50 text-[13px] font-semibold">+{{ rest }}</button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="flex-1 min-w-0"></div>
+      <div class="shrink-0 text-right leading-snug" aria-live="polite">
+        <p data-bb-price class="text-lg whitespace-nowrap">{{ bar_price }}</p>
+        <p data-bb-sub class="mt-0.5 ml-auto max-w-[280px] text-xs text-content-secondary data-[tone=good]:text-green-700 data-[tone=bad]:text-red-700">{{ 'buy_bar.reassure' | t }}</p>
+      </div>
+      <button type="button" data-bb-action class="shrink-0 inline-flex items-center gap-2 min-h-11 px-5 rounded-md bg-content text-content-inverse text-sm font-medium uppercase tracking-wide whitespace-nowrap hover:bg-brand-500 transition-colors">
+        {{ spinner }}<span data-bb-icon>{%- if windows -%}{{ ruler }}{%- else -%}{{ cart_icon }}{%- endif -%}</span><span data-bb-label>{{ bar_label }}</span>
+      </button>
+    </div>
+    {%- if count > 0 -%}
+      <div id="bb-tray-top" data-bb-tray hidden class="absolute top-full mt-2 left-4 sm:left-8 xl:left-[max(2rem,calc((100%-1280px)/2+2rem))] w-[520px] max-w-[calc(100%-2rem)] p-4 rounded-md border border-content-light bg-surface-white shadow-xl">
+        <p class="rz-overline !text-xs mb-2.5">{{ 'buy_bar.all' | t | replace: '{n}', count }}</p>
+        <div class="grid grid-cols-3 gap-1.5">{% render 'rz-buy-bar-tray', product: product, group_tag: group_tag %}</div>
+      </div>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  <div data-buy-bar="bottom" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="fixed inset-x-0 bottom-0 z-30 border-t border-content-light bg-surface-50/95 backdrop-blur shadow-[0_-8px_16px_-12px_rgba(28,25,23,0.35)] px-4 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
+    {%- if count > 0 -%}
+      <div id="bb-tray-bottom" data-bb-tray hidden class="absolute inset-x-0 bottom-full px-4 pt-3.5 pb-4 border-t border-content-light bg-surface-white shadow-[0_-12px_24px_-12px_rgba(28,25,23,0.35)]">
+        <div class="flex items-center justify-between gap-3">
+          <p class="rz-overline !text-xs">{{ 'buy_bar.all' | t | replace: '{n}', count }}</p>
+          <button type="button" data-bb-tray-close aria-label="{{ 'buy_bar.close' | t }}" class="rz-icon-btn !p-0 h-8 w-8 shrink-0">{% render 'icon-close', class: 'h-3.5 w-3.5 fill-content-inverse' %}</button>
+        </div>
+        <div class="mt-2.5 grid grid-cols-2 gap-1.5">{% render 'rz-buy-bar-tray', product: product, group_tag: group_tag %}</div>
+      </div>
+    {%- endif -%}
+    <div class="flex items-baseline justify-between gap-3" aria-live="polite">
+      <p data-bb-line data-name="{{ short_name | escape }}" class="min-w-0 text-sm leading-5 truncate data-[tone=good]:text-green-700 data-[tone=bad]:text-red-700"><span data-bb-lead class="font-semibold">{{ short_name }}</span><span data-bb-rest></span></p>
+      <p data-bb-price-short class="shrink-0 text-[15px] leading-5 whitespace-nowrap">{{ bar_price | remove: '.00' }}</p>
+    </div>
+    <div class="mt-2 flex items-center justify-between gap-3">
+      {%- if count > 0 -%}
+        <div role="group" aria-label="{{ 'buy_bar.colors' | t }}" class="-ml-1 flex items-center gap-1">
+          {%- assign slots = 0 -%}
+          {%- if count > 4 -%}{%- assign places_others = 2 -%}{%- else -%}{%- assign places_others = 3 -%}{%- endif -%}
+          {%- comment -%} The current color first when they don't all fit {%- endcomment -%}
+          {%- for pass in (1..2) -%}
+            {%- for item in collections.all.products -%}
+              {%- unless item.tags contains group_tag and item.metafields.custom.color_key_name.value != blank -%}{%- continue -%}{%- endunless -%}
+              {%- assign is_current = false -%}{%- if item.id == product.id -%}{%- assign is_current = true -%}{%- endif -%}
+              {%- if count > 4 -%}
+                {%- if pass == 1 and is_current == false -%}{%- continue -%}{%- endif -%}
+                {%- if pass == 2 and is_current -%}{%- continue -%}{%- endif -%}
+                {%- if pass == 2 and slots >= places_others -%}{%- continue -%}{%- endif -%}
+                {%- if pass == 2 -%}{%- assign slots = slots | plus: 1 -%}{%- endif -%}
+              {%- elsif pass == 2 -%}{%- continue -%}
+              {%- endif -%}
+              {%- capture cname -%}products.product.cordless_zebra_blinds.color_selector.options.{{ item.metafields.custom.color_key_name.value }}{%- endcapture -%}
+              {%- assign cname = cname | t -%}
+              {%- capture fill -%}{%- if item.metafields.custom_filters.texture != blank -%}background: url('{{ item.metafields.custom_filters.texture | image_url: width: 64 }}') center / cover no-repeat, {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- else -%}background: {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- endif -%}{%- endcapture -%}
+              <a href="{{ item.url }}" data-bb-color aria-label="{{ cname | escape }}"{% if is_current %} aria-current="true"{% endif %} class="group h-8 w-8 flex items-center justify-center rounded-full">
+                <span class="h-6 w-6 rounded-full border border-content-tertiary group-aria-[current=true]:shadow-[0_0_0_2px_#fafaf9,0_0_0_4px_#6366f1]" style="{{ fill }}" aria-hidden="true"></span>
+              </a>
+            {%- endfor -%}
+          {%- endfor -%}
+          {%- if count > 4 -%}
+            {%- assign rest = count | minus: 3 -%}
+            <button type="button" data-bb-more aria-expanded="false" aria-controls="bb-tray-bottom" aria-label="{{ 'buy_bar.more' | t | replace: '{n}', rest | escape }}" class="h-8 w-8 rounded-full border border-content-tertiary bg-surface-white aria-expanded:bg-brand-50 text-xs font-semibold">+{{ rest }}</button>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <span></span>
+      {%- endif -%}
+      <button type="button" data-bb-action class="shrink-0 inline-flex items-center gap-1.5 h-10 px-3.5 rounded-md bg-content text-content-inverse text-[13px] font-medium uppercase tracking-wide whitespace-nowrap">
+        {{ spinner }}<span data-bb-icon>{%- if windows -%}{{ ruler }}{%- else -%}{{ cart_icon }}{%- endif -%}</span><span data-bb-short>{{ bar_label }}</span>
+      </button>
+    </div>
+  </div>
+{%- endif -%}

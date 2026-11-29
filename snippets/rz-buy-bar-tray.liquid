@@ -1,0 +1,15 @@
+{%- comment -%}
+  Every color of this blind's line, for the buy bar's "+N" panels (snippets/rz-buy-bar.liquid): a link per color with
+  its swatch and name; the current one in indigo.
+  Params: product, group_tag (the product's color-group: tag)
+  Usage: {% render 'rz-buy-bar-tray', product: product, group_tag: group_tag %}
+{%- endcomment -%}
+{%- for item in collections.all.products -%}
+  {%- unless item.tags contains group_tag and item.metafields.custom.color_key_name.value != blank -%}{%- continue -%}{%- endunless -%}
+  {%- capture cname -%}products.product.cordless_zebra_blinds.color_selector.options.{{ item.metafields.custom.color_key_name.value }}{%- endcapture -%}
+  {%- assign cname = cname | t -%}
+  {%- capture fill -%}{%- if item.metafields.custom_filters.texture != blank -%}background: url('{{ item.metafields.custom_filters.texture | image_url: width: 64 }}') center / cover no-repeat, {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- else -%}background: {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- endif -%}{%- endcapture -%}
+  <a href="{{ item.url }}" data-bb-color{% if item.id == product.id %} aria-current="true"{% endif %} class="flex items-center gap-2 min-w-0 h-11 pl-2 pr-2.5 rounded-md border border-content-light bg-surface-white text-sm font-medium no-underline aria-[current=true]:border-brand-500 aria-[current=true]:bg-brand-50 aria-[current=true]:text-brand-700">
+    <span class="h-[26px] w-[26px] shrink-0 rounded-full border border-content-tertiary" style="{{ fill }}" aria-hidden="true"></span><span class="truncate">{{ cname }}</span>
+  </a>
+{%- endfor -%}

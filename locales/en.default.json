@@ -1,4 +1,12 @@
 {
+  "buy_bar": {
+    "region": "Order this blind",
+    "colors": "Color",
+    "more": "{n} more colors",
+    "all": "Colors · {n}",
+    "close": "Close",
+    "reassure": "Free shipping across Canada · 30-day returns"
+  },
   "buy": {
     "promises": {
       "measure": "Made to measure, most orders within 3 weeks",
