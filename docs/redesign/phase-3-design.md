@@ -37,12 +37,13 @@ When they reverse something, replace its line. The dated sections below keep the
 - "Find your blinds" on desktop: the left panel, one card in three parts: the rooms as the Catalog menu's photo tiles,
   what you need as a hairline list (brand-50 fill and a check on the pick), then the collections in the same list
   (2026-11-29).
-- On phones and tablets: at the top of the page everything is laid out under the title, as round photo icons in two
-  rows that swipe sideways: the rooms and needs in the most common order (Bedroom, Living room, Sleep in, Daylight with
-  privacy, Home office, Patio door, Under $150, Windows you can't reach, A bright, airy room), then every collection,
-  ending in "Browse all". Once she scrolls past them, the same picks appear as one bar under the header: photo chips
-  (a thin divider before the collections) and a dark "Browse" button that opens the whole catalogue menu with photos.
-  The header stays in place; the promo bar shows only at the very top (2026-11-29).
+- On phones and tablets: under the title, a white "Find your blinds" band: the serif heading with a compact outlined
+  "Browse" button on its right, then every pick as round 56 px photo icons in two rows that swipe sideways (rooms and
+  needs in the most common order, a thin rule, then the collections), with short names (Sleep in, Daylight, Hard to
+  reach, Bright, airy, Under $150). Once she scrolls past them, the same picks become one bar under the header: two
+  rows of compact photo chips (32 px) that swipe together, and Browse in its own segment on the right (a dark round
+  icon over "Browse", set apart by a rule). Browse opens the whole catalogue menu (full names and hints, photos) over
+  a dimmed page. The header stays in place; the promo bar shows only at the very top (2026-11-29).
 - The phone menu and the catalogue's picks are one set: the same groups and names. On the catalogue a menu pick turns
   it on and closes the menu; from another page it opens the catalogue with that pick on (2026-11-29).
 - No "Measure your window" button on product cards: the shopper sees the product first (2026-11-29).
