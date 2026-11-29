@@ -1,6 +1,7 @@
 // The measuring drawer's screens for a window, and where an unfinished window picks up.
 
 export function screensFor(win) {
+  if (win && win.mount === 'curtain') return ['ready', 'track', 'width', 'height', 'name'];
   const all = ['ready', 'mount', 'depth', 'width', 'height', 'name'];
   return win && win.mount === 'outside' ? all.filter((s) => s !== 'depth') : all;
 }
@@ -8,6 +9,7 @@ export function screensFor(win) {
 export function resumeAt(win) {
   if (!win.covers) return 'ready';
   if (!win.mount) return 'mount';
+  if (win.mount === 'curtain' && !win.track) return 'track';
   if (win.mount === 'inside' && (win.depth == null || (win.covers === 'patio' && win.handle == null))) return 'depth';
   if (win.width == null) return 'width';
   if (win.height == null) return 'height';
@@ -23,6 +25,7 @@ export function nextAfter(win, screen) {
 
 // "Measure Office for an outside mount": outside sizes are taken around the frame, so the inside ones can't be reused.
 export function toOutside(win) {
+  if (win.mount === 'curtain') return win; // a curtain hangs on a track: there is no outside mount to switch to
   const w = { ...win, mount: 'outside', width: null, height: null, depth: null, handle: null, readings: { width: [], height: [] } };
   w.next = resumeAt(w);
   return w;

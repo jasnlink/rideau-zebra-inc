@@ -5,17 +5,24 @@ export const OVERLAP = { in: 2.5, cm: 6 };
 export const DEPTH_MIN_IN = 2.75;
 export const DEPTH_MIN_PREMIUM_IN = 3.5;
 
+// A curtain on a track: the track runs 8 in (20 cm) past the trim each side; the curtain stops ½ in (1 cm) off the
+// floor. The same numbers as the curtain guides (RZCurtain in docs/redesign/animations/models3d.js).
+export const CURTAIN = { past: { in: 8, cm: 20 }, gap: { in: 0.5, cm: 1 } };
+export const CURTAIN_DROP_MAX_IN = 120; // the store's longest curtain today (304 cm), until the owner says otherwise
+
 const LIMITS_IN = { width: [52 / 2.54, 90], height: [52 / 2.54, 84] };
 const TOLERANCE_IN = 0.02;
 
 export function widthToMake({ mount, readings, unit, quick }) {
   if (quick) return { value: readings[0], reason: 'as-typed' };
+  if (mount === 'curtain') return { value: readings[0] + 2 * CURTAIN.past[unit], reason: 'track' };
   if (mount === 'outside') return { value: readings[0] + 2 * OVERLAP[unit], reason: 'overlap' };
   return { value: Math.min(...readings), reason: 'narrowest' };
 }
 
 export function heightToMake({ covers, mount, sill, readings, unit, quick }) {
   if (quick) return { value: readings[0], reason: 'as-typed' };
+  if (mount === 'curtain') return { value: readings[0] - CURTAIN.gap[unit], reason: 'off-floor' };
   if (mount === 'inside') {
     return covers === 'patio'
       ? { value: Math.min(...readings), reason: 'shortest' }
@@ -26,12 +33,15 @@ export function heightToMake({ covers, mount, sill, readings, unit, quick }) {
   return { value: readings[0], reason: 'measured' };
 }
 
-export function checkSize({ width, height, unit }) {
+// A curtain's width is its own product's job (its width steps); only its drop has a limit here.
+export function checkSize({ width, height, unit, kind = 'blind' }) {
   const problems = [];
-  for (const [field, value] of [['width', width], ['height', height]]) {
+  const curtain = kind === 'curtain';
+  const fields = curtain ? [['height', height]] : [['width', width], ['height', height]];
+  for (const [field, value] of fields) {
     if (value == null) continue;
     const inches = toInches(value, unit);
-    const [min, max] = LIMITS_IN[field];
+    const [min, max] = curtain ? [LIMITS_IN.height[0], CURTAIN_DROP_MAX_IN] : LIMITS_IN[field];
     if (inches < min - TOLERANCE_IN) problems.push({ field, problem: 'too-small' });
     else if (inches > max + TOLERANCE_IN) problems.push({ field, problem: 'too-large' });
   }

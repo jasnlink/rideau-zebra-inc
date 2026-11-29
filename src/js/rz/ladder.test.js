@@ -26,3 +26,18 @@ test('premium needs more depth', () => {
   assert.deepEqual(productRules(['tier:premium', 'product-type:zebra-blinds']), { depthMinIn: 3.5 });
   assert.deepEqual(productRules(['tier:standard']), { depthMinIn: 2.75 });
 });
+
+test('ladderFromVariants keeps wide curtain steps', () => {
+  assert.equal(ladderFromVariants(variants(50, 150), { max: Infinity }).at(-1).width, 150);
+  assert.equal(ladderFromVariants(variants(50, 150)).at(-1).width, 90);
+});
+test('a title that is not a width is no step', () => {
+  assert.deepEqual(ladderFromVariants([{ id: 1, price: 18500, title: '3.6 m wide x 304 cm height on 2 m curtain track' }], { max: Infinity }), []);
+  assert.deepEqual(ladderFromVariants([{ id: 1, price: 100, title: 'Default Title' }]), []);
+});
+import { productKind } from './ladder.js';
+test('productKind', () => {
+  assert.equal(productKind(['product-type:curtains', 'tier:standard']), 'curtain');
+  assert.equal(productKind(['product-type:zebra-blinds']), 'blind');
+  assert.equal(productKind([]), 'blind');
+});

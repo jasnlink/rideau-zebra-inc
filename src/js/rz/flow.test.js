@@ -44,3 +44,22 @@ test('a window keeps its unit once anything is measured', async () => {
   assert.equal(unitLocked({ unit: 'cm', handle: 5 }), true);
   assert.equal(unitLocked({ unit: 'cm', readings: { width: [88.6], height: [] } }), true);
 });
+
+import { toOutside } from './flow.js';
+test('screensFor a curtain: where the track goes, no mount or depth', () => {
+  assert.deepEqual(screensFor({ mount: 'curtain' }), ['ready', 'track', 'width', 'height', 'name']);
+  assert.equal(nextAfter({ mount: 'curtain' }, 'ready'), 'track');
+  assert.equal(nextAfter({ mount: 'curtain' }, 'track'), 'width');
+});
+test('resumeAt a curtain', () => {
+  assert.equal(resumeAt({ mount: 'curtain' }), 'ready');
+  assert.equal(resumeAt({ covers: 'window', mount: 'curtain' }), 'track');
+  assert.equal(resumeAt({ covers: 'window', mount: 'curtain', track: 'wall' }), 'width');
+  assert.equal(resumeAt({ covers: 'window', mount: 'curtain', track: 'ceiling', width: 57.5 }), 'height');
+  assert.equal(resumeAt({ covers: 'window', mount: 'curtain', track: 'wall', width: 57.5, height: 84.75 }), 'name');
+  assert.equal(resumeAt({ covers: 'window', mount: 'curtain', track: 'wall', width: 57.5, height: 84.75, room: 'Bedroom' }), null);
+});
+test('toOutside leaves a curtain as it is', () => {
+  const c = { id: 'c', covers: 'window', mount: 'curtain', track: 'wall', width: 57.5, height: 84.75, room: 'Bedroom', next: null };
+  assert.deepEqual(toOutside(c), c);
+});

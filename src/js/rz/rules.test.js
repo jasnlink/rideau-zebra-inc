@@ -27,3 +27,23 @@ test('depth', () => {
   assert.equal(checkDepth({ covers: 'window', depth: 3.25, unit: 'in', minIn: DEPTH_MIN_PREMIUM_IN }).fits, false); // premium
 });
 test('constants', () => { assert.deepEqual(OVERLAP, { in: 2.5, cm: 6 }); assert.equal(DEPTH_MIN_IN, 2.75); });
+
+import { CURTAIN, CURTAIN_DROP_MAX_IN } from './rules.js';
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} ≈ ${b}`);
+test('curtain width: the trim plus 8 in each side', () => {
+  assert.deepEqual(widthToMake({ mount: 'curtain', readings: [41.5], unit: 'in' }), { value: 57.5, reason: 'track' });
+  const cm = widthToMake({ mount: 'curtain', readings: [105.4], unit: 'cm' });
+  near(cm.value, 145.4);
+  assert.equal(cm.reason, 'track');
+  assert.deepEqual(CURTAIN, { past: { in: 8, cm: 20 }, gap: { in: 0.5, cm: 1 } });
+});
+test('curtain drop: the reading less 1/2 in', () => {
+  assert.deepEqual(heightToMake({ covers: 'window', mount: 'curtain', readings: [85.25], unit: 'in' }), { value: 84.75, reason: 'off-floor' });
+  near(heightToMake({ covers: 'patio', mount: 'curtain', readings: [216.5], unit: 'cm' }).value, 215.5);
+});
+test('checkSize for a curtain checks only the drop', () => {
+  assert.equal(CURTAIN_DROP_MAX_IN, 120);
+  assert.deepEqual(checkSize({ width: 150, height: 84.75, unit: 'in', kind: 'curtain' }), []);
+  assert.deepEqual(checkSize({ width: 150, height: 121, unit: 'in', kind: 'curtain' }), [{ field: 'height', problem: 'too-large' }]);
+  assert.deepEqual(checkSize({ width: 150, height: 90, unit: 'in' }), [{ field: 'width', problem: 'too-large' }, { field: 'height', problem: 'too-large' }]);
+});

@@ -44,3 +44,14 @@ import { curtainGuides } from './guides.js';
 test('curtainGuides lists the three curtain guides in order', () => {
   assert.deepEqual(curtainGuides(), ['measure-curtain-width', 'measure-curtain-drop', 'measure-curtain-drop-ceiling']);
 });
+
+test('guideFor a curtain: the width, and the drop for its track', () => {
+  const c = (screen, track) => guideFor({ covers: 'window', mount: 'curtain', track, screen });
+  assert.equal(c('width', 'wall'), 'measure-curtain-width');
+  assert.equal(c('width', 'ceiling'), 'measure-curtain-width');
+  assert.equal(c('height', 'wall'), 'measure-curtain-drop');
+  assert.equal(c('height', 'ceiling'), 'measure-curtain-drop-ceiling');
+  assert.equal(c('depth', 'wall'), null);
+  assert.equal(c('track', 'wall'), null);
+  assert.equal(guideFor({ covers: 'patio', mount: 'curtain', track: 'wall', screen: 'width' }), 'measure-curtain-width');
+});

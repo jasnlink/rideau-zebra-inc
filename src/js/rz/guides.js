@@ -1,6 +1,11 @@
 // Which animated guide plays on which measuring screen (the spec's guide table).
 
-export function guideFor({ covers, mount, sill, screen }) {
+export function guideFor({ covers, mount, sill, track, screen }) {
+  if (mount === 'curtain') {
+    if (screen === 'width') return 'measure-curtain-width';
+    if (screen === 'height') return track === 'ceiling' ? 'measure-curtain-drop-ceiling' : 'measure-curtain-drop';
+    return null;
+  }
   const patio = covers === 'patio';
   if (screen === 'depth') {
     if (mount !== 'inside') return null;
