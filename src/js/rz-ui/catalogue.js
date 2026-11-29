@@ -80,12 +80,28 @@ export function initCatalogue() {
     scrollToFirstGroup();
   }
 
+  const later = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn)); // after the drawer lets go of the page
+  const closeMenu = () => { if (window.RZDrawer) window.RZDrawer.close('mobile-menu'); };
+
   document.addEventListener('click', (e) => {
-    const el = e.target.closest && e.target.closest('[data-rz-pick]');
-    if (!el || !root.contains(el)) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return; // a new tab keeps its own address
+    const el = e.target.closest && e.target.closest('[data-rz-pick], [data-rz-menu-jump]');
+    if (!el) return;
+    const inMenu = !!el.closest('[data-rz-menu-picks]');
+    if (!inMenu && !root.contains(el)) return;
+    // The phone menu's collections jump to their section here, when it shows
+    const jump = el.getAttribute('data-rz-menu-jump');
+    if (jump) {
+      const sec = document.getElementById(jump);
+      if (!sec || sec.hidden) return; // let the link open the collection's page
+      e.preventDefault();
+      closeMenu();
+      later(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      return;
+    }
     e.preventDefault();
-    pick(el.getAttribute('data-rz-pick'));
+    const id = el.getAttribute('data-rz-pick');
+    if (inMenu) { closeMenu(); later(() => pick(id)); } else pick(id);
   });
 
   // ── Browse: hangs from whatever is above it (the bar while it shows, else the header), over a dim backdrop
