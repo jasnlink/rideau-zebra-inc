@@ -32,3 +32,37 @@ test('a product in two groups counts once', () => {
   assert.equal(visibleFor(cat, null).total, 2);
   assert.equal(visibleFor(cat, 'p').shown, 1);
 });
+
+import { headFor, urlFor, countText } from './catalogue.js';
+
+const S = { title: 'Catalog', subtitle: 'Every blind.', colors: '{n} colors', color_one: '1 color', products: '{n} products', product_one: '1 product',
+  pick_sub_room: '{n} blinds for {room}.', pick_sub_need: '{hint}. {n} products.',
+  rooms: { bedroom: { result: 'the bedroom' } }, needs: { budget: { hint: 'Blinds that start under $150' } },
+  groups: { zebra: { name: 'Zebra blinds', line: 'Soft bands.' }, outdoor: { name: 'Outdoor', line: 'Patio.' } } };
+const C2 = { groups: [{ id: 'zebra', products: ['a', 'b'] }, { id: 'outdoor', products: ['o'] }],
+  picks: [{ id: 'bedroom', kind: 'room', title: 'Bedroom blinds', url: '/collections/bedroom-blinds', products: ['a'] },
+    { id: 'budget', kind: 'need', title: 'Blinds under $150', url: '/collections/blinds-under-150', products: ['a', 'b'] }], chipOrder: [] };
+
+test('countText says colors, or products for outdoor, with one and many', () => {
+  assert.equal(countText(S, 1, 'colors'), '1 color');
+  assert.equal(countText(S, 4, 'colors'), '4 colors');
+  assert.equal(countText(S, 3, 'products'), '3 products');
+  assert.equal(countText(S, 1, 'products'), '1 product');
+});
+
+test('headFor names a room pick after its store title', () =>
+  assert.deepEqual(headFor(C2, S, 'bedroom', ''), { title: 'Bedroom blinds', sub: '1 blinds for the bedroom.', count: '' }));
+
+test('headFor names a need pick by its hint', () =>
+  assert.deepEqual(headFor(C2, S, 'budget', ''), { title: 'Blinds under $150', sub: 'Blinds that start under $150. 2 products.', count: '' }));
+
+test('headFor without a pick names the focused group, else the catalogue', () => {
+  assert.deepEqual(headFor(C2, S, null, 'zebra'), { title: 'Zebra blinds', sub: 'Soft bands.', count: '2 colors' });
+  assert.deepEqual(headFor(C2, S, null, 'outdoor'), { title: 'Outdoor', sub: 'Patio.', count: '1 product' });
+  assert.deepEqual(headFor(C2, S, null, ''), { title: 'Catalog', sub: 'Every blind.', count: '' });
+});
+
+test('urlFor goes to the pick’s own address, and back to the base without one', () => {
+  assert.equal(urlFor(C2, 'bedroom', '/collections/zebra'), '/collections/bedroom-blinds');
+  assert.equal(urlFor(C2, null, '/collections/zebra'), '/collections/zebra');
+});

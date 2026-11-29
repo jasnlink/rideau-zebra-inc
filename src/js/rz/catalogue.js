@@ -32,3 +32,36 @@ export function visibleFor(cat, pickId) {
   });
   return { pick: pick ? pick.id : null, handles, groups, shown: shown.size, total: all.size };
 }
+
+const fill = (s, vals) => String(s || '').replace(/\{(\w+)\}/g, (m, k) => (k in vals ? String(vals[k]) : m));
+
+// "1 color", "4 colors", "3 products": unit is 'colors' (blinds and curtains) or 'products' (outdoor).
+export function countText(strings, n, unit) {
+  if (unit === 'products') return n === 1 ? strings.product_one : fill(strings.products, { n });
+  return n === 1 ? strings.color_one : fill(strings.colors, { n });
+}
+
+// The page head for a pick (its store title and "5 blinds for the bedroom."), a focused group (name, line, count), or
+// the whole catalogue. Mirrors the server's head in snippets/rz-catalogue.liquid.
+export function headFor(cat, strings, pickId, focusId) {
+  const pick = cat.picks.find((p) => p.id === pickId);
+  if (pick) {
+    const n = pick.products.length;
+    const sub = pick.kind === 'room'
+      ? fill(strings.pick_sub_room, { n, room: ((strings.rooms || {})[pick.id] || {}).result || '' })
+      : fill(strings.pick_sub_need, { n, hint: ((strings.needs || {})[pick.id] || {}).hint || '' });
+    return { title: pick.title, sub, count: '' };
+  }
+  const g = focusId && cat.groups.find((x) => x.id === focusId);
+  if (g) {
+    const s = (strings.groups || {})[g.id] || {};
+    return { title: s.name || '', sub: s.line || '', count: countText(strings, g.products.length, g.id === 'outdoor' ? 'products' : 'colors') };
+  }
+  return { title: strings.title, sub: strings.subtitle, count: '' };
+}
+
+// Where the address goes after a pick: the pick's own collection address, or the page's base address without one.
+export function urlFor(cat, pickId, baseUrl) {
+  const pick = cat.picks.find((p) => p.id === pickId);
+  return pick ? pick.url : baseUrl;
+}

@@ -9,6 +9,7 @@ import { initUnitSwitches } from "./rz-ui/unit-switch";
 import { initInstallOptin } from "./rz-ui/install-optin";
 import { initMeasurePage } from "./rz-ui/measure-page";
 import { initInstallPage } from "./rz-ui/install-page";
+import { initCatalogue } from "./rz-ui/catalogue";
 import { store } from "./rz-ui/measure-drawer";
 
 function safely(init) {
@@ -31,6 +32,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     safely(() => initInstallOptin(document.querySelector('[data-install-optin]'), store));
     safely(initMeasurePage);
     safely(initInstallPage);
+    safely(initCatalogue);
     initAddCartAction();
     initCharityDonation();
     initAnalytics();

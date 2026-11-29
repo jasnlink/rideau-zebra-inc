@@ -128,7 +128,7 @@
 {%- capture chair_icon -%}<svg class="h-1/2 w-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 20l3-8h6l3 8M8 12l-2-6M16 12l2-6M5 16h14"/></svg>{%- endcapture -%}
 {%- capture arrow -%}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}{%- endcapture -%}
 
-<div data-rz-catalogue data-rz-focus="{{ focus }}" data-rz-pick-initial="{{ pick }}">
+<div data-rz-catalogue data-rz-focus="{{ focus }}" data-rz-pick-initial="{{ pick }}" data-rz-base-url="{% if pick == blank %}{{ request.path }}{% else %}{{ routes.collections_url }}{% endif %}">
   {% render 'rz-catalogue-data' %}
   {% render 'rz-catalogue-strings' %}
 
@@ -331,7 +331,7 @@
                   <h2 id="{{ g }}-title" class="rz-h2">{{ name_key | t }}</h2>
                   <p class="mt-2 max-w-xl text-content-secondary">{{ line_key | t }}</p>
                 </div>
-                <p class="text-sm text-content-secondary" data-rz-group-count="{{ g }}">
+                <p class="text-sm text-content-secondary" data-rz-group-count="{{ g }}" data-rz-count-unit="{% if g == 'outdoor' %}products{% else %}colors{% endif %}">
                   {%- if g == 'outdoor' -%}{{ 'catalogue.products' | t | replace: '{n}', shown }}{%- elsif shown == 1 -%}{{ 'catalogue.color_one' | t }}{%- else -%}{{ 'catalogue.colors' | t | replace: '{n}', shown }}{%- endif -%}
                 </p>
               </div>

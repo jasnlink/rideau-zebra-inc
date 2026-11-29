@@ -548,6 +548,10 @@
     .scrollbar-hide::-webkit-scrollbar {
         display: none;
     }
+    /* A collection a room or need leaves empty stays listed, faded, with its 0 */
+    [data-rz-empty] {
+        opacity: 0.45;
+    }
     /* The catalogue's desktop panel stays in view only where the whole card fits on screen */
     @media (min-width: 1024px) and (min-height: 1080px) {
         .rz-cat-panel {
