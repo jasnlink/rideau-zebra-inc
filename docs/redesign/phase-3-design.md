@@ -34,9 +34,11 @@ When they reverse something, replace its line. The dated sections below keep the
 **Collection**
 - One page with every collection stacked, one under the next (2026-11-26).
 - "Find your blinds" offers ready-made shortcuts, one pick at a time, each one a collection in the store (2026-11-26).
-- "Find your blinds" stays the left panel on desktop (the card above the products on phones). Restyled 2026-11-29: the
-  rooms as the Catalog menu's photo tiles, what you need as a hairline list with the brand-50 fill and a check on the
-  pick (2026-11-29).
+- "Find your blinds" on desktop: the left panel, one card in three parts: the rooms as the Catalog menu's photo tiles,
+  what you need as a hairline list (brand-50 fill and a check on the pick), then the collections in the same list
+  (2026-11-29).
+- On phones and tablets: a second bar under the header, sticky, with three menus in the header's voice (Room, What you
+  need, Collections), each opening a panel under the bar; the pick shows beside its menu (2026-11-29).
 - No "Measure your window" button on product cards: the shopper sees the product first (2026-11-29).
 
 **Product**
