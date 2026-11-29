@@ -1177,6 +1177,106 @@
       },
       "copy": {}
     },
+    "measure_curtain_width": {
+      "title": "A curtain: the width of the track",
+      "steps": {
+        "1": {
+          "label": "Measure across the trim",
+          "text": "A curtain hangs from a track on the wall, above and past the window. Hook the tape on one outer edge of the trim and read it at the other. Here it reads {trim}."
+        },
+        "2": {
+          "label": "Add {extra} each side",
+          "text": "Add {extra} on each side, so the open curtain gathers beside the window and leaves all the glass clear."
+        },
+        "3": {
+          "label": "A track {total} wide",
+          "text": "Your track is {total}: {trim} plus {extra} twice. The curtain closes across the whole window and opens clear of it."
+        }
+      },
+      "values": {
+        "trim": {
+          "in": "41 ½ in",
+          "cm": "105.4 cm"
+        },
+        "extra": {
+          "in": "8 in",
+          "cm": "20 cm"
+        },
+        "total": {
+          "in": "57 ½ in",
+          "cm": "145.4 cm"
+        }
+      },
+      "copy": {}
+    },
+    "measure_curtain_drop": {
+      "title": "A curtain: the drop to the floor",
+      "steps": {
+        "1": {
+          "label": "Mark the track {above} above the trim",
+          "text": "The track goes on the wall {above} above the window’s trim. Measure up from the top of the trim and make a small pencil mark."
+        },
+        "2": {
+          "label": "Measure up to the mark",
+          "text": "Rest the tape on the floor beside the window and run it straight up to the mark. Here it reads {drop}."
+        },
+        "3": {
+          "label": "Take off {gap}",
+          "text": "Take off {gap} so the curtain clears the floor: {length}. It hangs straight from the track, then opens part way."
+        }
+      },
+      "values": {
+        "above": {
+          "in": "4 in",
+          "cm": "10 cm"
+        },
+        "drop": {
+          "in": "85 ¼ in",
+          "cm": "216.5 cm"
+        },
+        "gap": {
+          "in": "½ in",
+          "cm": "1 cm"
+        },
+        "length": {
+          "in": "84 ¾ in",
+          "cm": "215.5 cm"
+        }
+      },
+      "copy": {}
+    },
+    "measure_curtain_drop_ceiling": {
+      "title": "A curtain on the ceiling: the drop",
+      "steps": {
+        "1": {
+          "label": "Measure up to the ceiling",
+          "text": "For a track on the ceiling, rest the tape on the floor beside the window and run it straight up to the ceiling. Here it reads {drop}."
+        },
+        "2": {
+          "label": "Take off {gap}",
+          "text": "Take off {gap} so the curtain clears the floor: {length}."
+        },
+        "3": {
+          "label": "It hangs from the ceiling",
+          "text": "The track goes on the ceiling and the curtain falls from it to just above the floor: it closes across the window, then opens part way."
+        }
+      },
+      "values": {
+        "drop": {
+          "in": "100 in",
+          "cm": "254 cm"
+        },
+        "gap": {
+          "in": "½ in",
+          "cm": "1 cm"
+        },
+        "length": {
+          "in": "99 ½ in",
+          "cm": "253 cm"
+        }
+      },
+      "copy": {}
+    },
     "install_brackets": {
       "title": "Installing: the brackets",
       "steps": {

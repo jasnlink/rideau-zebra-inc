@@ -7,7 +7,7 @@ checks below.
 
 ## See them
 
-Serve the repo and open the gallery, which plays all 16 guides with step buttons, captions and the inch/cm switch:
+Serve the repo and open the gallery, which plays all 19 guides with step buttons, captions and the inch/cm switch:
 
 ```bash
 python3 -m http.server 8765 --bind 127.0.0.1
@@ -39,11 +39,17 @@ the tape shows the reading, then a line with the value stays where it was taken.
 | | `measure-patio-inside-height` | 4 | 42.0 s |
 | Patio door, outside mount | `measure-patio-outside-width` | 3 | 30.3 s |
 | | `measure-patio-outside-height` | 3 | 36.7 s |
+| A curtain on a track | `measure-curtain-width` | 3 | 29.6 s |
+| | `measure-curtain-drop` | 3 | 37.0 s |
+| | `measure-curtain-drop-ceiling` | 3 | 35.0 s |
 | Installing, inside mount | `install-brackets` | 6 | 109.0 s |
 | | `install-clip-in` | 3 | 27.5 s |
 | Installing, outside mount | `install-outside` | 7 | 111.1 s |
 | | `install-clip-in-outside` | 3 | 27.5 s |
 
+- **Curtains (2026-11-29, common practice, to be confirmed by the owner):** the track 4 in (10 cm) above the trim
+  or on the ceiling, 8 in (20 cm) past the trim each side, the curtain ½ in (1 cm) off the floor. They end with the
+  curtain closing, then opening part way (`RZCurtain` in `models3d.js`).
 - **No sill:** `-no-sill` is for a window without a sill (no bottom extrusion). Offer it next to the sill
   version; the customer picks the one that looks like their window.
 - **Sets per mount:** windows and patio doors each have their own set per mount, one guide per measurement.

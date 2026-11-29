@@ -1177,6 +1177,106 @@
       },
       "copy": {}
     },
+    "measure_curtain_width": {
+      "title": "Un rideau : la largeur du rail",
+      "steps": {
+        "1": {
+          "label": "Mesurez d’un bord à l’autre du cadrage",
+          "text": "Un rideau se suspend à un rail fixé au mur, au-dessus de la fenêtre et plus large qu’elle. Accrochez le ruban à un bord extérieur du cadrage et lisez-le à l’autre. Ici, il indique {trim}."
+        },
+        "2": {
+          "label": "Ajoutez {extra} de chaque côté",
+          "text": "Ajoutez {extra} de chaque côté : ouvert, le rideau se regroupe à côté de la fenêtre et laisse toute la vitre dégagée."
+        },
+        "3": {
+          "label": "Un rail de {total}",
+          "text": "Votre rail mesure {total} : {trim} plus deux fois {extra}. Le rideau se ferme sur toute la fenêtre et s’ouvre sans la cacher."
+        }
+      },
+      "values": {
+        "trim": {
+          "in": "41 ½ po",
+          "cm": "105,4 cm"
+        },
+        "extra": {
+          "in": "8 po",
+          "cm": "20 cm"
+        },
+        "total": {
+          "in": "57 ½ po",
+          "cm": "145,4 cm"
+        }
+      },
+      "copy": {}
+    },
+    "measure_curtain_drop": {
+      "title": "Un rideau : la hauteur jusqu’au sol",
+      "steps": {
+        "1": {
+          "label": "Marquez le rail {above} au-dessus du cadrage",
+          "text": "Le rail se fixe au mur, {above} au-dessus du cadrage de la fenêtre. Mesurez à partir du haut du cadrage et faites une petite marque au crayon."
+        },
+        "2": {
+          "label": "Mesurez jusqu’à la marque",
+          "text": "Posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’à la marque. Ici, il indique {drop}."
+        },
+        "3": {
+          "label": "Retirez {gap}",
+          "text": "Retirez {gap} pour que le rideau ne touche pas le sol : {length}. Il tombe droit depuis le rail, puis s’ouvre en partie."
+        }
+      },
+      "values": {
+        "above": {
+          "in": "4 po",
+          "cm": "10 cm"
+        },
+        "drop": {
+          "in": "85 ¼ po",
+          "cm": "216,5 cm"
+        },
+        "gap": {
+          "in": "½ po",
+          "cm": "1 cm"
+        },
+        "length": {
+          "in": "84 ¾ po",
+          "cm": "215,5 cm"
+        }
+      },
+      "copy": {}
+    },
+    "measure_curtain_drop_ceiling": {
+      "title": "Un rideau au plafond : la hauteur",
+      "steps": {
+        "1": {
+          "label": "Mesurez jusqu’au plafond",
+          "text": "Pour un rail au plafond, posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’au plafond. Ici, il indique {drop}."
+        },
+        "2": {
+          "label": "Retirez {gap}",
+          "text": "Retirez {gap} pour que le rideau ne touche pas le sol : {length}."
+        },
+        "3": {
+          "label": "Il tombe du plafond",
+          "text": "Le rail se fixe au plafond et le rideau tombe jusqu’au ras du sol : il se ferme sur la fenêtre, puis s’ouvre en partie."
+        }
+      },
+      "values": {
+        "drop": {
+          "in": "100 po",
+          "cm": "254 cm"
+        },
+        "gap": {
+          "in": "½ po",
+          "cm": "1 cm"
+        },
+        "length": {
+          "in": "99 ½ po",
+          "cm": "253 cm"
+        }
+      },
+      "copy": {}
+    },
     "install_brackets": {
       "title": "Installation : les supports",
       "steps": {

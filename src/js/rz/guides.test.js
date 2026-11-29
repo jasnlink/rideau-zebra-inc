@@ -38,3 +38,9 @@ test('captions fill in the example values in the chosen unit', () => {
   assert.equal(fillValues('Here it reads {top}.', values, 'in'), 'Here it reads 34 ⅞ in.');
   assert.equal(fillValues('Unknown {nope} stays.', values, 'in'), 'Unknown {nope} stays.');
 });
+
+import { curtainGuides } from './guides.js';
+
+test('curtainGuides lists the three curtain guides in order', () => {
+  assert.deepEqual(curtainGuides(), ['measure-curtain-width', 'measure-curtain-drop', 'measure-curtain-drop-ceiling']);
+});
