@@ -186,6 +186,15 @@ scratch files) so they can be checked.
   of the home bar and corners) are owed.
 - **French copy** for the promises and the bar is proposed.
 
+**Final review (fresh reviewer) and fixes**
+- Fixed: the bar could miss a jump past the main button (a reload mid-page, a long scroll to the reviews); a moment
+  under the header where neither the button nor the bar showed; curtains got no feedback in the bar; the desktop bar
+  overflowed at 1024–1279 px; the phone button was clipped at 360 px.
+- Deferred minors: a tick while adding drops the bar's spinner; the phone's red failure line is cut before the phone
+  number; French reads "Cuisine: Prochaine étape : hauteur"; curtains' phone price keeps the server's format; the
+  desktop color panel sits off at very wide and 1024–1279 px screens; in landscape, the phone color panel and the phone
+  menu don't clear the notch.
+
 ## Deferred minors (from the final review, not fixed)
 
 - drawer's add label hard-codes $60 (6000) instead of the service price; buying-area total leaves installation out.
