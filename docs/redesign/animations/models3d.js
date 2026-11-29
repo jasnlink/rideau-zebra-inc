@@ -212,6 +212,83 @@
 
 (function (root) {
   'use strict';
+  // ---- A curtain on a track, for the curtain guides. The track hangs on the wall above the window (ABOVE the trim)
+  //      or on the ceiling, and reaches PAST the trim on each side, so the open curtain gathers beside the window and
+  //      leaves the glass clear. Two sheer panels, pleated, meet in the middle when closed. The numbers are common
+  //      practice, not the store's (the owner will adjust them): 4 in above, 8 in past, 1/2 in off the floor. ----
+  if (!root.RZCurtain) root.RZCurtain = (function () {
+    var Z = root.RZ3D, M = root.RZModels, W = M.WIN;
+    var ABOVE = 4, PAST = 8, GAP = 0.5;
+    var X0 = -W.trim - PAST, X1 = W.w + W.trim + PAST;  // 57 1/2 in of track: the trim's 41 1/2 plus 8 twice
+    var TRACK_Y = W.y1 + W.trim + ABOVE;               // 85 1/4 in off the floor: 4 in above the trim
+    var CEIL_Y = 99.4;                                 // a track on the ceiling, just under it
+    var ZT = 6.2;                                      // the track's front, clear of the sill (which reaches 2 in out)
+    var ZB = 3.7, ZF = 5.2;                            // the pleats' back and front
+    var RAIL = '#e9e6e2', EDGE = M.EDGE;
+
+    // The track: a slim rail with end caps, on two wall brackets (or two clips up to the ceiling).
+    function track(s, o) {
+      o = o || {};
+      var op = o.op === undefined ? 1 : o.op;
+      if (op <= 0.001) return;
+      var y = o.y === undefined ? TRACK_Y : o.y;
+      var st = { fill: RAIL, stroke: EDGE, sw: 0.4, opacity: op, layer: 5.3 };
+      s.box([X0 - 0.4, y - 1, ZT - 1.2], [X1 + 0.4, y, ZT], st);
+      [X0 - 0.4, X1 + 0.4].forEach(function (x) {
+        s.box([x - 0.35, y - 1.15, ZT - 1.35], [x + 0.35, y + 0.15, ZT + 0.15], { fill: '#dedad5', stroke: EDGE, sw: 0.4, opacity: op, layer: 5.35 });
+      });
+      [X0 + 5, X1 - 5].forEach(function (x) {
+        if (o.ceiling) s.box([x - 0.6, y, ZT - 1], [x + 0.6, 100, ZT - 0.2], { fill: '#dedad5', stroke: EDGE, sw: 0.4, opacity: op, layer: 5.25 });
+        else s.box([x - 0.6, y - 0.8, 0], [x + 0.6, y - 0.2, ZT - 1.2], { fill: '#dedad5', stroke: EDGE, sw: 0.4, opacity: op, layer: 5.25 });
+      });
+    }
+
+    // One panel of sheer: n pleats from xa to xb (folds alternate between ZB and ZF), from the rail at y down to
+    // bottom. The heading and the hem are a little denser than the fabric.
+    function panel(s, xa, xb, y, bottom, op, n) {
+      var top = y - 1.1, step = (xb - xa) / n;
+      var fab = { fill: '#ffffff', stroke: '#e4dfd8', sw: 0.3, opacity: 0.58 * op, layer: 5.1 };
+      var band = { fill: '#fbfaf8', stroke: '#e4dfd8', sw: 0.3, opacity: 0.86 * op, layer: 5.15 };
+      for (var i = 0; i < n; i++) {
+        var xa_ = xa + i * step, xb_ = xa_ + step, za = i % 2 ? ZF : ZB, zb = i % 2 ? ZB : ZF;
+        var nn = Z.norm([-(zb - za), 0, xb_ - xa_]);
+        if (nn[2] < 0) nn = [-nn[0], 0, -nn[2]];
+        s.face([[xa_, bottom, za], [xb_, bottom, zb], [xb_, top, zb], [xa_, top, za]], nn, fab);
+        s.face([[xa_, top - 2.2, za + 0.02], [xb_, top - 2.2, zb + 0.02], [xb_, top, zb + 0.02], [xa_, top, za + 0.02]], nn, band);
+        s.face([[xa_, bottom, za + 0.02], [xb_, bottom, zb + 0.02], [xb_, bottom + 1.6, zb + 0.02], [xa_, bottom + 1.6, za + 0.02]], nn, band);
+      }
+    }
+
+    // The curtain: two panels meeting in the middle (open 0) or gathered at the ends (open 1).
+    function curtain(s, o) {
+      o = o || {};
+      var op = o.op === undefined ? 1 : o.op;
+      if (op <= 0.001) return;
+      var y = o.y === undefined ? TRACK_Y : o.y, bottom = o.bottom === undefined ? GAP : o.bottom;
+      var half = (X1 - X0) / 2, stack = half * 0.15, k = o.open || 0;
+      var wp = Z.lerp(half, stack, k);
+      panel(s, X0, X0 + wp, y, bottom, op, 10);
+      panel(s, X1 - wp, X1, y, bottom, op, 10);
+    }
+
+    // A see-through outline of the whole curtain, closed: what it will cover.
+    function ghost(s, o) {
+      o = o || {};
+      var op = o.op === undefined ? 1 : o.op;
+      if (op <= 0.001) return;
+      var y = o.y === undefined ? TRACK_Y : o.y, bottom = o.bottom === undefined ? GAP : o.bottom;
+      var st = { fill: '#c7d2fe', group: 'rz-curtain-ghost', groupOpacity: op * 0.4, layer: 5.2, sort: false };
+      s.face([[X0, bottom, 4.4], [X1, bottom, 4.4], [X1, y - 1, 4.4], [X0, y - 1, 4.4]], [0, 0, 1], st);
+      s.box([X0 - 0.4, y - 1, ZT - 1.2], [X1 + 0.4, y, ZT], st);
+    }
+
+    return { ABOVE: ABOVE, PAST: PAST, GAP: GAP, X0: X0, X1: X1, TRACK_Y: TRACK_Y, CEIL_Y: CEIL_Y, ZT: ZT, ZB: ZB, ZF: ZF,
+      track: track, curtain: curtain, ghost: ghost };
+  })();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+(function (root) {
+  'use strict';
   // ---- Patio door pieces, shared by the patio inside and outside guides (identical in both files;
   //      whichever loads first defines them). Candidates for models3d.js. ----
   if (!root.RZPatio) root.RZPatio = (function () {
