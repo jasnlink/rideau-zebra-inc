@@ -175,3 +175,29 @@ test('new sizes, or a new mount, on the window but not on its blind are a mismat
   // an unfinished window (sizes cleared while re-measuring) doesn't match its blind either
   assert.ok(blindMismatch(win('w', 'Den', '', { width: null, height: null, next: 'width' }), line, L));
 });
+
+import { ORDER_LABELS } from './order-keys.js';
+const curtainLine = (key, props) => ({ key, handle: 'silken-white-curtain-with-curtain-track', product_title: 'Silken White Curtain', final_line_price: 18500, properties: props });
+test('a curtain line rebuilds into a curtain window', () => {
+  const w = rebuildWindow(curtainLine('c1', { 'Room name': 'Bedroom', Covers: 'Window', 'Mount Type': 'Curtain', Track: 'On the ceiling', Width: '57 ½ in, plus 8 in each side for the track', Height: '99 ½ in, less ½ in to clear the floor' }), ORDER_LABELS);
+  assert.equal(w.mount, 'curtain');
+  assert.equal(w.track, 'ceiling');
+  assert.equal(w.width, 57.5);
+  assert.equal(w.height, 99.5);
+  assert.equal(w.depth, null);
+  const fr = rebuildWindow(curtainLine('c2', { 'Nom de la pièce': 'Chambre', 'Type de montage': 'Rideau', Rail: 'Au mur', Largeur: '145.4 cm, plus 20 cm de chaque côté pour le rail', Hauteur: '215.5 cm' }), ORDER_LABELS);
+  assert.equal(fr.mount, 'curtain');
+  assert.equal(fr.track, 'wall');
+  assert.equal(fr.unit, 'cm');
+});
+test('a curtain window never gets a blind to choose in the cart', () => {
+  const c = { id: 'c_1', room: 'Bedroom', which: '', covers: 'window', mount: 'curtain', track: 'wall', unit: 'in', depth: null, width: 57.5, height: 84.75, next: null, changedAt: T };
+  const e = find(groupCart([c], [], catalog, ladders, L), 'c_1');
+  assert.equal(e.state, 'curtain');
+  assert.deepEqual(e.options, []);
+});
+test('a curtain in the cart stays a curtain', () => {
+  const c = { id: 'c_1', room: 'Bedroom', which: '', covers: 'window', mount: 'curtain', track: 'wall', unit: 'in', depth: null, width: 57.5, height: 84.75, next: null, changedAt: T };
+  const e = find(groupCart([c], [curtainLine('k9', { _window: 'c_1' })], catalog, ladders, L), 'c_1');
+  assert.equal(e.state, 'with-blind');
+});

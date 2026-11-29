@@ -1643,7 +1643,8 @@
             "width": "Largeur",
             "height_measured": "Hauteur mesurée",
             "height": "Hauteur",
-            "sill": "Rebord"
+            "sill": "Rebord",
+            "track": "Rail"
           },
           "words": {
             "inside": "Intérieur",
@@ -1657,14 +1658,21 @@
             "across_casing": "d’un bord à l’autre du cadrage",
             "to_sill": "de la ligne jusqu’au rebord",
             "to_trim_bottom": "de la ligne jusqu’au bas du cadrage",
-            "to_floor": "de la ligne jusqu’au plancher"
+            "to_floor": "de la ligne jusqu’au plancher",
+            "curtain": "Rideau",
+            "wall": "Au mur",
+            "ceiling": "Au plafond",
+            "mark_to_floor": "du repère jusqu’au plancher",
+            "ceiling_to_floor": "du plafond jusqu’au plancher"
           },
           "reasons": {
             "narrowest": "la plus étroite",
             "longest": "la plus longue",
             "shortest": "la plus courte, pour dégager le plancher",
             "overlap": "{x} de plus que le cadrage de chaque côté",
-            "past_trim": "{x} sous le cadrage"
+            "past_trim": "{x} sous le cadrage",
+            "track": "plus {x} de chaque côté pour le rail",
+            "off_floor": "moins {x} pour dégager le plancher"
           }
         },
         "have_us_install": "Faites installer vos stores (+ {{ installPrice }} chacun)",

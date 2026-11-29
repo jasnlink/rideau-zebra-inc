@@ -46,13 +46,17 @@ export function rebuildWindow(item, labelsByLocale) {
     const mm = depthText.match(/(\d+(?:[.,]\d+)?)\s*mm/);
     if (mm) depth = { value: parseFloat(mm[1].replace(',', '.')) / 10, unit: 'cm' };
   }
-  const mount = isWord(mountText, labelsByLocale, 'outside') ? 'outside' : isWord(mountText, labelsByLocale, 'inside') ? 'inside' : null;
+  const mount = isWord(mountText, labelsByLocale, 'curtain') ? 'curtain'
+    : isWord(mountText, labelsByLocale, 'outside') ? 'outside' : isWord(mountText, labelsByLocale, 'inside') ? 'inside' : null;
+  const trackText = prop(item, labelsByLocale, 'track');
+  const track = mount !== 'curtain' ? undefined : isWord(trackText, labelsByLocale, 'ceiling') ? 'ceiling' : 'wall';
   return {
     id: p._window || `line:${item.key}`,
     room: prop(item, labelsByLocale, 'room') || '',
     which: prop(item, labelsByLocale, 'which') || '',
     covers: isWord(coversText, labelsByLocale, 'patio') ? 'patio' : 'window',
     mount,
+    ...(track ? { track } : {}),
     unit,
     width: inUnit(width, unit),
     height: inUnit(height, unit),
@@ -100,11 +104,13 @@ export function groupCart(windows, items, catalog, ladders, labelsByLocale) {
       return e;
     }
     if (win.next || win.width == null || win.height == null) return { win, state: 'unfinished' };
+    // The cart suggests blinds only (the catalog's kinds); a measured curtain waits for its own page.
+    if (win.mount === 'curtain') return { win, state: 'curtain', options: [], unfit: [] };
     const options = [], unfit = [];
     for (const kind of catalog) {
       const ladder = ladders.get(kind.handle);
       if (!ladder || !ladder.length) continue; // not loaded: left out quietly
-      const fit = fitFor(win, ladder, { depthMinIn: kind.depthMinIn });
+      const fit = fitFor(win, ladder, { depthMinIn: kind.depthMinIn, kind: 'blind' });
       if (fit.ok) options.push({ kind, priceCents: priceFor(ladder, toInches(win.width, win.unit)).priceCents });
       else unfit.push({ kind, reason: fit.reason });
     }

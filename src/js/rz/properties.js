@@ -2,7 +2,7 @@
 // Each number the shopper typed sits next to the size we make from it, with the reason.
 // L is the locale's products.product.cordless_zebra_blinds.order object, as is.
 import { formatLength, toInches } from './units.js';
-import { widthToMake, heightToMake, OVERLAP } from './rules.js';
+import { widthToMake, heightToMake, OVERLAP, CURTAIN } from './rules.js';
 
 const bare = (v, unit) => formatLength(v, unit).replace(/ (in|cm)$/, '');
 const readings = (list, unit) => `${list.map((v) => bare(v, unit)).join(' · ')} ${unit}`;
@@ -20,9 +20,11 @@ export function lineProperties(win, L) {
   const quick = win.source === 'quick' || !(win.readings && has(win.readings.width) && has(win.readings.height));
   const x = formatLength(OVERLAP[unit], unit);
   const reasonText = (reason) => ({
-    narrowest: R.narrowest, longest: R.longest, shortest: R.shortest,
-    overlap: R.overlap.replace('{x}', x), 'past-trim': R.past_trim.replace('{x}', x),
-  }[reason]);
+    narrowest: () => R.narrowest, longest: () => R.longest, shortest: () => R.shortest,
+    overlap: () => R.overlap.replace('{x}', x), 'past-trim': () => R.past_trim.replace('{x}', x),
+    track: () => R.track.replace('{x}', formatLength(CURTAIN.past[unit], unit)),
+    'off-floor': () => R.off_floor.replace('{x}', formatLength(CURTAIN.gap[unit], unit)),
+  }[reason] || (() => null))();
   const withReason = (value, reason) => {
     const why = reasonText(reason);
     return why ? `${formatLength(value, unit)}, ${why}` : formatLength(value, unit);
@@ -31,8 +33,10 @@ export function lineProperties(win, L) {
   out[K.room] = win.room;
   if (win.which) out[K.which] = win.which;
   out[K.covers] = win.covers === 'patio' ? W.patio : W.window;
-  out[K.mount] = win.mount === 'inside' ? W.inside : W.outside;
-  out[K.depth] = win.mount === 'inside' && win.depth != null ? depthText(win) : W.na;
+  const curtain = win.mount === 'curtain';
+  out[K.mount] = curtain ? W.curtain : win.mount === 'inside' ? W.inside : W.outside;
+  if (curtain) out[K.track] = win.track === 'ceiling' ? W.ceiling : W.wall;
+  else out[K.depth] = win.mount === 'inside' && win.depth != null ? depthText(win) : W.na;
   if (win.covers === 'patio' && win.mount === 'inside' && win.handle != null) out[K.handle] = formatLength(win.handle, unit);
 
   const wr = win.readings && has(win.readings.width) ? win.readings.width : [win.width];
@@ -49,12 +53,13 @@ export function lineProperties(win, L) {
   if (!quick) {
     if (win.mount === 'inside') out[K.height_measured] = readings(hr, unit);
     else {
-      const where = win.covers === 'patio' ? W.to_floor : win.sill === false ? W.to_trim_bottom : W.to_sill;
+      const where = curtain ? (win.track === 'ceiling' ? W.ceiling_to_floor : W.mark_to_floor)
+        : win.covers === 'patio' ? W.to_floor : win.sill === false ? W.to_trim_bottom : W.to_sill;
       out[K.height_measured] = `${formatLength(hr[0], unit)}, ${where}`;
     }
   }
   out[K.height] = withReason(win.height, h.reason);
-  if (!quick && win.covers !== 'patio' && win.sill != null) out[K.sill] = win.sill ? W.yes : W.no;
+  if (!quick && !curtain && win.covers !== 'patio' && win.sill != null) out[K.sill] = win.sill ? W.yes : W.no;
   out._window = win.id;
   return out;
 }

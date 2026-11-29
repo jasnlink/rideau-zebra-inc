@@ -13,7 +13,8 @@ export const ORDER_LABELS = {
       "width": "Width",
       "height_measured": "Height measured",
       "height": "Height",
-      "sill": "Sill"
+      "sill": "Sill",
+      "track": "Track"
     },
     "words": {
       "inside": "Inside",
@@ -27,7 +28,12 @@ export const ORDER_LABELS = {
       "across_casing": "across the casing",
       "to_sill": "line to the sill",
       "to_trim_bottom": "line to the bottom of the trim",
-      "to_floor": "line to the floor"
+      "to_floor": "line to the floor",
+      "curtain": "Curtain",
+      "wall": "On the wall",
+      "ceiling": "On the ceiling",
+      "mark_to_floor": "from the mark to the floor",
+      "ceiling_to_floor": "from the ceiling to the floor"
     }
   },
   "fr": {
@@ -42,7 +48,8 @@ export const ORDER_LABELS = {
       "width": "Largeur",
       "height_measured": "Hauteur mesurée",
       "height": "Hauteur",
-      "sill": "Rebord"
+      "sill": "Rebord",
+      "track": "Rail"
     },
     "words": {
       "inside": "Intérieur",
@@ -56,7 +63,12 @@ export const ORDER_LABELS = {
       "across_casing": "d’un bord à l’autre du cadrage",
       "to_sill": "de la ligne jusqu’au rebord",
       "to_trim_bottom": "de la ligne jusqu’au bas du cadrage",
-      "to_floor": "de la ligne jusqu’au plancher"
+      "to_floor": "de la ligne jusqu’au plancher",
+      "curtain": "Rideau",
+      "wall": "Au mur",
+      "ceiling": "Au plafond",
+      "mark_to_floor": "du repère jusqu’au plancher",
+      "ceiling_to_floor": "du plafond jusqu’au plancher"
     }
   }
 };

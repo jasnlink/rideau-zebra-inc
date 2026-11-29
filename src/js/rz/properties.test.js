@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { lineProperties, visibleProperties } from './properties.js';
+import { readFileSync } from 'node:fs';
 
 const EN = {
   keys: { room: 'Room name', which: 'Window', covers: 'Covers', mount: 'Mount Type', depth: 'Depth', handle: 'Handle clearance', width_measured: 'Width measured', width: 'Width', height_measured: 'Height measured', height: 'Height', sill: 'Sill' },
@@ -59,4 +60,26 @@ test('French keys, same hidden link', () => {
 test('only what means something to the shopper is shown', () => {
   assert.deepEqual(visibleProperties({ Width: '35 in', _window: 'w_a1', donation_type: 'percent', '_orbis_tax_receipt_consent': 'true' }), [['Width', '35 in']]);
   assert.deepEqual(visibleProperties(null), []);
+});
+
+const orderOf = (f) => JSON.parse(readFileSync(new URL(`../../../locales/${f}.json`, import.meta.url), 'utf8')).products.product.cordless_zebra_blinds.order;
+const curtainWall = { id: 'c_1', room: 'Bedroom', which: '', covers: 'window', mount: 'curtain', track: 'wall', unit: 'in', sill: null, depth: null, width: 57.5, height: 84.75, readings: { width: [41.5], height: [85.25] }, source: 'guided' };
+test('curtain line properties name the track and the drop', () => {
+  assert.deepEqual(Object.entries(lineProperties(curtainWall, orderOf('en.default'))), [
+    ['Room name', 'Bedroom'], ['Covers', 'Window'], ['Mount Type', 'Curtain'], ['Track', 'On the wall'],
+    ['Width measured', '41 ½ in across the trim'], ['Width', '57 ½ in, plus 8 in each side for the track'],
+    ['Height measured', '85 ¼ in, from the mark to the floor'], ['Height', '84 ¾ in, less ½ in to clear the floor'],
+    ['_window', 'c_1'],
+  ]);
+});
+test('a ceiling curtain in cm, in French', () => {
+  const c = { ...curtainWall, track: 'ceiling', unit: 'cm', width: 145.4, height: 253, readings: { width: [105.4], height: [254] } };
+  const p = lineProperties(c, orderOf('fr'));
+  assert.equal(p['Type de montage'], 'Rideau');
+  assert.equal(p['Rail'], 'Au plafond');
+  assert.equal(p['Largeur'], '145.4 cm, plus 20 cm de chaque côté pour le rail');
+  assert.equal(p['Hauteur mesurée'], '254 cm, du plafond jusqu’au plancher');
+  assert.equal(p['Hauteur'], '253 cm, moins 1 cm pour dégager le plancher');
+  assert.equal(p['Profondeur'], undefined);
+  assert.equal(p['Rebord'], undefined);
 });
