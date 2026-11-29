@@ -721,7 +721,7 @@
       "taken": "You already have: {list}.",
       "which_one": "Which one?",
       "called": "It’s called {name}.",
-      "name_other": "Name the other {room} window too",
+      "which_optional": "Which one in the {room}? Pick one if the room has more than one window.",
       "taken_name": "You already have a window called {name}. Pick another.",
       "rooms": {
         "living": "Living room",

@@ -103,7 +103,7 @@
       "taken": "You already have: {list}.",
       "which_one": "Which one?",
       "called": "It’s called {name}.",
-      "name_other": "Name the other {room} window too",
+      "which_optional": "Which one in the {room}? Pick one if the room has more than one window.",
       "taken_name": "You already have a window called {name}. Pick another.",
       "rooms": {
         "living": "Living room",
@@ -304,7 +304,7 @@
       "taken": "Vous avez déjà : {list}.",
       "which_one": "Laquelle?",
       "called": "Elle s’appelle {name}.",
-      "name_other": "Nommer aussi l’autre fenêtre de la pièce « {room} »",
+      "which_optional": "Laquelle dans la pièce « {room} »? Choisissez-en une si la pièce a plus d’une fenêtre.",
       "taken_name": "Vous avez déjà une fenêtre appelée {name}. Choisissez-en une autre.",
       "rooms": {
         "living": "Salon",
