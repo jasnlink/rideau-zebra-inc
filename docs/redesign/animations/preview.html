@@ -3815,12 +3815,18 @@
     // ---- step 1: the tape resting on the floor, run up the wall to the ceiling ----
     var tapeOp = Z.fade(t, 3800, 4100, 12600, 13000);
     if (tapeOp > 0) {
-      var caseT = Z.lerp(5, CEIL - 3.3, Z.seg(t, 4100, 9300));
-      O.bladeY(s, 0, caseT, TX, TZ, tapeOp, units);
+      // up the wall with the case just under the blade's end; at the top the blade runs on to the ceiling and bends
+      // forward along it, the case held out in front under the ceiling, so the reading is at the ceiling itself
+      var bend = Z.seg(t, 8800, 9300);
+      var caseT = Z.lerp(5, CEIL - 3.3, Z.seg(t, 4100, 8800));
+      var tip = Z.lerp(caseT, CEIL - 0.02, bend);
+      O.bladeY(s, 0, tip, TX, TZ, tapeOp, units);
+      if (bend > 0) s.face([[TX - 0.5, CEIL - 0.02, TZ], [TX + 0.5, CEIL - 0.02, TZ], [TX + 0.5, CEIL - 0.02, TZ + 3 * bend], [TX - 0.5, CEIL - 0.02, TZ + 3 * bend]], [0, -1, 0], { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: tapeOp, layer: 6, sort: false });
       var hk = { fill: O.HOOK, stroke: '#3b3734', sw: 0.4, opacity: tapeOp, layer: 6, sort: false, shade: false };
       s.face([[TX - 0.6, 0.02, TZ], [TX + 0.6, 0.02, TZ], [TX + 0.6, 0.02, TZ + 0.9], [TX - 0.6, 0.02, TZ + 0.9]], [0, 1, 0], hk);
       s.face([[TX - 0.6, 0.02, TZ + 0.02], [TX + 0.6, 0.02, TZ + 0.02], [TX + 0.6, 0.7, TZ + 0.02], [TX - 0.6, 0.7, TZ + 0.02]], [0, 0, 1], hk);
-      O.caseFront(s, TX - 1.5, caseT, TX + 1.6, caseT + 3.1, TZ - 0.6, TZ + 1.1, tapeOp);
+      var cz = Z.lerp(TZ - 0.6, TZ + 3, bend);
+      O.caseFront(s, TX - 1.5, caseT, TX + 1.6, caseT + 3.1, cz, cz + 1.7, tapeOp);
     }
     O.sum(s, [TX, CEIL - 0.1, TZ + 0.03], [TX, 0, TZ + 0.03], { k: Z.seg(t, 12600, 13400), op: early, tick: [1, 0, 0] });
 
