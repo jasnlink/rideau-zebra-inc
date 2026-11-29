@@ -81,6 +81,10 @@ When they reverse something, replace its line. The dated sections below keep the
 - No "Measure your window" button on product cards: the shopper sees the product first (2026-11-29).
 
 **Product**
+- Curtains: three animated measuring guides (the track's width; the drop from a track on the wall; the drop from a
+  track on the ceiling) on the How to measure page (#curtain). The curtain's page keeps its "How to measure for a
+  curtain" link even while the curtain comes in one size (2026-11-29). The numbers (4 in above the trim, 8 in past it,
+  1/2 in off the floor) are common practice until the owner confirms them.
 - Order area: title, stars, "From $145" and the four promises under it (made to measure, most orders within 3 weeks;
   free shipping across Canada; free pickup in Montreal or Longueuil; 30-day returns, 2-year warranty), the description,
   "1. Choose your color", "2. Your window", installation, Orbis, the price and the main button, the payment cards and
