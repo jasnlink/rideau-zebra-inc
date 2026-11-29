@@ -24,7 +24,7 @@
         <p>{% if customer.first_name != blank %}Hi {{ customer.first_name }}, we’re{% else %}We’re{% endif %} getting your order ready to ship. We’ll email you when it’s on its way.</p>
     {% endcase %}
     {% if rz_has_blind %}
-      <p>Your blinds are made to your measurements, which takes 1 to 2 weeks.</p>
+      <p>We’ll call or email you to confirm the details, then make your blinds to your measurements. Most orders arrive within 3 weeks.</p>
     {% endif %}
     {% if delivery_instructions != blank %}
       <p><b>Delivery information:</b> {{ delivery_instructions }}</p>

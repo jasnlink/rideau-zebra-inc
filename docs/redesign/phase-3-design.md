@@ -24,6 +24,9 @@ When they reverse something, replace its line. The dated sections below keep the
 - Every product card shows its color as a chip on the photo, with the fabric texture (2026-11-26).
 - Header: "Catalog" opens the shop menu, with by room, by need and the collections (2026-11-26).
 - Free shipping across Canada, and free pickup in Montreal or Longueuil (2026-11-27).
+- Timing: no calendar dates anywhere (the process isn't standard enough for one). Every surface says "Most orders
+  arrive within 3 weeks", that we call or email to confirm the details when an order comes in, and that we email when
+  it's ready or on its way, with tracking when it ships. "1 to 2 weeks" is gone everywhere (2026-11-29).
 
 **Home**
 - A small hero with only the headline, then the "Our blinds" grid right away (2026-11-25).
@@ -36,7 +39,7 @@ When they reverse something, replace its line. The dated sections below keep the
 - The page head names the address and stays compact: "Catalog", a collection's name, or a room or need's store
   title ("Bedroom blinds"), with one line under it (what it is, or "5 blinds for the bedroom · Show everything") and
   "‹ Catalog" above it off the main catalogue. Desktop: left-aligned over the panel and the blinds, the promise as one
-  line of three on the right (made to measure in 1 to 2 weeks, free shipping across Canada, free pickup in Montreal or
+  line of three on the right (made to measure, most orders within 3 weeks; free shipping across Canada; free pickup in Montreal or
   Longueuil). Phones: centred, the promise shortened to one line (2026-11-29).
 - One collection's address opens with that collection first, under the page head (its own heading folds into it),
   then "More collections" with the rest; it is marked in the panel. This replaces "scrolled to its section"
@@ -57,7 +60,8 @@ When they reverse something, replace its line. The dated sections below keep the
   (2026-11-29).
 - After the collections, the full order, each band alternating white and grey: Compare the types (a table, the current
   collection highlighted; only matching collections on a room or need), What our customers say with "As mentioned by"
-  logos, How ordering works with a dated "Order today, at your door by …", the FAQ, Help (book a call, call or text,
+  logos, How ordering works with "Most orders arrive within 3 weeks" (no date; step 3 says we call or email to confirm the
+  details, then make it, and email when it's on its way), the FAQ, Help (book a call, call or text,
   email, the showroom; it replaces the small "Not sure which color?" card), Guides (how to measure, how to install,
   the article that fits). Every section ends in a next step. The page's SEO: one h1 per address, a crawlable link for
   every pick and collection, breadcrumbs, product list and FAQ structured data, no review stars markup (2026-11-29).
@@ -437,7 +441,7 @@ The collection page no longer hides collections behind clicks. The Cordless / Mo
   side). Every collection starts its own row with the same three-column card grid, even with one product.
 - **Getting around:** see the collections card below.
 - **Title:** "Catalog", matching the header link. Proposed subline: "Every blind, shade and curtain we make, by
-  collection. Made to measure in 1 to 2 weeks, delivered to your door or picked up in Montreal."
+  collection. Made to measure, and most orders arrive within 3 weeks, delivered to your door or picked up in Montreal."
 - **For the build:** each collection's own URL shows this same page with that collection first (changed 2026-11-29,
   see the Settled list), so links and SEO keep working.
 - **Open items:** the camping chair's photo and price come from the store (placeholder in the mockup), and the Outdoor
@@ -569,7 +573,7 @@ the live page's content below the buying area.
   stacked full size down the left, about as long as the steps beside them; on phones and tablets a swipe carousel
   (scroll-snap) with the six thumbnails under it, the one showing with the indigo border. The video plays muted and
   looped from its poster frame.
-- **Under the price:** four promises from the store's own copy, with checks: Made to measure in 1 to 2 weeks, Free
+- **Under the price:** four promises from the store's own copy, with checks: Made to measure, most orders within 3 weeks, Free
   pickup in Montreal, 30-day returns, 2-year warranty.
 - **2. Mount:** a line under each tile ("Sits in the frame, for a clean, built-in look" / "On the wall around it; fits
   any frame") and the rule that decides it, from the store's measuring guide: less than 70 mm (2.75 in) of frame depth
@@ -609,7 +613,7 @@ specification widths (52 cm minimum) don't match the 10 in smallest width the pr
   is out of date.
 - **Free pickup in Montreal or Longueuil, by appointment** (the owner). Shopify only has one pickup location set up,
   Montreal (1915 Rue Poupart), so checkout won't offer Longueuil until a Longueuil location with local pickup is added.
-- **Updated in the mockups:** the product promises (Made to measure in 1 to 2 weeks · Free shipping across Canada ·
+- **Updated in the mockups:** the product promises (Made to measure, most orders within 3 weeks · Free shipping across Canada ·
   Free pickup in Montreal or Longueuil · 30-day returns, 2-year warranty), the product's "Pickup and delivery" list,
   the FAQ answer, step 3 of "3 Easy Steps" (home and product) and the catalogue subtitle.
 - **For the build:** update the locale strings that still say Montreal-only pickup or fixed-rate shipping
@@ -671,7 +675,7 @@ dropped. The brand band, the wide photo and the decor video now sit between grou
 | 13 | What sets us apart | grey | Start your order ↑ |
 | 14 | We are mentioned by + FM 103.3 | light indigo | View the project |
 | 15 | Orbis Canada | white | Learn more |
-| 16 | 3 Easy Steps + **new** "If you order today" | grey | Start with step 1 ↑ |
+| 16 | 3 Easy Steps + **new** "After you order" | grey | Start with step 1 ↑ |
 | 17 | FAQ + help card | white | four ways to reach us |
 | 18 | Articles, mission line | grey | See the rest; Read our mission |
 
@@ -683,8 +687,9 @@ dropped. The brand band, the wide photo and the decor video now sit between grou
   "You're looking at it". On phones the cards scroll sideways.
 - **Other colors:** the line's four product photos with the fabric chip; the picked color has the indigo border.
   In the build each card links to that color's product.
-- **If you order today:** the dates follow today's date (made to measure in 1 to 2 weeks), then free shipping or
-  pickup, then install. Build: compute the dates in the browser, so a cached page never shows a stale date.
+- **After you order** (was "If you order today"; dates dropped 2026-11-29): no dates. The steps in order: we call or
+  email to confirm the details, we make it to your measurements, we email when it's ready or on its way (tracking when
+  it ships), then install. Above them: "Most orders arrive within 3 weeks."
 
 **For the owner:**
 

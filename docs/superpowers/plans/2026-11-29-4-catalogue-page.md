@@ -137,7 +137,7 @@ Markup follows the mockup exactly.
   - `/collections`: "Catalog", "Every blind, shade and curtain we make, by collection."
   - A group: its name, its line and "2 colors"; "‹ Catalog" above.
   - A pick: the store collection's title ("Bedroom blinds"), "5 blinds for the bedroom." and "Show everything"; "‹ Catalog" above. The browser title follows the h1.
-  - Desktop: left-aligned (`rz-h1` at 40 px), the promise on the right as one line of three with small icons (Made to measure in 1 to 2 weeks · Free shipping across Canada · Free pickup in Montreal or Longueuil). Phones: centred, the promise shortened to one line (Made to measure · Free shipping · Free pickup). About 180 px on desktop instead of 300.
+  - Desktop: left-aligned (`rz-h1` at 40 px), the promise on the right as one line of three with small icons (Made to measure, most orders within 3 weeks · Free shipping across Canada · Free pickup in Montreal or Longueuil). Phones: centred, the promise shortened to one line (Made to measure · Free shipping · Free pickup). About 180 px on desktop instead of 300.
 - **Desktop (lg+):**
   - The left column (320 px) holds one card in three parts: By room (2×2 photo tiles, 3:2, serif name and "5 blinds"), What you need (hairline rows; the pick gets the brand-50 fill, brand-700 label and a check in place of its count), Collections (hairline rows, count, arrow).
   - The column is sticky only at `min-height: 1080px` (`lg:[@media(min-height:1080px)]:sticky top-6` or a plain CSS rule in `input.css`).
@@ -189,8 +189,8 @@ Markup follows the mockup exactly.
    - "5.0 from 10 Google reviews"; the three quotes from `component.reviews`, as written; "Read all reviews on Google →" (the store's Google review link).
    - Then "As mentioned by" with the six press logos already in `assets/partner-logo-*` (28 px tall, 22 px on phones).
 3. **How ordering works** (white):
-   - The three steps (copy from the mockup).
-   - A brand-50 pill: "Order today, at your door by <date>". The date is today plus 14 days, in the shop's locale (`en-CA` / `fr-CA`), computed in Liquid from `'now' | date` so it's in the HTML.
+   - The three steps (copy from the mockup). Step 3, "We confirm, make and deliver it": "We call or email you to confirm the details, make it to your measurements, then email you when it's ready for pickup or on its way, with tracking when it ships."
+   - A brand-50 pill with a clock icon: "Most orders arrive within 3 weeks". No calendar date anywhere (settled 2026-11-29).
    - A contextual link back up: "See the bedroom blinds" / "See the blackout zebra blinds" / "Choose your blinds", to `#catalog-top`.
 4. **The FAQ** (grey): as in Task 2.
 5. **Help** (white): the four cards of `component.questions-scheduler` (book a call as the one primary button, call or text, email, the showroom). This replaces the small "Not sure which color?" card.
@@ -273,7 +273,7 @@ Markup follows the mockup exactly.
 - [ ] **Step 1:** Write it. Run `npm run build` and rebuild Tailwind.
 - [ ] **Step 2:** In the browser at 390:
   - At the top: promo bar, header, title, two rows of icons, no bar.
-  - Scroll until the icons leave: the bar appears right under the header (compare `getBoundingClientRect`, no gap or overlap), the promo bar is gone and the first product card isn't covered.
+  - Scroll until the icons leave: the bar appears right under the header (compare `getBoundingClientRect`: the bar's top is the header's bottom minus 1 px, tucked under the header's border; never a gap), the promo bar is gone and the first product card isn't covered.
   - Scroll back up to the icons: the bar goes.
   - Open Browse from "Browse all" and from the bar: it sits under whatever is showing.
   - At 1440 there is no bar.

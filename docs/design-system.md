@@ -110,7 +110,7 @@ The store has two voices.
 
 **Voice: a capable local person telling you what happens next.**
 
-- **Short sentences, concrete facts.** Prefer "Made in 1 to 2 weeks." to "Experience superior craftsmanship."
+- **Short sentences, concrete facts.** Prefer "Most orders arrive within 3 weeks." to "Experience superior craftsmanship." Never promise a calendar date.
 - **Speak as "we" to "you".** In French, use "vous", plus the conversational Québec "on" where the newer copy already
   does ("On vous guide pour tout", "On s'occupe du reste"). Never "tu".
 - **No superlatives or vague praise:** no "perfect", "superior", "exquisite", "flawless", "renowned", "elevate", "look

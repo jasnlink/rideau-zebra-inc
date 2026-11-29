@@ -6,7 +6,7 @@
     "more_title": "Autres collections",
     "more_text": "Tous nos autres stores, toiles et rideaux.",
     "promise": {
-      "measure": "Sur mesure en 1 à 2 semaines",
+      "measure": "Sur mesure, la plupart en moins de 3 semaines",
       "shipping": "Livraison gratuite partout au Canada",
       "pickup": "Cueillette gratuite à Montréal ou Longueuil"
     },
@@ -315,8 +315,8 @@
       "opted_text": "L’installation (60 $) s’ajoute à votre panier avec chaque store que vous ajoutez. Vous la verrez à la dernière étape de mesure.",
       "opted_undo": "Je les installerai moi-même",
       "delivery": "Livraison et cueillette",
-      "delivery_closed": "Fabriqué en 1 à 2 semaines; livraison ou cueillette gratuite",
-      "delivery_answer": "Fabriqué sur mesure en 1 à 2 semaines, puis livré gratuitement chez vous.",
+      "delivery_closed": "La plupart des commandes arrivent en moins de 3 semaines; livraison ou cueillette gratuite",
+      "delivery_answer": "Fabriqué sur mesure, et la plupart des commandes arrivent en moins de 3 semaines. Dès que votre commande arrive, nous vous appelons ou vous écrivons pour confirmer les détails, et nous vous écrivons quand elle est en route.",
       "delivery_1": "Livraison gratuite partout au Canada",
       "delivery_2": "Cueillette gratuite à Montréal ou à Longueuil, sur rendez-vous : choisissez la cueillette au paiement et nous fixerons un moment",
       "delivery_3": "Livraison locale dans notre véhicule électrique, de Laval à la Rive-Sud",
@@ -1720,7 +1720,7 @@
         },
         "step_3": {
           "title": "On s’occupe du reste",
-          "description": "On fabrique vos stores et on les livre chez vous, prêts à installer."
+          "description": "On vous appelle ou on vous écrit pour confirmer les détails, puis on fabrique vos stores et on les livre chez vous, prêts à installer."
         }
       },
       "partners": {
@@ -2235,7 +2235,7 @@
       "list": {
         "item1_html": "Livraison locale zéro émission\u00a0: Nous offrons une livraison locale neutre en carbone pour les commandes dans la plupart des régions.",
         "item2_html": "Livraison à tarif fixe\u00a0: Un frais de livraison fixe de 25\u00a0$ s’applique à toutes les commandes de livraison.",
-        "item3_html": "Délai de livraison\u00a0: Nous sommes fiers de proposer des produits de la meilleure qualité. Pour les commandes régulières, veuillez prévoir de 2 à 4 jours ouvrables pour la livraison. Pour les commandes sur mesure, veuillez prévoir de 1 à 2 semaines. Cela nous permet de proposer des produits de la plus haute qualité aux prix les plus compétitifs.",
+        "item3_html": "Délai de livraison\u00a0: Nous sommes fiers de proposer des produits de la meilleure qualité. Chaque commande est fabriquée à vos mesures, et la plupart des commandes arrivent en moins de 3 semaines. Cela nous permet de proposer des produits de la plus haute qualité aux prix les plus compétitifs.",
         "item4_html": "Confirmation de commande\u00a0: Nous confirmerons votre commande et vous tiendrons informé par téléphone et par courriel. Le statut de votre commande sera mis à jour en conséquence.",
         "item5_html": "Droits de douane et d’importation\u00a0: Veuillez noter que les droits de douane, les taxes et les frais sont inclus dans le prix de l’article ou le coût de la livraison pour les clients canadiens. Si l’expédition a lieu hors du Canada, ces frais sont à la charge de l’acheteur.",
         "item6_html": "Ramassage local\u00a0: Nous offrons un ramassage local gratuit pour nos clients. Si vous préférez venir chercher votre commande, veuillez sélectionner l’option de ramassage local lors de la validation de la commande.",
@@ -2274,7 +2274,7 @@
       "items": {
         "1": {
           "question": "Quel est le délai de livraison\u00a0?",
-          "answer": "Les commandes standards sont expédiées en 2 à 4 jours ouvrables. Les produits sur mesure prennent 1 à 2 semaines. Nous offrons aussi le ramassage local gratuit à Montréal sur rendez-vous."
+          "answer": "La plupart des commandes arrivent en moins de 3 semaines. Dès que votre commande arrive, nous vous appelons ou vous écrivons pour confirmer les détails, puis nous fabriquons vos stores à vos mesures. Nous vous écrivons quand ils sont prêts ou en route, avec le suivi lorsqu’ils sont expédiés. La livraison est gratuite partout au Canada, et la cueillette est gratuite à Montréal ou à Longueuil, sur rendez-vous."
         },
         "2": {
           "question": "Quelle est votre politique de retour\u00a0?",

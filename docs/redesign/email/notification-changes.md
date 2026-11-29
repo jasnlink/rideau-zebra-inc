@@ -32,8 +32,8 @@ What changed from the version in use on 2026-11-28, and why:
 - **The Orbis donation reads "1% of your order"**, not "Orbis donation × 840" (its quantity is the amount in cents).
 - **"View your order" is back** as the main button, with "or Visit our store" under it. The old template left an
   empty spacer where Shopify puts it. Drop it if that was deliberate.
-- **Made to measure:** orders with a blind add "Your blinds are made to your measurements, which takes 1 to 2
-  weeks." under the greeting.
+- **Made to measure:** orders with a blind add "We’ll call or email you to confirm the details, then make your blinds to your
+  measurements. Most orders arrive within 3 weeks." under the greeting.
 - **Copy:** "Thank you for your order" (no exclamation mark); "Hi Marie," only when there's a first name; pickup reads
   "Hi Marie, we'll email you when your order is ready for pickup."; free shipping or pickup reads "Free" instead of
   "$0.00"; the footer adds the phone number.

@@ -6,7 +6,7 @@
     "more_title": "More collections",
     "more_text": "Every other blind, shade and curtain we make.",
     "promise": {
-      "measure": "Made to measure in 1 to 2 weeks",
+      "measure": "Made to measure, most orders within 3 weeks",
       "shipping": "Free shipping across Canada",
       "pickup": "Free pickup in Montreal or Longueuil"
     },
@@ -315,8 +315,8 @@
       "opted_text": "Installation ($60) goes into your cart with each blind you add. You’ll see it on the last measuring step.",
       "opted_undo": "I’ll install them myself",
       "delivery": "Delivery & pickup",
-      "delivery_closed": "Made in 1 to 2 weeks; free shipping or free pickup",
-      "delivery_answer": "Made to measure in 1 to 2 weeks, then free to your door.",
+      "delivery_closed": "Most orders arrive within 3 weeks; free shipping or free pickup",
+      "delivery_answer": "Made to measure, and most orders arrive within 3 weeks. When your order comes in, we call or email you to confirm the details, and we email you when it’s on its way.",
       "delivery_1": "Free shipping across Canada",
       "delivery_2": "Free pickup in Montreal or Longueuil, by appointment: choose pickup at checkout and we’ll set a time",
       "delivery_3": "Local delivery in our electric vehicle, from Laval to the South Shore",
@@ -1715,7 +1715,7 @@
         },
         "step_3": {
           "title": "We do the rest",
-          "description": "We make your blinds and deliver them to your door, ready to install."
+          "description": "We call or email you to confirm the details, then make your blinds and deliver them to your door, ready to install."
         }
       },
       "partners": {
@@ -2228,7 +2228,7 @@
       "list": {
         "item1_html": "Carbon-Neutral Local Delivery: We offer carbon-neutral local delivery for orders in most areas.",
         "item2_html": "Flat-Rate Delivery: A $25 flat-rate delivery fee applies to all delivery orders.",
-        "item3_html": "Delivery Time: We take pride in offering the best quality products. For regular orders, please allow for 2 to 4 business days for delivery. For made-to-measure orders, please allow for 1 to 2 weeks. This allows us to offer the highest quality products at the most competitive prices.",
+        "item3_html": "Delivery Time: We take pride in offering the best quality products. Every order is made to your measurements, and most orders arrive within 3 weeks. This allows us to offer the highest quality products at the most competitive prices.",
         "item4_html": "Order Confirmation: We will confirm your order and keep you updated via calls and emails. Your order status will be updated accordingly.",
         "item5_html": "Custom and Import Duties: Please note that import duties, taxes, and charges are included in the item price or delivery cost for Canadian customers. If shipping outside of Canada, these charges are the buyer’s responsibility.",
         "item6_html": "Local Pickup: We offer free local pickup for our customers. If you prefer to pick up your order, please select the local pickup option during checkout.",
@@ -2267,7 +2267,7 @@
       "items": {
         "1": {
           "question": "How long does delivery take?",
-          "answer": "Standard orders ship within 2 to 4 business days. Made-to-measure products take 1 to 2 weeks. We also offer free local pickup in Montreal by appointment."
+          "answer": "Most orders arrive within 3 weeks. When your order comes in, we call or email you to confirm the details, then make your blinds to your measurements. We email you when they’re ready or on their way, with tracking when they ship. Shipping is free across Canada, and pickup is free in Montreal or Longueuil, by appointment."
         },
         "2": {
           "question": "What is your return policy?",

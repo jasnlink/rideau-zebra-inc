@@ -24,7 +24,7 @@
         <p>{% if customer.first_name != blank %}Bonjour {{ customer.first_name }}, nous préparons{% else %}Nous préparons{% endif %} l’envoi de votre commande. Nous vous écrirons quand elle sera en route.</p>
     {% endcase %}
     {% if rz_has_blind %}
-      <p>Vos stores sont fabriqués sur mesure, ce qui prend 1 à 2 semaines.</p>
+      <p>Nous vous appellerons ou vous écrirons pour confirmer les détails, puis nous fabriquerons vos stores à vos mesures. La plupart des commandes arrivent en moins de 3 semaines.</p>
     {% endif %}
     {% if delivery_instructions != blank %}
       <p><b>Informations sur la livraison :</b> {{ delivery_instructions }}</p>
