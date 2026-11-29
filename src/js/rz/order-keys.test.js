@@ -12,3 +12,13 @@ test('the order keys and words in both languages match the locale files', () => 
     assert.deepEqual(ORDER_LABELS[lang].words, L.words, lang + ' words');
   }
 });
+
+test('the order labels snippet carries every key, word and reason the locale has', () => {
+  const snippet = readFileSync(new URL('../../../snippets/rz-order-labels.liquid', import.meta.url), 'utf8');
+  const L = locale('en.default');
+  for (const group of ['keys', 'words', 'reasons']) {
+    for (const k of Object.keys(L[group])) {
+      assert.ok(snippet.includes(`"${k}":{{ 'products.product.cordless_zebra_blinds.order.${group}.${k}' | t | json }}`), `${group}.${k} missing from rz-order-labels.liquid`);
+    }
+  }
+});
