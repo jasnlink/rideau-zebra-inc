@@ -247,16 +247,20 @@
     // bottom. The heading and the hem are a little denser than the fabric.
     function panel(s, xa, xb, y, bottom, op, n) {
       var top = y - 1.1, step = (xb - xa) / n;
-      var fab = { fill: '#ffffff', stroke: '#e4dfd8', sw: 0.3, opacity: 0.58 * op, layer: 5.1 };
-      var band = { fill: '#fbfaf8', stroke: '#e4dfd8', sw: 0.3, opacity: 0.86 * op, layer: 5.15 };
+      // Every pleat face is drawn (no back-face culling: a pleat turned away still shows through a sheer); the folds
+      // read from two tones, the side facing the light and the side in shadow, and a soft crease at each fold.
+      var lit = { fill: '#fdfcfa', opacity: 0.72 * op, layer: 5.1, shade: false };
+      var dim = { fill: '#ebe7e1', opacity: 0.72 * op, layer: 5.1, shade: false };
+      var head = { fill: '#f7f5f1', opacity: 0.9 * op, layer: 5.15, shade: false };
+      var crease = { stroke: '#dcd6ce', sw: 0.45, opacity: 0.8 * op, layer: 5.16 };
       for (var i = 0; i < n; i++) {
-        var xa_ = xa + i * step, xb_ = xa_ + step, za = i % 2 ? ZF : ZB, zb = i % 2 ? ZB : ZF;
-        var nn = Z.norm([-(zb - za), 0, xb_ - xa_]);
-        if (nn[2] < 0) nn = [-nn[0], 0, -nn[2]];
-        s.face([[xa_, bottom, za], [xb_, bottom, zb], [xb_, top, zb], [xa_, top, za]], nn, fab);
-        s.face([[xa_, top - 2.2, za + 0.02], [xb_, top - 2.2, zb + 0.02], [xb_, top, zb + 0.02], [xa_, top, za + 0.02]], nn, band);
-        s.face([[xa_, bottom, za + 0.02], [xb_, bottom, zb + 0.02], [xb_, bottom + 1.6, zb + 0.02], [xa_, bottom + 1.6, za + 0.02]], nn, band);
+        var xa_ = xa + i * step, xb_ = xa_ + step, za = i % 2 ? ZF : ZB, zb = i % 2 ? ZB : ZF, st = i % 2 ? dim : lit;
+        s.face([[xa_, bottom, za], [xb_, bottom, zb], [xb_, top, zb], [xa_, top, za]], null, st);
+        s.face([[xa_, top - 2.2, za + 0.02], [xb_, top - 2.2, zb + 0.02], [xb_, top, zb + 0.02], [xa_, top, za + 0.02]], null, head);
+        s.face([[xa_, bottom, za + 0.02], [xb_, bottom, zb + 0.02], [xb_, bottom + 1.6, zb + 0.02], [xa_, bottom + 1.6, za + 0.02]], null, head);
+        s.line([xb_, bottom, zb + 0.03], [xb_, top, zb + 0.03], crease);
       }
+      s.line([xa, bottom, ZB + 0.03], [xa, top, ZB + 0.03], crease);
     }
 
     // The curtain: two panels meeting in the middle (open 0) or gathered at the ends (open 1).

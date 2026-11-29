@@ -1,0 +1,22 @@
+{
+  "title": "A curtain: the width of the track",
+  "steps": [
+    {
+      "label": "Measure across the trim",
+      "text": "A curtain hangs from a track on the wall, above and past the window. Hook the tape on one outer edge of the trim and read it at the other. Here it reads {trim}."
+    },
+    {
+      "label": "Add {extra} each side",
+      "text": "Add {extra} on each side, so the open curtain gathers beside the window and leaves all the glass clear."
+    },
+    {
+      "label": "A track {total} wide",
+      "text": "Your track is {total}: {trim} plus {extra} twice. The curtain closes across the whole window and opens clear of it."
+    }
+  ],
+  "values": {
+    "trim": { "in": "41 ½ in", "cm": "105.4 cm" },
+    "extra": { "in": "8 in", "cm": "20 cm" },
+    "total": { "in": "57 ½ in", "cm": "145.4 cm" }
+  }
+}

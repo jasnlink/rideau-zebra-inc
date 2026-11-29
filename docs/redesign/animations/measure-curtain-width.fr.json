@@ -1,0 +1,22 @@
+{
+  "title": "Un rideau : la largeur du rail",
+  "steps": [
+    {
+      "label": "Mesurez d’un bord à l’autre du cadrage",
+      "text": "Un rideau se suspend à un rail fixé au mur, au-dessus de la fenêtre et plus large qu’elle. Accrochez le ruban à un bord extérieur du cadrage et lisez-le à l’autre. Ici, il indique {trim}."
+    },
+    {
+      "label": "Ajoutez {extra} de chaque côté",
+      "text": "Ajoutez {extra} de chaque côté : ouvert, le rideau se regroupe à côté de la fenêtre et laisse toute la vitre dégagée."
+    },
+    {
+      "label": "Un rail de {total}",
+      "text": "Votre rail mesure {total} : {trim} plus deux fois {extra}. Le rideau se ferme sur toute la fenêtre et s’ouvre sans la cacher."
+    }
+  ],
+  "values": {
+    "trim": { "in": "41 ½ po", "cm": "105,4 cm" },
+    "extra": { "in": "8 po", "cm": "20 cm" },
+    "total": { "in": "57 ½ po", "cm": "145,4 cm" }
+  }
+}
