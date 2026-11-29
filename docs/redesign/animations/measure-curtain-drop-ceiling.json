@@ -1,0 +1,22 @@
+{
+  "title": "A curtain on the ceiling: the drop",
+  "steps": [
+    {
+      "label": "Measure up to the ceiling",
+      "text": "For a track on the ceiling, rest the tape on the floor beside the window and run it straight up to the ceiling. Here it reads {drop}."
+    },
+    {
+      "label": "Take off {gap}",
+      "text": "Take off {gap} so the curtain clears the floor: {length}."
+    },
+    {
+      "label": "It hangs from the ceiling",
+      "text": "The track goes on the ceiling and the curtain falls from it to just above the floor: it closes across the window, then opens part way."
+    }
+  ],
+  "values": {
+    "drop": { "in": "100 in", "cm": "254 cm" },
+    "gap": { "in": "½ in", "cm": "1 cm" },
+    "length": { "in": "99 ½ in", "cm": "253 cm" }
+  }
+}

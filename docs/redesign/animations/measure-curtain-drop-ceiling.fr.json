@@ -1,0 +1,22 @@
+{
+  "title": "Un rideau au plafond : la hauteur",
+  "steps": [
+    {
+      "label": "Mesurez jusqu’au plafond",
+      "text": "Pour un rail au plafond, posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’au plafond. Ici, il indique {drop}."
+    },
+    {
+      "label": "Retirez {gap}",
+      "text": "Retirez {gap} pour que le rideau ne touche pas le sol : {length}."
+    },
+    {
+      "label": "Il tombe du plafond",
+      "text": "Le rail se fixe au plafond et le rideau tombe jusqu’au ras du sol : il se ferme sur la fenêtre, puis s’ouvre en partie."
+    }
+  ],
+  "values": {
+    "drop": { "in": "100 po", "cm": "254 cm" },
+    "gap": { "in": "½ po", "cm": "1 cm" },
+    "length": { "in": "99 ½ po", "cm": "253 cm" }
+  }
+}

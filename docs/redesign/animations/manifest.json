@@ -35,7 +35,9 @@
     {
       "title": "Measuring for a curtain",
       "ids": [
-        "measure-curtain-width"
+        "measure-curtain-width",
+        "measure-curtain-drop",
+        "measure-curtain-drop-ceiling"
       ]
     },
     {

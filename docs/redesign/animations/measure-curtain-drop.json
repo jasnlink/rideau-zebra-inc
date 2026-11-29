@@ -1,0 +1,23 @@
+{
+  "title": "A curtain: the drop to the floor",
+  "steps": [
+    {
+      "label": "Mark the track {above} above the trim",
+      "text": "The track goes on the wall {above} above the window’s trim. Measure up from the top of the trim and make a small pencil mark."
+    },
+    {
+      "label": "Measure up to the mark",
+      "text": "Rest the tape on the floor beside the window and run it straight up to the mark. Here it reads {drop}."
+    },
+    {
+      "label": "Take off {gap}",
+      "text": "Take off {gap} so the curtain clears the floor: {length}. It hangs straight from the track, then opens part way."
+    }
+  ],
+  "values": {
+    "above": { "in": "4 in", "cm": "10 cm" },
+    "drop": { "in": "85 ¼ in", "cm": "216.5 cm" },
+    "gap": { "in": "½ in", "cm": "1 cm" },
+    "length": { "in": "84 ¾ in", "cm": "215.5 cm" }
+  }
+}
