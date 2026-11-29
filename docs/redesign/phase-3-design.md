@@ -37,17 +37,14 @@ When they reverse something, replace its line. The dated sections below keep the
 - "Find your blinds" on desktop: the left panel, one card in three parts: the rooms as the Catalog menu's photo tiles,
   what you need as a hairline list (brand-50 fill and a check on the pick), then the collections in the same list
   (2026-11-29).
-- On phones and tablets: the collections as round photo icons under the title, then one bar of chips, the rooms and
-  needs mixed in the most common order (Bedroom, Living room, Sleep in, Daylight with privacy, Home office, Patio
-  door, Under $150, Windows you can't reach, A bright, airy room), then after a thin divider every collection, each
-  chip with a small round photo. At its end a dark "Browse" button opens the whole catalogue menu (rooms as photo
-  tiles, needs and collections as rows with photos). Scrolled past the icons, only that bar stays, stuck under the
-  header; the promo bar shows only at the very top (2026-11-29).
-- The phone menu and the catalogue's chips are one set of picks: the same groups, order and names. On the catalogue a
-  menu pick turns its chip on and closes the menu; from another page it opens the catalogue with that chip on
-  (2026-11-29).
-- On phones and tablets the header slides away while scrolling down and comes back on any scroll up; the stuck rows sit
-  at the very top while it's away and just under it when it's back (2026-11-29).
+- On phones and tablets: at the top of the page everything is laid out under the title, as round photo icons in two
+  rows that swipe sideways: the rooms and needs in the most common order (Bedroom, Living room, Sleep in, Daylight with
+  privacy, Home office, Patio door, Under $150, Windows you can't reach, A bright, airy room), then every collection,
+  ending in "Browse all". Once she scrolls past them, the same picks appear as one bar under the header: photo chips
+  (a thin divider before the collections) and a dark "Browse" button that opens the whole catalogue menu with photos.
+  The header stays in place; the promo bar shows only at the very top (2026-11-29).
+- The phone menu and the catalogue's picks are one set: the same groups and names. On the catalogue a menu pick turns
+  it on and closes the menu; from another page it opens the catalogue with that pick on (2026-11-29).
 - No "Measure your window" button on product cards: the shopper sees the product first (2026-11-29).
 
 **Product**
