@@ -41,6 +41,9 @@ When they reverse something, replace its line. The dated sections below keep the
 - One collection's address opens with that collection first, under the page head (its own heading folds into it),
   then "More collections" with the rest; it is marked in the panel. This replaces "scrolled to its section"
   (2026-11-29).
+- On phones, a collection's or a room or need's address shows the compact bar in place of the icon band, right under
+  the head and sticky from there, so that collection's blinds start above the fold. On a collection's address the bar
+  leads with the collections (hers first, marked), on a room's with the rooms and needs (2026-11-29).
 - "Find your blinds" offers ready-made shortcuts, one pick at a time, each one a collection in the store (2026-11-26).
 - "Find your blinds" on desktop: the left panel, one card in three parts: the rooms as the Catalog menu's photo tiles,
   what you need as a hairline list (brand-50 fill and a check on the pick), then the collections in the same list
