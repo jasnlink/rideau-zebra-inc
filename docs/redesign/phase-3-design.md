@@ -44,6 +44,15 @@ When they reverse something, replace its line. The dated sections below keep the
 - On phones, a collection's or a room or need's address shows the compact bar in place of the icon band, right under
   the head and sticky from there, so that collection's blinds start above the fold. On a collection's address the bar
   leads with the collections (hers first, marked), on a room's with the rooms and needs (2026-11-29).
+- On phones, off the main catalogue (or with a pick on), the bar starts with an "‹ All" tile back to the whole catalogue;
+  the head's "‹ Catalog" link and "Show everything" are desktop only (2026-11-29).
+- Browse adapts to the address: "You're in Blackout zebra blinds." under its title; on a collection's address the
+  collections come first, hers marked with the brand-50 fill and a check (2026-11-29).
+- After the collections, on every catalogue address: "What our customers say" (the rating once, the three Google quotes
+  as written, a swipe row on phones), then "Questions about <the page>" with the theme's FAQ word for word, ordered by
+  the address (motorized first for motorized, child and pet safety first for bedrooms and blackout), the first open,
+  ending "Another question? Call or text (450) 912-9327." The phone bar stops sticking where the collections end
+  (2026-11-29).
 - "Find your blinds" offers ready-made shortcuts, one pick at a time, each one a collection in the store (2026-11-26).
 - "Find your blinds" on desktop: the left panel, one card in three parts: the rooms as the Catalog menu's photo tiles,
   what you need as a hairline list (brand-50 fill and a check on the pick), then the collections in the same list
