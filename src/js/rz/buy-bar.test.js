@@ -1,0 +1,95 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { buyView, mainLabel, colorSlots } from './buy-bar.js';
+
+const L = JSON.parse(readFileSync(new URL('../../../locales/en.default.json', import.meta.url), 'utf8'));
+const T = { ...L.your_windows, reassure: 'Free shipping across Canada · 30-day returns', add_to_cart: L.products.product.add_to_cart };
+const money = (c, o) => '$' + (o && o.full ? (c / 100).toFixed(2) : String(Math.round(c / 100)));
+const base = { n: 0, totalCents: 0, fromCents: 14500, names: [], partial: null, phase: 'idle', windows: true };
+
+test('nothing measured: Measure a window, from the lowest price, reassurance line', () => {
+  const v = buyView(base, T, money);
+  assert.equal(v.state, 'measure');
+  assert.equal(v.label, 'Measure a window');
+  assert.equal(v.priceShort, 'From $145');
+  assert.equal(v.price, 'From $145.00');
+  assert.equal(v.sub, T.reassure);
+  assert.equal(v.action, 'measure');
+  assert.equal(v.tone, 'quiet');
+});
+
+test('a partly measured window: Continue measuring, its next step', () => {
+  const v = buyView({ ...base, partial: { name: 'Kitchen', step: 'height' } }, T, money);
+  assert.equal(v.state, 'continue');
+  assert.equal(v.label, 'Continue measuring');
+  assert.equal(v.lead, 'Kitchen');
+  assert.equal(v.sub, 'Kitchen: Height next');
+  assert.equal(v.action, 'continue');
+});
+
+test('ticked windows: Add 2 blinds to cart, the total', () => {
+  const v = buyView({ ...base, n: 2, totalCents: 41200, names: ['Kitchen', 'Bedroom'] }, T, money);
+  assert.equal(v.state, 'ready');
+  assert.equal(v.label, 'Add 2 blinds to cart');
+  assert.equal(v.short, 'Add 2 blinds');
+  assert.equal(v.priceShort, '2 blinds, $412');
+  assert.equal(v.action, 'add');
+});
+
+test('one window: Add 1 blind to cart', () => {
+  const v = buyView({ ...base, n: 1, totalCents: 18900, names: ['Kitchen'] }, T, money);
+  assert.equal(v.label, 'Add 1 blind to cart');
+  assert.equal(v.short, 'Add 1 blind');
+  assert.equal(v.priceShort, '1 blind, $189');
+});
+
+test('adding wins over ready, and keeps the total', () => {
+  const v = buyView({ ...base, n: 2, totalCents: 41200, phase: 'adding' }, T, money);
+  assert.equal(v.state, 'adding');
+  assert.equal(v.priceShort, '2 blinds, $412');
+  assert.equal(v.action, 'none');
+});
+
+test('added: green, names the windows, next is another window', () => {
+  const v = buyView({ ...base, n: 2, totalCents: 41200, names: ['Kitchen', 'Bedroom'], phase: 'added' }, T, money);
+  assert.equal(v.state, 'added');
+  assert.equal(v.tone, 'good');
+  assert.equal(v.sub, 'Added 2 blinds: Kitchen, Bedroom.');
+  assert.equal(v.label, 'Measure another window');
+  assert.equal(v.action, 'measure');
+});
+
+test('failed: red, the add_failed line, add again', () => {
+  const v = buyView({ ...base, n: 2, totalCents: 41200, phase: 'failed' }, T, money);
+  assert.equal(v.state, 'failed');
+  assert.equal(v.tone, 'bad');
+  assert.equal(v.sub, T.add_failed);
+  assert.equal(v.label, 'Add 2 blinds to cart');
+  assert.equal(v.action, 'add');
+});
+
+test('curtains: simple Add to cart', () => {
+  const v = buyView({ ...base, windows: false, fromCents: 9900 }, T, money);
+  assert.equal(v.state, 'simple');
+  assert.equal(v.label, 'Add to cart');
+  assert.equal(v.priceShort, '$99');
+  assert.equal(v.action, 'add');
+});
+
+test('mainLabel follows the same state', () => {
+  assert.equal(mainLabel(base, T), 'Measure a window');
+  assert.equal(mainLabel({ ...base, partial: { name: 'Kitchen', step: 'width' } }, T), 'Continue measuring');
+  assert.equal(mainLabel({ ...base, n: 2 }, T), 'Add 2 blinds to cart');
+});
+
+test('colorSlots shows four colors whole on a phone', () => assert.deepEqual(colorSlots(4, 2, 4), { shown: [0, 1, 2, 3], rest: 0 }));
+
+test('colorSlots puts the current color first when they don\'t fit', () => assert.deepEqual(colorSlots(8, 6, 4), { shown: [6, 0, 1], rest: 5 }));
+
+test('colorSlots on desktop: seven places', () => assert.deepEqual(colorSlots(8, 0, 7), { shown: [0, 1, 2, 3, 4, 5], rest: 2 }));
+
+test('no colors, one color', () => {
+  assert.deepEqual(colorSlots(0, 0, 4), { shown: [], rest: 0 });
+  assert.deepEqual(colorSlots(1, 0, 4), { shown: [0], rest: 0 });
+});

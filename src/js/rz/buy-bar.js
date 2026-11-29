@@ -1,0 +1,70 @@
+// The product page's buy bar (snippets/rz-buy-bar.liquid) and its main button: what they say, from the windows
+// module's state (src/js/rz-ui/your-windows.js dispatches it as "rz:buy-state"). Words come from the your_windows
+// locale block, so the bar, the main button and the measuring steps never disagree.
+//   s = { n, totalCents, fromCents, names, partial: {name, step}|null, phase: 'idle'|'adding'|'added'|'failed', windows }
+
+const fill = (str, vals) => String(str || '').replace(/\{(\w+)\}/g, (m, k) => (k in vals ? String(vals[k]) : m));
+
+function stateOf(s) {
+  if (s.windows === false) return 'simple';
+  if (s.phase === 'adding' || s.phase === 'added' || s.phase === 'failed') return s.phase;
+  if (s.n > 0) return 'ready';
+  if (s.partial) return 'continue';
+  return 'measure';
+}
+
+function addLabels(n, T) {
+  return n === 1 ? { label: T.add_one, short: T.short_one } : { label: fill(T.add_many, { n }), short: fill(T.short_many, { n }) };
+}
+
+function totals(s, T, money) {
+  const t = (full) => fill(s.n === 1 ? T.order_total_one : T.order_total, { n: s.n, total: money(s.totalCents, { full }) });
+  return { price: t(true), priceShort: t(false) };
+}
+
+// What the bar shows. lead/rest are the phone's first row; null lead means "the product's name".
+export function buyView(s, T, money) {
+  const state = stateOf(s);
+  const from = { price: fill(T.from, { price: money(s.fromCents, { full: true }) }), priceShort: fill(T.from, { price: money(s.fromCents) }) };
+  const quiet = { tone: 'quiet', sub: T.reassure, lead: null, rest: '' };
+  switch (state) {
+    case 'simple':
+      return { state, price: money(s.fromCents, { full: true }), priceShort: money(s.fromCents), ...quiet, label: T.add_to_cart, short: T.add_to_cart, action: 'add' };
+    case 'continue': {
+      const steps = T.steps || {};
+      const next = fill(T.next_step, { step: steps[s.partial.step] || s.partial.step });
+      return { state, ...from, tone: 'quiet', sub: s.partial.name + ': ' + next, lead: s.partial.name, rest: ': ' + next, label: T.continue, short: T.continue, action: 'continue' };
+    }
+    case 'ready':
+      return { state, ...totals(s, T, money), ...quiet, ...addLabels(s.n, T), action: 'add' };
+    case 'adding':
+      return { state, ...totals(s, T, money), ...quiet, ...addLabels(s.n, T), action: 'none' };
+    case 'added': {
+      const msg = fill(s.n === 1 ? T.added_one : T.added, { n: s.n, names: (s.names || []).join(', ') });
+      return { state, price: T.in_cart, priceShort: '', tone: 'good', sub: msg, lead: msg, rest: '', label: T.another, short: T.measure, action: 'measure' };
+    }
+    case 'failed':
+      return { state, ...totals(s, T, money), priceShort: '', tone: 'bad', sub: T.add_failed, lead: T.add_failed, rest: '', ...addLabels(s.n, T), action: 'add' };
+    default:
+      return { state: 'measure', ...from, ...quiet, label: T.measure, short: T.measure, action: 'measure' };
+  }
+}
+
+// The main button's label: the same state, the long words.
+export function mainLabel(s, T) {
+  const state = stateOf(s);
+  if (state === 'simple') return T.add_to_cart;
+  if (state === 'continue') return T.continue;
+  if (state === 'measure') return T.measure;
+  return addLabels(s.n, T).label;
+}
+
+// Which colors fit: all of them when they fit `places`; else the current one first, the first places-2 others, and
+// the rest behind "+N" (which takes the last place).
+export function colorSlots(count, current, places) {
+  const all = Array.from({ length: count }, (_, i) => i);
+  if (count <= places) return { shown: all, rest: 0 };
+  const others = all.filter((i) => i !== current).slice(0, places - 2);
+  const shown = [current].concat(others);
+  return { shown, rest: count - shown.length };
+}
