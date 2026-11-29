@@ -583,7 +583,8 @@
       "outside": "outside",
       "unit_in": "in",
       "unit_cm": "cm",
-      "decimal": "."
+      "decimal": ".",
+      "curtain": "curtain"
     },
     "ready": {
       "title": "Let’s measure your window",
@@ -675,7 +676,7 @@
       "taken": "You already have: {list}.",
       "which_one": "Which one?",
       "called": "It’s called {name}.",
-      "which_optional": "Which one in the {room}? Pick one if the room has more than one window.",
+      "name_other": "Name the other {room} window too",
       "taken_name": "You already have a window called {name}. Pick another.",
       "rooms": {
         "living": "Living room",
@@ -746,6 +747,30 @@
       "missing_depth": "Add the frame depth for an inside mount, or switch it to outside.",
       "need_which": "You already have a {room} window. Pick “Which one” so each has its own name.",
       "name_taken": "You already have a window called {name}. Pick another “Which one”."
+    },
+    "curtain": {
+      "ready_title": "Let’s measure for your curtain",
+      "tool_stool": "A step stool, to reach above the window.",
+      "ready_next": "Start: where the track goes",
+      "track_title": "Where does the track go?",
+      "wall": "On the wall",
+      "wall_desc": "Just above the window, wider than its trim",
+      "ceiling": "On the ceiling",
+      "ceiling_desc": "For the longest drop, ceiling to floor",
+      "track_next": "Next: width",
+      "result_track": "Your track will be {w}: {x} past the trim on each side, so the open curtain clears the glass.",
+      "mark": "Mark the wall {above} above the top of the trim, where the track will go.",
+      "title_wall": "How long is the drop?",
+      "field_wall": "From the mark to the floor",
+      "title_ceiling": "How high is the ceiling?",
+      "field_ceiling": "From the ceiling to the floor",
+      "result_drop": "We’ll make it {h} long: {x} off the floor, so it hangs clear.",
+      "drop_large": "That’s longer than the longest curtain we make, {max}. Check the reading, or call (450) 912-9327.",
+      "drop_small": "The shortest curtain we make is {min}. For a shorter one, call (450) 912-9327.",
+      "not_online": "This curtain can’t be ordered online yet. Call or text (450) 912-9327 and we’ll make it to your sizes.",
+      "fit_wide": "Our widest track is {max} in. For a wider window, call (450) 912-9327.",
+      "fit_narrow": "Our narrowest track is {min} in. For a smaller window, call (450) 912-9327.",
+      "add": "Add this curtain to cart, {price}"
     }
   },
   "guide_player": {

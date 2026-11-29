@@ -7,7 +7,8 @@ export const DEPTH_MIN_PREMIUM_IN = 3.5;
 
 // A curtain on a track: the track runs 8 in (20 cm) past the trim each side; the curtain stops ½ in (1 cm) off the
 // floor. The same numbers as the curtain guides (RZCurtain in docs/redesign/animations/models3d.js).
-export const CURTAIN = { past: { in: 8, cm: 20 }, gap: { in: 0.5, cm: 1 } };
+// The track goes 4 in (10 cm) above the trim when it is on the wall.
+export const CURTAIN = { above: { in: 4, cm: 10 }, past: { in: 8, cm: 20 }, gap: { in: 0.5, cm: 1 } };
 export const CURTAIN_DROP_MAX_IN = 120; // the store's longest curtain today (304 cm), until the owner says otherwise
 
 const LIMITS_IN = { width: [52 / 2.54, 90], height: [52 / 2.54, 84] };

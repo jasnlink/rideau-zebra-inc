@@ -10,7 +10,8 @@
       "outside": "outside",
       "unit_in": "in",
       "unit_cm": "cm",
-      "decimal": "."
+      "decimal": ".",
+      "curtain": "curtain"
     },
     "ready": {
       "title": "Let’s measure your window",
@@ -173,6 +174,30 @@
       "missing_depth": "Add the frame depth for an inside mount, or switch it to outside.",
       "need_which": "You already have a {room} window. Pick “Which one” so each has its own name.",
       "name_taken": "You already have a window called {name}. Pick another “Which one”."
+    },
+    "curtain": {
+      "ready_title": "Let’s measure for your curtain",
+      "tool_stool": "A step stool, to reach above the window.",
+      "ready_next": "Start: where the track goes",
+      "track_title": "Where does the track go?",
+      "wall": "On the wall",
+      "wall_desc": "Just above the window, wider than its trim",
+      "ceiling": "On the ceiling",
+      "ceiling_desc": "For the longest drop, ceiling to floor",
+      "track_next": "Next: width",
+      "result_track": "Your track will be {w}: {x} past the trim on each side, so the open curtain clears the glass.",
+      "mark": "Mark the wall {above} above the top of the trim, where the track will go.",
+      "title_wall": "How long is the drop?",
+      "field_wall": "From the mark to the floor",
+      "title_ceiling": "How high is the ceiling?",
+      "field_ceiling": "From the ceiling to the floor",
+      "result_drop": "We’ll make it {h} long: {x} off the floor, so it hangs clear.",
+      "drop_large": "That’s longer than the longest curtain we make, {max}. Check the reading, or call (450) 912-9327.",
+      "drop_small": "The shortest curtain we make is {min}. For a shorter one, call (450) 912-9327.",
+      "not_online": "This curtain can’t be ordered online yet. Call or text (450) 912-9327 and we’ll make it to your sizes.",
+      "fit_wide": "Our widest track is {max} in. For a wider window, call (450) 912-9327.",
+      "fit_narrow": "Our narrowest track is {min} in. For a smaller window, call (450) 912-9327.",
+      "add": "Add this curtain to cart, {price}"
     }
   },
   "fr": {
@@ -186,7 +211,8 @@
       "outside": "extérieur",
       "unit_in": "po",
       "unit_cm": "cm",
-      "decimal": ","
+      "decimal": ",",
+      "curtain": "rideau"
     },
     "ready": {
       "title": "Mesurons votre fenêtre",
@@ -349,6 +375,30 @@
       "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur.",
       "need_which": "Vous avez déjà une fenêtre dans la pièce {room}. Choisissez « Laquelle » pour que chacune ait son nom.",
       "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à « Laquelle »."
+    },
+    "curtain": {
+      "ready_title": "Mesurons pour votre rideau",
+      "tool_stool": "Un escabeau, pour atteindre le haut de la fenêtre.",
+      "ready_next": "Commencer : où va le rail",
+      "track_title": "Où va le rail?",
+      "wall": "Au mur",
+      "wall_desc": "Juste au-dessus de la fenêtre, plus large que le cadrage",
+      "ceiling": "Au plafond",
+      "ceiling_desc": "Pour la plus grande hauteur, du plafond au plancher",
+      "track_next": "Suivant : la largeur",
+      "result_track": "Votre rail mesurera {w} : {x} de plus que le cadrage de chaque côté, pour que le rideau ouvert dégage la vitre.",
+      "mark": "Faites un repère au mur {above} au-dessus du haut du cadrage, là où ira le rail.",
+      "title_wall": "Quelle est la hauteur du rideau?",
+      "field_wall": "Du repère jusqu’au plancher",
+      "title_ceiling": "Quelle est la hauteur du plafond?",
+      "field_ceiling": "Du plafond jusqu’au plancher",
+      "result_drop": "Nous le ferons de {h} : {x} au-dessus du plancher, pour qu’il tombe sans toucher.",
+      "drop_large": "C’est plus long que notre plus long rideau, {max}. Vérifiez la mesure, ou appelez le (450) 912-9327.",
+      "drop_small": "Notre plus court rideau mesure {min}. Pour un rideau plus court, appelez le (450) 912-9327.",
+      "not_online": "Ce rideau ne peut pas encore être commandé en ligne. Appelez ou textez le (450) 912-9327 et nous le ferons à vos mesures.",
+      "fit_wide": "Notre plus large rail mesure {max} po. Pour une fenêtre plus large, appelez le (450) 912-9327.",
+      "fit_narrow": "Notre plus étroit rail mesure {min} po. Pour une fenêtre plus petite, appelez le (450) 912-9327.",
+      "add": "Ajouter ce rideau au panier, {price}"
     }
   }
 }

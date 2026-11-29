@@ -583,7 +583,8 @@
       "outside": "extérieur",
       "unit_in": "po",
       "unit_cm": "cm",
-      "decimal": ","
+      "decimal": ",",
+      "curtain": "rideau"
     },
     "ready": {
       "title": "Mesurons votre fenêtre",
@@ -675,7 +676,7 @@
       "taken": "Vous avez déjà : {list}.",
       "which_one": "Laquelle?",
       "called": "Elle s’appelle {name}.",
-      "which_optional": "Laquelle dans la pièce « {room} »? Choisissez-en une si la pièce a plus d’une fenêtre.",
+      "name_other": "Nommer aussi l’autre fenêtre de la pièce « {room} »",
       "taken_name": "Vous avez déjà une fenêtre appelée {name}. Choisissez-en une autre.",
       "rooms": {
         "living": "Salon",
@@ -746,6 +747,30 @@
       "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur.",
       "need_which": "Vous avez déjà une fenêtre dans la pièce {room}. Choisissez « Laquelle » pour que chacune ait son nom.",
       "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à « Laquelle »."
+    },
+    "curtain": {
+      "ready_title": "Mesurons pour votre rideau",
+      "tool_stool": "Un escabeau, pour atteindre le haut de la fenêtre.",
+      "ready_next": "Commencer : où va le rail",
+      "track_title": "Où va le rail?",
+      "wall": "Au mur",
+      "wall_desc": "Juste au-dessus de la fenêtre, plus large que le cadrage",
+      "ceiling": "Au plafond",
+      "ceiling_desc": "Pour la plus grande hauteur, du plafond au plancher",
+      "track_next": "Suivant : la largeur",
+      "result_track": "Votre rail mesurera {w} : {x} de plus que le cadrage de chaque côté, pour que le rideau ouvert dégage la vitre.",
+      "mark": "Faites un repère au mur {above} au-dessus du haut du cadrage, là où ira le rail.",
+      "title_wall": "Quelle est la hauteur du rideau?",
+      "field_wall": "Du repère jusqu’au plancher",
+      "title_ceiling": "Quelle est la hauteur du plafond?",
+      "field_ceiling": "Du plafond jusqu’au plancher",
+      "result_drop": "Nous le ferons de {h} : {x} au-dessus du plancher, pour qu’il tombe sans toucher.",
+      "drop_large": "C’est plus long que notre plus long rideau, {max}. Vérifiez la mesure, ou appelez le (450) 912-9327.",
+      "drop_small": "Notre plus court rideau mesure {min}. Pour un rideau plus court, appelez le (450) 912-9327.",
+      "not_online": "Ce rideau ne peut pas encore être commandé en ligne. Appelez ou textez le (450) 912-9327 et nous le ferons à vos mesures.",
+      "fit_wide": "Notre plus large rail mesure {max} po. Pour une fenêtre plus large, appelez le (450) 912-9327.",
+      "fit_narrow": "Notre plus étroit rail mesure {min} po. Pour une fenêtre plus petite, appelez le (450) 912-9327.",
+      "add": "Ajouter ce rideau au panier, {price}"
     }
   },
   "guide_player": {

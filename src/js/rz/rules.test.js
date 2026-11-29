@@ -35,7 +35,7 @@ test('curtain width: the trim plus 8 in each side', () => {
   const cm = widthToMake({ mount: 'curtain', readings: [105.4], unit: 'cm' });
   near(cm.value, 145.4);
   assert.equal(cm.reason, 'track');
-  assert.deepEqual(CURTAIN, { past: { in: 8, cm: 20 }, gap: { in: 0.5, cm: 1 } });
+  assert.deepEqual(CURTAIN, { above: { in: 4, cm: 10 }, past: { in: 8, cm: 20 }, gap: { in: 0.5, cm: 1 } });
 });
 test('curtain drop: the reading less 1/2 in', () => {
   assert.deepEqual(heightToMake({ covers: 'window', mount: 'curtain', readings: [85.25], unit: 'in' }), { value: 84.75, reason: 'off-floor' });

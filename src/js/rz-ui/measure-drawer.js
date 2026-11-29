@@ -2,7 +2,7 @@
 // Open it with openMeasuring({ windowId?, startAt?, from: 'product'|'cart'|'page', product? }).
 import { createStore } from '../rz/store.js';
 import { parseLength, formatLength, toInches } from '../rz/units.js';
-import { widthToMake, heightToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN } from '../rz/rules.js';
+import { widthToMake, heightToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN, CURTAIN, CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
 import { guideFor } from '../rz/guides.js';
 import { screensFor, resumeAt, nextAfter, unitLocked } from '../rz/flow.js';
 import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, quickNameProblems } from '../rz/naming.js';
@@ -133,21 +133,23 @@ function parsedFields(prefix, count) {
 
 const SCREENS = {
   ready() {
-    const T = strings().ready, d = state.draft;
+    const T = strings().ready, C = strings().curtain, d = state.draft;
     const covers = d.covers || 'window';
+    const curtain = d.mount === 'curtain'; // a curtain covers a window or a door the same way: no choice to make
+    const tools = curtain ? [T.tool_tape, C.tool_stool, T.tool_pencil, T.tool_paper] : [T.tool_tape, T.tool_pencil, T.tool_paper];
     return {
-      body: title(T.title) +
-        `<p class="mt-4 text-sm font-medium">${esc(T.covering)}</p>` +
-        `<div class="mt-2 grid grid-cols-2 gap-2" data-group="covers">${tile('window', T.window, '', covers === 'window', 'measure-inside-height')}${tile('patio', T.patio, '', covers === 'patio', 'measure-patio-inside-height')}</div>` +
-        `<p class="mt-5 text-sm font-medium">${esc(T.need)}</p>` +
-        `<ul class="mt-2 flex flex-col gap-1.5 text-sm">${[T.tool_tape, T.tool_pencil, T.tool_paper].map((t) => `<li class="flex gap-2 text-content">${ICON_CHECK.replace('class="', 'class="text-brand-600 ')}<span>${esc(t)}</span></li>`).join('')}</ul>` +
+      body: title(curtain ? C.ready_title : T.title) +
+        (curtain ? '' : `<p class="mt-4 text-sm font-medium">${esc(T.covering)}</p>` +
+        `<div class="mt-2 grid grid-cols-2 gap-2" data-group="covers">${tile('window', T.window, '', covers === 'window', 'measure-inside-height')}${tile('patio', T.patio, '', covers === 'patio', 'measure-patio-inside-height')}</div>`) +
+        `<p class="${curtain ? 'mt-4' : 'mt-5'} text-sm font-medium">${esc(T.need)}</p>` +
+        `<ul class="mt-2 flex flex-col gap-1.5 text-sm">${tools.map((t) => `<li class="flex gap-2 text-content">${ICON_CHECK.replace('class="', 'class="text-brand-600 ')}<span>${esc(t)}</span></li>`).join('')}</ul>` +
         `<div class="mt-5 flex items-center justify-between"><span class="text-sm font-medium">${esc(T.units)}</span>` +
         (unitLocked(d)
           ? `<span class="text-sm text-content-secondary">${esc(d.unit === 'cm' ? T.unit_locked_cm : T.unit_locked_in)}</span></div>`
           : `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${['cm', 'in'].map((u) => `<button type="button" data-unit="${u}" aria-pressed="${(d.unit || store.units()) === u}" class="min-w-9 h-7 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(u === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>`) +
         `<p class="mt-4 px-3 py-2.5 rounded-md bg-brand-50 text-sm">${esc(T.note)}</p>` +
         (store.available ? '' : `<p class="mt-3 text-sm text-content-secondary">${esc(strings().storage_off)}</p>`),
-      foot: primary(T.next, 'data-next'),
+      foot: primary(curtain ? C.ready_next : T.next, 'data-next'),
       bind() {
         els.body.querySelectorAll('[data-group="covers"] [data-choice]').forEach((b) => b.addEventListener('click', () => {
           state.draft.covers = b.getAttribute('data-choice'); render();
@@ -155,8 +157,28 @@ const SCREENS = {
         els.body.querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => { setUnits(b.getAttribute('data-unit')); render(); }));
         els.foot.querySelector('[data-next]').addEventListener('click', () => {
           save({ covers: state.draft.covers || 'window', unit: state.draft.unit || store.units() });
-          go('mount');
+          go(nextAfter(state.draft, 'ready'));
         });
+        drawLastFrames();
+      },
+    };
+  },
+  // A curtain: where its track goes. The drop is measured from there, so a change clears the drop.
+  track() {
+    const C = strings().curtain, d = state.draft;
+    return {
+      body: title(C.track_title) +
+        `<div class="mt-4 grid grid-cols-2 gap-2" data-group="track">` +
+        tile('wall', C.wall, C.wall_desc, d.track === 'wall', 'measure-curtain-drop') +
+        tile('ceiling', C.ceiling, C.ceiling_desc, d.track === 'ceiling', 'measure-curtain-drop-ceiling') + '</div>',
+      foot: primary(C.track_next, d.track ? 'data-next' : 'data-next disabled'),
+      bind() {
+        els.body.querySelectorAll('[data-group="track"] [data-choice]').forEach((b) => b.addEventListener('click', () => {
+          const track = b.getAttribute('data-choice');
+          if (track !== state.draft.track) save({ track, height: null, readings: { ...(state.draft.readings || {}), height: [] } });
+          render();
+        }));
+        els.foot.querySelector('[data-next]').addEventListener('click', () => go(nextAfter(state.draft, 'track')));
         drawLastFrames();
       },
     };
@@ -223,8 +245,9 @@ const SCREENS = {
     };
   },
   width() {
-    const T = strings().width, d = state.draft, u = d.unit;
-    const patio = d.covers === 'patio', inside = d.mount === 'inside';
+    const T = strings().width, C = strings().curtain, d = state.draft, u = d.unit;
+    const patio = d.covers === 'patio', inside = d.mount === 'inside', curtain = d.mount === 'curtain';
+    const kind = curtain ? 'curtain' : 'blind';
     const n = inside ? 3 : 1;
     const vals = readings('width', n);
     const labels = inside ? [T.top, T.middle, T.bottom] : [patio ? T.across_casing : T.across_trim];
@@ -232,9 +255,10 @@ const SCREENS = {
     let result = '', ok = false;
     if (vals.every((v) => v != null)) {
       const w = widthToMake({ mount: d.mount, readings: vals, unit: u });
-      const lim = checkSize({ width: w.value, height: null, unit: u });
+      const lim = checkSize({ width: w.value, height: null, unit: u, kind });
       ok = !lim.length;
-      result = ok ? answer(fmt(inside ? T.result_narrowest : T.result_overlap, { w: display(w.value, u), x: display(OVERLAP[u], u) }))
+      result = ok ? answer(curtain ? fmt(C.result_track, { w: display(w.value, u), x: display(CURTAIN.past[u], u) })
+        : fmt(inside ? T.result_narrowest : T.result_overlap, { w: display(w.value, u), x: display(OVERLAP[u], u) }))
         : problem(strings().limits[lim[0].problem === 'too-large' ? 'width_large' : 'width_small']);
     }
     const ttl = inside ? (patio ? T.title_door : T.title) : (patio ? T.title_casing : T.title_trim);
@@ -242,14 +266,14 @@ const SCREENS = {
       body: title(ttl) + '<div class="mt-3" data-guide></div>' +
         `<div class="mt-3 grid ${inside ? 'grid-cols-3' : 'grid-cols-1'} gap-2">${inputs}</div>${sizeNote('width-', vals)}<div data-result>${result}</div>`,
       foot: primary(T.next, 'data-next'),
-      guide: guideFor({ covers: d.covers, mount: d.mount, sill: d.sill, screen: 'width' }),
+      guide: guideFor({ covers: d.covers, mount: d.mount, sill: d.sill, track: d.track, screen: 'width' }),
       bind() {
         const commit = () => {
           const list = parsedFields('width-', n);
           const readingsNow = { ...(state.draft.readings || {}), width: list };
           if (list.every((v) => v != null)) {
             const w = widthToMake({ mount: d.mount, readings: list, unit: u });
-            save({ source: 'guided', readings: readingsNow, width: checkSize({ width: w.value, unit: u }).length ? null : w.value });
+            save({ source: 'guided', readings: readingsNow, width: checkSize({ width: w.value, unit: u, kind }).length ? null : w.value });
           } else { state.draft.readings = readingsNow; state.draft.width = null; }
         };
         els.body.querySelectorAll('[data-field^="width-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderKeepFocus(); }));
@@ -261,31 +285,38 @@ const SCREENS = {
     };
   },
   height() {
-    const T = strings().height, d = state.draft, u = d.unit;
-    const patio = d.covers === 'patio', inside = d.mount === 'inside';
-    const sill = patio ? null : d.sill !== false;
+    const T = strings().height, C = strings().curtain, d = state.draft, u = d.unit;
+    const patio = d.covers === 'patio', inside = d.mount === 'inside', curtain = d.mount === 'curtain';
+    const ceiling = curtain && d.track === 'ceiling';
+    const kind = curtain ? 'curtain' : 'blind';
+    const sill = patio || curtain ? null : d.sill !== false;
     const n = inside ? 3 : 1;
     const vals = readings('height', n);
-    const labels = inside ? [T.left, T.middle, T.right] : [patio ? T.to_floor : sill ? T.to_sill : T.to_trim_bottom];
+    const labels = curtain ? [ceiling ? C.field_ceiling : C.field_wall]
+      : inside ? [T.left, T.middle, T.right] : [patio ? T.to_floor : sill ? T.to_sill : T.to_trim_bottom];
     const inputs = labels.map((l, i) => field(`height-${i}`, l, vals[i] != null ? display(vals[i], u).replace(/ \S+$/, '') : '', u)).join('');
     let result = '', ok = false;
     if (vals.every((v) => v != null)) {
       const h = heightToMake({ covers: d.covers, mount: d.mount, sill, readings: vals, unit: u });
-      const lim = checkSize({ width: null, height: h.value, unit: u });
+      const lim = checkSize({ width: null, height: h.value, unit: u, kind });
       ok = !lim.length;
       const key = { longest: 'result_longest', shortest: 'result_shortest', 'past-trim': 'result_past_trim' }[h.reason] || 'result_measured';
-      result = ok ? answer(fmt(T[key], { h: display(h.value, u), x: display(OVERLAP[u], u) }))
+      const dropMax = display(u === 'cm' ? Math.round(CURTAIN_DROP_MAX_IN * 25.4) / 10 : CURTAIN_DROP_MAX_IN, u);
+      const dropMin = display(u === 'cm' ? 52 : 52 / 2.54, u);
+      result = ok ? answer(curtain ? fmt(C.result_drop, { h: display(h.value, u), x: display(CURTAIN.gap[u], u) }) : fmt(T[key], { h: display(h.value, u), x: display(OVERLAP[u], u) }))
+        : curtain ? problem(fmt(lim[0].problem === 'too-large' ? C.drop_large : C.drop_small, { max: dropMax, min: dropMin }))
         : problem(strings().limits[lim[0].problem === 'too-large' ? 'height_large' : 'height_small']);
     }
-    const sillSwitch = patio ? '' :
+    const mark = curtain && !ceiling ? `<p class="mt-3 text-sm">${esc(fmt(C.mark, { above: display(CURTAIN.above[u], u) }))}</p>` : '';
+    const sillSwitch = patio || curtain ? '' :
       `<div class="mt-3 flex items-center justify-between gap-2"><span class="text-sm font-medium">${esc(T.sill_label)}</span>` +
       `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${[[true, T.sill], [false, T.no_sill]].map(([v, l]) => `<button type="button" data-sill="${v}" aria-pressed="${sill === v}" class="h-7 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(l)}</button>`).join('')}</span></div>`;
-    const ttl = inside ? (patio ? T.title_door : T.title) : T.title_outside;
+    const ttl = curtain ? (ceiling ? C.title_ceiling : C.title_wall) : inside ? (patio ? T.title_door : T.title) : T.title_outside;
     return {
-      body: title(ttl) + sillSwitch + '<div class="mt-3" data-guide></div>' +
+      body: title(ttl) + sillSwitch + mark + '<div class="mt-3" data-guide></div>' +
         `<div class="mt-3 grid ${inside ? 'grid-cols-3' : 'grid-cols-1'} gap-2">${inputs}</div>${sizeNote('height-', vals)}<div data-result>${result}</div>`,
       foot: primary(T.next, 'data-next'),
-      guide: guideFor({ covers: d.covers, mount: d.mount, sill, screen: 'height' }),
+      guide: guideFor({ covers: d.covers, mount: d.mount, sill, track: d.track, screen: 'height' }),
       bind() {
         els.body.querySelectorAll('[data-sill]').forEach((b) => b.addEventListener('click', () => {
           save({ sill: b.getAttribute('data-sill') === 'true', height: null, readings: { ...(state.draft.readings || {}), height: [] } });
@@ -296,7 +327,7 @@ const SCREENS = {
           const readingsNow = { ...(state.draft.readings || {}), height: list };
           if (list.every((v) => v != null)) {
             const h = heightToMake({ covers: d.covers, mount: d.mount, sill, readings: list, unit: u });
-            save({ source: 'guided', readings: readingsNow, sill: patio ? null : sill, height: checkSize({ height: h.value, unit: u }).length ? null : h.value });
+            save({ source: 'guided', readings: readingsNow, sill: patio || curtain ? null : sill, height: checkSize({ height: h.value, unit: u, kind }).length ? null : h.value });
           } else { state.draft.readings = readingsNow; state.draft.height = null; }
         };
         els.body.querySelectorAll('[data-field^="height-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderKeepFocus(); }));
@@ -388,7 +419,8 @@ export function openMeasuring({ windowId, startAt, from = 'page', product = null
     from,
     product,
     existing: !!win,
-    draft: win ? JSON.parse(JSON.stringify(win)) : { covers: null, mount: null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
+    // A new window measured from a curtain's page is a curtain (its track, its width, its drop).
+    draft: win ? JSON.parse(JSON.stringify(win)) : { covers: null, mount: product && product.rules && product.rules.kind === 'curtain' ? 'curtain' : null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
   };
   state.screen = startAt || (win ? resumeAt(win) || 'name' : 'ready');
   render();
@@ -525,7 +557,21 @@ registerScreen('name', () => {
   // A name being typed counts once the button is tapped (it commits first), so the button stays live while typing.
   const typing = !!(ui.roomOther || ui.whichOther);
   let foot;
-  if (state.from === 'product' && state.product) {
+  if (state.from === 'product' && state.product && d.mount === 'curtain') {
+    // A curtain: its price for the track's width; no installation (the service puts up blinds). When it can't be
+    // added, say why rather than leave a dead button.
+    const C = strings().curtain;
+    const step = priceFor(state.product.ladder, toInches(d.width, d.unit));
+    const fit = fitFor({ ...d, next: null }, state.product.ladder, state.product.rules);
+    const lad = state.product.ladder;
+    const why = fit.ok || fit.reason === 'unfinished' ? ''
+      : fit.reason === 'not-online' || fit.reason === 'kind' ? C.not_online
+      : fit.reason === 'too-narrow' ? fmt(C.fit_narrow, { min: lad[0].width })
+      : fit.reason === 'too-wide' ? fmt(C.fit_wide, { max: lad[lad.length - 1].width })
+      : fmt(C.drop_large, { max: display(d.unit === 'cm' ? Math.round(CURTAIN_DROP_MAX_IN * 25.4) / 10 : CURTAIN_DROP_MAX_IN, d.unit) });
+    if (why) body += problem(why);
+    foot = primary(fmt(C.add, { price: step && fit.ok ? formatMoney(step.priceCents) : '' }).replace(/,\s*$/, ''), (ready || typing) && step && fit.ok ? 'data-add' : 'data-add disabled');
+  } else if (state.from === 'product' && state.product) {
     const on = state.install == null ? store.installPref() : state.install;
     const step = priceFor(state.product.ladder, toInches(d.width, d.unit));
     const fit = fitFor({ ...d, next: null }, state.product.ladder, state.product.rules);
@@ -569,7 +615,8 @@ registerScreen('name', () => {
         add.disabled = true;
         const step = priceFor(state.product.ladder, toInches(state.draft.width, state.draft.unit));
         try {
-          await addBlindsToCart([{ win: store.get(state.draft.id), variantId: step.id }], { install: state.install == null ? store.installPref() : state.install });
+          const install = state.draft.mount === 'curtain' ? false : state.install == null ? store.installPref() : state.install;
+          await addBlindsToCart([{ win: store.get(state.draft.id), variantId: step.id }], { install });
           state.added = { priceCents: step.priceCents };
           go('done');
         } catch (e) { state.addError = true; render(); }
@@ -633,7 +680,7 @@ registerScreen('done', () => {
       `<p class="mt-3 font-medium">${esc(T.choose)}</p><div class="mt-2" data-choose>${cartHooks.chooseHtml(d.id)}</div>` +
       `<p class="mt-3"><a class="rz-link font-semibold" href="${esc(link.url)}">${esc(link.room ? fmt(T.see_all, { room: link.room }) : T.see_all_any)} →</a></p></div>`;
   }
-  if (labels && labels.install_url && !(state.from === 'cart' && !entry)) {
+  if (labels && labels.install_url && d.mount !== 'curtain' && !(state.from === 'cart' && !entry)) {
     const mountWord = strings().head[d.mount] || d.mount;
     body += `<p class="mt-4 text-center"><a class="rz-link font-semibold" href="${esc(labels.install_url)}">${esc(fmt(T.install_link, { mount: mountWord }))} →</a></p>`;
   }
