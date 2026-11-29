@@ -1,8 +1,8 @@
 // How to measure (sections/rz-how-to-measure.liquid): one block per measuring step, each with its guide and its rule
 // in words. "What are you covering", "Mount" and "At the bottom" swap every block, with the drawer's guide table.
 import { store } from './measure-drawer';
-import { guideFor } from '../rz/guides.js';
-import { loadGuides } from './guide-loader.js';
+import { guideFor, curtainGuides, fillValues } from '../rz/guides.js';
+import { loadGuides, guidesData } from './guide-loader.js';
 import { mountPlayer } from './guide-player.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -68,9 +68,32 @@ export function initMeasurePage() {
     });
   }
 
+  // A curtain on a track: its three guides, their steps in the chosen unit, each playing when it comes into view.
+  const curtain = root.querySelector('[data-curtain-guides]');
+  const curtainPlayers = [];
+  function curtainSteps() {
+    if (!curtain) return;
+    curtainGuides().forEach((id) => {
+      const words = guidesData().guides[id];
+      const list = curtain.querySelector(`[data-cg-steps="${id}"]`);
+      if (list && words) list.innerHTML = words.steps.map((s, k) => `<li class="flex gap-2"><span class="w-5 h-5 shrink-0 rounded-full border border-content-light text-xs flex items-center justify-center">${k + 1}</span><span>${esc(fillValues(s.label, words.values, store.units()))}</span></li>`).join('');
+    });
+  }
+  if (curtain) {
+    curtainSteps();
+    loadGuides(curtainGuides()).then(() => {
+      curtainGuides().forEach((id) => {
+        const box = curtain.querySelector(`[data-cg-player="${id}"]`);
+        if (box) curtainPlayers.push(mountPlayer(box, { id, units: store.units(), start: 'in-view' }));
+      });
+    });
+  }
+
   bindChoices(root, state, render);
   store.onChange(() => {
     players.forEach((p) => p.setUnits(store.units()));
+    curtainPlayers.forEach((p) => p.setUnits(store.units()));
+    curtainSteps();
     const frames = frameIds();
     Object.entries(frames).forEach(([k, id]) => drawLastFrame(root.querySelector(`[data-mount-frame="${k}"]`), id));
   });

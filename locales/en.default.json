@@ -1,4 +1,10 @@
 {
+  "curtain_measure": {
+    "title": "Measuring for a curtain",
+    "intro": "A curtain hangs from a track. Measure how wide the track should be, then the drop from the track to just above the floor, from a track on the wall or one on the ceiling.",
+    "or_ceiling": "Or, with a track on the ceiling",
+    "link": "How to measure for a curtain"
+  },
   "buy_bar": {
     "region": "Order this blind",
     "colors": "Color",
