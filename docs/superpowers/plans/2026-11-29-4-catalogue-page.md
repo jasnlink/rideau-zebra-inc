@@ -166,6 +166,60 @@ Markup follows the mockup exactly.
   - No horizontal scroll at 390.
 - [ ] **Step 4:** Commit with "feat: the catalogue page, every collection stacked, picks from the URL".
 
+### Task 2b: After the groups, and the page's SEO
+
+**Files:**
+- Create: `snippets/rz-catalogue-after.liquid` (params: `focus`, `pick`)
+- Create: `snippets/rz-catalogue-seo.liquid` (JSON-LD, rendered in the page head)
+- Modify: `snippets/rz-catalogue.liquid`, `layout/theme.liquid` (render the SEO snippet when `[data-rz-catalogue]` pages render, via a `content_for` or a template check), locales (`catalogue.after.*`)
+
+**Sections, in this order after the groups, alternating white and grey bands** (copy from the mockup, word for word):
+1. **Compare** (white):
+   - Title: "Compare our blinds"; on a group's address "How <group> compare"; on a pick's address "Compare the <pick title>".
+   - Rows: one per group made to a window, i.e. not the chair. On a pick's address, only the groups it shows.
+   - Columns: Collection (48 px photo and serif name, linking to the group's URL), Light, Opens, Colors, Inside mount needs (70 mm (2 ¾ in), 90 mm (3 ½ in) for premium, "Its own track" for curtains), From (the lowest variant price in the group), and "See them →".
+   - On a group's address, its own row has the brand-50 fill and reads "You're here".
+   - Markup: a real `<table>` with `<th scope>` from `md` up; a swipe row of cards with a `<dl>` on phones.
+   - Light and Opens come from product tags (`light:soften|darken|sheer`, `operation:cordless|motorized|track`) or locale per group id. No hard-coded handles.
+2. **What our customers say** (grey):
+   - "5.0 from 10 Google reviews"; the three quotes from `component.reviews`, as written; "Read all reviews on Google →" (the store's Google review link).
+   - Then "As mentioned by" with the six press logos already in `assets/partner-logo-*` (28 px tall, 22 px on phones).
+3. **How ordering works** (white):
+   - The three steps (copy from the mockup).
+   - A brand-50 pill: "Order today, at your door by <date>". The date is today plus 14 days, in the shop's locale (`en-CA` / `fr-CA`), computed in Liquid from `'now' | date` so it's in the HTML.
+   - A contextual link back up: "See the bedroom blinds" / "See the blackout zebra blinds" / "Choose your blinds", to `#catalog-top`.
+4. **The FAQ** (grey): as in Task 2.
+5. **Help** (white): the four cards of `component.questions-scheduler` (book a call as the one primary button, call or text, email, the showroom). This replaces the small "Not sure which color?" card.
+6. **Guides** (grey):
+   - Three cards: How to measure (`/pages/how-to-measure`), How to install (`/pages/how-to-install`), and the blog post that fits the address (living room → the living-room guide; office or patio → the move-in playbook; otherwise Blinds 101).
+   - Chosen by handle in a locale map, with "See all articles →".
+
+**SEO (all server-rendered):**
+- **One h1 per address** (the page head), an h2 per section, and h3s for cards, steps and questions.
+- **`<title>` and meta description** per address: the collection's SEO title and description from Shopify. For `/collections`: "Zebra and blackout blinds made to measure | Rideau Zebra" and the subtitle plus the promise, under 155 characters, in both locales.
+- **Canonical:**
+  - Each collection URL is canonical to itself.
+  - `?pick=<id>` on any page is canonical to that pick's collection URL. Task 3 also `replaceState`s to it.
+  - The older collections map to their new equivalent's canonical.
+- **Crawlable links:** every chip, menu pick, compare row and guide card is a real `<a href>` to a collection, page or article URL, never a `#` or a button-only control.
+- **JSON-LD** in `rz-catalogue-seo`:
+  - `BreadcrumbList`: Home › Catalog › <page>.
+  - `CollectionPage` with an `ItemList` of the products shown, in page order (url, name, image, `offers.lowPrice` in CAD).
+  - `FAQPage` matching the visible questions exactly.
+  - No `AggregateRating`: the 10 Google reviews are about the shop, not each product, and self-served review markup isn't eligible.
+- **Images:**
+  - Alt text from the product title for cards; empty alt for decorative photos (icons, tiles with their name in text).
+  - `width` and `height` on every image. The first card row is `loading="eager"` and `fetchpriority="high"`; the rest lazy.
+- **French:** every URL through `routes.*`, so `/fr/...` is kept. `hreflang` comes from Shopify.
+
+- [ ] **Step 1:** Build both snippets and the locale strings. Rebuild Tailwind.
+- [ ] **Step 2:** Check in the browser at 1440 and 390 that the six sections are in order and the bands alternate. "You're here" shows on `/collections/zebra-blinds-blackout`, and the bedroom address compares 3 collections.
+- [ ] **Step 3:** Check the SEO:
+  - View source on `/collections/bedroom-blinds`: one `<h1>`, the canonical, and three JSON-LD blocks.
+  - Validate the JSON-LD with the Schema.org validator (paste the source).
+  - `?pick=garage` keeps the plain canonical.
+- [ ] **Step 4:** Run theme check (0 errors), then commit with "feat: catalogue: compare, proof, how ordering works, help and guides; structured data".
+
 ### Task 3: Picks in place
 
 **Files:**

@@ -53,6 +53,12 @@ When they reverse something, replace its line. The dated sections below keep the
   the address (motorized first for motorized, child and pet safety first for bedrooms and blackout), the first open,
   ending "Another question? Call or text (450) 912-9327." The phone bar stops sticking where the collections end
   (2026-11-29).
+- After the collections, the full order, each band alternating white and grey: Compare the types (a table, the current
+  collection highlighted; only matching collections on a room or need), What our customers say with "As mentioned by"
+  logos, How ordering works with a dated "Order today, at your door by …", the FAQ, Help (book a call, call or text,
+  email, the showroom; it replaces the small "Not sure which color?" card), Guides (how to measure, how to install,
+  the article that fits). Every section ends in a next step. The page's SEO: one h1 per address, a crawlable link for
+  every pick and collection, breadcrumbs, product list and FAQ structured data, no review stars markup (2026-11-29).
 - "Find your blinds" offers ready-made shortcuts, one pick at a time, each one a collection in the store (2026-11-26).
 - "Find your blinds" on desktop: the left panel, one card in three parts: the rooms as the Catalog menu's photo tiles,
   what you need as a hairline list (brand-50 fill and a check on the pick), then the collections in the same list
