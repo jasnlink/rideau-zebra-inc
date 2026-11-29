@@ -65,3 +65,17 @@ export function urlFor(cat, pickId, baseUrl) {
   const pick = cat.picks.find((p) => p.id === pickId);
   return pick ? pick.url : baseUrl;
 }
+
+// Phones: is the page scrolled past the icons (or the head)? markBottom is the bottom of the mark under them,
+// headerBottom the header's bottom now, promoH the promo strip's height. It turns on when the mark reaches the
+// header, and off only once the mark is back below where the header ends with the strip shown (plus 1 px), so the
+// strip hiding (which moves the page up by its height) never flips it back.
+export function nextScrolled(prev, markBottom, headerBottom, promoH) {
+  if (!prev) return markBottom <= headerBottom;
+  return !(markBottom > headerBottom + promoH + 1);
+}
+
+// The fixed bar shows while scrolled and until the collections end under it (it never sits over the reviews).
+export function barVisible(scrolled, groupsEndTop, headerBottom, barH) {
+  return !!scrolled && groupsEndTop > headerBottom + barH;
+}

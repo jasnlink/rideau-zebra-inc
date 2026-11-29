@@ -66,3 +66,24 @@ test('urlFor goes to the pick’s own address, and back to the base without one'
   assert.equal(urlFor(C2, 'bedroom', '/collections/zebra'), '/collections/bedroom-blinds');
   assert.equal(urlFor(C2, null, '/collections/zebra'), '/collections/zebra');
 });
+
+import { nextScrolled, barVisible } from './catalogue.js';
+
+test('nextScrolled turns on once the mark passes under the header', () => {
+  assert.equal(nextScrolled(false, 150, 113, 40), false);
+  assert.equal(nextScrolled(false, 113, 113, 40), true);
+});
+
+test('nextScrolled holds while the promo strip hides, so it never flickers', () => {
+  // Scrolled: the strip is gone, the header is 40 px shorter and the page moved up 40 px
+  assert.equal(nextScrolled(true, 80, 73, 40), true);
+  // Back up past the header plus the strip's height: off again
+  assert.equal(nextScrolled(true, 114, 73, 40), true);
+  assert.equal(nextScrolled(true, 114.5, 73, 40), false);
+});
+
+test('barVisible shows the bar while scrolled and the collections are still on screen', () => {
+  assert.equal(barVisible(false, 2000, 73, 86), false);
+  assert.equal(barVisible(true, 2000, 73, 86), true);
+  assert.equal(barVisible(true, 150, 73, 86), false);
+});

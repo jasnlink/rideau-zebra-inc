@@ -202,8 +202,9 @@
         <span class="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-r from-transparent to-surface-50" aria-hidden="true"></span>
       </div>
     </section>
-    <span data-rz-top-icons-end aria-hidden="true" class="block h-px"></span>
   {%- endunless -%}
+  {%- comment -%} Past this mark the page counts as scrolled (catalogue-scroll.js): under the icons, or under the head {%- endcomment -%}
+  <span data-rz-top-icons-end aria-hidden="true" class="block h-px"></span>
 
   <div data-rz-scope>
     {%- comment -%}

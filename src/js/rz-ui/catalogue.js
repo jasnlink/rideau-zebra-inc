@@ -2,6 +2,7 @@
 // The server already rendered the address's pick; this keeps every control in step when the shopper picks another.
 // The picked look comes from aria-current alone, so this only flips attributes, counts and text.
 import { parseCatalogue, pickFromSearch, visibleFor, headFor, urlFor, countText } from '../rz/catalogue.js';
+import { initCatalogueScroll } from './catalogue-scroll.js';
 
 const PHONE = '(max-width: 1023px)';
 
@@ -146,5 +147,6 @@ export function initCatalogue() {
     try { history.replaceState(history.state, '', urlFor(cat, fromSearch, baseUrl) + location.hash); } catch (e) { /* ignore */ }
   }
 
-  window.RZCatalogue = { pick: (id) => pick(id) };
+  window.RZCatalogue = { pick: (id) => pick(id), current: () => current };
+  initCatalogueScroll(root);
 }

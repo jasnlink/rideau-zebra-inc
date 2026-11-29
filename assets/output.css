@@ -5432,6 +5432,24 @@ html[data-units="in"] .u-cm {
   display: none;
 }
 
+/* Phones on the catalogue: once scrolled, the promo strip goes and the header stays (catalogue-scroll.js) */
+
+@media (max-width: 1023px) {
+  html[data-rz-scrolled] #main-header > div:first-child {
+    display: none;
+  }
+}
+
+[data-rz-bar][data-rz-bar-in] {
+  animation: rzFadeIn 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rz-bar][data-rz-bar-in] {
+    animation: none;
+  }
+}
+
 /* A collection a room or need leaves empty stays listed, faded, with its 0 */
 
 [data-rz-empty] {
