@@ -10,6 +10,7 @@ import { initInstallOptin } from "./rz-ui/install-optin";
 import { initMeasurePage } from "./rz-ui/measure-page";
 import { initInstallPage } from "./rz-ui/install-page";
 import { initCatalogue } from "./rz-ui/catalogue";
+import { initBuyBar } from "./rz-ui/buy-bar";
 import { store } from "./rz-ui/measure-drawer";
 
 function safely(init) {
@@ -33,6 +34,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     safely(initMeasurePage);
     safely(initInstallPage);
     safely(initCatalogue);
+    safely(initBuyBar); // after initYourWindows: it reads RZYourWindows' first state
     initAddCartAction();
     initCharityDonation();
     initAnalytics();
