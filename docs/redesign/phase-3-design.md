@@ -40,6 +40,11 @@ When they reverse something, replace its line. The dated sections below keep the
 - On phones and tablets: the collections as round photo icons under the title, then one row of shortcut chips (rooms,
   then needs) ending in a filter button that opens the full lists. Scrolled past the icons, they shrink into one small
   row stuck under the header with the chips under it, and the promo bar shows only at the very top (2026-11-29).
+- The phone menu and the catalogue's chips are one set of picks: the same groups, order and names. On the catalogue a
+  menu pick turns its chip on and closes the menu; from another page it opens the catalogue with that chip on
+  (2026-11-29).
+- On phones and tablets the header slides away while scrolling down and comes back on any scroll up; the stuck rows sit
+  at the very top while it's away and just under it when it's back (2026-11-29).
 - No "Measure your window" button on product cards: the shopper sees the product first (2026-11-29).
 
 **Product**
