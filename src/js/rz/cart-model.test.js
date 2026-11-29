@@ -201,3 +201,10 @@ test('a curtain in the cart stays a curtain', () => {
   const e = find(groupCart([c], [curtainLine('k9', { _window: 'c_1' })], catalog, ladders, L), 'c_1');
   assert.equal(e.state, 'with-blind');
 });
+test('the cart counts its curtains', () => {
+  const c = { id: 'c_1', room: 'Bedroom', which: '', covers: 'window', mount: 'curtain', track: 'wall', unit: 'in', depth: null, width: 57.5, height: 84.75, next: null, changedAt: T };
+  const m = groupCart([c, ...windows], [curtainLine('k9', { _window: 'c_1' }), ...items], catalog, ladders, L);
+  assert.equal(m.curtains, 1);
+  assert.equal(m.blinds, 4);
+  assert.equal(groupCart(windows, items, catalog, ladders, L).curtains, 0);
+});

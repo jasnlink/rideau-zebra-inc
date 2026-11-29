@@ -1,5 +1,5 @@
 // The kinds of blind (one per color-group, from #rz-catalog) and each kind's width ladder, fetched once per visit.
-import { ladderFromVariants } from './ladder.js';
+import { ladderFromVariants, productKind } from './ladder.js';
 
 const routeRoot = () => (globalThis.Shopify && globalThis.Shopify.routes && globalThis.Shopify.routes.root) || '/';
 const fetchJson = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); });
@@ -11,7 +11,8 @@ export function createLadderLoader(get = fetchJson) {
     if (!cache.has(handle)) {
       cache.set(handle, Promise.resolve()
         .then(() => get(`${routeRoot()}products/${handle}.js`))
-        .then((p) => ladderFromVariants((p.variants || []).filter((v) => v.available !== false)))
+        // A curtain goes as wide as its steps; a blind stops at 90 in.
+        .then((p) => ladderFromVariants((p.variants || []).filter((v) => v.available !== false), productKind(p.tags || []) === 'curtain' ? { max: Infinity } : undefined))
         .catch(() => null));
     }
     return cache.get(handle);

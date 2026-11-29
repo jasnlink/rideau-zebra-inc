@@ -130,7 +130,8 @@ export function groupCart(windows, items, catalog, ladders, labelsByLocale) {
   const entries = rooms.flatMap((r) => r.entries);
   return {
     rooms,
-    blinds: entries.filter((e) => e.state === 'with-blind').length,
+    blinds: entries.filter((e) => e.state === 'with-blind').length, // everything made to measure, curtains too
+    curtains: entries.filter((e) => e.state === 'with-blind' && e.win.mount === 'curtain').length,
     windows: entries.length,
     notInOrder: entries.filter((e) => e.state !== 'with-blind').map((e) => nameOf(e.win)).filter(Boolean),
     others,

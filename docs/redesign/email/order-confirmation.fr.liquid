@@ -2,14 +2,20 @@
   Rideau Zebra: Order confirmation (French). Paste in Settings → Notifications → Order confirmation → Edit code (French).
   Changes from the version in use on 2026-11-28 are listed in docs/redesign/email/notification-changes.md.
 {%- endcomment -%}
-{%- comment -%} Does the order have a made-to-measure blind? Blinds carry a mount (and, from the redesign, a window link). {%- endcomment -%}
+{%- comment -%} Does the order have a made-to-measure blind? Blinds carry a mount (and, from the redesign, a window link); a curtain's mount is "Curtain" ("Rideau"), so it counts apart. {%- endcomment -%}
 {%- assign rz_has_blind = false -%}
+{%- assign rz_has_curtain = false -%}
 {%- for rz_line in line_items -%}
+  {%- assign rz_line_made = false -%}{%- assign rz_line_curtain = false -%}
   {%- for rz_property in rz_line.properties -%}
     {%- if rz_property.first == '_window' or rz_property.first == 'Mount Type' or rz_property.first == 'Type de montage' -%}
-      {%- assign rz_has_blind = true -%}
+      {%- assign rz_line_made = true -%}
+    {%- endif -%}
+    {%- if rz_property.first == 'Mount Type' or rz_property.first == 'Type de montage' -%}
+      {%- if rz_property.last == 'Curtain' or rz_property.last == 'Rideau' -%}{%- assign rz_line_curtain = true -%}{%- endif -%}
     {%- endif -%}
   {%- endfor -%}
+  {%- if rz_line_curtain -%}{%- assign rz_has_curtain = true -%}{%- elsif rz_line_made -%}{%- assign rz_has_blind = true -%}{%- endif -%}
 {%- endfor -%}
 
 {% capture email_title %}Merci pour votre commande{% endcapture %}
@@ -23,8 +29,9 @@
       {% else %}
         <p>{% if customer.first_name != blank %}Bonjour {{ customer.first_name }}, nous préparons{% else %}Nous préparons{% endif %} l’envoi de votre commande. Nous vous écrirons quand elle sera en route.</p>
     {% endcase %}
-    {% if rz_has_blind %}
-      <p>Nous vous appellerons ou vous écrirons pour confirmer les détails, puis nous fabriquerons vos stores à vos mesures. La plupart des commandes arrivent en moins de 3 semaines.</p>
+    {% if rz_has_blind or rz_has_curtain %}
+      {%- if rz_has_blind and rz_has_curtain -%}{%- assign rz_made = 'stores et vos rideaux' -%}{%- elsif rz_has_curtain -%}{%- assign rz_made = 'rideaux' -%}{%- else -%}{%- assign rz_made = 'stores' -%}{%- endif -%}
+      <p>Nous vous appellerons ou vous écrirons pour confirmer les détails, puis nous fabriquerons vos {{ rz_made }} à vos mesures. La plupart des commandes arrivent en moins de 3 semaines.</p>
     {% endif %}
     {% if delivery_instructions != blank %}
       <p><b>Informations sur la livraison :</b> {{ delivery_instructions }}</p>

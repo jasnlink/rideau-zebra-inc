@@ -490,7 +490,8 @@
       "depth": "Depth",
       "width": "Width",
       "height": "Height",
-      "name": "Name"
+      "name": "Name",
+      "track": "Where the track goes"
     },
     "continue": "Continue measuring",
     "another": "Measure another window",
@@ -513,7 +514,24 @@
     "mismatch_narrow": "This blind is made from {min} in wide.",
     "mismatch_wide": "This blind is made up to {max} in wide.",
     "keep": "Keep {size}",
-    "update": "Update its blind to {size}"
+    "update": "Update its blind to {size}",
+    "curtain": {
+      "track_wall": "track on the wall",
+      "track_ceiling": "track on the ceiling",
+      "remove": "Remove curtain",
+      "remove_of": "Remove the curtain for {name}",
+      "mismatch": "Its curtain is still {line}; you measured {win}.",
+      "mismatch_unfinished": "Its curtain is still {line}; {name} isn’t finished measuring.",
+      "update": "Update its curtain to {size}",
+      "narrow": "This curtain is made from {min} in wide.",
+      "wide": "This curtain is made up to {max} in wide.",
+      "waiting": "Measured for a curtain.",
+      "see": "See the curtains",
+      "heading": "{n} in this order for {windows} measured windows",
+      "heading_one_window": "{n} in this order for 1 measured window",
+      "checkout": "Check out, {n} items, {total}",
+      "checkout_one": "Check out, 1 item, {total}"
+    }
   },
   "catalog_kinds": {
     "zebra_standard": "Cordless Zebra",

@@ -46,6 +46,7 @@ const sizeLine = (win, alone) => {
   const sz = `${display(win.width, win.unit).replace(/\s*(in|po|cm)$/, '')} × ${display(win.height, win.unit)}`;
   const parts = [];
   if (!alone && win.which) parts.push(win.which);
+  if (win.mount === 'curtain') { parts.push(sz, win.track === 'ceiling' ? T.curtain.track_ceiling : T.curtain.track_wall); return parts.join(' · '); }
   parts.push(sz, win.mount === 'inside' ? T.inside : T.outside);
   if (win.covers === 'patio') parts.push(T.patio);
   return parts.join(' · ');
@@ -57,7 +58,7 @@ const textBtn = (label, attrs) => `<button type="button" class="text-sm font-med
 
 // ---- entries ----
 function withBlind(e, alone) {
-  const T = strings(), b = e.blind, n = nameOf(e.win);
+  const T = strings(), b = e.blind, n = nameOf(e.win), curtain = e.win.mount === 'curtain';
   const total = (b.final_line_price || 0) + (e.install ? e.install.final_line_price || 0 : 0);
   const props = visibleProperties(b.properties || {});
   // The cart shows what will be made: the line's sizes. When the window was measured differently since, say so.
@@ -73,8 +74,9 @@ function withBlind(e, alone) {
     (mm ? mismatchBox(e, mm) : '') +
     `<div class="mt-2 flex flex-wrap gap-x-4 gap-y-1">` +
     textBtn(esc(T.change_sizes), `data-cw-resize="${esc(e.win.id)}"`) +
-    textBtn(esc(T.change_blind), `data-cw-change="${esc(e.win.id)}"`) +
-    textBtn(esc(T.remove_blind), `data-cw-remove="${esc(e.win.id)}" aria-label="${esc(fmt(T.remove_blind_of, { name: n }))}"`) +
+    // The cart suggests blinds only: a curtain is changed on the curtains' pages.
+    (curtain ? '' : textBtn(esc(T.change_blind), `data-cw-change="${esc(e.win.id)}"`)) +
+    textBtn(esc(curtain ? T.curtain.remove : T.remove_blind), `data-cw-remove="${esc(e.win.id)}" aria-label="${esc(fmt(curtain ? T.curtain.remove_of : T.remove_blind_of, { name: n }))}"`) +
     `</div></div></div>`;
 }
 
@@ -83,6 +85,7 @@ function withBlind(e, alone) {
 const blindLadders = new Map(); // blind handle → ladder (loaded on demand)
 function mismatchBox(e, mm) {
   const T = strings(), w = e.win, line = sizeText(mm.line);
+  const C = w.mount === 'curtain' ? { ...T, ...T.curtain, mismatch_narrow: T.curtain.narrow, mismatch_wide: T.curtain.wide } : T;
   const done = !w.next && w.width != null && w.height != null;
   let why = '', canUpdate = done;
   const ladder = blindLadders.get(e.blind.handle);
@@ -93,13 +96,13 @@ function mismatchBox(e, mm) {
     const plan = resizePlan(e.blind, w, ladder);
     if (plan.action === 'refuse') {
       canUpdate = false;
-      why = ' ' + fmt(plan.reason === 'too-narrow' ? T.mismatch_narrow : T.mismatch_wide, { min: ladder[0].width, max: ladder[ladder.length - 1].width });
+      why = ' ' + fmt(plan.reason === 'too-narrow' ? C.mismatch_narrow : C.mismatch_wide, { min: ladder[0].width, max: ladder[ladder.length - 1].width });
     }
   }
-  const text = done ? fmt(T.mismatch, { line, win: sizeText(w) }) : fmt(T.mismatch_unfinished, { line, name: nameOf(w) });
+  const text = done ? fmt(C.mismatch, { line, win: sizeText(w) }) : fmt(C.mismatch_unfinished, { line, name: nameOf(w) });
   return `<div class="mt-2 rounded-md border border-amber-300 bg-amber-50 p-3 text-sm" role="status"><p>${esc(text + why)}</p>` +
     `<div class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1">` +
-    (canUpdate ? textBtn(esc(fmt(T.update, { size: sizeText(w) })), `data-cw-update="${esc(w.id)}"`) : '') +
+    (canUpdate ? textBtn(esc(fmt(C.update, { size: sizeText(w) })), `data-cw-update="${esc(w.id)}"`) : '') +
     textBtn(esc(fmt(T.keep, { size: line })), `data-cw-keep="${esc(w.id)}"`) + `</div></div>`;
 }
 
@@ -139,6 +142,13 @@ function nothingFits(e, alone) {
     (e.win.mount === 'inside' ? `<div class="mt-1">${textBtn(esc(fmt(T.fix_outside, { name: n })) + ARROW, `data-cw-outside="${esc(e.win.id)}"`)}</div>` : '') + `</div>`;
 }
 
+// Measured for a curtain, not in this order: the cart suggests blinds only, so it points to the curtains.
+function curtainWaiting(e, alone) {
+  const T = strings();
+  return `<div class="text-sm text-content-secondary">${esc(sizeLine(e.win, alone))}</div>` +
+    `<p class="mt-1 text-sm">${esc(T.curtain.waiting)} <a class="rz-link font-semibold" href="${esc(routeRoot() + 'collections/curtains')}">${esc(T.curtain.see)}${ARROW}</a></p>`;
+}
+
 function unfinished(e) {
   const T = strings(), next = resumeAt(e.win) || 'name';
   return `<div class="flex items-center justify-between gap-3"><span class="text-sm text-content-secondary">${esc(fmt(T.next_step, { step: T.steps[next] || next }))}</span>` +
@@ -147,14 +157,17 @@ function unfinished(e) {
 
 export function renderCartWindows(block, model) {
   const T = strings();
-  const heading = model.blinds === 1 && model.windows === 1 ? T.heading_one_one : model.blinds === 1 ? T.heading_one_blind : model.windows === 1 ? T.heading_one_window : T.heading;
-  block.innerHTML = (model.windows ? `<p class="text-sm text-content-secondary">${esc(fmt(heading, { blinds: model.blinds, windows: model.windows }))}</p>` : '') +
+  // With a curtain in the order, "blinds" would be wrong: count what's in the order instead.
+  const heading = model.curtains ? (model.windows === 1 ? T.curtain.heading_one_window : T.curtain.heading)
+    : model.blinds === 1 && model.windows === 1 ? T.heading_one_one : model.blinds === 1 ? T.heading_one_blind : model.windows === 1 ? T.heading_one_window : T.heading;
+  block.innerHTML = (model.windows ? `<p class="text-sm text-content-secondary">${esc(fmt(heading, { blinds: model.blinds, n: model.blinds, windows: model.windows }))}</p>` : '') +
     model.rooms.map((r) => {
       const alone = r.count === 1;
       return `<section class="mt-5"><h3 class="flex items-baseline justify-between gap-3 pb-2 border-b border-content/10"><span class="font-serif font-bold text-lg">${esc(r.room || T.new_window)}</span>` +
         `<span class="text-sm text-content-secondary">${esc(fmt(alone ? T.room_count_one : T.room_count, { n: r.count }))}</span></h3>` +
         `<ul class="flex flex-col">${r.entries.map((e) => {
-          const body = e.state === 'with-blind' ? withBlind(e, alone) : e.state === 'choose' ? choose(e, alone) : e.state === 'nothing-fits' ? nothingFits(e, alone) : unfinished(e);
+          const body = e.state === 'with-blind' ? withBlind(e, alone) : e.state === 'choose' ? choose(e, alone) : e.state === 'nothing-fits' ? nothingFits(e, alone)
+            : e.state === 'curtain' ? curtainWaiting(e, alone) : unfinished(e);
           return `<li class="py-4 border-b border-content/10" data-cw-window="${esc(e.win.id)}">${body}</li>`;
         }).join('')}</ul></section>`;
     }).join('') +
@@ -237,7 +250,8 @@ function footer(model, items) {
   const total = items.reduce((s, i) => s + (i.final_line_price || 0), 0);
   document.querySelectorAll('[data-checkout-button]').forEach((b) => {
     if (!b.dataset.cwLabel) b.dataset.cwLabel = b.textContent.trim();
-    b.textContent = blinds ? fmt(blinds === 1 ? T.checkout_one : T.checkout, { n: blinds, total: formatMoney(total, { full: true }) }) : b.dataset.cwLabel;
+    const words = model.curtains ? T.curtain : T;
+    b.textContent = blinds ? fmt(blinds === 1 ? words.checkout_one : words.checkout, { n: blinds, total: formatMoney(total, { full: true }) }) : b.dataset.cwLabel;
   });
 }
 

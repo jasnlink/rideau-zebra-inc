@@ -17,3 +17,9 @@ test('a product that fails to load gives null, quietly', async () => {
   const load = createLadderLoader(async () => { throw new Error('404'); });
   assert.equal(await load('gone'), null);
 });
+
+test('a curtain\'s ladder keeps its steps past 90 in', async () => {
+  const curtain = { tags: ['product-type:curtains'], variants: [{ id: 5, title: '57', price: 18500 }, { id: 6, title: '120', price: 26000 }] };
+  const load = createLadderLoader(async () => curtain);
+  assert.deepEqual((await load('silken')).map((s) => s.width), [57, 120]);
+});

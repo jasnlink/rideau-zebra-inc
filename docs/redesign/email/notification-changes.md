@@ -74,3 +74,12 @@ shipment with two blinds, an installation and another product, with and without 
 
 If you'd rather not add the install section yet, delete the block between the comment "Rideau Zebra: the
 installation guide" and its `{%- endif -%}`; the rest stands on its own.
+
+## 3. Curtains (2026-11-29, with the curtain order flow)
+
+Both confirmation drafts above now tell a curtain from a blind: a curtain's line has "Mount Type: Curtain" ("Type de
+montage : Rideau"), its track ("Track: On the wall") and its drop. The order confirmation says "make your curtains"
+(or "your blinds and curtains") to your measurements; the shipping confirmation's "Putting up your blinds" section
+shows only when the shipment holds a blind. The curtain's lines print as they come, like a blind's. Checked by
+rendering a curtain-only order, a curtain with a blind, and a blind-only one, in both languages. Nothing to paste
+until the curtain can be ordered online; when you paste these drafts, the curtain wording comes with them.

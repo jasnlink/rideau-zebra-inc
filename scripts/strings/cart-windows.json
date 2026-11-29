@@ -32,7 +32,8 @@
       "depth": "Depth",
       "width": "Width",
       "height": "Height",
-      "name": "Name"
+      "name": "Name",
+      "track": "Where the track goes"
     },
     "continue": "Continue measuring",
     "another": "Measure another window",
@@ -55,7 +56,24 @@
     "mismatch_narrow": "This blind is made from {min} in wide.",
     "mismatch_wide": "This blind is made up to {max} in wide.",
     "keep": "Keep {size}",
-    "update": "Update its blind to {size}"
+    "update": "Update its blind to {size}",
+    "curtain": {
+      "track_wall": "track on the wall",
+      "track_ceiling": "track on the ceiling",
+      "remove": "Remove curtain",
+      "remove_of": "Remove the curtain for {name}",
+      "mismatch": "Its curtain is still {line}; you measured {win}.",
+      "mismatch_unfinished": "Its curtain is still {line}; {name} isn’t finished measuring.",
+      "update": "Update its curtain to {size}",
+      "narrow": "This curtain is made from {min} in wide.",
+      "wide": "This curtain is made up to {max} in wide.",
+      "waiting": "Measured for a curtain.",
+      "see": "See the curtains",
+      "heading": "{n} in this order for {windows} measured windows",
+      "heading_one_window": "{n} in this order for 1 measured window",
+      "checkout": "Check out, {n} items, {total}",
+      "checkout_one": "Check out, 1 item, {total}"
+    }
   },
   "fr": {
     "heading": "{blinds} stores pour {windows} fenêtres mesurées",
@@ -90,7 +108,8 @@
       "depth": "profondeur",
       "width": "largeur",
       "height": "hauteur",
-      "name": "nom"
+      "name": "nom",
+      "track": "emplacement du rail"
     },
     "continue": "Continuer à mesurer",
     "another": "Mesurer une autre fenêtre",
@@ -113,6 +132,23 @@
     "mismatch_narrow": "Ce store est fabriqué à partir de {min} po de large.",
     "mismatch_wide": "Ce store est fabriqué jusqu’à {max} po de large.",
     "keep": "Garder {size}",
-    "update": "Mettre son store à {size}"
+    "update": "Mettre son store à {size}",
+    "curtain": {
+      "track_wall": "rail au mur",
+      "track_ceiling": "rail au plafond",
+      "remove": "Retirer le rideau",
+      "remove_of": "Retirer le rideau de {name}",
+      "mismatch": "Son rideau est toujours de {line}; vous avez mesuré {win}.",
+      "mismatch_unfinished": "Son rideau est toujours de {line}; {name} n’est pas fini d’être mesurée.",
+      "update": "Mettre son rideau à {size}",
+      "narrow": "Ce rideau est fabriqué à partir de {min} po de large.",
+      "wide": "Ce rideau est fabriqué jusqu’à {max} po de large.",
+      "waiting": "Mesurée pour un rideau.",
+      "see": "Voir les rideaux",
+      "heading": "{n} dans cette commande pour {windows} fenêtres mesurées",
+      "heading_one_window": "{n} dans cette commande pour 1 fenêtre mesurée",
+      "checkout": "Passer la commande, {n} articles, {total}",
+      "checkout_one": "Passer la commande, 1 article, {total}"
+    }
   }
 }

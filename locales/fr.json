@@ -490,7 +490,8 @@
       "depth": "profondeur",
       "width": "largeur",
       "height": "hauteur",
-      "name": "nom"
+      "name": "nom",
+      "track": "emplacement du rail"
     },
     "continue": "Continuer à mesurer",
     "another": "Mesurer une autre fenêtre",
@@ -513,7 +514,24 @@
     "mismatch_narrow": "Ce store est fabriqué à partir de {min} po de large.",
     "mismatch_wide": "Ce store est fabriqué jusqu’à {max} po de large.",
     "keep": "Garder {size}",
-    "update": "Mettre son store à {size}"
+    "update": "Mettre son store à {size}",
+    "curtain": {
+      "track_wall": "rail au mur",
+      "track_ceiling": "rail au plafond",
+      "remove": "Retirer le rideau",
+      "remove_of": "Retirer le rideau de {name}",
+      "mismatch": "Son rideau est toujours de {line}; vous avez mesuré {win}.",
+      "mismatch_unfinished": "Son rideau est toujours de {line}; {name} n’est pas fini d’être mesurée.",
+      "update": "Mettre son rideau à {size}",
+      "narrow": "Ce rideau est fabriqué à partir de {min} po de large.",
+      "wide": "Ce rideau est fabriqué jusqu’à {max} po de large.",
+      "waiting": "Mesurée pour un rideau.",
+      "see": "Voir les rideaux",
+      "heading": "{n} dans cette commande pour {windows} fenêtres mesurées",
+      "heading_one_window": "{n} dans cette commande pour 1 fenêtre mesurée",
+      "checkout": "Passer la commande, {n} articles, {total}",
+      "checkout_one": "Passer la commande, 1 article, {total}"
+    }
   },
   "catalog_kinds": {
     "zebra_standard": "Store zébré sans cordon",

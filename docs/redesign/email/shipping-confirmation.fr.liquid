@@ -2,14 +2,20 @@
   Rideau Zebra: Shipping confirmation (French). Paste in Settings → Notifications → Shipping confirmation → Edit code (French).
   Changes from the version in use on 2026-11-28 are listed in docs/redesign/email/notification-changes.md.
 {%- endcomment -%}
-{%- comment -%} Does this shipment hold a made-to-measure blind? Blinds carry a mount (and, from the redesign, a window link). {%- endcomment -%}
+{%- comment -%} Does this shipment hold a made-to-measure blind? Blinds carry a mount (and, from the redesign, a window link); a curtain's mount is "Curtain" ("Rideau"), so it counts apart. {%- endcomment -%}
 {%- assign rz_has_blind = false -%}
+{%- assign rz_has_curtain = false -%}
 {%- for rz_line in fulfillment.fulfillment_line_items -%}
+  {%- assign rz_line_made = false -%}{%- assign rz_line_curtain = false -%}
   {%- for rz_property in rz_line.line_item.properties -%}
     {%- if rz_property.first == '_window' or rz_property.first == 'Mount Type' or rz_property.first == 'Type de montage' -%}
-      {%- assign rz_has_blind = true -%}
+      {%- assign rz_line_made = true -%}
+    {%- endif -%}
+    {%- if rz_property.first == 'Mount Type' or rz_property.first == 'Type de montage' -%}
+      {%- if rz_property.last == 'Curtain' or rz_property.last == 'Rideau' -%}{%- assign rz_line_curtain = true -%}{%- endif -%}
     {%- endif -%}
   {%- endfor -%}
+  {%- if rz_line_curtain -%}{%- assign rz_has_curtain = true -%}{%- elsif rz_line_made -%}{%- assign rz_has_blind = true -%}{%- endif -%}
 {%- endfor -%}
 
 {% if fulfillment.item_count == item_count %}
