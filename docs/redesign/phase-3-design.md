@@ -37,8 +37,9 @@ When they reverse something, replace its line. The dated sections below keep the
 - "Find your blinds" on desktop: the left panel, one card in three parts: the rooms as the Catalog menu's photo tiles,
   what you need as a hairline list (brand-50 fill and a check on the pick), then the collections in the same list
   (2026-11-29).
-- On phones and tablets: a second bar under the header, sticky, with three menus in the header's voice (Room, What you
-  need, Collections), each opening a panel under the bar; the pick shows beside its menu (2026-11-29).
+- On phones and tablets: the collections as round photo icons under the title, then one row of shortcut chips (rooms,
+  then needs) ending in a filter button that opens the full lists. Scrolled past the icons, they shrink into one small
+  row stuck under the header with the chips under it, and the promo bar shows only at the very top (2026-11-29).
 - No "Measure your window" button on product cards: the shopper sees the product first (2026-11-29).
 
 **Product**
