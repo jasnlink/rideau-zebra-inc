@@ -108,6 +108,9 @@ function row(r) {
     `</label>${edit}</li>`;
 }
 
+// The step's number, from the page ("2. "), so the heading reads like the color step above it.
+const step = () => (root.dataset.ywStep ? root.dataset.ywStep + ' ' : '');
+
 function render() {
   const list = rows();
   if (ticked === null) ticked = startTicks(list); // first render waits for the cart (refresh)
@@ -117,7 +120,7 @@ function render() {
   const buttons = (primaryLabel) => `<button type="button" class="rz-btn-md rz-btn-outline w-full inline-flex items-center justify-center gap-2" data-yw-measure>${RULER}<span>${esc(primaryLabel)}</span></button>`;
 
   if (!list.length) {
-    root.innerHTML = `<div class="font-medium text-lg">${esc(T.heading_one)}</div>` +
+    root.innerHTML = `<div class="font-medium text-lg">${esc(step())}${esc(T.heading_one)}</div>` +
       `<div class="mt-3 rounded-md bg-surface-100 p-4"><div class="font-medium">${esc(T.empty_title)}</div>` +
       `<p class="mt-1 text-sm text-content-secondary">${esc(T.empty_text)}</p><div class="mt-3">${buttons(T.measure)}</div>` +
       `<button type="button" class="mt-3 text-sm font-medium underline underline-offset-2 rz-focus" data-yw-quick>${esc(T.have_sizes)}${ARROW}</button></div>${quiet}`;
@@ -131,7 +134,7 @@ function render() {
         `<ul class="mt-1 text-sm text-content-secondary">${sel.map((r) => `<li>${esc(fmt(T.order_line, { name: name(r.w), price: formatMoney(r.step.priceCents) }))}</li>`).join('')}</ul>` +
         leaving.map((r) => `<p class="mt-1 text-sm">${esc(fmt(T.leaves, { name: name(r.w), price: formatMoney(r.blind.final_line_price) }))}</p>`).join('') + '</div>'
       : '';
-    root.innerHTML = `<div class="font-medium text-lg">${esc(list.length === 1 ? T.heading_one : T.heading_many)}</div>` +
+    root.innerHTML = `<div class="font-medium text-lg">${esc(step())}${esc(list.length === 1 ? T.heading_one : T.heading_many)}</div>` +
       `<p class="mt-1 text-sm text-content-secondary">${esc(inCart ? fmt(T.coverage, { n: inCart, total: list.length }) : T.tick)}</p>` +
       `<ul class="mt-3 flex flex-col gap-2">${list.map(row).join('')}</ul>` +
       `<button type="button" class="mt-3 inline-flex items-center gap-2 text-sm font-medium rz-focus" data-yw-measure>${PLUS}<span>${esc(T.another)}</span></button>` +

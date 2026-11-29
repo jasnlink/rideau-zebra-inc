@@ -1,0 +1,24 @@
+{
+  "en": {
+    "promises": {
+      "measure": "Made to measure, most orders within 3 weeks",
+      "shipping": "Free shipping across Canada",
+      "pickup": "Free pickup in Montreal or Longueuil",
+      "returns": "30-day returns, 2-year warranty"
+    },
+    "promises_label": "With every blind",
+    "step_color": "1.",
+    "step_window": "2."
+  },
+  "fr": {
+    "promises": {
+      "measure": "Sur mesure, la plupart des commandes en moins de 3 semaines",
+      "shipping": "Livraison gratuite partout au Canada",
+      "pickup": "Cueillette gratuite à Montréal ou à Longueuil",
+      "returns": "Retours sous 30 jours, garantie de 2 ans"
+    },
+    "promises_label": "Avec chaque store",
+    "step_color": "1.",
+    "step_window": "2."
+  }
+}

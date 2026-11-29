@@ -33,7 +33,7 @@
         <div class="mt-4 pt-4 rz-divider">
             <div class="rz-card pt-6 pb-8 px-4 sm:px-6 lg:px-4 xl:px-6">
                 {% capture translated_color %}products.product.cordless_zebra_blinds.color_selector.options.{{ product.metafields.custom.color_key_name.value }}{% endcapture %}
-                <div class="font-medium text-lg">{{ 'products.product.cordless_zebra_blinds.color_selector.title' | t }} <span class="font-bold">{{ translated_color | t }}</span></div>
+                <div class="font-medium text-lg">{{ 'buy.step_color' | t }} {{ 'products.product.cordless_zebra_blinds.color_selector.title' | t }} <span class="font-bold">{{ translated_color | t }}</span></div>
                 <div class="mt-2 flex flex-wrap gap-2">
                     {% for variant_product in collections.all.products %}
                         {% if variant_product.tags contains color_group_tag %}

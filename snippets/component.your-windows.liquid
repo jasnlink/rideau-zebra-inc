@@ -6,8 +6,8 @@
 <div class="mt-4" data-your-windows>
     <script type="application/json" id="rz-product-ladder">{"variants":[{%- assign first = true -%}{%- for v in product.variants -%}{%- if v.available -%}{%- unless first -%},{%- endunless -%}{"id":{{ v.id }},"price":{{ v.price }},"title":{{ v.title | json }}}{%- assign first = false -%}{%- endif -%}{%- endfor -%}],"tags":{{ product.tags | json }},"title":{{ product.title | json }},"image":{% if product.featured_image %}{{ product.featured_image | image_url: width: 88 | json }}{% else %}null{% endif %}}</script>
     {% render 'rz-your-windows-strings' %}
-    <div data-yw-root class="rz-card pt-6 pb-6 px-4 sm:px-6 lg:px-4 xl:px-6">
-        <div class="font-medium text-lg">{{ 'your_windows.heading_one' | t }}</div>
+    <div data-yw-root data-yw-step="{{ 'buy.step_window' | t | escape }}" class="rz-card pt-6 pb-6 px-4 sm:px-6 lg:px-4 xl:px-6">
+        <div class="font-medium text-lg">{{ 'buy.step_window' | t }} {{ 'your_windows.heading_one' | t }}</div>
         <div class="mt-3 h-24 rounded-md bg-surface-100 animate-pulse"></div>
     </div>
 </div>

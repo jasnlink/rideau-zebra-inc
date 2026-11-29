@@ -1,4 +1,15 @@
 {
+  "buy": {
+    "promises": {
+      "measure": "Made to measure, most orders within 3 weeks",
+      "shipping": "Free shipping across Canada",
+      "pickup": "Free pickup in Montreal or Longueuil",
+      "returns": "30-day returns, 2-year warranty"
+    },
+    "promises_label": "With every blind",
+    "step_color": "1.",
+    "step_window": "2."
+  },
   "catalogue_after": {
     "compare": {
       "title_all": "Compare our blinds",

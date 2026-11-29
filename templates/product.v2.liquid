@@ -161,6 +161,14 @@
             <div class="sticky rz-sticky-top">
                 <form data-rz-product-forms="form">
                     <div class="py-4 lg:py-6 mx-auto">
+                        {%- liquid
+                            assign rz_windows_top = false
+                            for tag in product.tags
+                                if tag == 'product-type:zebra-blinds' or tag == 'product-type:opaque-blinds'
+                                    assign rz_windows_top = true
+                                endif
+                            endfor
+                        -%}
                         <h1 class="rz-h1 mt-4">{{ product.title }}</h1>
                         <a href="#reviews" class="mt-2 block w-fit">
                             {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
@@ -173,6 +181,21 @@
                                 text_class: 'text-sm'
                             %}
                         </a>
+                        {%- comment -%} The price and the four promises, right under the title: what it costs and what comes with it {%- endcomment -%}
+                        {%- if rz_windows_top -%}
+                            {%- capture from_price_top -%}{% render 'price', cents: product.price_min %}{%- endcapture -%}
+                            {%- assign price_slot_top = '{price' | append: '}' -%}
+                            <p data-yw-price class="mt-5 text-2xl font-light">{{ 'your_windows.from' | t | replace: price_slot_top, from_price_top }}</p>
+                        {%- else -%}
+                            <p class="mt-5 text-2xl font-light">{% render 'price', cents: product.selected_or_first_available_variant.price %}</p>
+                        {%- endif -%}
+                        <ul class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-sm list-none" aria-label="{{ 'buy.promises_label' | t }}">
+                            {%- assign promise_keys = 'measure,shipping,pickup,returns' | split: ',' -%}
+                            {%- for k in promise_keys -%}
+                                {%- assign pk = 'buy.promises.' | append: k -%}
+                                <li class="flex items-start gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 mt-0.5 text-brand-500" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span>{{ pk | t }}</span></li>
+                            {%- endfor -%}
+                        </ul>
                         <div class="mt-4 pt-4 rz-divider">{{ product.description | strip_html }}</div>
                         {% comment %} Check if product has a valid product type {% endcomment %}
                         {% assign has_product_type = false %}
