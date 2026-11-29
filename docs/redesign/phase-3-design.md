@@ -689,7 +689,9 @@ dropped. The brand band, the wide photo and the decor video now sit between grou
   In the build each card links to that color's product.
 - **After you order** (was "If you order today"; dates dropped 2026-11-29): no dates. The steps in order: we call or
   email to confirm the details, we make it to your measurements, we email when it's ready or on its way (tracking when
-  it ships), then install. Above them: "Most orders arrive within 3 weeks."
+  it ships), then install. Above them: "Most orders arrive within 3 weeks." It is its own card with a photo (assets/after-you-order.jpg, Unsplash RLaaGzDN-xE by
+  Vitaly Gariev, free licence: a couple carrying the box in), beside the steps on desktop and above them on phones;
+  "Start with step 1" sits under the three steps it starts (2026-11-29).
 
 **For the owner:**
 
