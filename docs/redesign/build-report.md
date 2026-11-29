@@ -12,7 +12,7 @@ scratch files) so they can be checked.
 - **Publish the theme** when ready (the How to measure / How to install pages and the two blog posts are already live
   in the store; the current live theme shows the pages' short body until then).
 - **Confirm** (each is in the copy as noted): box counts (3 brackets, 6 screws, 6 anchors; narrower 2/4/4); a real
-  installer photo (Unsplash stand-in); how to take a blind down (left out); the refund policy's 30 days; the outside
+  installer photo (Unsplash stand-in, now a man fitting a window, CDC on Unsplash, 2026-11-29); how to take a blind down (left out); the refund policy's 30 days; the outside
   overlap (2 ½ in / 6 cm) for every blind; a typical install time (left out); the motorized depth rule (uses the
   standard 2 ¾ in); the motorized Operation sentence; the French drafts of every new string; the premium and
   motorized price ladders; the 10 in / 91 in ladder steps (kept in data, unreachable); blackout/premium "start at
