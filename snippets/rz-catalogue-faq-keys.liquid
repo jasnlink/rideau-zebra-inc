@@ -1,0 +1,18 @@
+{%- comment -%}
+  The catalogue's six questions, in an order that follows the address: motorized first for motorized blinds and hard to
+  reach windows, child and pet safety first for bedrooms, sleeping in and blackout. Prints locale keys under
+  components.faq, comma-separated ("blinds.4,blinds.1,…"). Shared by rz-catalogue-after (the questions shown) and
+  rz-catalogue-seo (FAQPage), so the two always match.
+  Params: ctx (the group id or pick id, or blank)
+  Usage: {%- capture keys -%}{% render 'rz-catalogue-faq-keys', ctx: focus %}{%- endcapture -%}
+{%- endcomment -%}
+{%- liquid
+  assign c = ctx | default: ''
+  if c contains 'motorized' or c == 'reach'
+    echo 'blinds.4,blinds.1,blinds.2,items.1,items.2,items.3'
+  elsif c contains 'blackout' or c == 'bedroom' or c == 'sleep'
+    echo 'blinds.3,blinds.1,items.1,blinds.2,items.2,items.3'
+  else
+    echo 'blinds.1,items.1,blinds.2,items.2,items.3,blinds.3'
+  endif
+-%}

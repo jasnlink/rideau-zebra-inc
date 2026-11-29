@@ -1,0 +1,123 @@
+{%- comment -%}
+  The catalogue's structured data, in the page head: BreadcrumbList (Home › Catalog › this page), CollectionPage with
+  an ItemList of the products the page shows in page order, and FAQPage with exactly the questions the page shows
+  (rz-catalogue-faq-keys gives both the same list). No AggregateRating: the Google reviews are about the shop.
+  Params: handle (the collection's handle, blank on /collections)
+  Usage: {% render 'rz-catalogue-seo', handle: collection.handle %}
+{%- endcomment -%}
+{%- liquid
+  capture route
+    render 'rz-catalogue-route', handle: handle
+  endcapture
+  assign route = route | strip | split: '|'
+  assign focus = route[0] | default: ''
+  assign pick = route[1] | default: ''
+
+  assign group_ids = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains,outdoor' | split: ','
+  assign pick_ids = 'bedroom,living,office,patio,sleep,privacy,reach,bright,budget' | split: ','
+  assign pick_handles = 'bedroom-blinds,living-room-blinds,home-office-blinds,patio-door-blinds,blackout-blinds,daylight-privacy-blinds,zebra-blinds-motorized,bright-airy-rooms,blinds-under-150' | split: ','
+  assign pick_handle = ''
+  for id in pick_ids
+    if id == pick
+      assign pick_handle = pick_handles[forloop.index0]
+    endif
+  endfor
+  assign pick_set = '|'
+  if pick_handle != blank
+    for p in collections[pick_handle].products
+      assign pick_set = pick_set | append: p.handle | append: '|'
+    endfor
+  endif
+
+  assign order = group_ids
+  if focus != blank
+    assign order = focus
+    for g in group_ids
+      if g != focus
+        assign order = order | append: ',' | append: g
+      endif
+    endfor
+    assign order = order | split: ','
+  endif
+
+  assign catalog_name = 'catalogue.title' | t
+  assign catalog_url = request.origin | append: routes.collections_url
+  assign page_url = catalog_url
+  assign page_name = catalog_name
+  if pick_handle != blank
+    assign page_name = collections[pick_handle].title
+    assign page_url = catalog_url | append: '/' | append: pick_handle
+  elsif focus != blank
+    assign name_key = 'catalogue.groups.' | append: focus | append: '.name'
+    assign page_name = name_key | t
+    assign page_url = catalog_url | append: '/' | append: focus
+  endif
+  assign currency = cart.currency.iso_code | default: shop.currency
+
+  assign ctx = pick | default: focus
+  capture faq_keys
+    render 'rz-catalogue-faq-keys', ctx: ctx
+  endcapture
+  assign faq_keys = faq_keys | strip | split: ','
+-%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": {{ 'catalogue_after.seo.home' | t | json }}, "item": {{ request.origin | append: routes.root_url | json }} },
+    { "@type": "ListItem", "position": 2, "name": {{ catalog_name | json }}, "item": {{ catalog_url | json }} }
+    {%- if page_url != catalog_url -%},
+    { "@type": "ListItem", "position": 3, "name": {{ page_name | json }}, "item": {{ page_url | json }} }
+    {%- endif %}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": {{ page_name | json }},
+  "url": {{ page_url | json }},
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {%- assign seen = '|' -%}
+      {%- assign pos = 0 -%}
+      {%- for g in order -%}
+        {%- for p in collections[g].products -%}
+          {%- assign probe = '|' | append: p.handle | append: '|' -%}
+          {%- if seen contains probe -%}{%- continue -%}{%- endif -%}
+          {%- if pick_handle != blank -%}{%- unless pick_set contains probe -%}{%- continue -%}{%- endunless -%}{%- endif -%}
+          {%- assign seen = seen | append: p.handle | append: '|' -%}
+          {%- assign pos = pos | plus: 1 -%}
+          {%- if pos > 1 -%},{%- endif %}
+      { "@type": "ListItem", "position": {{ pos }}, "item": {
+        "@type": "Product",
+        "name": {{ p.title | json }},
+        "url": {{ request.origin | append: p.url | json }},
+        {%- if p.featured_image %}
+        "image": {{ p.featured_image | image_url: width: 800 | prepend: 'https:' | json }},
+        {%- endif %}
+        "offers": { "@type": "AggregateOffer", "lowPrice": {{ p.price_min | divided_by: 100.0 | json }}, "priceCurrency": {{ currency | json }} }
+      } }
+        {%- endfor -%}
+      {%- endfor %}
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for key in faq_keys -%}
+      {%- assign q_key = 'components.faq.' | append: key | append: '.question' -%}
+      {%- assign a_key = 'components.faq.' | append: key | append: '.answer' -%}
+      {%- unless forloop.first -%},{%- endunless %}
+    { "@type": "Question", "name": {{ q_key | t | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ a_key | t | strip_html | json }} } }
+    {%- endfor %}
+  ]
+}
+</script>

@@ -1,0 +1,44 @@
+{%- comment -%}
+  Which catalogue an address shows, for rz-catalogue, rz-catalogue-after and rz-catalogue-seo. Prints
+  "<focus>|<pick>|<canonical>": a group's id (= its handle) or blank, a pick's id or blank, and the canonical URL when
+  it isn't the address itself (an older collection's new home; frontpage and all point at /collections), else blank.
+  Older collections in the store point at the new ones. An unknown handle shows the whole catalogue.
+  Params: handle (the collection's handle, blank on /collections)
+  Usage: {%- capture route -%}{% render 'rz-catalogue-route', handle: collection.handle %}{%- endcapture -%}
+         {%- assign route = route | strip | split: '|' -%}  then route[0], route[1], route[2]
+{%- endcomment -%}
+{%- liquid
+  assign group_ids = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains,outdoor' | split: ','
+  assign pick_ids = 'bedroom,living,office,patio,sleep,privacy,reach,bright,budget' | split: ','
+  assign pick_handles = 'bedroom-blinds,living-room-blinds,home-office-blinds,patio-door-blinds,blackout-blinds,daylight-privacy-blinds,zebra-blinds-motorized,bright-airy-rooms,blinds-under-150' | split: ','
+  assign given = handle | default: ''
+  assign h = given
+  assign canonical = ''
+  case h
+    when 'motorized-cordless-zebra-blinds'
+      assign h = 'zebra-blinds-motorized'
+    when 'opaque-blinds'
+      assign h = 'roller-shades-blackout'
+    when 'premium-zebra-blinds'
+      assign h = 'zebra-blinds-premium'
+    when 'zebra-blinds', 'standard-zebra-blinds'
+      assign h = 'zebra-blinds-light-filtering'
+    when 'frontpage', 'all'
+      assign canonical = routes.collections_url
+  endcase
+  if h != given and canonical == blank
+    assign canonical = routes.collections_url | append: '/' | append: h
+  endif
+  assign focus = ''
+  assign pick = ''
+  if group_ids contains h
+    assign focus = h
+  else
+    for ph in pick_handles
+      if ph == h
+        assign pick = pick_ids[forloop.index0]
+      endif
+    endfor
+  endif
+  echo focus | append: '|' | append: pick | append: '|' | append: canonical
+-%}

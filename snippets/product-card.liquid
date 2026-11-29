@@ -57,7 +57,7 @@
                 <source srcset="{{ product.featured_image | image_url: width: 800 }}" media="(min-width:768px)" />
                 <source srcset="{{ product.featured_image | image_url: width: 800 }}" media="(min-width:640px)" />
                 <source srcset="{{ product.featured_image | image_url: width: 800 }}" media="(min-width:0px)" />
-                <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt }}" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}" loading="lazy" class="w-full h-auto" />
+                <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="{{ product.featured_image.width }}" height="{{ product.featured_image.height }}" {% if eager %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} class="w-full h-auto" />
             </picture>
             {% if product.images[1] %}
                 <picture class="hidden" data-rz-product-hover-action="{{ product.handle }}">

@@ -1,4 +1,99 @@
 {
+  "catalogue_after": {
+    "compare": {
+      "title_all": "Comparez nos stores",
+      "title_group": "Les {name} comparés",
+      "title_pick": "Comparez les {name}",
+      "intro": "Chaque collection côte à côte : la lumière qu’elle donne, comment elle s’ouvre, ses couleurs et ce qu’une pose intérieure demande.",
+      "collection": "Collection",
+      "light": "Lumière",
+      "opens": "Ouverture",
+      "colors": "Couleurs",
+      "depth": "Pose intérieure",
+      "depth_short": "Pose intérieure",
+      "from": "À partir de",
+      "see": "Voir",
+      "from_price": "À partir de {price}",
+      "see_them": "Les voir",
+      "see_one": "Le voir",
+      "here": "Vous y êtes",
+      "groups": {
+        "zebra-blinds-light-filtering": {
+          "light": "Adoucit la lumière du jour",
+          "opens": "Sans cordon, à la main",
+          "depth": "70 mm (2 ¾ po)"
+        },
+        "zebra-blinds-motorized": {
+          "light": "Adoucit la lumière du jour",
+          "opens": "Télécommande",
+          "depth": "70 mm (2 ¾ po)"
+        },
+        "zebra-blinds-blackout": {
+          "light": "Assombrit la pièce",
+          "opens": "Sans cordon, à la main",
+          "depth": "70 mm (2 ¾ po)"
+        },
+        "roller-shades-blackout": {
+          "light": "Assombrit la pièce, un seul tissu plein",
+          "opens": "Sans cordon, à la main",
+          "depth": "70 mm (2 ¾ po)"
+        },
+        "zebra-blinds-premium": {
+          "light": "Adoucit la lumière du jour",
+          "opens": "Sans cordon, à la main",
+          "depth": "90 mm (3 ½ po)"
+        },
+        "curtains": {
+          "light": "Filtre en douceur",
+          "opens": "Glisse sur son rail",
+          "depth": "Son propre rail"
+        }
+      }
+    },
+    "reviews": {
+      "title": "Ce que disent nos clients",
+      "rating": "5,0 selon {n} avis Google",
+      "stars": "5,0 sur 5 étoiles",
+      "source": "Avis Google",
+      "press": "Ils parlent de nous"
+    },
+    "steps": {
+      "title": "Comment commander",
+      "pill": "La plupart des commandes arrivent en moins de 3 semaines",
+      "s1_title": "Choisissez votre store et sa couleur",
+      "s1_text": "Adoucissez la lumière du jour ou assombrissez la pièce, puis choisissez la couleur qui lui va.",
+      "s2_title": "Mesurez et voyez votre prix",
+      "s2_text": "Notre guide montre où tenir le ruban, et votre prix se met à jour au fil des étapes. Comptez environ 5 minutes.",
+      "s3_title": "Nous confirmons, fabriquons et livrons",
+      "s3_text": "Nous vous appelons ou vous écrivons pour confirmer les détails, fabriquons votre store à vos mesures, puis vous écrivons quand il est prêt pour la cueillette ou en route, avec le suivi lorsqu’il est expédié.",
+      "cta_all": "Choisissez vos stores",
+      "cta_group": "Voir les {name}",
+      "cta_pick": "Voir les {n} {name}"
+    },
+    "faq": {
+      "title": "Questions sur {name}",
+      "all_name": "nos stores",
+      "more": "Une autre question ? Appelez ou textez au"
+    },
+    "guides": {
+      "title": "Guides pour choisir et installer",
+      "all": "Voir tous les articles",
+      "guide": "Guide",
+      "article": "Article",
+      "measure_title": "Comment mesurer vos fenêtres",
+      "measure_line": "Chaque étape animée, pose intérieure ou extérieure, en pouces ou en cm.",
+      "install_title": "Comment installer vos stores",
+      "install_line": "Deux petits travaux : posez les supports, puis clipsez le store.",
+      "line_living": "Ce qui convient à un salon, de la lumière à l’intimité.",
+      "line_move": "Vous emménagez ? Quoi mesurer, commander et installer, dans l’ordre.",
+      "line_basics": "Les types, les poses et quoi choisir pour chaque pièce."
+    },
+    "seo": {
+      "home": "Accueil",
+      "title": "Stores zébrés et opaques sur mesure | Rideau Zebra",
+      "description": "Stores zébrés, opaques et haut de gamme et rideaux, sur mesure. La plupart des commandes arrivent en moins de 3 semaines. Livraison gratuite au Canada."
+    }
+  },
   "catalogue": {
     "title": "Catalogue",
     "subtitle": "Tous nos stores, toiles et rideaux, par collection.",

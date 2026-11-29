@@ -15,7 +15,14 @@
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <meta name="theme-color" content="#4f46e5">
-        <link rel="canonical" href="{{ canonical_url }}">
+        {%- comment -%} An older collection's canonical is its new home (snippets/rz-catalogue-route.liquid) {%- endcomment -%}
+        {%- assign rz_canonical = canonical_url -%}
+        {%- if request.page_type == 'collection' -%}
+            {%- capture rz_route -%}{% render 'rz-catalogue-route', handle: collection.handle %}{%- endcapture -%}
+            {%- assign rz_route = rz_route | strip | split: '|' -%}
+            {%- if rz_route[2] != blank -%}{%- assign rz_canonical = request.origin | append: rz_route[2] -%}{%- endif -%}
+        {%- endif -%}
+        <link rel="canonical" href="{{ rz_canonical }}">
         <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
         {{ 'STIXTwoText-Bold.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
@@ -31,7 +38,7 @@
 
         <title>
             {% if request.page_type == 'list-collections' %}
-                {{ 'general.meta.all-products.title' | t }}
+                {{ 'catalogue_after.seo.title' | t }}
             {% else %}
                 {{ page_title }}
                 {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
@@ -43,7 +50,7 @@
         {% if request.page_type == 'index' %}
             <meta name="description" content="{{ 'general.meta.index.description' | t }}">
         {% elsif request.page_type == 'list-collections' %}
-            <meta name="description" content="{{ 'general.meta.all-products.description' | t }}">
+            <meta name="description" content="{{ 'catalogue_after.seo.description' | t }}">
         {% else %}
             {% if page_description %}
                 <meta name="description" content="{{ page_description | escape }}">
@@ -51,6 +58,9 @@
         {% endif %}
 
         {% render 'meta-tags' %}
+        {%- if request.page_type == 'collection' or request.page_type == 'list-collections' -%}
+            {% render 'rz-catalogue-seo', handle: collection.handle %}
+        {%- endif -%}
         <script src="https://unpkg.com/@popperjs/core@2" defer="defer"></script>
         {% render 'rz-guide-assets' %}
         <script src="{{ 'main.js' | asset_url }}" defer="defer"></script>

@@ -1,0 +1,332 @@
+{%- comment -%}
+  After the collections, full width, white and grey bands in turn: Compare, What our customers say, How ordering works,
+  the questions (in an order that follows the address), Help, then Guides. Every section ends in a next step.
+  Titles follow the address: "Compare our blinds", "How blackout zebra blinds compare", "Compare the bedroom blinds".
+  Every link is a real URL (collections, pages, articles), so all of it is crawlable.
+  Params: handle (the collection's handle, blank on /collections)
+  Usage: {% render 'rz-catalogue-after', handle: collection.handle %}
+{%- endcomment -%}
+{%- liquid
+  capture route
+    render 'rz-catalogue-route', handle: handle
+  endcapture
+  assign route = route | strip | split: '|'
+  assign focus = route[0] | default: ''
+  assign pick = route[1] | default: ''
+
+  assign compare_ids = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains' | split: ','
+  assign pick_ids = 'bedroom,living,office,patio,sleep,privacy,reach,bright,budget' | split: ','
+  assign pick_handles = 'bedroom-blinds,living-room-blinds,home-office-blinds,patio-door-blinds,blackout-blinds,daylight-privacy-blinds,zebra-blinds-motorized,bright-airy-rooms,blinds-under-150' | split: ','
+
+  assign pick_handle = ''
+  for id in pick_ids
+    if id == pick
+      assign pick_handle = pick_handles[forloop.index0]
+    endif
+  endfor
+  assign pick_set = '|'
+  assign pick_count = 0
+  if pick_handle != blank
+    for p in collections[pick_handle].products
+      assign pick_set = pick_set | append: p.handle | append: '|'
+      assign pick_count = pick_count | plus: 1
+    endfor
+  endif
+
+  comment
+    The page's name, lower case, for the titles that follow the address.
+  endcomment
+  assign page_name = ''
+  if pick_handle != blank
+    assign page_name = collections[pick_handle].title | downcase
+  elsif focus != blank
+    assign name_key = 'catalogue.groups.' | append: focus | append: '.name'
+    assign page_name = name_key | t | downcase
+  endif
+
+  if pick_handle != blank
+    assign compare_title = 'catalogue_after.compare.title_pick' | t | replace: '{name}', page_name
+    assign steps_cta = 'catalogue_after.steps.cta_pick' | t | replace: '{n}', pick_count | replace: '{name}', page_name
+    assign faq_name = page_name
+  elsif focus != blank
+    assign compare_title = 'catalogue_after.compare.title_group' | t | replace: '{name}', page_name
+    assign steps_cta = 'catalogue_after.steps.cta_group' | t | replace: '{name}', page_name
+    assign faq_name = page_name
+  else
+    assign compare_title = 'catalogue_after.compare.title_all' | t
+    assign steps_cta = 'catalogue_after.steps.cta_all' | t
+    assign faq_name = 'catalogue_after.faq.all_name' | t
+  endif
+
+  comment
+    Compare: every collection made to a window (not the outdoor chair); with a room or need on, only those it shows.
+  endcomment
+  assign rows = ''
+  for g in compare_ids
+    assign keep = true
+    if pick_handle != blank
+      assign keep = false
+      for p in collections[g].products
+        assign probe = '|' | append: p.handle | append: '|'
+        if pick_set contains probe
+          assign keep = true
+          break
+        endif
+      endfor
+    endif
+    if keep
+      assign rows = rows | append: g | append: ','
+    endif
+  endfor
+  assign rows = rows | split: ','
+
+  assign ctx = pick | default: focus
+  capture faq_keys
+    render 'rz-catalogue-faq-keys', ctx: ctx
+  endcapture
+  assign faq_keys = faq_keys | strip | split: ','
+
+  capture review_count
+    render 'reviews-count'
+  endcapture
+  assign review_count = review_count | strip | plus: 0
+
+  case ctx
+    when 'living'
+      assign article = articles['news/modern-living-room-window-coverings']
+      assign article_line = 'catalogue_after.guides.line_living' | t
+    when 'office', 'patio'
+      assign article = articles['news/home-blinds-installation-your-no-stress-move-in-playbook-for-canadian-homes']
+      assign article_line = 'catalogue_after.guides.line_move' | t
+    else
+      assign article = articles['news/blinds-window-blinds-101-a-complete-guide-for-new-canadian-homes']
+      assign article_line = 'catalogue_after.guides.line_basics' | t
+  endcase
+-%}
+{%- capture arrow -%}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}{%- endcapture -%}
+
+{%- comment -%} ── Compare (white) ── {%- endcomment -%}
+{%- if rows.size > 0 -%}
+<section class="bg-surface-white rz-gradient-surface-white" aria-labelledby="rz-compare-title">
+  <div class="rz-container rz-section-gap">
+    <h2 id="rz-compare-title" class="rz-h2">{{ compare_title }}</h2>
+    <p class="mt-3 max-w-2xl text-content-secondary">{{ 'catalogue_after.compare.intro' | t }}</p>
+
+    <div class="hidden md:block mt-10 overflow-x-auto">
+      <table class="w-full text-left text-[15px] border-collapse">
+        <thead>
+          <tr class="border-b border-content-tertiary text-[13px] uppercase tracking-wide text-content-secondary">
+            <th scope="col" class="py-3 pr-4 font-medium">{{ 'catalogue_after.compare.collection' | t }}</th>
+            <th scope="col" class="py-3 pr-4 font-medium">{{ 'catalogue_after.compare.light' | t }}</th>
+            <th scope="col" class="py-3 pr-4 font-medium">{{ 'catalogue_after.compare.opens' | t }}</th>
+            <th scope="col" class="py-3 pr-4 font-medium">{{ 'catalogue_after.compare.colors' | t }}</th>
+            <th scope="col" class="py-3 pr-4 font-medium">{{ 'catalogue_after.compare.depth' | t }}</th>
+            <th scope="col" class="py-3 pr-4 font-medium">{{ 'catalogue_after.compare.from' | t }}</th>
+            <th scope="col" class="py-3 font-medium"><span class="sr-only">{{ 'catalogue_after.compare.see' | t }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for g in rows -%}
+            {%- liquid
+              assign c = collections[g]
+              assign name_key = 'catalogue.groups.' | append: g | append: '.name'
+              assign k = 'catalogue_after.compare.groups.' | append: g
+              assign light_key = k | append: '.light'
+              assign opens_key = k | append: '.opens'
+              assign depth_key = k | append: '.depth'
+              assign low = c.products.first.price_min
+              for p in c.products
+                if p.price_min < low
+                  assign low = p.price_min
+                endif
+              endfor
+              assign n = c.products_count
+              assign img = c.image | default: c.products.first.featured_image
+            -%}
+            <tr class="border-b border-content-light{% if g == focus %} bg-brand-50{% endif %}">
+              <th scope="row" class="py-3 pr-4 font-normal">
+                <a href="{{ routes.collections_url }}/{{ g }}" class="flex items-center gap-3 no-underline"{% if g == focus %} aria-current="page"{% endif %}>
+                  <span class="h-12 w-12 shrink-0 rounded-md overflow-hidden bg-surface-200">{%- if img -%}{{ img | image_url: width: 96, height: 96, crop: 'center' | image_tag: alt: '', loading: 'lazy', width: 48, height: 48, class: 'h-full w-full object-cover' }}{%- endif -%}</span>
+                  <span class="font-serif font-bold text-[17px] leading-tight{% if g == focus %} text-brand-700{% endif %}">{{ name_key | t }}</span>
+                </a>
+              </th>
+              <td class="py-3 pr-4 text-content-secondary">{{ light_key | t }}</td>
+              <td class="py-3 pr-4 text-content-secondary">{{ opens_key | t }}</td>
+              <td class="py-3 pr-4 text-content-secondary whitespace-nowrap">{% if n == 1 %}{{ 'catalogue.color_one' | t }}{% else %}{{ 'catalogue.colors' | t | replace: '{n}', n }}{% endif %}</td>
+              <td class="py-3 pr-4 text-content-secondary whitespace-nowrap">{{ depth_key | t }}</td>
+              <td class="py-3 pr-4 whitespace-nowrap">{{ 'catalogue_after.compare.from_price' | t | replace: '{price}', low | money_without_trailing_zeros }}</td>
+              <td class="py-3 whitespace-nowrap text-right">
+                {%- if g == focus -%}
+                  <span class="text-sm font-semibold text-brand-700">{{ 'catalogue_after.compare.here' | t }}</span>
+                {%- else -%}
+                  <a href="{{ routes.collections_url }}/{{ g }}" class="inline-flex items-center gap-1.5 text-sm font-semibold rz-link">{% if n == 1 %}{{ 'catalogue_after.compare.see_one' | t }}{% else %}{{ 'catalogue_after.compare.see_them' | t }}{% endif %}{{ arrow }}</a>
+                {%- endif -%}
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="md:hidden mt-8 -mx-4 sm:-mx-8 px-4 sm:px-8 flex gap-3 overflow-x-auto snap-x snap-mandatory scrollbar-hide list-none pb-2">
+      {%- for g in rows -%}
+        {%- liquid
+          assign c = collections[g]
+          assign name_key = 'catalogue.groups.' | append: g | append: '.name'
+          assign k = 'catalogue_after.compare.groups.' | append: g
+          assign light_key = k | append: '.light'
+          assign opens_key = k | append: '.opens'
+          assign depth_key = k | append: '.depth'
+          assign low = c.products.first.price_min
+          for p in c.products
+            if p.price_min < low
+              assign low = p.price_min
+            endif
+          endfor
+          assign n = c.products_count
+          assign img = c.image | default: c.products.first.featured_image
+        -%}
+        <li class="snap-start shrink-0 w-[85%] max-w-sm rounded-md border p-4 flex flex-col gap-3 {% if g == focus %}border-brand-500 bg-brand-50{% else %}border-content-light bg-surface-white{% endif %}">
+          <a href="{{ routes.collections_url }}/{{ g }}" class="flex items-center gap-3 no-underline"{% if g == focus %} aria-current="page"{% endif %}>
+            <span class="h-12 w-12 shrink-0 rounded-md overflow-hidden bg-surface-200">{%- if img -%}{{ img | image_url: width: 96, height: 96, crop: 'center' | image_tag: alt: '', loading: 'lazy', width: 48, height: 48, class: 'h-full w-full object-cover' }}{%- endif -%}</span>
+            <h3 class="font-serif font-bold text-[17px] leading-tight">{{ name_key | t }}</h3>
+          </a>
+          <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+            <dt class="text-content-secondary">{{ 'catalogue_after.compare.light' | t }}</dt><dd>{{ light_key | t }}</dd>
+            <dt class="text-content-secondary">{{ 'catalogue_after.compare.opens' | t }}</dt><dd>{{ opens_key | t }}</dd>
+            <dt class="text-content-secondary">{{ 'catalogue_after.compare.colors' | t }}</dt><dd>{% if n == 1 %}{{ 'catalogue.color_one' | t }}{% else %}{{ 'catalogue.colors' | t | replace: '{n}', n }}{% endif %}</dd>
+            <dt class="text-content-secondary">{{ 'catalogue_after.compare.depth_short' | t }}</dt><dd>{{ depth_key | t }}</dd>
+          </dl>
+          <p class="mt-auto pt-1 flex items-center justify-between gap-3 text-sm">
+            <span class="font-medium">{{ 'catalogue_after.compare.from_price' | t | replace: '{price}', low | money_without_trailing_zeros }}</span>
+            {%- if g == focus -%}
+              <span class="font-semibold text-brand-700">{{ 'catalogue_after.compare.here' | t }}</span>
+            {%- else -%}
+              <a href="{{ routes.collections_url }}/{{ g }}" class="inline-flex items-center gap-1.5 font-semibold rz-link">{% if n == 1 %}{{ 'catalogue_after.compare.see_one' | t }}{% else %}{{ 'catalogue_after.compare.see_them' | t }}{% endif %}{{ arrow }}</a>
+            {%- endif -%}
+          </p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{%- comment -%} ── What our customers say (grey): the rating once, three quotes as written, then the press ── {%- endcomment -%}
+<section class="bg-surface-100" aria-labelledby="rz-reviews-title">
+  <div class="rz-container rz-section-gap">
+    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+      <div>
+        <h2 id="rz-reviews-title" class="rz-h2">{{ 'catalogue_after.reviews.title' | t }}</h2>
+        <p class="mt-3 flex items-center gap-2 text-content-secondary">
+          {% render 'component.star-rating', rating: 5.0, size_class: 'h-[18px] w-[18px]', show_count: false %}
+          {{ 'catalogue_after.reviews.rating' | t | replace: '{n}', review_count }}
+        </p>
+      </div>
+    </div>
+    <ul class="mt-10 -mx-4 sm:-mx-8 px-4 sm:px-8 md:mx-0 md:px-0 flex md:grid md:grid-cols-3 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-hide list-none pb-2">
+      {%- capture q1 -%}We are happy that we decided to go with Rideau Zebra. The quality of the blinds were very good and their attention to installation was excellent. I recommend their company/products if you need blinds for your house or condo.{%- endcapture -%}
+      {%- capture q2 -%}From the initial contact with Rideau Zebra to the installation, everything went smoothly, efficiently, and pleasantly. Lucie was invaluable and fully committed to our project. The result is magnificent and brings a beautiful harmony to our condo.{%- endcapture -%}
+      {%- capture q3 -%}We had a wonderful experience purchasing our home blinds from Rideau Zebra. Lucie’s service was impeccable; professional and friendly; communication was quick and clear. The result is truly superb. Thank you for everything, we are delighted!{%- endcapture -%}
+      {%- assign quotes = q1 | append: '§' | append: q2 | append: '§' | append: q3 | split: '§' -%}
+      {%- assign names = 'Carl C.§Jean-Daniel P.§Marie-Noël G.' | split: '§' -%}
+      {%- for q in quotes -%}
+        <li class="snap-start shrink-0 w-[85%] md:w-auto rz-card p-6 flex flex-col gap-3">
+          {% render 'component.star-rating', rating: 5.0, size_class: 'h-3.5 w-3.5', show_count: false %}
+          <p class="leading-relaxed">“{{ q }}”</p>
+          <p class="mt-auto text-sm"><strong class="font-semibold">{{ names[forloop.index0] }}</strong> <span aria-hidden="true" class="text-content-tertiary">·</span> <span class="text-content-secondary">{{ 'catalogue_after.reviews.source' | t }}</span></p>
+        </li>
+      {%- endfor -%}
+    </ul>
+    <div class="mt-12 border-t border-content-light pt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
+      <p class="w-full text-center rz-overline !text-xs text-content-secondary">{{ 'catalogue_after.reviews.press' | t }}</p>
+      <img src="{{ 'partner-logo-fadoq.svg' | asset_url }}" alt="FADOQ" width="100" height="28" loading="lazy" class="h-[22px] md:h-7 w-auto object-contain">
+      <img src="{{ 'partner-logo-fm1033.png' | asset_img_url: '240x' }}" alt="FM 103.3" width="100" height="28" loading="lazy" class="h-[22px] md:h-7 w-auto object-contain">
+      <img src="{{ 'partner-logo-courrier-v2.png' | asset_img_url: '240x' }}" alt="Le Courrier du Sud" width="100" height="28" loading="lazy" class="h-[22px] md:h-7 w-auto object-contain">
+      <img src="{{ 'partner-logo-gravite-media.png' | asset_img_url: '240x' }}" alt="Gravité Média" width="100" height="28" loading="lazy" class="h-[22px] md:h-7 w-auto object-contain">
+      <img src="{{ 'partner-logo-ma-vie-ma-region.png' | asset_img_url: '240x' }}" alt="Ma vie, ma région" width="100" height="28" loading="lazy" class="h-[22px] md:h-7 w-auto object-contain">
+      <img src="{{ 'partner-logo-walmart.png' | asset_img_url: '240x' }}" alt="Walmart" width="100" height="28" loading="lazy" class="h-[22px] md:h-7 w-auto object-contain">
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ── How ordering works (white): no date, only how long most orders take ── {%- endcomment -%}
+<section class="bg-surface-white rz-gradient-surface-white" aria-labelledby="rz-steps-title">
+  <div class="rz-container rz-section-gap">
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <h2 id="rz-steps-title" class="rz-h2">{{ 'catalogue_after.steps.title' | t }}</h2>
+      <p class="inline-flex items-center gap-2 rounded-full bg-brand-50 text-brand-700 px-3.5 py-2 text-[15px] font-medium">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        {{ 'catalogue_after.steps.pill' | t }}
+      </p>
+    </div>
+    <ol class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 list-none">
+      {%- for i in (1..3) -%}
+        {%- assign t_key = 'catalogue_after.steps.s' | append: i | append: '_title' -%}
+        {%- assign x_key = 'catalogue_after.steps.s' | append: i | append: '_text' -%}
+        <li class="border-t border-content-tertiary pt-6">
+          <p class="rz-overline !text-[13px] text-content-secondary">{{ 'templates.homepage.how_to_order.step_label' | t: step: i }}</p>
+          <h3 class="mt-2 rz-h4">{{ t_key | t }}</h3>
+          <p class="mt-2 text-content-secondary leading-relaxed">{{ x_key | t }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+    <p class="mt-10"><a href="#catalog-top" class="inline-flex items-center gap-1.5 font-semibold rz-link">{{ steps_cta }}{{ arrow }}</a></p>
+  </div>
+</section>
+
+{%- comment -%} ── The questions (grey), word for word from the theme's FAQ, in an order that follows the address ── {%- endcomment -%}
+<section class="bg-surface-100" aria-labelledby="rz-faq-title">
+  <div class="rz-container rz-section-gap">
+    <div class="max-w-3xl mx-auto">
+      <h2 id="rz-faq-title" class="rz-h2 text-center">{{ 'catalogue_after.faq.title' | t | replace: '{name}', faq_name }}</h2>
+      <div class="mt-10 border-t border-content-tertiary">
+        {%- for key in faq_keys -%}
+          {%- assign q_key = 'components.faq.' | append: key | append: '.question' -%}
+          {%- assign a_key = 'components.faq.' | append: key | append: '.answer' -%}
+          {%- assign link_url = blank -%}{%- assign link_label = blank -%}
+          {%- if key == 'blinds.1' and pages['how-to-measure'] != blank -%}
+            {%- assign link_url = pages['how-to-measure'].url -%}{%- assign link_label = 'guides_links.how_to_measure' | t -%}
+          {%- elsif key == 'blinds.2' and pages['how-to-install'] != blank -%}
+            {%- assign link_url = pages['how-to-install'].url -%}{%- assign link_label = 'guides_links.how_to_install' | t -%}
+          {%- endif -%}
+          {%- assign question = q_key | t -%}{%- assign answer = a_key | t -%}
+          {% render 'component.faq-item', question: question, answer: answer, link_url: link_url, link_label: link_label, tag: 'h3', open: forloop.first %}
+        {%- endfor -%}
+      </div>
+      <p class="mt-8 text-center text-content-secondary">{{ 'catalogue_after.faq.more' | t }} <a href="tel:+14509129327" class="font-semibold text-content underline underline-offset-4">(450) 912-9327</a>.</p>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ── Help (white): a person to talk to ── {%- endcomment -%}
+<section class="bg-surface-white rz-gradient-surface-white" aria-labelledby="rz-help-title">
+  <div class="rz-container rz-section-gap">
+    {% render 'component.questions-scheduler', heading: 'h2' %}
+  </div>
+</section>
+
+{%- comment -%} ── Guides (grey): the two guide pages and the article that fits the address ── {%- endcomment -%}
+<section class="bg-surface-100" aria-labelledby="rz-guides-title">
+  <div class="rz-container rz-section-gap">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <h2 id="rz-guides-title" class="rz-h2">{{ 'catalogue_after.guides.title' | t }}</h2>
+      {%- if blogs.news.url -%}<a href="{{ blogs.news.url }}" class="inline-flex items-center gap-1.5 font-semibold rz-link">{{ 'catalogue_after.guides.all' | t }}{{ arrow }}</a>{%- endif -%}
+    </div>
+    <ul class="mt-10 -mx-4 sm:-mx-8 px-4 sm:px-8 md:mx-0 md:px-0 flex md:grid md:grid-cols-3 gap-4 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scrollbar-hide list-none pb-2">
+      {%- assign kind_guide = 'catalogue_after.guides.guide' | t -%}
+      {%- if pages['how-to-measure'] != blank -%}
+        {%- assign t1 = 'catalogue_after.guides.measure_title' | t -%}{%- assign l1 = 'catalogue_after.guides.measure_line' | t -%}
+        {% render 'rz-catalogue-guide-card', href: pages['how-to-measure'].url, image: collections['zebra-blinds-light-filtering'].products.first.featured_image, kind: kind_guide, title: t1, line: l1 %}
+      {%- endif -%}
+      {%- if pages['how-to-install'] != blank -%}
+        {%- assign t2 = 'catalogue_after.guides.install_title' | t -%}{%- assign l2 = 'catalogue_after.guides.install_line' | t -%}
+        {% render 'rz-catalogue-guide-card', href: pages['how-to-install'].url, image: articles['news/how-to-install-zebra-blinds'].image, kind: kind_guide, title: t2, line: l2 %}
+      {%- endif -%}
+      {%- if article != blank -%}
+        {%- assign kind_article = 'catalogue_after.guides.article' | t -%}
+        {% render 'rz-catalogue-guide-card', href: article.url, image: article.image, kind: kind_article, title: article.title, line: article_line %}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>

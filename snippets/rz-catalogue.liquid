@@ -5,8 +5,8 @@
     /collections/<group handle>  focus = that group: it comes first, under the page head
     /collections/<pick handle>   pick = that room or need: only what it shows, server-rendered
   The picked state is styled from aria-current alone, so src/js/rz-ui/catalogue.js only flips attributes.
-  The address decides: a group's handle (or an older collection's, mapped below) sets the focus, a pick's handle sets
-  the pick, anything else shows the whole catalogue.
+  The address decides (snippets/rz-catalogue-route.liquid): a group's handle, or an older collection's, sets the focus;
+  a pick's handle sets the pick; anything else shows the whole catalogue.
   Params: handle (the collection's handle, blank on /collections)
   Usage: {% render 'rz-catalogue', handle: collection.handle %}
 {%- endcomment -%}
@@ -19,30 +19,14 @@
   assign need_ids = 'sleep,privacy,reach,bright,budget' | split: ','
 
   comment
-    Older collections in the store point at the new ones.
+    The address decides: snippets/rz-catalogue-route.liquid.
   endcomment
-  assign h = handle | default: ''
-  case h
-    when 'motorized-cordless-zebra-blinds'
-      assign h = 'zebra-blinds-motorized'
-    when 'opaque-blinds'
-      assign h = 'roller-shades-blackout'
-    when 'premium-zebra-blinds'
-      assign h = 'zebra-blinds-premium'
-    when 'zebra-blinds', 'standard-zebra-blinds'
-      assign h = 'zebra-blinds-light-filtering'
-  endcase
-  assign focus = ''
-  assign pick = ''
-  if group_ids contains h
-    assign focus = h
-  else
-    for ph in pick_handles
-      if ph == h
-        assign pick = pick_ids[forloop.index0]
-      endif
-    endfor
-  endif
+  capture route
+    render 'rz-catalogue-route', handle: handle
+  endcapture
+  assign route = route | strip | split: '|'
+  assign focus = route[0] | default: ''
+  assign pick = route[1] | default: ''
 
   assign pick_handle = ''
   assign pick_kind = ''
@@ -326,6 +310,8 @@
           <p class="mt-2 text-content-secondary">{{ 'catalogue.none_text' | t }}</p>
         </div>
         <div class="flex flex-col gap-16 lg:gap-24">
+          {%- comment -%} The first row of cards loads at once; the rest lazily {%- endcomment -%}
+          {%- assign eager_left = 3 -%}
           {%- for g in order -%}
             {%- assign c = collections[g] -%}
             {%- assign name_key = 'catalogue.groups.' | append: g | append: '.name' -%}
@@ -352,7 +338,9 @@
               <ul class="{% if g == focus %}mt-0{% else %}mt-8{% endif %} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 list-none">
                 {%- for p in c.products -%}
                   {%- assign probe = '|' | append: p.handle | append: '|' -%}
-                  <li data-rz-card="{{ p.handle }}"{% unless pick == blank or pick_set contains probe %} hidden{% endunless %}>{% render 'product-card', product: p %}</li>
+                  {%- assign eager = false -%}
+                  {%- if pick == blank or pick_set contains probe -%}{%- if eager_left > 0 -%}{%- assign eager = true -%}{%- assign eager_left = eager_left | minus: 1 -%}{%- endif -%}{%- endif -%}
+                  <li data-rz-card="{{ p.handle }}"{% unless pick == blank or pick_set contains probe %} hidden{% endunless %}>{% render 'product-card', product: p, eager: eager %}</li>
                 {%- endfor -%}
               </ul>
             </section>

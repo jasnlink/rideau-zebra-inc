@@ -1,0 +1,15 @@
+{%- comment -%}
+  One card in the catalogue's Guides row: a photo, "Guide" or "Article", the title and one line.
+  Params: href, image (an image object, or blank), kind, title, line
+  Usage: {% render 'rz-catalogue-guide-card', href: page.url, image: img, kind: 'Guide', title: 'How to measure', line: '…' %}
+{%- endcomment -%}
+<li class="snap-start shrink-0 w-[85%] md:w-auto"><a href="{{ href }}" class="group block h-full rz-card overflow-hidden no-underline">
+  <span class="block aspect-[3/2] bg-surface-200 overflow-hidden">
+    {%- if image -%}{{ image | image_url: width: 640, height: 427, crop: 'center' | image_tag: alt: '', loading: 'lazy', width: 640, height: 427, class: 'h-full w-full object-cover' }}{%- endif -%}
+  </span>
+  <span class="block p-5">
+    <span class="rz-overline !text-xs text-content-secondary">{{ kind }}</span>
+    <h3 class="mt-2 rz-h4 group-hover:underline underline-offset-4">{{ title }}</h3>
+    <span class="mt-2 block text-sm text-content-secondary">{{ line }}</span>
+  </span>
+</a></li>

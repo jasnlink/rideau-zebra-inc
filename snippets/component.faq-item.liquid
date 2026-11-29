@@ -3,12 +3,13 @@
   question in rz-h4, a plain plus on the right that rotates 45° into an × when open.
   Never the browser's disclosure triangle, never a circled plus/minus.
 
-  Params: question, answer (text), link_url / link_label (optional: one onward link on its own line)
+  Params: question, answer (text), link_url / link_label (optional: one onward link on its own line),
+          tag (optional: 'h3' wraps the question in a heading, for pages whose outline needs it), open (optional)
   Usage:  {% render 'component.faq-item', question: question, answer: answer %}
 {%- endcomment -%}
-<details class="group border-b border-content-tertiary">
+<details class="group border-b border-content-tertiary"{% if open %} open{% endif %}>
     <summary class="flex items-center justify-between gap-4 py-6 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
-        <span class="rz-h4 pr-4">{{ question }}</span>
+        {%- if tag == 'h3' -%}<h3 class="rz-h4 pr-4">{{ question }}</h3>{%- else -%}<span class="rz-h4 pr-4">{{ question }}</span>{%- endif -%}
         <span class="shrink-0 transition-transform group-open:rotate-45">
             {% render 'icon-plus', class: 'h-4 w-4 text-content' %}
         </span>

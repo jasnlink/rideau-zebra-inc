@@ -1,5 +1,6 @@
+{%- comment -%} Params: heading (optional: 'h2' when the card is a section of its own, as on the catalogue) {%- endcomment -%}
 <div class="rz-card bg-content-light rz-gradient-surface-card p-8 max-w-2xl mx-auto" data-rz-scheduler>
-    <h3 class="rz-h4 text-center">{{ 'products.product.looking_for_more_1' | t }}</h3>
+    {%- if heading == 'h2' -%}<h2 class="rz-h4 text-center" id="rz-help-title">{{ 'products.product.looking_for_more_1' | t }}</h2>{%- else -%}<h3 class="rz-h4 text-center">{{ 'products.product.looking_for_more_1' | t }}</h3>{%- endif -%}
     <p class="mt-3 text-center text-content-secondary">{{ 'products.product.looking_for_more_2' | t }}</p>
     <a href="#rz-calendly-embed" class="mt-6 block w-full rz-btn-md rz-btn-primary text-center">{{ 'products.product.plan_a_meeting' | t }}</a>
     <p class="mt-3 text-center rz-caption">{{ 'products.product.plan_a_meeting_sub' | t }}</p>
