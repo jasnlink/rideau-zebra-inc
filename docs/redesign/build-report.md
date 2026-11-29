@@ -112,6 +112,63 @@ scratch files) so they can be checked.
 - (Final) "Keep" restores the window from the line's sizes with its readings cleared, so later lines carry plain sizes (no "measured" rows) — the original readings no longer match the blind — cost if wrong: less detail on a re-added line.
 - (Task 8) pages published with a short real body rather than left unpublished — an unpublished page isn't on the storefront, so the theme's links would stay hidden; the body is what the current live theme shows at those addresses until the redesign ships — cost if wrong: two short public pages on the live site early.
 
+## Plan 4: the catalogue page (2026-11-29)
+
+`docs/superpowers/plans/2026-11-29-4-catalogue-page.md`, built inline task by task (106 tests pass).
+
+**What was built**
+- One page for `/collections`, a collection's address and a room's or need's address (`snippets/rz-catalogue.liquid`):
+  a compact head named after the address; desktop "Find your blinds" panel (rooms, needs, collections); on phones the
+  picks as photo icons that become a bar of chips once scrolled past, with Browse; every collection stacked, the
+  address's collection first, then "More collections".
+- After the collections (`rz-catalogue-after`): Compare, the reviews and press, How ordering works, the questions in an
+  order that follows the address, Help, Guides.
+- Picks filter in place and keep every control in step (`src/js/rz-ui/catalogue.js`); the address becomes the pick's own
+  collection page. The phone menu carries the same picks.
+- SEO: one h1 per address, the catalogue's title and description, older collections canonical to their new home,
+  JSON-LD (breadcrumb, collection page with its products, FAQ).
+- Timing copy everywhere: no dates; "Most orders arrive within 3 weeks", we call or email to confirm when an order comes
+  in, and email when it's ready or on its way (tracking when it ships). Theme, order email, shipping policy page, mockups.
+
+**Rulings**
+- The snippets take the collection's handle; `rz-catalogue-route` decides focus, pick and canonical in one place, and
+  `rz-catalogue-faq-keys` gives the visible questions and the FAQ structured data the same list.
+- `/collections/zebra-blinds-motorized` is both the motorized collection and "Windows you can't reach": the collection
+  wins (same products; the pick isn't highlighted there).
+- An unknown collection handle shows the whole catalogue.
+- A pick writes the pick's own address (`/collections/bedroom-blinds`), not `?pick=`; `?pick=` still works on load.
+- The phone bar sits flush under the header: 1 px tucked under it, the header height unrounded.
+- Phone scroll uses a scroll listener with slack (hiding the promo strip moves the page by its height).
+- Help reuses the built "Not sure where to start?" card (call booking, email), not the mockup's four cards, whose
+  showroom address isn't confirmed.
+- Compare's light, opening and inside-mount values come from the copy per collection, not product tags.
+- Guide card photos: a zebra product photo (measure), the install article's photo (install), the fitting article's own.
+- Product cards: the first row loads at once; a photo with no alt text uses the product title.
+- An emptied room or need collection shows "Nothing fits" with the call-or-text line, not everything.
+- How ordering works, step 3, is the home page's own "We do the rest", word for word (your call, 2026-11-29).
+
+**Final review (fresh reviewer) and fixes**
+- Fixed: the phone bar showed from the first paint and never hid; Compare's "From" prices were garbled; a pick
+  counted products it never showed; no way back to everything on phones after a pick; a possible page jump on iPhones
+  as the promo strip hides (not checked on an iPhone); stale "1 to 2 weeks" in a copy source; the catalogue copy
+  sources now live in `scripts/strings/`.
+- Deferred minors: Outdoor reads "1 products" without JavaScript; "Nothing fits all of those" reads as if several picks
+  could be on; no "Nothing fits" message without JavaScript; "More collections" hides if its section empties under a
+  pick; focus falls to the page after a pick made in Browse; Tab can leave the Browse panel.
+
+**What is yours**
+- **Sign in to the Shopify CLI** so the preview runs again: every browser check of this plan (1440 and 390, French, the
+  bar under the header, Browse, picks, the structured data) is still owed.
+- **The Google reviews link:** the theme has none, so "Read all reviews on Google →" is left out.
+- **Collection images:** none of the 16 collections has one; tiles use the first product's photo.
+- **Make the "all" collection automatic** (every product): it's a manual list of 15 of your 16 products today, and
+  "Other products" relies on it, so a new product in no collection would show nowhere.
+- **The chip order** is a guess (bedroom, living, sleep, privacy, office, patio, budget, reach, bright).
+- **French copy** for the catalogue is proposed.
+- **The shipping policy page** still says "$25 flat-rate delivery", against free shipping across Canada. Only its
+  delivery time was changed.
+- **Paste the order confirmation** again: its made-to-measure line changed (no "1 to 2 weeks").
+
 ## Deferred minors (from the final review, not fixed)
 
 - drawer's add label hard-codes $60 (6000) instead of the service price; buying-area total leaves installation out.
