@@ -195,6 +195,21 @@ scratch files) so they can be checked.
   desktop color panel sits off at very wide and 1024–1279 px screens; in landscape, the phone color panel and the phone
   menu don't clear the notch.
 
+## Plan 6: measuring for a curtain (2026-11-29)
+
+`docs/superpowers/plans/2026-11-29-6-curtain-measuring-guides.md`. Three animated guides in the same system as the
+blinds' (19 guides now): the track's width; the drop from a track on the wall; the drop from a track on the ceiling.
+They play on the How to measure page in a "Measuring for a curtain" section (`#curtain`), and the curtain's product
+page links there.
+
+**What is yours (built from common practice; adjust when you know):**
+- The track 4 in (10 cm) above the trim, or on the ceiling.
+- The track 8 in (20 cm) past the trim each side, so the open curtain gathers clear of the glass.
+- The curtain ½ in (1 cm) off the floor.
+- Whether the Silken White curtain (3.6 m wide, 304 cm drop, 2 m track) can be shortened, and the widest opening its
+  track covers: the guides make no claim either way yet.
+- French copy is proposed.
+
 ## Deferred minors (from the final review, not fixed)
 
 - drawer's add label hard-codes $60 (6000) instead of the service price; buying-area total leaves installation out.
