@@ -22,10 +22,17 @@ function totals(s, T, money) {
   return { price: t(true), priceShort: t(false) };
 }
 
+// A curtain's page says curtain where a blind's says blind: T.curtain's words over the others (steps merged).
+export function wordsFor(T, kind) {
+  if (kind !== 'curtain' || !T.curtain) return T;
+  return { ...T, ...T.curtain, steps: { ...(T.steps || {}), ...(T.curtain.steps || {}) } };
+}
+
 // What the bar shows. lead/rest are the phone's first row; null lead means "the product's name".
 export function buyView(s, T, money) {
   const state = stateOf(s);
-  const from = { price: fill(T.from, { price: money(s.fromCents, { full: true }) }), priceShort: fill(T.from, { price: money(s.fromCents) }) };
+  // No width to price yet (a curtain before its sizes are in the store): no price, never "From $0".
+  const from = s.fromCents ? { price: fill(T.from, { price: money(s.fromCents, { full: true }) }), priceShort: fill(T.from, { price: money(s.fromCents) }) } : { price: '', priceShort: '' };
   const quiet = { tone: 'quiet', sub: T.reassure, lead: null, rest: '' };
   switch (state) {
     case 'simple': {

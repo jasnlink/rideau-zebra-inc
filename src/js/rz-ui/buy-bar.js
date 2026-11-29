@@ -2,7 +2,8 @@
 // kept to the end of the page. Its words come from the windows module's state ("rz:buy-state") through buyView, so the
 // bar and the main button always say the same thing. "Add" presses the main button: adding, Orbis, errors and the
 // cart drawer stay in one place, and a second tap while adding does nothing (RZYourWindows.ready()).
-import { buyView, barShows } from '../rz/buy-bar.js';
+import { buyView, barShows, wordsFor } from '../rz/buy-bar.js';
+import { productKind } from '../rz/ladder.js';
 import { formatMoney } from '../lib';
 
 const RULER = '<svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 15.5 15.5 3l5.5 5.5L8.5 21zM7 11.5l1.8 1.8M10 8.5l1.8 1.8M13 5.5l1.8 1.8"/></svg>';
@@ -21,7 +22,8 @@ export function initBuyBar() {
   const bottom = bars.find((b) => b.getAttribute('data-buy-bar') === 'bottom');
   const html = document.documentElement;
   const B = readJSON('rz-buy-bar-strings') || {};
-  const T = Object.assign({}, readJSON('rz-your-windows-strings') || {}, { reassure: B.reassure, simple_added: B.simple_added, simple_failed: B.simple_failed, add_to_cart: mainBtn ? (mainBtn.querySelector('[data-add-state="default"]') || mainBtn).textContent.trim() : '' });
+  const P = readJSON('rz-product-ladder');
+  const T = Object.assign({}, wordsFor(readJSON('rz-your-windows-strings') || {}, productKind((P && P.tags) || [])), { reassure: B.reassure, simple_added: B.simple_added, simple_failed: B.simple_failed, add_to_cart: mainBtn ? (mainBtn.querySelector('[data-add-state="default"]') || mainBtn).textContent.trim() : '' });
   let view = null;
 
   // ── Visibility: once the main button is above the screen (scrolled past), until it comes back

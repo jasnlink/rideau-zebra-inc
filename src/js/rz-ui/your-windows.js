@@ -2,8 +2,8 @@
 // Windows live on the device (store), blinds in the cart (paired by the line's `_window`). Add to cart goes through
 // window.RZYourWindows, which lib.js's add-to-cart handler calls for buttons marked data-rz-windows.
 import { store, openMeasuring, addBlindsToCart, display } from './measure-drawer';
-import { ladderFromVariants, priceFor, productRules } from '../rz/ladder.js';
-import { fitFor } from '../rz/fit.js';
+import { ladderFromVariants, priceFor, productRules, productKind } from '../rz/ladder.js';
+import { fitFor, kindOf } from '../rz/fit.js';
 import { pairLines } from '../rz/cart-pairs.js';
 import { blindMismatch } from '../rz/cart-model.js';
 import { ORDER_LABELS } from '../rz/order-keys.js';
@@ -11,7 +11,8 @@ import { displayName } from '../rz/naming.js';
 import { resumeAt, toOutside } from '../rz/flow.js';
 import { toInches } from '../rz/units.js';
 import { formatMoney, updateCharityDonationAmounts } from '../lib';
-import { mainLabel } from '../rz/buy-bar.js';
+import { mainLabel, wordsFor } from '../rz/buy-bar.js';
+import { CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
@@ -34,8 +35,9 @@ const rank = (r) => (r.step ? 0 : r.fit.reason === 'unfinished' ? 1 : 2);
 
 function rows() {
   const pairs = pairLines(store.list(), cartItems);
+  // A blind's page lists the windows measured for blinds, a curtain's those measured for curtains: never each other's.
   return store.list()
-    .filter((w) => w.covers)
+    .filter((w) => w.covers && kindOf(w) === product.kind)
     .sort((a, b) => Math.max(b.usedAt || 0, b.changedAt || 0) - Math.max(a.usedAt || 0, a.changedAt || 0))
     .map((w) => {
       const fit = fitFor(w, product.ladder, product.rules);
@@ -86,11 +88,14 @@ function row(r) {
       `<div class="grow min-w-0"><div class="font-medium">${esc(n)}</div><div class="text-sm text-content-secondary">${esc(fmt(T.next_step, { step: T.steps[next] || next }))}</div>${stillNote(r)}</div>` +
       `<button type="button" class="text-sm font-medium underline underline-offset-2 rz-focus" data-yw-continue="${esc(w.id)}">${esc(T.continue)}${ARROW}</button></li>`;
   }
-  const line = `${sizes(w)} · ${w.mount === 'inside' ? T.inside : T.outside}${w.covers === 'patio' ? ' · ' + T.patio : ''}`;
+  const line = w.mount === 'curtain' ? `${sizes(w)} · ${w.track === 'ceiling' ? T.track_ceiling : T.track_wall}`
+    : `${sizes(w)} · ${w.mount === 'inside' ? T.inside : T.outside}${w.covers === 'patio' ? ' · ' + T.patio : ''}`;
   if (!fit.ok) {
     const lo = product.ladder[0], hi = product.ladder[product.ladder.length - 1];
     const why = fit.reason === 'depth'
       ? fmt(T.fit_depth, { name: n, mm: mm(w.depth, w.unit), need: Math.round((product.rules.depthMinIn * 25.4) / 5) * 5 })
+      : fit.reason === 'not-online' ? T.not_online
+      : fit.reason === 'too-long' ? fmt(T.fit_long, { name: n, max: display(w.unit === 'cm' ? Math.round(CURTAIN_DROP_MAX_IN * 25.4) / 10 : CURTAIN_DROP_MAX_IN, w.unit) })
       : fit.reason === 'too-narrow' ? fmt(T.fit_narrow, { name: n, min: lo ? lo.width : '' })
       : fmt(T.fit_wide, { name: n, max: hi ? hi.width : '' });
     const fix = fit.reason === 'depth' ? `<button type="button" class="mt-1 text-sm font-medium underline underline-offset-2 rz-focus text-left" data-yw-outside="${esc(w.id)}">${esc(fmt(T.fix_depth, { name: n }))}${ARROW}</button>` : '';
@@ -117,13 +122,17 @@ function render() {
   for (const id of [...ticked]) if (!list.some((r) => r.w.id === id && r.step)) ticked.delete(id);
   const off = typeof store.available === 'function' ? !store.available() : store.available === false;
   const quiet = off ? `<p class="mt-3 text-xs text-content-secondary">${esc(T.storage_off)}</p>` : '';
+  // A curtain whose widths aren't in the store yet: measuring still works (and is kept), ordering is by phone.
+  const offline = product.kind === 'curtain' && !product.ladder.length
+    ? `<p class="mt-3 px-3 py-2.5 rounded-md bg-amber-50 border border-amber-300 text-sm" role="status">${esc(T.not_online)}</p>` : '';
   const buttons = (primaryLabel) => `<button type="button" class="rz-btn-md rz-btn-outline w-full inline-flex items-center justify-center gap-2" data-yw-measure>${RULER}<span>${esc(primaryLabel)}</span></button>`;
 
   if (!list.length) {
     root.innerHTML = `<div class="font-medium text-lg">${esc(step())}${esc(T.heading_one)}</div>` +
       `<div class="mt-3 rounded-md bg-surface-100 p-4"><div class="font-medium">${esc(T.empty_title)}</div>` +
       `<p class="mt-1 text-sm text-content-secondary">${esc(T.empty_text)}</p><div class="mt-3">${buttons(T.measure)}</div>` +
-      `<button type="button" class="mt-3 text-sm font-medium underline underline-offset-2 rz-focus" data-yw-quick>${esc(T.have_sizes)}${ARROW}</button></div>${quiet}`;
+      // Typed-in sizes are a blind's (inside or outside); a curtain is measured step by step.
+      (product.kind === 'curtain' ? '' : `<button type="button" class="mt-3 text-sm font-medium underline underline-offset-2 rz-focus" data-yw-quick>${esc(T.have_sizes)}${ARROW}</button>`) + `</div>${offline}${quiet}`;
   } else {
     const inCart = list.filter((r) => r.blind).length;
     const sel = picked();
@@ -136,7 +145,7 @@ function render() {
       : '';
     root.innerHTML = `<div class="font-medium text-lg">${esc(step())}${esc(list.length === 1 ? T.heading_one : T.heading_many)}</div>` +
       `<p class="mt-1 text-sm text-content-secondary">${esc(inCart ? fmt(T.coverage, { n: inCart, total: list.length }) : T.tick)}</p>` +
-      `<ul class="mt-3 flex flex-col gap-2">${list.map(row).join('')}</ul>` +
+      offline + `<ul class="mt-3 flex flex-col gap-2">${list.map(row).join('')}</ul>` +
       `<button type="button" class="mt-3 inline-flex items-center gap-2 text-sm font-medium rz-focus" data-yw-measure>${PLUS}<span>${esc(T.another)}</span></button>` +
       summary + quiet;
   }
@@ -155,7 +164,7 @@ function buyState() {
     fromCents: product.ladder.length ? product.ladder[0].priceCents : 0,
     names: after ? after.names : sel.map((r) => name(r.w)),
     partial: part ? { id: part.w.id, name: name(part.w), step: resumeAt(part.w) || 'name' } : null,
-    phase, windows: true,
+    phase, windows: true, kind: product.kind,
   };
 }
 
@@ -246,7 +255,11 @@ export function initYourWindows() {
   H = (json('rz-measure-strings') || {}).head || {};
   P = json('rz-product-ladder');
   if (!T || !P) return;
-  product = { ladder: ladderFromVariants(P.variants), rules: productRules(P.tags || []), title: P.title, image: P.image };
+  const kind = productKind(P.tags || []);
+  T = wordsFor(T, kind);
+  // A curtain goes as wide as its own width steps; a blind stops at 90 in.
+  const ladder = ladderFromVariants(P.variants, kind === 'curtain' ? { max: Infinity } : undefined);
+  product = { kind, ladder, rules: { ...productRules(P.tags || []), kind }, title: P.title, image: P.image };
 
   window.RZYourWindows = {
     // Can Add to cart go ahead? If not, it says what's missing.

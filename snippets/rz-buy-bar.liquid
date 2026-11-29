@@ -11,9 +11,14 @@
 {%- endcomment -%}
 {%- liquid
   assign windows = false
+  assign curtain = false
   for tag in product.tags
     if tag == 'product-type:zebra-blinds' or tag == 'product-type:opaque-blinds'
       assign windows = true
+    endif
+    if tag == 'product-type:curtains'
+      assign windows = true
+      assign curtain = true
     endif
   endfor
   assign short_name = product.title | split: ' - ' | first
@@ -24,6 +29,9 @@
   if windows
     assign bar_price = 'your_windows.from' | t | replace: price_slot, from_price
     assign bar_label = 'your_windows.measure' | t
+    if curtain
+      assign bar_label = 'your_windows.curtain.measure' | t
+    endif
   else
     capture bar_price
       render 'price', cents: product.selected_or_first_available_variant.price

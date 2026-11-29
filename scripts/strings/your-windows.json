@@ -18,7 +18,8 @@
       "depth": "Depth",
       "width": "Width",
       "height": "Height",
-      "name": "Name"
+      "name": "Name",
+      "track": "Where the track goes"
     },
     "patio": "patio door",
     "inside": "inside",
@@ -47,7 +48,33 @@
     "order_total": "{n} blinds, {total}",
     "order_total_one": "1 blind, {total}",
     "add_failed": "We couldn’t add these blinds to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327.",
-    "still": "Its blind in your cart is still {size}."
+    "still": "Its blind in your cart is still {size}.",
+    "curtain": {
+      "tick": "Tick each window this curtain is for.",
+      "coverage": "{n} of {total} windows have a curtain in your cart.",
+      "empty_title": "Let’s measure for your curtain",
+      "empty_text": "About 5 minutes with a tape measure. We’ll show you each step, work out the track and the length, and save as you go.",
+      "measure": "Measure for a curtain",
+      "fit_narrow": "This curtain is made from {min} in wide; {name}’s track is narrower.",
+      "fit_wide": "This curtain is made up to {max} in wide; {name}’s track is wider. Call (450) 912-9327.",
+      "fit_long": "{name}: the drop is longer than our longest curtain, {max}. Call (450) 912-9327.",
+      "not_online": "This curtain can’t be ordered online yet. Call or text (450) 912-9327 and we’ll make it to your sizes.",
+      "replaces": "Replaces the curtain in your cart",
+      "leaves": "{name}: the curtain now in your cart ({price}) comes out when you add these.",
+      "add_one": "Add 1 curtain to cart",
+      "add_many": "Add {n} curtains to cart",
+      "pick_one": "Tick the window this curtain is for.",
+      "added": "Added {n} curtains: {names}.",
+      "added_one": "Added 1 curtain: {names}.",
+      "short_one": "Add 1 curtain",
+      "short_many": "Add {n} curtains",
+      "order_total": "{n} curtains, {total}",
+      "order_total_one": "1 curtain, {total}",
+      "add_failed": "We couldn’t add these curtains to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327.",
+      "still": "Its curtain in your cart is still {size}.",
+      "track_wall": "track on the wall",
+      "track_ceiling": "track on the ceiling"
+    }
   },
   "fr": {
     "heading_one": "Votre fenêtre",
@@ -68,7 +95,8 @@
       "depth": "profondeur",
       "width": "largeur",
       "height": "hauteur",
-      "name": "nom"
+      "name": "nom",
+      "track": "emplacement du rail"
     },
     "patio": "porte-patio",
     "inside": "intérieur",
@@ -97,6 +125,32 @@
     "order_total": "{n} stores, {total}",
     "order_total_one": "1 store, {total}",
     "add_failed": "Nous n’avons pas pu ajouter ces stores à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
-    "still": "Son store dans votre panier est toujours de {size}."
+    "still": "Son store dans votre panier est toujours de {size}.",
+    "curtain": {
+      "tick": "Cochez chaque fenêtre pour laquelle est ce rideau.",
+      "coverage": "{n} de vos {total} fenêtres ont un rideau dans votre panier.",
+      "empty_title": "Mesurons pour votre rideau",
+      "empty_text": "Environ 5 minutes avec un ruban à mesurer. Nous vous montrons chaque étape, calculons le rail et la hauteur, et gardons tout au fur et à mesure.",
+      "measure": "Mesurer pour un rideau",
+      "fit_narrow": "Ce rideau est fabriqué à partir de {min} po de large; le rail de {name} est plus étroit.",
+      "fit_wide": "Ce rideau est fabriqué jusqu’à {max} po de large; le rail de {name} est plus large. Appelez le (450) 912-9327.",
+      "fit_long": "{name} : la hauteur dépasse notre plus long rideau, {max}. Appelez le (450) 912-9327.",
+      "not_online": "Ce rideau ne peut pas encore être commandé en ligne. Appelez ou textez le (450) 912-9327 et nous le ferons à vos mesures.",
+      "replaces": "Remplace le rideau de votre panier",
+      "leaves": "{name} : le rideau qui est dans votre panier ({price}) en sort quand vous ajoutez ceux-ci.",
+      "add_one": "Ajouter 1 rideau au panier",
+      "add_many": "Ajouter {n} rideaux au panier",
+      "pick_one": "Cochez la fenêtre pour laquelle est ce rideau.",
+      "added": "{n} rideaux ajoutés : {names}.",
+      "added_one": "1 rideau ajouté : {names}.",
+      "short_one": "Ajouter 1 rideau",
+      "short_many": "Ajouter {n} rideaux",
+      "order_total": "{n} rideaux, {total}",
+      "order_total_one": "1 rideau, {total}",
+      "add_failed": "Nous n’avons pas pu ajouter ces rideaux à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
+      "still": "Son rideau dans votre panier est toujours de {size}.",
+      "track_wall": "rail au mur",
+      "track_ceiling": "rail au plafond"
+    }
   }
 }

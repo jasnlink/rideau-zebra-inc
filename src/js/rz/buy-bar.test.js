@@ -125,3 +125,28 @@ test('barShows once the main button has gone under the header, not just off the 
   assert.equal(barShows(-400, 113), true);
   assert.equal(barShows(2400, 113), false); // far below, not reached yet
 });
+
+import { wordsFor } from './buy-bar.js';
+test('wordsFor a curtain: the curtain words over the blind ones', () => {
+  const W = wordsFor(T, 'curtain');
+  assert.equal(W.add_one, 'Add 1 curtain to cart');
+  assert.equal(W.measure, 'Measure for a curtain');
+  assert.equal(W.steps.track, 'Where the track goes');
+  assert.equal(W.steps.width, 'Width');
+  assert.equal(wordsFor(T, 'blind').add_one, 'Add 1 blind to cart');
+  assert.equal(wordsFor(T).curtain, T.curtain);
+});
+test('a curtain in the buy bar', () => {
+  const W = wordsFor(T, 'curtain');
+  assert.equal(buyView(base, W, money).label, 'Measure for a curtain');
+  const v = buyView({ ...base, n: 2, totalCents: 37000 }, W, money);
+  assert.equal(v.label, 'Add 2 curtains to cart');
+  assert.equal(v.priceShort, '2 curtains, $370');
+  assert.equal(buyView({ ...base, partial: { name: 'Bedroom', step: 'track' } }, W, money).sub, 'Bedroom: Where the track goes next');
+  assert.equal(mainLabel({ ...base, n: 1 }, W), 'Add 1 curtain to cart');
+});
+test('no price to show yet: no From $0', () => {
+  const v = buyView({ ...base, fromCents: 0 }, wordsFor(T, 'curtain'), money);
+  assert.equal(v.price, '');
+  assert.equal(v.priceShort, '');
+});

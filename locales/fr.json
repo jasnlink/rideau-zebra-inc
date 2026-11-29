@@ -541,7 +541,8 @@
       "depth": "profondeur",
       "width": "largeur",
       "height": "hauteur",
-      "name": "nom"
+      "name": "nom",
+      "track": "emplacement du rail"
     },
     "patio": "porte-patio",
     "inside": "intérieur",
@@ -570,7 +571,33 @@
     "order_total": "{n} stores, {total}",
     "order_total_one": "1 store, {total}",
     "add_failed": "Nous n’avons pas pu ajouter ces stores à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
-    "still": "Son store dans votre panier est toujours de {size}."
+    "still": "Son store dans votre panier est toujours de {size}.",
+    "curtain": {
+      "tick": "Cochez chaque fenêtre pour laquelle est ce rideau.",
+      "coverage": "{n} de vos {total} fenêtres ont un rideau dans votre panier.",
+      "empty_title": "Mesurons pour votre rideau",
+      "empty_text": "Environ 5 minutes avec un ruban à mesurer. Nous vous montrons chaque étape, calculons le rail et la hauteur, et gardons tout au fur et à mesure.",
+      "measure": "Mesurer pour un rideau",
+      "fit_narrow": "Ce rideau est fabriqué à partir de {min} po de large; le rail de {name} est plus étroit.",
+      "fit_wide": "Ce rideau est fabriqué jusqu’à {max} po de large; le rail de {name} est plus large. Appelez le (450) 912-9327.",
+      "fit_long": "{name} : la hauteur dépasse notre plus long rideau, {max}. Appelez le (450) 912-9327.",
+      "not_online": "Ce rideau ne peut pas encore être commandé en ligne. Appelez ou textez le (450) 912-9327 et nous le ferons à vos mesures.",
+      "replaces": "Remplace le rideau de votre panier",
+      "leaves": "{name} : le rideau qui est dans votre panier ({price}) en sort quand vous ajoutez ceux-ci.",
+      "add_one": "Ajouter 1 rideau au panier",
+      "add_many": "Ajouter {n} rideaux au panier",
+      "pick_one": "Cochez la fenêtre pour laquelle est ce rideau.",
+      "added": "{n} rideaux ajoutés : {names}.",
+      "added_one": "1 rideau ajouté : {names}.",
+      "short_one": "Ajouter 1 rideau",
+      "short_many": "Ajouter {n} rideaux",
+      "order_total": "{n} rideaux, {total}",
+      "order_total_one": "1 rideau, {total}",
+      "add_failed": "Nous n’avons pas pu ajouter ces rideaux à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
+      "still": "Son rideau dans votre panier est toujours de {size}.",
+      "track_wall": "rail au mur",
+      "track_ceiling": "rail au plafond"
+    }
   },
   "measure": {
     "head": {
