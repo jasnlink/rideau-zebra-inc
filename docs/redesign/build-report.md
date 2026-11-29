@@ -206,8 +206,9 @@ page links there.
 - The track 4 in (10 cm) above the trim, or on the ceiling.
 - The track 8 in (20 cm) past the trim each side, so the open curtain gathers clear of the glass.
 - The curtain ½ in (1 cm) off the floor.
-- Whether the Silken White curtain (3.6 m wide, 304 cm drop, 2 m track) can be shortened, and the widest opening its
-  track covers: the guides make no claim either way yet.
+- **Answered (2026-11-29):** curtains are cut to order, width and drop adjusted to the window. Still to do in the
+  store: enter the curtain's sizes and prices (today it's one variant: 3.6 m wide, 304 cm drop, 2 m track). Once they're
+  in, the curtain can get the same order flow as the blinds (measure, then the price for those sizes).
 - French copy is proposed.
 
 ## Deferred minors (from the final review, not fixed)

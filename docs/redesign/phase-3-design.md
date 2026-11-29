@@ -83,8 +83,9 @@ When they reverse something, replace its line. The dated sections below keep the
 **Product**
 - Curtains: three animated measuring guides (the track's width; the drop from a track on the wall; the drop from a
   track on the ceiling) on the How to measure page (#curtain). The curtain's page keeps its "How to measure for a
-  curtain" link even while the curtain comes in one size (2026-11-29). The numbers (4 in above the trim, 8 in past it,
-  1/2 in off the floor) are common practice until the owner confirms them.
+  curtain" link (2026-11-29). Curtains are cut to order: width and drop are adjusted to the window; the product's
+  sizes and prices aren't entered in the store yet (owner, 2026-11-29). The numbers (4 in above the trim, 8 in past
+  it, 1/2 in off the floor) are common practice until the owner confirms them.
 - Order area: title, stars, "From $145" and the four promises under it (made to measure, most orders within 3 weeks;
   free shipping across Canada; free pickup in Montreal or Longueuil; 30-day returns, 2-year warranty), the description,
   "1. Choose your color", "2. Your window", installation, Orbis, the price and the main button, the payment cards and
