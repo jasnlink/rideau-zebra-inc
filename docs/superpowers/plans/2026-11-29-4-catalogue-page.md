@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build the catalogue the owner approved on the mockup canvas: every collection stacked, a "Find your blinds" panel on desktop, and on phones the collection icons with one sticky bar of photo chips and a Browse menu.
+**Goal:** Build the catalogue the owner approved on the mockup canvas: every collection stacked, a "Find your blinds" panel on desktop, and on phones every pick laid out as photo icons that become one bar of photo chips (with a Browse menu) once scrolled past.
 
 **Architecture:** One snippet, `rz-catalogue`, renders the whole page from Shopify collections and is used by all three routes (`/collections`, a type collection, a pick collection). The server already applies a pick from the URL, so the page works without its script. `src/js/rz-ui/catalogue.js` then filters in place, keeps every pick control in step and runs the phone scroll behaviour. The pure logic lives in `src/js/rz/catalogue.js`, with tests.
 
@@ -10,7 +10,7 @@
 
 **Spec:**
 - Settled list, "Collection" (top of `docs/redesign/phase-3-design.md`), and "Collection page: every collection laid out" in the same file.
-- Mockup canvas https://claude.ai/artifact/Y85AzsuEWZNcffLuoe6ZZw, artboards Collection — 1440, Collection — 390, and the two scrolling frames (version 94).
+- Mockup canvas https://claude.ai/artifact/Y85AzsuEWZNcffLuoe6ZZw, artboards Collection — 1440, Collection — 390, and Collection — 390, scrolled past the icons (version 95).
 
 ## Global Constraints
 
@@ -31,7 +31,7 @@
 | Groups (stacked sections) | `zebra-blinds-light-filtering`, `zebra-blinds-motorized`, `zebra-blinds-blackout`, `roller-shades-blackout`, `zebra-blinds-premium`, `curtains`, `outdoor` |
 | Rooms (picks) | `bedroom-blinds`, `living-room-blinds`, `home-office-blinds`, `patio-door-blinds` |
 | Needs (picks) | `blackout-blinds` (sleep), `daylight-privacy-blinds` (privacy), `zebra-blinds-motorized` (reach), `bright-airy-rooms` (bright), `blinds-under-150` (budget) |
-| Phone chip order | bedroom, living, sleep, privacy, office, patio, budget, reach, bright, then the seven groups |
+| Phone order (icons and bar) | bedroom, living, sleep, privacy, office, patio, budget, reach, bright, then the seven groups |
 
 Routes: `/collections` renders `templates/list-collections.liquid`. The groups carry template suffix `v2` (`templates/collection.v2.liquid`). The picks have none (`templates/collection.liquid`). A group URL shows the catalogue scrolled to that group, and a pick URL shows it with that pick on. `?pick=<id>` works on any of them.
 
@@ -43,7 +43,7 @@ Images: a collection's own image when it has one, otherwise its first product's 
 2. A product in none of the seven groups (a new product, the chair if its collection changes): it still shows, in an "Other products" group at the end.
 3. The script fails or is slow: the server-rendered page is already filtered from the URL, and every chip and menu pick is a real link to its collection URL.
 4. French: every link keeps the `/fr` prefix (`routes.collections_url`), and the chips, menu and panel read in French.
-5. Phone: with the Browse panel open, scrolling must not hide the header under it; Escape and the close button shut it; with reduced motion the header doesn't animate.
+5. Phone: the bar appears only after the icons leave the screen, never covers the first products (no jump when it appears), and the Browse panel opens from both "Browse all" and the bar's Browse; Escape and the close button shut it.
 
 ---
 
@@ -62,7 +62,6 @@ Images: a collection's own image when it has one, otherwise its first product's 
   - `parseCatalogue(json: string|null) -> { groups, picks, chipOrder }`. Empty arrays on bad JSON.
   - `pickFromSearch(search: string, cat) -> string|null`: a known pick id from `?pick=`, else null.
   - `visibleFor(cat, pickId: string|null) -> { pick: string|null, handles: Set<string>|null, groups: [{id, shown, total}], shown: number, total: number }`
-  - `navAction(lastY: number, y: number, opts?: { threshold = 240, jitter = 6 }) -> 'hide'|'show'|null`
 - Produces the locale block `catalogue`:
   - `title` ("Catalog"); `subtitle` (the mockup's line)
   - `find_title` ("Find your blinds"); `find_sub` ("Pick the room, or what you need.")
@@ -97,22 +96,16 @@ test('a pick with no products shows nothing, an unknown one everything', () => {
   assert.equal(visibleFor(CAT, 'budget').shown, 0);
   assert.equal(visibleFor(CAT, 'garage').pick, null);
 });
-test('navAction hides going down past the threshold, shows going up, ignores jitter', () => {
-  assert.equal(navAction(300, 400), 'hide');
-  assert.equal(navAction(100, 200), null);   // still near the top
-  assert.equal(navAction(900, 880), 'show');
-  assert.equal(navAction(500, 503), null);   // jitter
-});
 ```
 
 - [ ] **Step 2: Run them** with `node --test src/js/rz/catalogue.test.js`. Expected: FAIL, module not found.
-- [ ] **Step 3: Implement** the four functions in `src/js/rz/catalogue.js`. A product counted in two groups counts once in `shown` and `total`.
+- [ ] **Step 3: Implement** the three functions in `src/js/rz/catalogue.js`. A product counted in two groups counts once in `shown` and `total`.
 - [ ] **Step 4: Write `snippets/rz-catalogue-data.liquid`**:
   - It loops the handles in the table, using `collections[handle]`, product handles only, `| json`.
   - It writes `url` with `routes.collections_url`.
   - It writes the image URL (collection image, else the first product's `featured_image`, `image_url: width: 160`).
   - Run `node scripts/locale-strings.mjs` for the `catalogue` block in both locales.
-- [ ] **Step 5: Run** `npm test`. Expected: all pass (92 + 6).
+- [ ] **Step 5: Run** `npm test`. Expected: all pass (92 + 5).
 - [ ] **Step 6: Commit** with "feat: catalogue data, copy and pick logic".
 
 ### Task 2: The page: groups, desktop panel, phone icons and bar, rendered from the URL
@@ -135,8 +128,8 @@ test('navAction hides going down past the threshold, shows going up, ignores jit
   - `[data-rz-show-all]`
   - `[data-rz-result]`, empty when nothing is picked
   - `[data-rz-none]`
-  - `[data-rz-browse]` (button, `aria-expanded`) with `#rz-browse-panel`
-  - `[data-rz-bar]` (phone bar); `[data-rz-top-icons]`
+  - `[data-rz-browse]` ("Browse all" and the bar's button, `aria-expanded`) with `#rz-browse-panel`
+  - `[data-rz-bar]` (phone bar, `hidden` until scrolled); `[data-rz-top-icons]`
 
 Markup follows the mockup exactly.
 
@@ -145,10 +138,9 @@ Markup follows the mockup exactly.
   - The left column (320 px) holds one card in three parts: By room (2×2 photo tiles, 3:2, serif name and "5 blinds"), What you need (hairline rows; the pick gets the brand-50 fill, brand-700 label and a check in place of its count), Collections (hairline rows, count, arrow).
   - The column is sticky only at `min-height: 1080px` (`lg:[@media(min-height:1080px)]:sticky top-6` or a plain CSS rule in `input.css`).
 - **Phones and tablets (below lg):**
-  - The seven groups as round 64 px photo icons (4 per row on phones, 7 on tablets) under the title.
-  - Then the bar, sticky at `top: var(--rz-header-h, 0px)`. It holds the nine pick chips in `chipOrder`, each a 44 px pill with a 32 px round photo, then a 1 px divider, then the seven group chips with their counts.
-  - The bar ends with a right-edge fade and a dark "Browse" button (`rz-btn-sm rz-btn-primary`, grid icon).
-  - `#rz-browse-panel` opens under the bar: a serif "Browse the catalog" with a round close button; room tiles (2 columns); needs as rows with a 48 px photo, hint and count; collections as rows with a round photo, line and count; max height 72vh, scrolling inside.
+  - Under the title: every pick laid out as round 60 px photo icons in two rows that swipe sideways (`grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: 84px; overflow-x: auto`). Order: the nine picks in `chipOrder`, then the seven groups, then "Browse all" (a dark circle with a grid icon). A picked icon gets a 2 px indigo ring and an indigo label.
+  - The bar `[data-rz-bar]`: the same picks as 44 px pills, each with a 32 px round photo; the groups after a 1 px divider, with their counts; a right-edge fade; and a dark "Browse" button (`rz-btn-sm rz-btn-primary`, grid icon). It is `position: fixed; top: var(--rz-header-h)` and stays `hidden` until Task 4 shows it.
+  - `#rz-browse-panel`, fixed under the header (or under the bar when it shows): a serif "Browse the catalog" with a round close button; room tiles (2 columns); needs as rows with a 48 px photo, hint and count; collections as rows with a round photo, line and count; max height 72vh, scrolling inside.
 - **Groups:** a section per group: the rule, serif `rz-h2` name, its line, "4 colors", then the existing `product-card` grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`). Then "Other products" if any product is in no group.
 - **Server pick:** when `pick` is set, cards not in it get `hidden`, their counts read from the pick, and the result line shows. Group sections left empty get `hidden`.
 - **Server focus:** every group section has `id="<group id>"`, and the root carries `data-rz-focus="<group id>"`. Task 3 scrolls to it on load when there's no hash.
@@ -199,26 +191,24 @@ Markup follows the mockup exactly.
 - Modify: `src/js/rz-ui/catalogue.js` (it calls `initCatalogueScroll`), `input.css`
 
 **Interfaces:**
-- Consumes: `navAction` (Task 1).
 - Produces:
-  - `html[data-rz-scrolled]`: set once the 1 px mark above the bar leaves the screen (IntersectionObserver).
-  - `html[data-rz-nav-hidden]`: set by `navAction` from scroll events, passive and throttled with rAF, below `lg` and only while the Browse panel is closed.
-  - The CSS variable `--rz-header-h`: the header section's height, from a ResizeObserver.
+  - `html[data-rz-scrolled]`: set while the icons (`[data-rz-top-icons]`) are fully above the screen, from an IntersectionObserver on a 1 px mark under them.
+  - `--rz-header-h`: the header section's height, from a ResizeObserver.
 
-**CSS, catalogue only (`[data-rz-catalogue]` present), below `lg`:**
-- `html[data-rz-scrolled] #main-header > div:first-child { display: none }`: the promo bar shows only at the very top.
-- `html[data-rz-nav-hidden] #shopify-section-header { transform: translateY(-100%) }` with `transition: transform 200ms`.
-- `html[data-rz-nav-hidden] [data-rz-bar] { top: 0 }`.
-- Under `prefers-reduced-motion: reduce`, no transitions.
+**Behaviour, below `lg` on the catalogue only:**
+- **Scrolled past the icons:** `[data-rz-bar]` loses `hidden` and fades in (150 ms, none with reduced motion), fixed under the header. Content doesn't move, since the bar is fixed.
+- **Back at the icons:** the bar hides again.
+- **The header stays put.** Only the promo bar hides: `html[data-rz-scrolled] #main-header > div:first-child { display: none }`.
+- **The Browse panel's top:** `--rz-header-h`, plus the bar's height when the bar shows.
 
 - [ ] **Step 1:** Write it. Run `npm run build` and rebuild Tailwind.
 - [ ] **Step 2:** In the browser at 390:
-  - At the top: promo bar, header, title, icons, bar.
-  - Scroll down 600 px: the promo bar and header are gone and the bar sits at the top.
-  - Scroll up 40 px: the header returns and the bar sits under it, with no gap or overlap (read `getBoundingClientRect` of both).
-  - Open Browse, then scroll: the header stays as it was.
-  - At 1440 nothing hides.
-- [ ] **Step 3:** Commit with "feat: phone catalogue: the promo bar at the top only, the header hides on scroll down".
+  - At the top: promo bar, header, title, two rows of icons, no bar.
+  - Scroll until the icons leave: the bar appears right under the header (compare `getBoundingClientRect`, no gap or overlap), the promo bar is gone and the first product card isn't covered.
+  - Scroll back up to the icons: the bar goes.
+  - Open Browse from "Browse all" and from the bar: it sits under whatever is showing.
+  - At 1440 there is no bar.
+- [ ] **Step 3:** Commit with "feat: phone catalogue: the icons become a bar once scrolled past; the promo bar at the top only".
 
 ### Task 5: The phone menu shares the picks
 
