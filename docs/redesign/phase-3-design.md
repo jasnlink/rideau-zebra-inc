@@ -81,6 +81,16 @@ When they reverse something, replace its line. The dated sections below keep the
 - No "Measure your window" button on product cards: the shopper sees the product first (2026-11-29).
 
 **Product**
+- Order area: title, stars, "From $145" and the four promises under it (made to measure, most orders within 3 weeks;
+  free shipping across Canada; free pickup in Montreal or Longueuil; 30-day returns, 2-year warranty), the description,
+  "1. Choose your color", "2. Your window", installation, Orbis, the price and the main button, the payment cards and
+  "Secure payments". The main button measures first: "Measure a window", then "Continue measuring", then "Add 2 blinds
+  to cart" (2026-11-29).
+- The buy bar, for the shopper who has decided (not a section index): once the main button has scrolled away, to the
+  end of the page. Desktop: under the header, flush; photo, name, stars; the current color named and up to six more as
+  swatches ("+N" past that); the price over one quiet line (free shipping, 30-day returns); the button. Phones: at the
+  bottom, two slim rows (name and price; colors and a 40 px button), "+N" past four colors, no badges; the bottom adds
+  the safe area (viewport-fit=cover). The same words as the main button in every state (2026-11-29).
 - Gallery on desktop: all six media stacked full size down the left, as live. No viewer, no grid. On phones: the swipe
   carousel with six thumbnails (2026-11-27).
 - Buying area: step 1 fabric swatches, then "Your windows": one invitation before anything is measured, then the

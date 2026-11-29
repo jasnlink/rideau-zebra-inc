@@ -117,7 +117,7 @@
     {%- endif -%}
   </div>
 {%- else -%}
-  <div data-buy-bar="bottom" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="fixed inset-x-0 bottom-0 z-30 border-t border-content-light bg-surface-50/95 backdrop-blur shadow-[0_-8px_16px_-12px_rgba(28,25,23,0.35)] px-4 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
+  <div data-buy-bar="bottom" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="fixed inset-x-0 bottom-0 z-30 border-t border-content-light bg-surface-50/95 backdrop-blur shadow-[0_-8px_16px_-12px_rgba(28,25,23,0.35)] pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
     {%- if count > 0 -%}
       <div id="bb-tray-bottom" data-bb-tray hidden class="absolute inset-x-0 bottom-full px-4 pt-3.5 pb-4 border-t border-content-light bg-surface-white shadow-[0_-12px_24px_-12px_rgba(28,25,23,0.35)]">
         <div class="flex items-center justify-between gap-3">

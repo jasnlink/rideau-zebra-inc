@@ -571,6 +571,22 @@
     [data-rz-empty] {
         opacity: 0.45;
     }
+    /* viewport-fit=cover (layout/theme.liquid) lets the page reach under a phone's notch and home bar: the page's
+       gutters, the catalogue's fixed bar and the drawers' bottom rows add the safe areas (0 everywhere else) */
+    html .rz-container {
+        padding-left: max(1rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    }
+    @media (min-width: 640px) {
+        html .rz-container {
+            padding-left: max(2rem, env(safe-area-inset-left, 0px));
+            padding-right: max(2rem, env(safe-area-inset-right, 0px));
+        }
+    }
+    [data-rz-bar] {
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+    }
     /* The product page's buy bar: hidden means hidden; desktop and tablets get the top one, phones the bottom one */
     [data-buy-bar][hidden],
     [data-buy-bar] [hidden] {

@@ -169,6 +169,23 @@ scratch files) so they can be checked.
   delivery time was changed.
 - **Paste the order confirmation** again: its made-to-measure line changed (no "1 to 2 weeks").
 
+## Plan 5: the product page's order area and buy bar (2026-11-29)
+
+`docs/superpowers/plans/2026-11-29-5-product-buy-bar.md`, built inline (119 tests pass).
+
+**What was built**
+- The order area: the price and the four promises under the title; the steps numbered "1." and "2.".
+- The main button measures first ("Measure a window", "Continue measuring"), then adds ("Add 2 blinds to cart").
+- The buy bar: under the header on desktop and tablets (in place of the old drop-down overlay), at the bottom on phones;
+  colors with "+N" panels, every state in the measuring flow's words; "Add" presses the main button.
+- iPhones: `viewport-fit=cover`, with the safe areas added to the page gutters, the catalogue bar, the buy bar and the
+  two drawers' bottom rows.
+
+**What is yours**
+- **Sign in to the Shopify CLI** so the preview runs: the browser checks of plans 4 and 5 (and the iOS Simulator check
+  of the home bar and corners) are owed.
+- **French copy** for the promises and the bar is proposed.
+
 ## Deferred minors (from the final review, not fixed)
 
 - drawer's add label hard-codes $60 (6000) instead of the service price; buying-area total leaves installation out.
