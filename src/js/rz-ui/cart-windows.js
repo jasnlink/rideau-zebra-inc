@@ -379,7 +379,7 @@ function onClick(e) {
     const en = entry(id('data-cw-keep'));
     if (!en || !en.blind) return;
     const l = rebuildWindow(en.blind, ORDER_LABELS);
-    store.save({ ...en.win, width: l.width, height: l.height, unit: l.unit, mount: l.mount || en.win.mount,
+    store.save({ ...en.win, width: l.width, height: l.height, unit: l.unit, mount: l.mount || en.win.mount, ...(l.track ? { track: l.track } : {}),
       depth: l.mount === 'outside' ? null : (l.depth != null ? l.depth : en.win.depth), readings: { width: [], height: [] }, source: 'cart', next: null });
   } else if (id('data-cw-change')) {
     // Change blind: the blinds that fit this window, under it; picking one opens it with the window ticked.

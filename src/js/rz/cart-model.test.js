@@ -208,3 +208,12 @@ test('the cart counts its curtains', () => {
   assert.equal(m.blinds, 4);
   assert.equal(groupCart(windows, items, catalog, ladders, L).curtains, 0);
 });
+import { blindMismatch } from './cart-model.js';
+test('a curtain whose track moved no longer matches its line', () => {
+  const line = curtainLine('k9', { _window: 'c_1', 'Mount Type': 'Curtain', Track: 'On the wall', Width: '57 ½ in, the trim plus 8 in each side for the track', Height: '84 ¾ in, ½ in off the floor' });
+  const c = { id: 'c_1', covers: 'window', mount: 'curtain', track: 'wall', unit: 'in', width: 57.5, height: 84.75, next: null };
+  assert.equal(blindMismatch(c, line, ORDER_LABELS), null);
+  const m = blindMismatch({ ...c, track: 'ceiling' }, line, ORDER_LABELS);
+  assert.ok(m);
+  assert.equal(m.line.track, 'wall');
+});

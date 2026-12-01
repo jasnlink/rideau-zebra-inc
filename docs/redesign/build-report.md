@@ -234,6 +234,12 @@ each other's windows. Checked on a local page built from the theme's snippets, i
   Tell me what to say about the curtain (fabric, track, what's in the box) and it gets its own.
 - A curtain and a blind on the same window need different names ("Living room" and "Living room, big window").
 - French copy is proposed.
+- **Before the switch:** hide or delete the old "3.6 m wide…" variant, or the page's first paint can show its price
+  as "From" for a moment.
+
+**Deferred minors (plan 7's final review):** a track wider or narrower than the curtain's sizes is only reported on
+the naming step, not on the width step; the French "Notre plus étroit rail" / "Notre plus large rail" should read
+"Notre rail le plus étroit" / "le plus large".
 
 ## Deferred minors (from the final review, not fixed)
 

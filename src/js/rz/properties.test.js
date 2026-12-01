@@ -67,8 +67,8 @@ const curtainWall = { id: 'c_1', room: 'Bedroom', which: '', covers: 'window', m
 test('curtain line properties name the track and the drop', () => {
   assert.deepEqual(Object.entries(lineProperties(curtainWall, orderOf('en.default'))), [
     ['Room name', 'Bedroom'], ['Covers', 'Window'], ['Mount Type', 'Curtain'], ['Track', 'On the wall'],
-    ['Width measured', '41 ½ in across the trim'], ['Width', '57 ½ in, plus 8 in each side for the track'],
-    ['Height measured', '85 ¼ in, from the mark to the floor'], ['Height', '84 ¾ in, less ½ in to clear the floor'],
+    ['Width measured', '41 ½ in across the trim'], ['Width', '57 ½ in, the trim plus 8 in each side for the track'],
+    ['Height measured', '85 ¼ in, from the mark to the floor'], ['Height', '84 ¾ in, ½ in off the floor'],
     ['_window', 'c_1'],
   ]);
 });
@@ -77,9 +77,9 @@ test('a ceiling curtain in cm, in French', () => {
   const p = lineProperties(c, orderOf('fr'));
   assert.equal(p['Type de montage'], 'Rideau');
   assert.equal(p['Rail'], 'Au plafond');
-  assert.equal(p['Largeur'], '145.4 cm, plus 20 cm de chaque côté pour le rail');
+  assert.equal(p['Largeur'], '145.4 cm, le cadrage plus 20 cm de chaque côté pour le rail');
   assert.equal(p['Hauteur mesurée'], '254 cm, du plafond jusqu’au plancher');
-  assert.equal(p['Hauteur'], '253 cm, moins 1 cm pour dégager le plancher');
+  assert.equal(p['Hauteur'], '253 cm, 1 cm au-dessus du plancher');
   assert.equal(p['Profondeur'], undefined);
   assert.equal(p['Rebord'], undefined);
 });

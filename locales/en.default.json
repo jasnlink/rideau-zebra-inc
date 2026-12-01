@@ -817,7 +817,20 @@
       "fit_narrow": "Our narrowest track is {min} in. For a smaller window, call (450) 912-9327.",
       "add": "Add this curtain to cart, {price}",
       "done_choose": "Choose its curtain",
-      "done_see": "See the curtains"
+      "done_see": "See the curtains",
+      "name": {
+        "add_failed": "We couldn’t add this curtain to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327.",
+        "forget_confirm": "Forget {name}? Its curtain leaves your cart too.",
+        "forget_yes": "Forget {name} and its curtain"
+      },
+      "done": {
+        "updating": "Updating its curtain in your cart…",
+        "updated_same": "Its curtain in your cart is updated too: {size}. Still {price}.",
+        "updated_new": "Its curtain in your cart is updated too: {size}. Now {price}.",
+        "refused_narrow": "{blind} is made from {min} in wide, so its curtain in your cart keeps its old size.",
+        "refused_wide": "{blind} is made up to {max} in wide, so its curtain in your cart keeps its old size.",
+        "update_failed": "We couldn’t update its curtain in your cart. Try Change sizes again, or call (450) 912-9327."
+      }
     }
   },
   "guide_player": {
@@ -1742,8 +1755,8 @@
             "shortest": "the shortest, to clear the floor",
             "overlap": "{x} past the trim each side",
             "past_trim": "{x} past the trim",
-            "track": "plus {x} each side for the track",
-            "off_floor": "less {x} to clear the floor"
+            "track": "the trim plus {x} each side for the track",
+            "off_floor": "{x} off the floor"
           }
         },
         "have_us_install": "Have us install your blinds (+ {{ installPrice }} each)",

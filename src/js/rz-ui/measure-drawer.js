@@ -4,6 +4,7 @@ import { createStore } from '../rz/store.js';
 import { parseLength, formatLength, toInches } from '../rz/units.js';
 import { widthToMake, heightToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN, CURTAIN, CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
 import { guideFor } from '../rz/guides.js';
+import { drawerWords } from '../rz/drawer-words.js';
 import { screensFor, resumeAt, nextAfter, unitLocked } from '../rz/flow.js';
 import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, quickNameProblems } from '../rz/naming.js';
 import { lineProperties } from '../rz/properties.js';
@@ -508,7 +509,7 @@ function pill(label, attrs, on, taken, count) {
     `${esc(label)}${count ? `<span class="ml-1.5 inline-flex items-center justify-center min-w-[1.125rem] h-[1.125rem] px-1 rounded-full bg-brand-600 text-surface-white text-xs font-semibold">${count}</span>` : ''}</button>`;
 }
 registerScreen('name', () => {
-  const T = strings().name, d = state.draft;
+  const d = state.draft, T = drawerWords(strings(), d.mount === 'curtain' ? 'curtain' : 'blind').name;
   const ui = state.nameUi || (state.nameUi = {});
   const os = others();
   const counts = roomCounts(os);
@@ -651,7 +652,7 @@ function textField(name, label, value) {
 
 // ---- done ----
 registerScreen('done', () => {
-  const T = strings().done, d = state.draft, labels = orderLabels();
+  const d = state.draft, T = drawerWords(strings(), d.mount === 'curtain' ? 'curtain' : 'blind').done, labels = orderLabels();
   const name = displayName(d);
   const p = state.product;
   const added = state.from === 'product' && state.added;

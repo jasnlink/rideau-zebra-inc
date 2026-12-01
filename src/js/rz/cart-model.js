@@ -148,10 +148,11 @@ export function bestWindowFor(windows, ladder, rules) {
 // ({ line: { width, height, unit, mount } }), read back from its properties. Sizes compare in inches to 1/16 in.
 export function blindMismatch(win, item, labelsByLocale) {
   const l = rebuildWindow(item, labelsByLocale);
-  const line = { width: l.width, height: l.height, unit: l.unit, mount: l.mount };
+  const line = { width: l.width, height: l.height, unit: l.unit, mount: l.mount, ...(l.track ? { track: l.track } : {}) };
   if (l.width == null || l.height == null) return null; // a line we can't read: nothing to compare
   const same = (a, au, b, bu) => a != null && b != null && Math.abs(toInches(a, au) - toInches(b, bu)) < 1 / 16;
   const ok = !win.next && same(win.width, win.unit, l.width, l.unit) && same(win.height, win.unit, l.height, l.unit)
-    && (!l.mount || win.mount === l.mount);
+    && (!l.mount || win.mount === l.mount)
+    && (l.mount !== 'curtain' || win.track === l.track); // a curtain's drop is measured from its track
   return ok ? null : { line };
 }

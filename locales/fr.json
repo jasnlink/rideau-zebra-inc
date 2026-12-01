@@ -817,7 +817,20 @@
       "fit_narrow": "Notre plus étroit rail mesure {min} po. Pour une fenêtre plus petite, appelez le (450) 912-9327.",
       "add": "Ajouter ce rideau au panier, {price}",
       "done_choose": "Choisir son rideau",
-      "done_see": "Voir les rideaux"
+      "done_see": "Voir les rideaux",
+      "name": {
+        "add_failed": "Nous n’avons pas pu ajouter ce rideau à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
+        "forget_confirm": "Oublier {name}? Son rideau quitte aussi votre panier.",
+        "forget_yes": "Oublier {name} et son rideau"
+      },
+      "done": {
+        "updating": "Mise à jour de son rideau dans votre panier…",
+        "updated_same": "Son rideau dans votre panier est mis à jour aussi : {size}. Toujours {price}.",
+        "updated_new": "Son rideau dans votre panier est mis à jour aussi : {size}. Maintenant {price}.",
+        "refused_narrow": "{blind} est fabriqué à partir de {min} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
+        "refused_wide": "{blind} est fabriqué jusqu’à {max} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
+        "update_failed": "Nous n’avons pas pu mettre à jour son rideau dans votre panier. Réessayez Modifier les mesures, ou appelez le (450) 912-9327."
+      }
     }
   },
   "guide_player": {
@@ -1743,8 +1756,8 @@
             "shortest": "la plus courte, pour dégager le plancher",
             "overlap": "{x} de plus que le cadrage de chaque côté",
             "past_trim": "{x} sous le cadrage",
-            "track": "plus {x} de chaque côté pour le rail",
-            "off_floor": "moins {x} pour dégager le plancher"
+            "track": "le cadrage plus {x} de chaque côté pour le rail",
+            "off_floor": "{x} au-dessus du plancher"
           }
         },
         "have_us_install": "Faites installer vos stores (+ {{ installPrice }} chacun)",
