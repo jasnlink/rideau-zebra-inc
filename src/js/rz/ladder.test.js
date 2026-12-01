@@ -41,3 +41,26 @@ test('productKind', () => {
   assert.equal(productKind(['product-type:zebra-blinds']), 'blind');
   assert.equal(productKind([]), 'blind');
 });
+
+import { curtainLadder, curtainDropMaxIn, oneSize } from './ladder.js';
+const today = [{ id: 900, price: 18500, title: '3.6 m wide x 304 cm height on 2 m curtain track' }];
+test('today\'s curtain: one size, any track up to its 2 m', () => {
+  const l = curtainLadder(today);
+  assert.equal(l[0].width, 1);
+  assert.equal(l.at(-1).width, 78); // 200 cm is 78.7 in: whole inches that fit
+  assert.ok(l.every((s) => s.id === 900 && s.priceCents === 18500));
+  assert.equal(oneSize(l), true);
+});
+test('today\'s curtain: its drop up to 304 cm', () => {
+  assert.ok(Math.abs(curtainDropMaxIn(today) - 304 / 2.54) < 1e-9);
+  assert.equal(curtainDropMaxIn([{ id: 1, price: 1, title: '58' }]), null);
+});
+test('width steps win over the one size', () => {
+  const l = curtainLadder([...today, { id: 1, price: 20000, title: '58' }, { id: 2, price: 26000, title: '120' }]);
+  assert.deepEqual(l.map((s) => s.width), [58, 120]);
+  assert.equal(oneSize(l), false);
+});
+test('a curtain whose size can\'t be read has no ladder', () => {
+  assert.deepEqual(curtainLadder([{ id: 1, price: 1, title: 'Default Title' }]), []);
+  assert.equal(oneSize([]), false);
+});

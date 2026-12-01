@@ -93,6 +93,9 @@ function answer(text, ok) {
 function problem(text) {
   return `<p class="mt-3 flex gap-2 px-3 py-2.5 rounded-md bg-danger/10 text-sm" role="alert">${esc(text)}</p>`;
 }
+function amber(text) {
+  return `<p class="mt-3 px-3 py-2.5 rounded-md border border-amber-300 bg-amber-50 text-sm" role="status">${esc(text)}</p>`;
+}
 function title(t) {
   return `<h2 class="font-serif font-bold text-2xl leading-tight">${esc(t)}</h2>`;
 }
@@ -262,6 +265,13 @@ const SCREENS = {
         : fmt(inside ? T.result_narrowest : T.result_overlap, { w: display(w.value, u), x: display(OVERLAP[u], u) }))
         : problem(strings().limits[lim[0].problem === 'too-large' ? 'width_large' : 'width_small']);
     }
+    // A curtain: its track against this curtain's own sizes, said here rather than only on the last step.
+    const lad = curtain && state.product && state.product.ladder;
+    if (ok && lad && lad.length) {
+      const step = Math.ceil(toInches(widthToMake({ mount: d.mount, readings: vals, unit: u }).value, u) - 1e-9);
+      const far = step > lad[lad.length - 1].width ? fmt(C.fit_wide, { max: lad[lad.length - 1].width }) : step < lad[0].width ? fmt(C.fit_narrow, { min: lad[0].width }) : '';
+      if (far) result += amber(far);
+    }
     const ttl = inside ? (patio ? T.title_door : T.title) : (patio ? T.title_casing : T.title_trim);
     return {
       body: title(ttl) + '<div class="mt-3" data-guide></div>' +
@@ -307,6 +317,10 @@ const SCREENS = {
       result = ok ? answer(curtain ? fmt(C.result_drop, { h: display(h.value, u), x: display(CURTAIN.gap[u], u) }) : fmt(T[key], { h: display(h.value, u), x: display(OVERLAP[u], u) }))
         : curtain ? problem(fmt(lim[0].problem === 'too-large' ? C.drop_large : C.drop_small, { max: dropMax, min: dropMin }))
         : problem(strings().limits[lim[0].problem === 'too-large' ? 'height_large' : 'height_small']);
+    }
+    const dropMaxIn = curtain && state.product && state.product.rules && state.product.rules.dropMaxIn;
+    if (ok && dropMaxIn && toInches(heightToMake({ covers: d.covers, mount: d.mount, sill, readings: vals, unit: u }).value, u) > dropMaxIn + 0.02) {
+      result += amber(fmt(C.drop_large, { max: display(u === 'cm' ? Math.round(dropMaxIn * 25.4) / 10 : dropMaxIn, u) }));
     }
     const mark = curtain && !ceiling ? `<p class="mt-3 text-sm">${esc(fmt(C.mark, { above: display(CURTAIN.above[u], u) }))}</p>` : '';
     const sillSwitch = patio || curtain ? '' :
@@ -558,9 +572,14 @@ registerScreen('name', () => {
   // A name being typed counts once the button is tapped (it commits first), so the button stays live while typing.
   const typing = !!(ui.roomOther || ui.whichOther);
   let foot;
+  // Have us install it: the same $60 service for a blind or a curtain, remembered on the device.
+  const installOn = state.install == null ? store.installPref() : state.install;
+  const installToggle = () => `<button type="button" data-install aria-pressed="${installOn}" class="w-full flex gap-3 items-center p-3.5 mb-1 rounded-md border text-left ${installOn ? 'border-brand-200 bg-brand-50' : 'border-content-light bg-surface-white'}">` +
+    `<span class="w-5 h-5 shrink-0 rounded-full ${installOn ? 'bg-brand-500' : 'border-2 border-content-tertiary'}"></span><span class="text-sm"><span class="block font-medium">${esc(T.install)}</span><span class="block text-content-secondary">${esc(T.install_area)}</span></span></button>` +
+    (installOn && store.installPref() ? `<p class="mb-3 text-xs text-content-secondary">${esc(T.install_remembered)}</p>` : '<div class="mb-3"></div>');
   if (state.from === 'product' && state.product && d.mount === 'curtain') {
-    // A curtain: its price for the track's width; no installation (the service puts up blinds). When it can't be
-    // added, say why rather than leave a dead button.
+    // A curtain: its price for the track's width (or its one size). When it can't be added, say why rather than
+    // leave a dead button.
     const C = strings().curtain;
     const step = priceFor(state.product.ladder, toInches(d.width, d.unit));
     const fit = fitFor({ ...d, next: null }, state.product.ladder, state.product.rules);
@@ -569,18 +588,15 @@ registerScreen('name', () => {
       : fit.reason === 'not-online' || fit.reason === 'kind' ? C.not_online
       : fit.reason === 'too-narrow' ? fmt(C.fit_narrow, { min: lad[0].width })
       : fit.reason === 'too-wide' ? fmt(C.fit_wide, { max: lad[lad.length - 1].width })
-      : fmt(C.drop_large, { max: display(d.unit === 'cm' ? Math.round(CURTAIN_DROP_MAX_IN * 25.4) / 10 : CURTAIN_DROP_MAX_IN, d.unit) });
+      : fmt(C.drop_large, { max: (() => { const m = state.product.rules.dropMaxIn || CURTAIN_DROP_MAX_IN; return display(d.unit === 'cm' ? Math.round(m * 25.4) / 10 : m, d.unit); })() });
     // Amber, as on the window card: something to check or call about, not an error.
-    if (why) body += `<p class="mt-4 px-3 py-2.5 rounded-md border border-amber-300 bg-amber-50 text-sm" role="status">${esc(why)}</p>`;
-    foot = primary(fmt(C.add, { price: step && fit.ok ? formatMoney(step.priceCents) : '' }).replace(/,\s*$/, ''), (ready || typing) && step && fit.ok ? 'data-add' : 'data-add disabled');
+    if (why) body += amber(why).replace('mt-3', 'mt-4');
+    foot = installToggle() + primary(fmt(C.add, { price: step && fit.ok ? formatMoney(step.priceCents + (installOn ? 6000 : 0)) : '' }).replace(/,\s*$/, ''), (ready || typing) && step && fit.ok ? 'data-add' : 'data-add disabled');
   } else if (state.from === 'product' && state.product) {
-    const on = state.install == null ? store.installPref() : state.install;
     const step = priceFor(state.product.ladder, toInches(d.width, d.unit));
     const fit = fitFor({ ...d, next: null }, state.product.ladder, state.product.rules);
-    foot = `<button type="button" data-install aria-pressed="${on}" class="w-full flex gap-3 items-center p-3.5 mb-1 rounded-md border text-left ${on ? 'border-brand-200 bg-brand-50' : 'border-content-light bg-surface-white'}">` +
-      `<span class="w-5 h-5 shrink-0 rounded-full ${on ? 'bg-brand-500' : 'border-2 border-content-tertiary'}"></span><span class="text-sm"><span class="block font-medium">${esc(T.install)}</span><span class="block text-content-secondary">${esc(T.install_area)}</span></span></button>` +
-      (on && store.installPref() ? `<p class="mb-3 text-xs text-content-secondary">${esc(T.install_remembered)}</p>` : '<div class="mb-3"></div>') +
-      primary(fmt(T.add, { price: step ? formatMoney(step.priceCents + (on ? 6000 : 0)) : '' }), (ready || typing) && step && fit.ok ? 'data-add' : 'data-add disabled');
+    foot = installToggle() +
+      primary(fmt(T.add, { price: step ? formatMoney(step.priceCents + (installOn ? 6000 : 0)) : '' }), (ready || typing) && step && fit.ok ? 'data-add' : 'data-add disabled');
   } else foot = primary(fmt(T.save, { name: name || '' }), ready || typing ? 'data-save' : 'data-save disabled');
 
   return {
@@ -617,7 +633,7 @@ registerScreen('name', () => {
         add.disabled = true;
         const step = priceFor(state.product.ladder, toInches(state.draft.width, state.draft.unit));
         try {
-          const install = state.draft.mount === 'curtain' ? false : state.install == null ? store.installPref() : state.install;
+          const install = state.install == null ? store.installPref() : state.install;
           await addBlindsToCart([{ win: store.get(state.draft.id), variantId: step.id }], { install });
           state.added = { priceCents: step.priceCents };
           go('done');

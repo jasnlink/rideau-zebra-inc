@@ -220,25 +220,26 @@ doesn't change the price. The window card, buy bar, cart and emails say "curtain
 each other's windows. Checked on a local page built from the theme's snippets, in English and French, desktop and
 390 px; the live preview is still owed (it needs your Shopify sign-in).
 
-**What the store needs from you, in this order:**
-1. **Enter the curtain's sizes:** one variant per inch of track width, each titled with the width in whole inches
-   ("58", not "58 in"), with its price. Today's one variant ("3.6 m wide x 304 cm…") is not read as a size, so until
-   then the page shows no price and says "This curtain can't be ordered online yet. Call or text (450) 912-9327…".
-2. **Switch the curtain to the new product page** (template `v2`). That changes the live store: I'll ask before doing it.
+**Works with today's store data (2026-12-02):** the curtain's one variant ("3.6 m wide x 304 cm height on 2 m curtain
+track", $185) is read as one size: any track up to 2 m (78 in) and any drop up to 304 cm (119 ⅝ in) orders that
+variant at $185, with the measurements on the line. A wider track or a longer drop is said on the step where it's
+measured. Installation ($60, the same service as the blinds) is offered on the page, in the About section and on the
+last measuring step. The page has its own "About this curtain": highlights from the curtain's description, a Specs
+card (track, drop, fabric, how it hangs, colour) and rows for the box, installation, delivery and returns.
+
+**Later, if you price by width:** add one variant per inch of track, titled with the width in whole inches ("58"); those
+take over from the one size. The Specs card's "Up to 2 m" and "Up to 304 cm" are words in the about_curtain block:
+change them if the curtain's size changes.
+
+**Still a store change (I'll ask first):** switch the curtain to the new product page (template `v2`).
 
 **To confirm:**
-- The curtain's longest drop: 120 in (304.8 cm), from today's 304 cm curtain.
-- The curtain's shortest drop: the blinds' 52 cm (20 ½ in).
-- No installation offer for curtains (the installation service puts up blinds).
-- The curtain page has no "About" section yet: the blind's (cordless, cassette, brackets, install) doesn't apply.
-  Tell me what to say about the curtain (fabric, track, what's in the box) and it gets its own.
-- A curtain and a blind on the same window need different names ("Living room" and "Living room, big window").
+- About this curtain: "Everything to hang it comes in the box", "Silky and light-filtering", "30 days to change your
+  mind" for a curtain cut to order. No warranty or care row: the store doesn't say them for the curtain yet.
+- The 52 cm (20 ½ in) shortest drop, from the blinds.
 - French copy is proposed.
-- **Before the switch:** hide or delete the old "3.6 m wide…" variant, or the page's first paint can show its price
-  as "From" for a moment.
 
-**Deferred minors (plan 7's final review):** a track wider or narrower than the curtain's sizes is only reported on
-the naming step, not on the width step; the French "Notre plus étroit rail" / "Notre plus large rail" should read
+**Deferred minors (plan 7's final review):** the French "Notre plus étroit rail" / "Notre plus large rail" should read
 "Notre rail le plus étroit" / "le plus large".
 
 ## Deferred minors (from the final review, not fixed)

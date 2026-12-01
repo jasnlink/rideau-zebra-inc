@@ -31,6 +31,19 @@
     assign bar_label = 'your_windows.measure' | t
     if curtain
       assign bar_label = 'your_windows.curtain.measure' | t
+      comment
+        Without width steps ("58") a curtain has one size and one price: no "From" (as templates/product.v2.liquid).
+      endcomment
+      assign steps = 0
+      for v in product.variants
+        assign v_num = v.title | plus: 0 | append: ''
+        if v.available and v_num == v.title
+          assign steps = steps | plus: 1
+        endif
+      endfor
+      if steps == 0
+        assign bar_price = from_price
+      endif
     endif
   else
     capture bar_price

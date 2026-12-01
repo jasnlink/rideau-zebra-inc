@@ -27,3 +27,8 @@ test('a curtain 120 in wide on a 50 to 150 ladder fits', () => assert.deepEqual(
 test('a curtain with no width steps yet is not online', () => assert.deepEqual(fitFor(curtain(), [], curtainRules), { ok: false, reason: 'not-online' }));
 test('a curtain longer than the longest drop', () => assert.deepEqual(fitFor(curtain({ height: 121 }), wide, curtainRules), { ok: false, reason: 'too-long' }));
 test('a curtain in cm', () => assert.deepEqual(fitFor(curtain({ unit: 'cm', width: 145.4, height: 215.5 }), wide, curtainRules), { ok: true }));
+test('a curtain longer than its product\'s drop', () => {
+  const r = { ...curtainRules, dropMaxIn: 304 / 2.54 };
+  assert.deepEqual(fitFor(curtain({ height: 120 }), wide, r), { ok: false, reason: 'too-long' });
+  assert.deepEqual(fitFor(curtain({ unit: 'cm', width: 145.4, height: 303 }), wide, r), { ok: true });
+});

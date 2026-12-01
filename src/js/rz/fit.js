@@ -10,7 +10,7 @@ export function fitFor(win, ladder, rules) {
   if (win.next || win.width == null || win.height == null) return { ok: false, reason: 'unfinished' };
   if (kind === 'curtain') {
     if (!ladder.length) return { ok: false, reason: 'not-online' };
-    if (toInches(win.height, win.unit) > CURTAIN_DROP_MAX_IN + 0.02) return { ok: false, reason: 'too-long' };
+    if (toInches(win.height, win.unit) > ((rules && rules.dropMaxIn) || CURTAIN_DROP_MAX_IN) + 0.02) return { ok: false, reason: 'too-long' };
   }
   if (win.mount === 'inside' && !(toInches(win.depth, win.unit) >= rules.depthMinIn - 0.02)) return { ok: false, reason: 'depth' };
   const w = toInches(win.width, win.unit);

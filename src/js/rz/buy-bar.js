@@ -32,7 +32,8 @@ export function wordsFor(T, kind) {
 export function buyView(s, T, money) {
   const state = stateOf(s);
   // No width to price yet (a curtain before its sizes are in the store): no price, never "From $0".
-  const from = s.fromCents ? { price: fill(T.from, { price: money(s.fromCents, { full: true }) }), priceShort: fill(T.from, { price: money(s.fromCents) }) } : { price: '', priceShort: '' };
+  const from = s.fromCents && s.oneSize ? { price: money(s.fromCents, { full: true }), priceShort: money(s.fromCents) }
+    : s.fromCents ? { price: fill(T.from, { price: money(s.fromCents, { full: true }) }), priceShort: fill(T.from, { price: money(s.fromCents) }) } : { price: '', priceShort: '' };
   const quiet = { tone: 'quiet', sub: T.reassure, lead: null, rest: '' };
   switch (state) {
     case 'simple': {

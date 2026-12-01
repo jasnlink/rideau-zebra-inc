@@ -23,3 +23,7 @@ test('a curtain\'s ladder keeps its steps past 90 in', async () => {
   const load = createLadderLoader(async () => curtain);
   assert.deepEqual((await load('silken')).map((s) => s.width), [57, 120]);
 });
+test('the cart reads today\'s one-size curtain too', async () => {
+  const load = createLadderLoader(async () => ({ tags: ['product-type:curtains'], variants: [{ id: 900, price: 18500, title: '3.6 m wide x 304 cm height on 2 m curtain track' }] }));
+  assert.equal((await load('silken')).at(-1).width, 78);
+});

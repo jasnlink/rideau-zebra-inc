@@ -2,7 +2,7 @@
 // Windows live on the device (store), blinds in the cart (paired by the line's `_window`). Add to cart goes through
 // window.RZYourWindows, which lib.js's add-to-cart handler calls for buttons marked data-rz-windows.
 import { store, openMeasuring, addBlindsToCart, display } from './measure-drawer';
-import { ladderFromVariants, priceFor, productRules, productKind } from '../rz/ladder.js';
+import { ladderFromVariants, priceFor, productRules, productKind, curtainLadder, curtainDropMaxIn, oneSize } from '../rz/ladder.js';
 import { fitFor, kindOf } from '../rz/fit.js';
 import { pairLines } from '../rz/cart-pairs.js';
 import { blindMismatch } from '../rz/cart-model.js';
@@ -30,6 +30,9 @@ const name = (w) => (w.room ? displayName(w) : w.covers === 'patio' ? H.new_pati
 const bare = (v, u) => display(v, u).replace(/\s*(in|po|cm)$/, '');
 const sizes = (w) => `${bare(w.width, w.unit)} × ${display(w.height, w.unit)}`;
 const mm = (v, u) => Math.round(toInches(v, u) * 25.4);
+
+// The longest drop this curtain is made in, in the window's unit ("304 cm", "119 ⅝ in").
+const dropText = (u) => { const maxIn = product.rules.dropMaxIn || CURTAIN_DROP_MAX_IN; return display(u === 'cm' ? Math.round(maxIn * 25.4) / 10 : maxIn, u); };
 
 const rank = (r) => (r.step ? 0 : r.fit.reason === 'unfinished' ? 1 : 2);
 
@@ -100,7 +103,7 @@ function row(r) {
     const lo = product.ladder[0], hi = product.ladder[product.ladder.length - 1];
     const why = fit.reason === 'depth'
       ? fmt(T.fit_depth, { name: n, mm: mm(w.depth, w.unit), need: Math.round((product.rules.depthMinIn * 25.4) / 5) * 5 })
-      : fit.reason === 'too-long' ? fmt(T.fit_long, { name: n, max: display(w.unit === 'cm' ? Math.round(CURTAIN_DROP_MAX_IN * 25.4) / 10 : CURTAIN_DROP_MAX_IN, w.unit) })
+      : fit.reason === 'too-long' ? fmt(T.fit_long, { name: n, max: dropText(w.unit) })
       : fit.reason === 'too-narrow' ? fmt(T.fit_narrow, { name: n, min: lo ? lo.width : '' })
       : fmt(T.fit_wide, { name: n, max: hi ? hi.width : '' });
     const fix = fit.reason === 'depth' ? `<button type="button" class="mt-1 text-sm font-medium underline underline-offset-2 rz-focus text-left" data-yw-outside="${esc(w.id)}">${esc(fmt(T.fix_depth, { name: n }))}${ARROW}</button>` : '';
@@ -169,7 +172,7 @@ function buyState() {
     fromCents: product.ladder.length ? product.ladder[0].priceCents : 0,
     names: after ? after.names : sel.map((r) => name(r.w)),
     partial: part ? { id: part.w.id, name: name(part.w), step: resumeAt(part.w) || 'name' } : null,
-    phase, windows: true, kind: product.kind,
+    phase, windows: true, kind: product.kind, oneSize: product.oneSize,
   };
 }
 
@@ -188,7 +191,8 @@ function updateBuyArea() {
     const loading = btn.querySelector('[data-add-state="loading"]');
     if (loading && label) loading.textContent = label.textContent;
   });
-  const from = product.ladder.length ? fmt(T.from, { price: formatMoney(product.ladder[0].priceCents, { full: true }) }) : '';
+  const lowest = product.ladder.length ? formatMoney(product.ladder[0].priceCents, { full: true }) : '';
+  const from = !lowest ? '' : product.oneSize ? lowest : fmt(T.from, { price: lowest });
   document.querySelectorAll('[data-yw-price]').forEach((el) => { el.textContent = n ? formatMoney(total, { full: true }) : from; });
   if (total > 0) updateCharityDonationAmounts(total);
   document.dispatchEvent(new CustomEvent('rz:buy-state', { detail: st }));
@@ -262,9 +266,11 @@ export function initYourWindows() {
   if (!T || !P) return;
   const kind = productKind(P.tags || []);
   T = wordsFor(T, kind);
-  // A curtain goes as wide as its own width steps; a blind stops at 90 in.
-  const ladder = ladderFromVariants(P.variants, kind === 'curtain' ? { max: Infinity } : undefined);
-  product = { kind, ladder, rules: { ...productRules(P.tags || []), kind }, title: P.title, image: P.image };
+  // A curtain goes as wide as its own width steps, or takes its one size; a blind stops at 90 in.
+  const curtain = kind === 'curtain';
+  const ladder = curtain ? curtainLadder(P.variants) : ladderFromVariants(P.variants);
+  const dropMaxIn = curtain ? curtainDropMaxIn(P.variants) : null;
+  product = { kind, ladder, oneSize: oneSize(ladder), rules: { ...productRules(P.tags || []), kind, ...(dropMaxIn ? { dropMaxIn } : {}) }, title: P.title, image: P.image };
 
   window.RZYourWindows = {
     // Can Add to cart go ahead? If not, it says what's missing.

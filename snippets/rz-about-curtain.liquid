@@ -1,0 +1,132 @@
+{%- comment -%}
+  "About this curtain" on a curtain's product page (templates/product.v2.liquid), in the shape of "About this blind":
+  four highlights, a static Specs card (numbers in both units, switched by html[data-units]) and the answer rows
+  (what's in the box, installation with the same opt-in as the blinds, delivery, returns), then the help line.
+  Everything here comes from the curtain's own description and its size ("3.6 m wide x 304 cm height on 2 m curtain
+  track"): the track and drop numbers in the about_curtain locale block follow that size; change them with it.
+  Params: product.
+{%- endcomment -%}
+{%- capture tick -%}<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0 mt-[3px] text-brand-500" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>{%- endcapture -%}
+{%- capture arrow %} <span aria-hidden="true">→</span>{%- endcapture -%}
+{%- assign k = 'about_curtain.' -%}
+<section class="pt-8 pb-10 rz-divider" aria-labelledby="about-this-curtain">
+    <h2 id="about-this-curtain" class="rz-h2">{{ 'about_curtain.title' | t }}</h2>
+    <ul class="mt-4 flex flex-col gap-2">
+        {%- assign highlight_keys = 'silky,bright,track,cut' | split: ',' -%}
+        {%- for hk in highlight_keys -%}
+            <li class="flex items-center gap-4 rounded-md bg-surface-200 px-4 py-3.5">
+                <span class="w-7 flex justify-center shrink-0" aria-hidden="true">
+                    {%- case hk -%}
+                        {%- when 'silky' -%}{% render 'icon-weave', class: 'h-6 w-auto fill-content' %}
+                        {%- when 'bright' -%}{% render 'icon-style', class: 'h-7 w-auto fill-content' %}
+                        {%- when 'track' -%}{% render 'icon-durable', class: 'h-7 w-auto fill-content' %}
+                        {%- when 'cut' -%}{% render 'icon-tailor', class: 'h-7 w-auto fill-content' %}
+                    {%- endcase -%}
+                </span>
+                {%- assign hl = k | append: 'highlights.' | append: hk -%}<span class="font-medium">{{ hl | t }}</span>
+            </li>
+        {%- endfor -%}
+    </ul>
+
+    <div class="mt-6 rz-card px-4 sm:px-6 pt-6 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-serif font-bold text-[22px] leading-tight">{{ 'about_curtain.specs.title' | t }}</h3>
+            <span class="flex items-center gap-2.5 text-sm text-content-secondary">
+                {%- assign unit_label = 'about_curtain.specs.unit' | t -%}
+                {% render 'rz-unit-switch', label: unit_label %}
+            </span>
+        </div>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {%- assign tiles = 'track,drop' | split: ',' -%}
+            {%- for tile in tiles -%}
+                {%- assign tk = k | append: 'specs.' | append: tile -%}
+                <div class="min-w-0 rounded-md bg-surface-white border border-content-light px-4 pt-4 pb-3.5">
+                    <p class="text-xs font-semibold tracking-wider uppercase text-content-secondary">{{ tk | t }}</p>
+                    <p class="mt-1 text-[22px] font-semibold leading-tight tabular-nums"><span class="u-cm">{{ tk | append: '_cm' | t }}</span><span class="u-in">{{ tk | append: '_in' | t }}</span></p>
+                    <p class="mt-0.5 text-sm text-content-secondary"><span class="u-cm">{{ tk | append: '_sub_cm' | t }}</span><span class="u-in">{{ tk | append: '_sub_in' | t }}</span></p>
+                </div>
+            {%- endfor -%}
+        </div>
+        <dl class="mt-4 text-sm">
+            <div class="grid grid-cols-[6rem_1fr] gap-3 py-3 border-t border-content/10">
+                <dt class="font-semibold">{{ 'about_curtain.specs.fabric' | t }}</dt>
+                <dd>{{ 'about_curtain.specs.fabric_text' | t }}</dd>
+            </div>
+            <div class="grid grid-cols-[6rem_1fr] gap-3 py-3 border-t border-content/10">
+                <dt class="font-semibold">{{ 'about_curtain.specs.hangs' | t }}</dt>
+                <dd>{{ 'about_curtain.specs.hangs_text' | t }}</dd>
+            </div>
+            {%- if product.metafields.rz_v2.colour_name != blank -%}
+                <div class="grid grid-cols-[6rem_1fr] gap-3 py-3 border-t border-content/10">
+                    <dt class="font-semibold">{{ 'about_curtain.specs.colors' | t }}</dt>
+                    <dd>{{ product.metafields.rz_v2.colour_name }}</dd>
+                </div>
+            {%- endif -%}
+        </dl>
+    </div>
+
+    {%- assign rows = 'box,install,delivery,returns' | split: ',' -%}
+    <div class="mt-6 border-b border-content-tertiary">
+        {%- for row in rows -%}
+            {%- comment -%} Delivery is the store's, the same as for a blind: its words come from the blind's rows. {%- endcomment -%}
+            {%- if row == 'delivery' -%}{%- assign r = 'about.rows.delivery' -%}{%- else -%}{%- assign r = 'about_curtain.rows.' | append: row -%}{%- endif -%}
+            <details class="group border-t border-content-tertiary" {% if row == 'install' %}data-install-row{% endif %}>
+                <summary class="flex items-center gap-4 py-4 cursor-pointer select-none list-none [&::-webkit-details-marker]:hidden">
+                    <span class="w-9 h-9 rounded-full bg-surface-200 flex items-center justify-center shrink-0" aria-hidden="true">
+                        {%- case row -%}
+                            {%- when 'box' -%}{% render 'icon-style', class: 'h-5 w-auto fill-content' %}
+                            {%- when 'install' -%}{% render 'icon-hand', class: 'h-5 w-auto fill-content' %}
+                            {%- when 'delivery' -%}{% render 'icon-shipping', class: 'h-5 w-auto fill-content' %}
+                            {%- when 'returns' -%}{% render 'icon-warranty', class: 'h-5 w-auto fill-content' %}
+                        {%- endcase -%}
+                    </span>
+                    <span class="grow min-w-0">
+                        <span class="block font-semibold">{{ r | t }}</span>
+                        <span class="block text-sm text-content-secondary">{{ r | append: '_closed' | t }}</span>
+                    </span>
+                    <span class="shrink-0 transition-transform group-open:rotate-45">{% render 'icon-plus', class: 'h-4 w-4 text-content' %}</span>
+                </summary>
+                <div class="pb-6 sm:pl-[3.25rem]">
+                    <p class="font-semibold">{{ r | append: '_answer' | t }}</p>
+                    {%- case row -%}
+                        {%- when 'box' -%}
+                            <ul class="mt-3 flex flex-col gap-1.5 text-sm">
+                                <li class="flex gap-2">{{ tick }}<span>{{ 'about_curtain.rows.box_1' | t }}</span></li>
+                                <li class="flex gap-2">{{ tick }}<span>{{ 'about_curtain.rows.box_2' | t }}</span></li>
+                            </ul>
+                        {%- when 'install' -%}
+                            <div class="mt-4" data-install-optin>
+                                <div data-optin-off class="rounded-md border border-content-light bg-surface-white p-3 flex gap-3 items-center">
+                                    <img src="{{ 'installer.jpg' | asset_url }}" alt="" width="96" height="72" loading="lazy" class="w-24 h-[72px] rounded-md object-cover shrink-0">
+                                    <div class="min-w-0">
+                                        <p class="font-semibold">{{ 'about_curtain.rows.rather_title' | t }}</p>
+                                        <p class="text-sm text-content-secondary">{{ 'about_curtain.rows.rather_text' | t }}</p>
+                                        <button type="button" data-optin-on class="mt-2 rz-btn-sm rz-btn-outline inline-flex items-center gap-2">{{ tick | replace: 'text-brand-500', '' | replace: 'mt-[3px] ', '' }}<span>{{ 'about_curtain.rows.rather_button' | t }}</span></button>
+                                    </div>
+                                </div>
+                                <div data-optin-on-panel hidden class="rounded-md border border-brand-200 bg-brand-50 p-3" role="status">
+                                    <p class="font-semibold flex gap-2 items-center">{{ tick }}<span>{{ 'about_curtain.rows.opted_title' | t }}</span></p>
+                                    <p class="mt-1 text-sm">{{ 'about_curtain.rows.opted_text' | t }}</p>
+                                    <button type="button" data-optin-undo class="mt-2 text-sm font-medium underline underline-offset-2 rz-focus">{{ 'about_curtain.rows.opted_undo' | t }}</button>
+                                </div>
+                            </div>
+                        {%- when 'delivery' -%}
+                            <ul class="mt-3 flex flex-col gap-1.5 text-sm">
+                                <li class="flex gap-2">{{ tick }}<span>{{ 'about.rows.delivery_1' | t }}</span></li>
+                                <li class="flex gap-2">{{ tick }}<span>{{ 'about.rows.delivery_2' | t }}</span></li>
+                                <li class="flex gap-2">{{ tick }}<span>{{ 'about.rows.delivery_3' | t }}</span></li>
+                            </ul>
+                            {%- if shop.shipping_policy.url != blank -%}
+                                <p class="mt-3"><a class="rz-link font-semibold" href="{{ shop.shipping_policy.url }}">{{ 'about.rows.delivery_link' | t }}{{ arrow }}</a></p>
+                            {%- endif -%}
+                        {%- when 'returns' -%}
+                            {%- if shop.refund_policy.url != blank -%}
+                                <p class="mt-3"><a class="rz-link font-semibold" href="{{ shop.refund_policy.url }}">{{ 'about.rows.warranty_link' | t }}{{ arrow }}</a></p>
+                            {%- endif -%}
+                    {%- endcase -%}
+                </div>
+            </details>
+        {%- endfor -%}
+    </div>
+    <p class="mt-4 text-sm text-content-secondary">{{ 'about.rows.help' | t | replace: '(450) 912-9327', '<a href="tel:+14509129327" class="underline underline-offset-2 text-content">(450) 912-9327</a>' }}</p>
+</section>

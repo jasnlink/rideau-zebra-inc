@@ -150,3 +150,8 @@ test('no price to show yet: no From $0', () => {
   assert.equal(v.price, '');
   assert.equal(v.priceShort, '');
 });
+test('one size: its price, not "From"', () => {
+  const v = buyView({ ...base, fromCents: 18500, oneSize: true }, wordsFor(T, 'curtain'), money);
+  assert.equal(v.price, '$185.00');
+  assert.equal(v.priceShort, '$185');
+});

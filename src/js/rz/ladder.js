@@ -28,3 +28,28 @@ export function productRules(tags) {
 export function productKind(tags) {
   return tags.includes('product-type:curtains') ? 'curtain' : 'blind';
 }
+
+// A curtain's ladder. With width steps ("58"), those, as wide as they go. Without (today's curtain is one variant,
+// "3.6 m wide x 304 cm height on 2 m curtain track"), its one size: every whole inch of track up to the track in its
+// title, all at that variant and its price, since it is cut to the window. A size that can't be read: no ladder.
+const TRACK_M = /on\s+(\d+(?:[.,]\d+)?)\s*m\b.*track/i;
+const DROP_CM = /(\d+(?:[.,]\d+)?)\s*cm\s+(?:height|drop|long)/i;
+const num = (s) => parseFloat(String(s).replace(',', '.'));
+export function curtainLadder(variants) {
+  const steps = ladderFromVariants(variants, { max: Infinity });
+  if (steps.length) return steps;
+  const v = variants.find((x) => TRACK_M.test(String(x.title)));
+  if (!v) return [];
+  const maxIn = Math.floor((num(String(v.title).match(TRACK_M)[1]) * 100) / 2.54 + 1e-9);
+  return Array.from({ length: maxIn }, (_, i) => ({ width: i + 1, id: v.id, priceCents: v.price }));
+}
+// The one size's longest drop (its "304 cm height"), in inches; null with width steps or no size to read.
+export function curtainDropMaxIn(variants) {
+  if (ladderFromVariants(variants, { max: Infinity }).length) return null;
+  const v = variants.find((x) => TRACK_M.test(String(x.title)) && DROP_CM.test(String(x.title)));
+  return v ? num(String(v.title).match(DROP_CM)[1]) / 2.54 : null;
+}
+// One price for every width: the one-size curtain.
+export function oneSize(ladder) {
+  return ladder.length > 1 && ladder.every((s) => s.id === ladder[0].id);
+}

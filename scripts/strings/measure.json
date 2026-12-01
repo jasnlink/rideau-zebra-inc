@@ -203,7 +203,8 @@
       "name": {
         "add_failed": "We couldn’t add this curtain to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327.",
         "forget_confirm": "Forget {name}? Its curtain leaves your cart too.",
-        "forget_yes": "Forget {name} and its curtain"
+        "forget_yes": "Forget {name} and its curtain",
+        "install_remembered": "Ticked because you asked us to install your curtains."
       },
       "done": {
         "updating": "Updating its curtain in your cart…",
@@ -419,7 +420,8 @@
       "name": {
         "add_failed": "Nous n’avons pas pu ajouter ce rideau à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
         "forget_confirm": "Oublier {name}? Son rideau quitte aussi votre panier.",
-        "forget_yes": "Oublier {name} et son rideau"
+        "forget_yes": "Oublier {name} et son rideau",
+        "install_remembered": "Coché parce que vous nous avez demandé d’installer vos rideaux."
       },
       "done": {
         "updating": "Mise à jour de son rideau dans votre panier…",

@@ -1,0 +1,98 @@
+{
+  "en": {
+    "title": "About this curtain",
+    "have_us_install": "Have us install your curtains (+ {{ installPrice }} each)",
+    "highlights": {
+      "silky": "Silky-smooth fabric that catches the light",
+      "bright": "Bright white: reflects daylight so rooms feel larger",
+      "track": "Comes with its curtain track",
+      "cut": "Cut to your window’s width and drop"
+    },
+    "specs": {
+      "title": "Specs",
+      "unit": "Measure in",
+      "track": "Track",
+      "track_cm": "Up to 2 m",
+      "track_in": "Up to 78 in",
+      "track_sub_cm": "Cut to your window, 20 cm past the trim each side",
+      "track_sub_in": "Cut to your window, 8 in past the trim each side",
+      "drop": "Drop",
+      "drop_cm": "Up to 304 cm",
+      "drop_in": "Up to 119 ⅝ in",
+      "drop_sub_cm": "Cut to your window, 1 cm off the floor",
+      "drop_sub_in": "Cut to your window, ½ in off the floor",
+      "fabric": "Fabric",
+      "fabric_text": "Silky and light-filtering, in bright white",
+      "hangs": "Hangs",
+      "hangs_text": "From its track, on the wall above the window or on the ceiling",
+      "colors": "Color"
+    },
+    "rows": {
+      "box": "What’s in the box",
+      "box_closed": "The curtain and its track",
+      "box_answer": "Everything to hang it comes in the box.",
+      "box_1": "The curtain, cut to your window’s width and drop",
+      "box_2": "Its curtain track, to put up on the wall or the ceiling",
+      "install": "Installation",
+      "install_closed": "Put it up yourself, or we install it for $60",
+      "install_answer": "The track goes up first, then the curtain hangs from it.",
+      "rather_title": "Rather we do it?",
+      "rather_text": "Our installer puts it up for you: $60 a window, in Montreal and on the North and South Shores.",
+      "rather_button": "Have us install it",
+      "opted_title": "We’ll install your curtains",
+      "opted_text": "Installation ($60) goes into your cart with each curtain you add. You’ll see it on the last measuring step.",
+      "opted_undo": "I’ll put them up myself",
+      "returns": "Returns",
+      "returns_closed": "30 days to change your mind",
+      "returns_answer": "Return or exchange it within 30 days for a full refund."
+    }
+  },
+  "fr": {
+    "title": "À propos de ce rideau",
+    "have_us_install": "Faites installer vos rideaux par nous (+ {{ installPrice }} chacun)",
+    "highlights": {
+      "silky": "Un tissu soyeux qui capte la lumière",
+      "bright": "Blanc éclatant : il reflète la lumière du jour et agrandit la pièce",
+      "track": "Livré avec son rail",
+      "cut": "Coupé à la largeur et à la hauteur de votre fenêtre"
+    },
+    "specs": {
+      "title": "Caractéristiques",
+      "unit": "Mesurer en",
+      "track": "Rail",
+      "track_cm": "Jusqu’à 2 m",
+      "track_in": "Jusqu’à 78 po",
+      "track_sub_cm": "Coupé pour votre fenêtre, 20 cm de plus que le cadrage de chaque côté",
+      "track_sub_in": "Coupé pour votre fenêtre, 8 po de plus que le cadrage de chaque côté",
+      "drop": "Hauteur",
+      "drop_cm": "Jusqu’à 304 cm",
+      "drop_in": "Jusqu’à 119 ⅝ po",
+      "drop_sub_cm": "Coupé pour votre fenêtre, 1 cm au-dessus du plancher",
+      "drop_sub_in": "Coupé pour votre fenêtre, ½ po au-dessus du plancher",
+      "fabric": "Tissu",
+      "fabric_text": "Soyeux et tamisant, d’un blanc éclatant",
+      "hangs": "Pose",
+      "hangs_text": "Sur son rail, au mur au-dessus de la fenêtre ou au plafond",
+      "colors": "Couleur"
+    },
+    "rows": {
+      "box": "Ce qui est dans la boîte",
+      "box_closed": "Le rideau et son rail",
+      "box_answer": "Tout ce qu’il faut pour l’accrocher est dans la boîte.",
+      "box_1": "Le rideau, coupé à la largeur et à la hauteur de votre fenêtre",
+      "box_2": "Son rail, à poser au mur ou au plafond",
+      "install": "Installation",
+      "install_closed": "Posez-le vous-même, ou nous l’installons pour 60 $",
+      "install_answer": "Le rail se pose d’abord, puis le rideau s’y accroche.",
+      "rather_title": "Vous préférez qu’on s’en occupe?",
+      "rather_text": "Notre installateur le pose pour vous : 60 $ par fenêtre, à Montréal et sur les Rives-Nord et Sud.",
+      "rather_button": "Faites-le installer par nous",
+      "opted_title": "Nous installerons vos rideaux",
+      "opted_text": "L’installation (60 $) s’ajoute à votre panier avec chaque rideau. Vous la verrez à la dernière étape de la prise de mesures.",
+      "opted_undo": "Je les poserai moi-même",
+      "returns": "Retours",
+      "returns_closed": "30 jours pour changer d’idée",
+      "returns_answer": "Retournez-le ou échangez-le dans les 30 jours pour un remboursement complet."
+    }
+  }
+}

@@ -1,4 +1,52 @@
 {
+  "about_curtain": {
+    "title": "About this curtain",
+    "have_us_install": "Have us install your curtains (+ {{ installPrice }} each)",
+    "highlights": {
+      "silky": "Silky-smooth fabric that catches the light",
+      "bright": "Bright white: reflects daylight so rooms feel larger",
+      "track": "Comes with its curtain track",
+      "cut": "Cut to your window’s width and drop"
+    },
+    "specs": {
+      "title": "Specs",
+      "unit": "Measure in",
+      "track": "Track",
+      "track_cm": "Up to 2 m",
+      "track_in": "Up to 78 in",
+      "track_sub_cm": "Cut to your window, 20 cm past the trim each side",
+      "track_sub_in": "Cut to your window, 8 in past the trim each side",
+      "drop": "Drop",
+      "drop_cm": "Up to 304 cm",
+      "drop_in": "Up to 119 ⅝ in",
+      "drop_sub_cm": "Cut to your window, 1 cm off the floor",
+      "drop_sub_in": "Cut to your window, ½ in off the floor",
+      "fabric": "Fabric",
+      "fabric_text": "Silky and light-filtering, in bright white",
+      "hangs": "Hangs",
+      "hangs_text": "From its track, on the wall above the window or on the ceiling",
+      "colors": "Color"
+    },
+    "rows": {
+      "box": "What’s in the box",
+      "box_closed": "The curtain and its track",
+      "box_answer": "Everything to hang it comes in the box.",
+      "box_1": "The curtain, cut to your window’s width and drop",
+      "box_2": "Its curtain track, to put up on the wall or the ceiling",
+      "install": "Installation",
+      "install_closed": "Put it up yourself, or we install it for $60",
+      "install_answer": "The track goes up first, then the curtain hangs from it.",
+      "rather_title": "Rather we do it?",
+      "rather_text": "Our installer puts it up for you: $60 a window, in Montreal and on the North and South Shores.",
+      "rather_button": "Have us install it",
+      "opted_title": "We’ll install your curtains",
+      "opted_text": "Installation ($60) goes into your cart with each curtain you add. You’ll see it on the last measuring step.",
+      "opted_undo": "I’ll put them up myself",
+      "returns": "Returns",
+      "returns_closed": "30 days to change your mind",
+      "returns_answer": "Return or exchange it within 30 days for a full refund."
+    }
+  },
   "curtain_measure": {
     "title": "Measuring for a curtain",
     "intro": "A curtain hangs from a track. Measure how wide the track should be, then the drop from the track to just above the floor, from a track on the wall or one on the ceiling.",
@@ -614,7 +662,8 @@
       "add_failed": "We couldn’t add these curtains to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327.",
       "still": "Its curtain in your cart is still {size}.",
       "track_wall": "track on the wall",
-      "track_ceiling": "track on the ceiling"
+      "track_ceiling": "track on the ceiling",
+      "install_remembered": "Ticked because you asked us to install your curtains."
     }
   },
   "measure": {
@@ -821,7 +870,8 @@
       "name": {
         "add_failed": "We couldn’t add this curtain to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327.",
         "forget_confirm": "Forget {name}? Its curtain leaves your cart too.",
-        "forget_yes": "Forget {name} and its curtain"
+        "forget_yes": "Forget {name} and its curtain",
+        "install_remembered": "Ticked because you asked us to install your curtains."
       },
       "done": {
         "updating": "Updating its curtain in your cart…",

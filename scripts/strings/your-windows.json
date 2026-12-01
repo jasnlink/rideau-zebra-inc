@@ -73,7 +73,8 @@
       "add_failed": "We couldn’t add these curtains to your cart, so your cart is as it was. Try again, or call us at (450) 912-9327.",
       "still": "Its curtain in your cart is still {size}.",
       "track_wall": "track on the wall",
-      "track_ceiling": "track on the ceiling"
+      "track_ceiling": "track on the ceiling",
+      "install_remembered": "Ticked because you asked us to install your curtains."
     }
   },
   "fr": {
@@ -150,7 +151,8 @@
       "add_failed": "Nous n’avons pas pu ajouter ces rideaux à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
       "still": "Son rideau dans votre panier est toujours de {size}.",
       "track_wall": "rail au mur",
-      "track_ceiling": "rail au plafond"
+      "track_ceiling": "rail au plafond",
+      "install_remembered": "Coché parce que vous nous avez demandé d’installer vos rideaux."
     }
   }
 }
