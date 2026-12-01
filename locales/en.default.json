@@ -663,7 +663,8 @@
       "still": "Its curtain in your cart is still {size}.",
       "track_wall": "track on the wall",
       "track_ceiling": "track on the ceiling",
-      "install_remembered": "Ticked because you asked us to install your curtains."
+      "install_remembered": "Ticked because you asked us to install your curtains.",
+      "same_window": "Add a curtain to a window you’ve measured"
     }
   },
   "measure": {

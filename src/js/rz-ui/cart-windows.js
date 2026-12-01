@@ -160,7 +160,7 @@ export function renderCartWindows(block, model) {
   // With a curtain in the order, "blinds" would be wrong: count what's in the order instead.
   const heading = model.curtains ? (model.windows === 1 ? T.curtain.heading_one_window : T.curtain.heading)
     : model.blinds === 1 && model.windows === 1 ? T.heading_one_one : model.blinds === 1 ? T.heading_one_blind : model.windows === 1 ? T.heading_one_window : T.heading;
-  block.innerHTML = (model.windows ? `<p class="text-sm text-content-secondary">${esc(fmt(heading, { blinds: model.blinds, n: model.blinds, windows: model.windows }))}</p>` : '') +
+  block.innerHTML = (model.windows ? `<p class="text-sm text-content-secondary">${esc(fmt(heading, { blinds: model.blinds, n: model.curtains ? model.windowsInOrder : model.blinds, windows: model.windows }))}</p>` : '') +
     model.rooms.map((r) => {
       const alone = r.count === 1;
       return `<section class="mt-5"><h3 class="flex items-baseline justify-between gap-3 pb-2 border-b border-content/10"><span class="font-serif font-bold text-lg">${esc(r.room || T.new_window)}</span>` +

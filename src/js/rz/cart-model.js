@@ -6,6 +6,7 @@ import { isInstall } from './cart-pairs.js';
 import { fitFor } from './fit.js';
 import { priceFor } from './ladder.js';
 import { displayName } from './naming.js';
+import { windowKey } from './same-window.js';
 import { parseLength, toInches } from './units.js';
 
 const isDonation = (item) => !!(item.properties && (item.properties.donation_type || item.properties._orbis_tax_receipt_consent));
@@ -122,18 +123,32 @@ export function groupCart(windows, items, catalog, ladders, labelsByLocale) {
   const byRoom = new Map();
   for (const win of all) {
     const key = fold(win.room);
-    if (!byRoom.has(key)) { const r = { room: win.room || '', count: 0, entries: [] }; byRoom.set(key, r); rooms.push(r); }
+    if (!byRoom.has(key)) { const r = { room: win.room || '', count: 0, entries: [], keys: new Set() }; byRoom.set(key, r); rooms.push(r); }
     const r = byRoom.get(key);
     r.entries.push(entryFor(win));
-    r.count++;
+    // A blind and a curtain on the same window (same name) count as one window, and sit together.
+    if (!r.keys.has(windowKey(win))) { r.keys.add(windowKey(win)); r.count++; }
+  }
+  for (const r of rooms) {
+    const order = [...r.keys];
+    r.entries.sort((a, b) => order.indexOf(windowKey(a.win)) - order.indexOf(windowKey(b.win))); // stable: a window's blind, then its curtain
+    delete r.keys;
   }
   const entries = rooms.flatMap((r) => r.entries);
+  // A window is in the order when anything made for it is (its blind or its curtain).
+  const inOrder = new Set(entries.filter((e) => e.state === 'with-blind').map((e) => windowKey(e.win)));
+  const notInOrder = [];
+  for (const e of entries) {
+    const k = windowKey(e.win);
+    if (!inOrder.has(k) && nameOf(e.win) && !notInOrder.some((x) => x.k === k)) notInOrder.push({ k, name: nameOf(e.win) });
+  }
   return {
     rooms,
     blinds: entries.filter((e) => e.state === 'with-blind').length, // everything made to measure, curtains too
     curtains: entries.filter((e) => e.state === 'with-blind' && e.win.mount === 'curtain').length,
-    windows: entries.length,
-    notInOrder: entries.filter((e) => e.state !== 'with-blind').map((e) => nameOf(e.win)).filter(Boolean),
+    windows: new Set(entries.map((e) => windowKey(e.win))).size,
+    windowsInOrder: inOrder.size,
+    notInOrder: notInOrder.map((x) => x.name),
     others,
   };
 }

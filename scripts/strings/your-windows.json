@@ -74,7 +74,8 @@
       "still": "Its curtain in your cart is still {size}.",
       "track_wall": "track on the wall",
       "track_ceiling": "track on the ceiling",
-      "install_remembered": "Ticked because you asked us to install your curtains."
+      "install_remembered": "Ticked because you asked us to install your curtains.",
+      "same_window": "Add a curtain to a window you’ve measured"
     }
   },
   "fr": {
@@ -152,7 +153,8 @@
       "still": "Son rideau dans votre panier est toujours de {size}.",
       "track_wall": "rail au mur",
       "track_ceiling": "rail au plafond",
-      "install_remembered": "Coché parce que vous nous avez demandé d’installer vos rideaux."
+      "install_remembered": "Coché parce que vous nous avez demandé d’installer vos rideaux.",
+      "same_window": "Ajouter un rideau à une fenêtre déjà mesurée"
     }
   }
 }

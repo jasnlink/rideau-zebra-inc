@@ -217,3 +217,15 @@ test('a curtain whose track moved no longer matches its line', () => {
   assert.ok(m);
   assert.equal(m.line.track, 'wall');
 });
+test('a blind and a curtain on the same window are one window in the cart', () => {
+  const b = win('w_lr', 'Living room', '', { mount: 'outside', depth: null });
+  const c = { id: 'c_lr', room: 'Living room', which: '', covers: 'window', mount: 'curtain', track: 'wall', unit: 'in', depth: null, width: 57.5, height: 84.75, next: null, changedAt: T };
+  const m = groupCart([b, c], [blind('k1', 'w_lr'), curtainLine('k2', { _window: 'c_lr' })], catalog, ladders, L);
+  assert.equal(m.windows, 1);
+  assert.equal(m.windowsInOrder, 1);
+  assert.equal(m.rooms[0].count, 1);
+  assert.equal(m.rooms[0].entries.length, 2);
+  assert.deepEqual(m.notInOrder, []);
+  const half = groupCart([b, c], [blind('k1', 'w_lr')], catalog, ladders, L);
+  assert.deepEqual(half.notInOrder, []); // the window is in the order with its blind
+});

@@ -5,6 +5,7 @@ import { parseLength, formatLength, toInches } from '../rz/units.js';
 import { widthToMake, heightToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN, CURTAIN, CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
 import { guideFor } from '../rz/guides.js';
 import { drawerWords } from '../rz/drawer-words.js';
+import { othersOfKind, curtainFrom } from '../rz/same-window.js';
 import { screensFor, resumeAt, nextAfter, unitLocked } from '../rz/flow.js';
 import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, quickNameProblems } from '../rz/naming.js';
 import { lineProperties } from '../rz/properties.js';
@@ -427,17 +428,19 @@ export function go(screen) {
 
 export function current() { return state; }
 
-export function openMeasuring({ windowId, startAt, from = 'page', product = null } = {}) {
+// forWindow: a blind's window to add a curtain to (the curtain takes its name, and its trim reading when it has one).
+export function openMeasuring({ windowId, startAt, from = 'page', product = null, forWindow = null } = {}) {
   if (!init()) return;
   const win = windowId ? store.get(windowId) : null;
+  const base = forWindow && store.get(forWindow);
   state = {
     from,
     product,
     existing: !!win,
     // A new window measured from a curtain's page is a curtain (its track, its width, its drop).
-    draft: win ? JSON.parse(JSON.stringify(win)) : { covers: null, mount: product && product.rules && product.rules.kind === 'curtain' ? 'curtain' : null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
+    draft: win ? JSON.parse(JSON.stringify(win)) : base ? curtainFrom(base) : { covers: null, mount: product && product.rules && product.rules.kind === 'curtain' ? 'curtain' : null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
   };
-  state.screen = startAt || (win ? resumeAt(win) || 'name' : 'ready');
+  state.screen = startAt || (win ? resumeAt(win) || 'name' : base ? 'track' : 'ready');
   render();
   window.RZDrawer && window.RZDrawer.open('measure-drawer');
 }
@@ -517,7 +520,8 @@ export async function addBlindsToCart(entries, { install }) {
 }
 
 // ---- naming ----
-function others() { return store.list().filter((w) => w.id !== state.draft.id && w.room); }
+// A blind and a curtain may share a window's name: names are checked against windows of the same kind.
+function others() { return othersOfKind(store.list(), state.draft); }
 function pill(label, attrs, on, taken, count) {
   return `<button type="button" ${attrs} aria-pressed="${on}" ${taken ? 'disabled' : ''} class="inline-flex items-center min-h-9 px-3 rounded-full text-sm border ${taken ? 'border-dashed border-content-tertiary bg-surface-100 text-content-tertiary' : on ? 'border-brand-500 bg-brand-50 font-semibold' : 'border-content-tertiary bg-surface-white'}">` +
     `${esc(label)}${count ? `<span class="ml-1.5 inline-flex items-center justify-center min-w-[1.125rem] h-[1.125rem] px-1 rounded-full bg-brand-600 text-surface-white text-xs font-semibold">${count}</span>` : ''}</button>`;

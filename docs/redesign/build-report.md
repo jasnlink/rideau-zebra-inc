@@ -227,6 +227,12 @@ measured. Installation ($60, the same service as the blinds) is offered on the p
 last measuring step. The page has its own "About this curtain": highlights from the curtain's description, a Specs
 card (track, drop, fabric, how it hangs, colour) and rows for the box, installation, delivery and returns.
 
+**A blind and a curtain on the same window (2026-12-02):** a curtain can share a blind window's name. On the
+curtain page, "Add a curtain to a window you've measured" lists the windows measured for a blind; picking one starts
+the curtain with that window's name, and with its across-the-trim reading when the blind was an outside mount (an
+inside mount was measured inside the frame, so the curtain measures the trim). In the cart the window shows once,
+its blind then its curtain.
+
 **Later, if you price by width:** add one variant per inch of track, titled with the width in whole inches ("58"); those
 take over from the one size. The Specs card's "Up to 2 m" and "Up to 304 cm" are words in the about_curtain block:
 change them if the curtain's size changes.

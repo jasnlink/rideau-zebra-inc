@@ -663,7 +663,8 @@
       "still": "Son rideau dans votre panier est toujours de {size}.",
       "track_wall": "rail au mur",
       "track_ceiling": "rail au plafond",
-      "install_remembered": "Coché parce que vous nous avez demandé d’installer vos rideaux."
+      "install_remembered": "Coché parce que vous nous avez demandé d’installer vos rideaux.",
+      "same_window": "Ajouter un rideau à une fenêtre déjà mesurée"
     }
   },
   "measure": {
