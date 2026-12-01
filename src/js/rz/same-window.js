@@ -28,3 +28,14 @@ export function curtainCandidates(windows) {
 export function windowKey(w) {
   return w.room ? 'name:' + nameKey(w) : 'id:' + w.id;
 }
+
+// A new blind for a curtain's window: the window's name (inside or outside is the blind's own first question).
+export function blindFrom(curtain) {
+  return { covers: curtain.covers || 'window', mount: null, room: curtain.room, which: curtain.which || '', unit: curtain.unit, sill: null, readings: { width: [], height: [] }, source: 'guided' };
+}
+
+// Curtain windows a blind can be added to: named, and without a blind of the same name yet.
+export function blindCandidates(windows) {
+  const blinds = new Set(windows.filter((w) => kindOf(w) === 'blind' && w.room).map(nameKey));
+  return windows.filter((w) => kindOf(w) === 'curtain' && w.room && !blinds.has(nameKey(w)));
+}

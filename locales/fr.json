@@ -663,8 +663,7 @@
       "still": "Son rideau dans votre panier est toujours de {size}.",
       "track_wall": "rail au mur",
       "track_ceiling": "rail au plafond",
-      "install_remembered": "Coché parce que vous nous avez demandé d’installer vos rideaux.",
-      "same_window": "Ajouter un rideau à une fenêtre déjà mesurée"
+      "install_remembered": "Coché parce que vous nous avez demandé d’installer vos rideaux."
     }
   },
   "measure": {
@@ -694,7 +693,8 @@
       "note": "Placez-vous devant la fenêtre : chaque étape vous montre où tenir le ruban. Vos réponses sont gardées au fur et à mesure; vous pouvez arrêter et finir plus tard, sur n’importe quelle page.",
       "next": "Commencer : intérieur ou extérieur",
       "unit_locked_in": "Mesurée en pouces",
-      "unit_locked_cm": "Mesurée en centimètres"
+      "unit_locked_cm": "Mesurée en centimètres",
+      "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?"
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
@@ -881,7 +881,8 @@
         "refused_narrow": "{blind} est fabriqué à partir de {min} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
         "refused_wide": "{blind} est fabriqué jusqu’à {max} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
         "update_failed": "Nous n’avons pas pu mettre à jour son rideau dans votre panier. Réessayez Modifier les mesures, ou appelez le (450) 912-9327."
-      }
+      },
+      "same_window": "Vous avez déjà mesuré cette fenêtre pour un store?"
     }
   },
   "guide_player": {

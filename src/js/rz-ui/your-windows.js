@@ -9,7 +9,6 @@ import { blindMismatch } from '../rz/cart-model.js';
 import { ORDER_LABELS } from '../rz/order-keys.js';
 import { displayName } from '../rz/naming.js';
 import { resumeAt, toOutside } from '../rz/flow.js';
-import { curtainCandidates } from '../rz/same-window.js';
 import { toInches } from '../rz/units.js';
 import { formatMoney, updateCharityDonationAmounts } from '../lib';
 import { mainLabel, wordsFor } from '../rz/buy-bar.js';
@@ -134,12 +133,6 @@ function render() {
   // A curtain whose widths aren't in the store yet: measuring still works (and is kept), ordering is by phone.
   const offline = product.kind === 'curtain' && !product.ladder.length
     ? `<p class="mt-3 px-3 py-2.5 rounded-md bg-amber-50 border border-amber-300 text-sm" role="status">${esc(T.not_online)}</p>` : '';
-  // A curtain page: the windows already measured for a blind, to add a curtain to (same window, same name).
-  const forList = product.kind === 'curtain' ? curtainCandidates(store.list()) : [];
-  const sameWindow = forList.length
-    ? `<div class="mt-4 pt-3 border-t border-content/10"><p class="text-sm font-medium">${esc(T.same_window)}</p><div class="mt-2 flex flex-wrap gap-1.5">` +
-      forList.map((w) => `<button type="button" class="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full border border-content-tertiary bg-surface-white text-sm rz-focus hover:border-brand-500" data-yw-for="${esc(w.id)}">${PLUS}<span>${esc(name(w))}</span></button>`).join('') + '</div></div>'
-    : '';
   const buttons = (primaryLabel) => `<button type="button" class="rz-btn-md rz-btn-outline w-full inline-flex items-center justify-center gap-2" data-yw-measure>${RULER}<span>${esc(primaryLabel)}</span></button>`;
 
   if (!list.length) {
@@ -147,7 +140,7 @@ function render() {
       `<div class="mt-3 rounded-md bg-surface-100 p-4"><div class="font-medium">${esc(T.empty_title)}</div>` +
       `<p class="mt-1 text-sm text-content-secondary">${esc(T.empty_text)}</p><div class="mt-3">${buttons(T.measure)}</div>` +
       // Typed-in sizes are a blind's (inside or outside); a curtain is measured step by step.
-      (product.kind === 'curtain' ? '' : `<button type="button" class="mt-3 text-sm font-medium underline underline-offset-2 rz-focus" data-yw-quick>${esc(T.have_sizes)}${ARROW}</button>`) + `${sameWindow}</div>${offline}${quiet}`;
+      (product.kind === 'curtain' ? '' : `<button type="button" class="mt-3 text-sm font-medium underline underline-offset-2 rz-focus" data-yw-quick>${esc(T.have_sizes)}${ARROW}</button>`) + `</div>${offline}${quiet}`;
   } else {
     const inCart = list.filter((r) => r.blind).length;
     const sel = picked();
@@ -161,7 +154,7 @@ function render() {
     root.innerHTML = `<div class="font-medium text-lg">${esc(step())}${esc(list.length === 1 ? T.heading_one : T.heading_many)}</div>` +
       `<p class="mt-1 text-sm text-content-secondary">${esc(inCart ? fmt(T.coverage, { n: inCart, total: list.length }) : T.tick)}</p>` +
       offline + `<ul class="mt-3 flex flex-col gap-2">${list.map(row).join('')}</ul>` +
-      `<button type="button" class="mt-3 inline-flex items-center gap-2 text-sm font-medium rz-focus" data-yw-measure>${PLUS}<span>${esc(T.another)}</span></button>` + sameWindow +
+      `<button type="button" class="mt-3 inline-flex items-center gap-2 text-sm font-medium rz-focus" data-yw-measure>${PLUS}<span>${esc(T.another)}</span></button>` +
       summary + quiet;
   }
   updateBuyArea();
@@ -244,7 +237,6 @@ function bind() {
     else if (b.hasAttribute('data-yw-quick')) open({ startAt: 'quick' });
     else if (b.dataset.ywEdit) open({ windowId: b.dataset.ywEdit });
     else if (b.dataset.ywContinue) open({ windowId: b.dataset.ywContinue });
-    else if (b.dataset.ywFor) open({ forWindow: b.dataset.ywFor });
     else if (b.dataset.ywOutside) {
       const w = store.get(b.dataset.ywOutside);
       if (!w) return;

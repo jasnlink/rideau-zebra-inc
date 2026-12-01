@@ -24,3 +24,13 @@ test('the windows a curtain can be added to: named blind windows without a curta
   const list = [blind(), blind({ id: 'b2', which: 'Right' }), blind({ id: 'b3', room: '', which: '' }), curtain({ room: 'Living room', which: 'Right' })];
   assert.deepEqual(curtainCandidates(list).map((w) => w.id), ['b1']);
 });
+
+import { blindFrom, blindCandidates } from './same-window.js';
+test('a blind for a curtain\'s window: its name; the mount is the blind\'s own question', () => {
+  assert.deepEqual(blindFrom(curtain({ room: 'Bedroom', which: 'Big window', unit: 'cm', covers: 'patio' })),
+    { covers: 'patio', mount: null, room: 'Bedroom', which: 'Big window', unit: 'cm', sill: null, readings: { width: [], height: [] }, source: 'guided' });
+});
+test('the windows a blind can be added to: named curtain windows without a blind of the same name', () => {
+  const list = [curtain(), curtain({ id: 'c2', room: 'Living room', which: 'Left' }), curtain({ id: 'c3', room: '' }), blind()];
+  assert.deepEqual(blindCandidates(list).map((w) => w.id), ['c1']);
+});

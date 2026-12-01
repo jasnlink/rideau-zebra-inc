@@ -26,7 +26,8 @@
       "note": "Stand at the window: each step shows you where to hold the tape. Your answers are saved as you go, so you can stop and finish later, on any page.",
       "next": "Start: inside or outside",
       "unit_locked_in": "Measured in inches",
-      "unit_locked_cm": "Measured in centimetres"
+      "unit_locked_cm": "Measured in centimetres",
+      "same_window": "Already measured this window for a curtain?"
     },
     "mount": {
       "title": "Inside or outside the frame?",
@@ -213,7 +214,8 @@
         "refused_narrow": "{blind} is made from {min} in wide, so its curtain in your cart keeps its old size.",
         "refused_wide": "{blind} is made up to {max} in wide, so its curtain in your cart keeps its old size.",
         "update_failed": "We couldn’t update its curtain in your cart. Try Change sizes again, or call (450) 912-9327."
-      }
+      },
+      "same_window": "Already measured this window for a blind?"
     }
   },
   "fr": {
@@ -243,7 +245,8 @@
       "note": "Placez-vous devant la fenêtre : chaque étape vous montre où tenir le ruban. Vos réponses sont gardées au fur et à mesure; vous pouvez arrêter et finir plus tard, sur n’importe quelle page.",
       "next": "Commencer : intérieur ou extérieur",
       "unit_locked_in": "Mesurée en pouces",
-      "unit_locked_cm": "Mesurée en centimètres"
+      "unit_locked_cm": "Mesurée en centimètres",
+      "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?"
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
@@ -430,7 +433,8 @@
         "refused_narrow": "{blind} est fabriqué à partir de {min} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
         "refused_wide": "{blind} est fabriqué jusqu’à {max} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
         "update_failed": "Nous n’avons pas pu mettre à jour son rideau dans votre panier. Réessayez Modifier les mesures, ou appelez le (450) 912-9327."
-      }
+      },
+      "same_window": "Vous avez déjà mesuré cette fenêtre pour un store?"
     }
   }
 }

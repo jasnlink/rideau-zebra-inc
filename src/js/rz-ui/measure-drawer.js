@@ -5,7 +5,7 @@ import { parseLength, formatLength, toInches } from '../rz/units.js';
 import { widthToMake, heightToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN, CURTAIN, CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
 import { guideFor } from '../rz/guides.js';
 import { drawerWords } from '../rz/drawer-words.js';
-import { othersOfKind, curtainFrom } from '../rz/same-window.js';
+import { othersOfKind, curtainFrom, blindFrom, curtainCandidates, blindCandidates } from '../rz/same-window.js';
 import { screensFor, resumeAt, nextAfter, unitLocked } from '../rz/flow.js';
 import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, quickNameProblems } from '../rz/naming.js';
 import { lineProperties } from '../rz/properties.js';
@@ -142,6 +142,14 @@ const SCREENS = {
     const covers = d.covers || 'window';
     const curtain = d.mount === 'curtain'; // a curtain covers a window or a door the same way: no choice to make
     const tools = curtain ? [T.tool_tape, C.tool_stool, T.tool_pencil, T.tool_paper] : [T.tool_tape, T.tool_pencil, T.tool_paper];
+    // A new window: one quiet line for a window already measured for the other kind (a blind and a curtain on the
+    // same window share its name; a curtain also takes an outside mount's trim reading).
+    const fresh = !d.id && !unitLocked(d);
+    const same = fresh ? (curtain ? curtainCandidates(store.list()) : blindCandidates(store.list())) : [];
+    const sameWindow = same.length
+      ? `<p class="mt-4 text-sm text-content-secondary">${esc(curtain ? C.same_window : T.same_window)} ` +
+        same.map((w) => `<button type="button" class="underline underline-offset-2 text-content rz-focus" data-same="${esc(w.id)}">${esc(displayName(w))}</button>`).join(', ') + '</p>'
+      : '';
     return {
       body: title(curtain ? C.ready_title : T.title) +
         (curtain ? '' : `<p class="mt-4 text-sm font-medium">${esc(T.covering)}</p>` +
@@ -153,6 +161,7 @@ const SCREENS = {
           ? `<span class="text-sm text-content-secondary">${esc(d.unit === 'cm' ? T.unit_locked_cm : T.unit_locked_in)}</span></div>`
           : `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${['cm', 'in'].map((u) => `<button type="button" data-unit="${u}" aria-pressed="${(d.unit || store.units()) === u}" class="min-w-9 h-7 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(u === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>`) +
         `<p class="mt-4 px-3 py-2.5 rounded-md bg-brand-50 text-sm">${esc(T.note)}</p>` +
+        sameWindow +
         (store.available ? '' : `<p class="mt-3 text-sm text-content-secondary">${esc(strings().storage_off)}</p>`),
       foot: primary(curtain ? C.ready_next : T.next, 'data-next'),
       bind() {
@@ -160,6 +169,12 @@ const SCREENS = {
           state.draft.covers = b.getAttribute('data-choice'); render();
         }));
         els.body.querySelectorAll('[data-unit]').forEach((b) => b.addEventListener('click', () => { setUnits(b.getAttribute('data-unit')); render(); }));
+        els.body.querySelectorAll('[data-same]').forEach((b) => b.addEventListener('click', () => {
+          const base = store.get(b.getAttribute('data-same'));
+          if (!base) return;
+          state.draft = curtain ? curtainFrom(base) : blindFrom(base);
+          go(curtain ? 'track' : 'mount');
+        }));
         els.foot.querySelector('[data-next]').addEventListener('click', () => {
           save({ covers: state.draft.covers || 'window', unit: state.draft.unit || store.units() });
           go(nextAfter(state.draft, 'ready'));
@@ -428,19 +443,17 @@ export function go(screen) {
 
 export function current() { return state; }
 
-// forWindow: a blind's window to add a curtain to (the curtain takes its name, and its trim reading when it has one).
-export function openMeasuring({ windowId, startAt, from = 'page', product = null, forWindow = null } = {}) {
+export function openMeasuring({ windowId, startAt, from = 'page', product = null } = {}) {
   if (!init()) return;
   const win = windowId ? store.get(windowId) : null;
-  const base = forWindow && store.get(forWindow);
   state = {
     from,
     product,
     existing: !!win,
     // A new window measured from a curtain's page is a curtain (its track, its width, its drop).
-    draft: win ? JSON.parse(JSON.stringify(win)) : base ? curtainFrom(base) : { covers: null, mount: product && product.rules && product.rules.kind === 'curtain' ? 'curtain' : null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
+    draft: win ? JSON.parse(JSON.stringify(win)) : { covers: null, mount: product && product.rules && product.rules.kind === 'curtain' ? 'curtain' : null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
   };
-  state.screen = startAt || (win ? resumeAt(win) || 'name' : base ? 'track' : 'ready');
+  state.screen = startAt || (win ? resumeAt(win) || 'name' : 'ready');
   render();
   window.RZDrawer && window.RZDrawer.open('measure-drawer');
 }
