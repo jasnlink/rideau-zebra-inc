@@ -32,7 +32,16 @@ export function heightToMake({ covers, mount, sill, readings, unit, quick }) {
   }
   if (covers === 'patio') return { value: readings[0], reason: 'to-floor' };
   if (sill === false) return { value: readings[0] + OVERLAP[unit], reason: 'past-trim' };
+  // Expert entry never asks about the sill: the same overlap, worded without claiming where it ends.
+  if (sill == null) return { value: readings[0] + OVERLAP[unit], reason: 'below-trim-top' };
   return { value: readings[0] + OVERLAP[unit], reason: 'on-sill' };
+}
+
+// Expert entry, typing what was measured: one reading each way, made into a blind the way the guide would.
+export function expertToMake({ covers, mount, w, h, unit }) {
+  const width = widthToMake({ mount, readings: [w], unit });
+  const height = heightToMake({ covers, mount, sill: null, readings: [h], unit });
+  return { width: width.value, height: height.value, widthReason: width.reason, heightReason: height.reason };
 }
 
 // A curtain's width is its own product's job (its width steps); only its drop has a limit here.

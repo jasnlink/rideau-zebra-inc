@@ -52,3 +52,22 @@ test('checkSize for a curtain checks only the drop', () => {
   assert.deepEqual(checkSize({ width: 150, height: 121, unit: 'in', kind: 'curtain' }), [{ field: 'height', problem: 'too-large' }]);
   assert.deepEqual(checkSize({ width: 150, height: 90, unit: 'in' }), [{ field: 'width', problem: 'too-large' }, { field: 'height', problem: 'too-large' }]);
 });
+
+// Expert entry: what was measured, made into a blind the way the guide would.
+import { expertToMake } from './rules.js';
+test('an outside window with no sill answer adds the overlap, worded neutrally', () =>
+  assert.deepEqual(heightToMake({ covers: 'window', mount: 'outside', sill: null, readings: [60], unit: 'in' }), { value: 62, reason: 'below-trim-top' }));
+test('expert entry, what was measured: outside window', () =>
+  assert.deepEqual(expertToMake({ covers: 'window', mount: 'outside', w: 41.5, h: 60, unit: 'in' }), { width: 45.5, height: 62, widthReason: 'overlap', heightReason: 'below-trim-top' }));
+test('expert entry, what was measured: outside patio door stops at the floor', () =>
+  assert.deepEqual(expertToMake({ covers: 'patio', mount: 'outside', w: 70, h: 82, unit: 'in' }), { width: 74, height: 82, widthReason: 'overlap', heightReason: 'to-floor' }));
+test('expert entry, what was measured: inside is as read', () =>
+  assert.deepEqual(expertToMake({ covers: 'window', mount: 'inside', w: 34.875, h: 59.25, unit: 'in' }), { width: 34.875, height: 59.25, widthReason: 'narrowest', heightReason: 'longest' }));
+test('expert entry, what was measured: an inside patio door takes the shortest', () =>
+  assert.equal(expertToMake({ covers: 'patio', mount: 'inside', w: 70, h: 80, unit: 'in' }).heightReason, 'shortest'));
+test('expert entry, in cm: 5 cm each side', () =>
+  assert.equal(expertToMake({ covers: 'window', mount: 'outside', w: 100, h: 150, unit: 'cm' }).width, 110));
+test('an outside reading under the limit can make a blind over it', () => {
+  const made = expertToMake({ covers: 'window', mount: 'outside', w: 87, h: 60, unit: 'in' });
+  assert.deepEqual(checkSize({ width: made.width, height: made.height, unit: 'in' }).map((p) => [p.field, p.problem]), [['width', 'too-large']]);
+});

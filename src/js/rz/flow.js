@@ -38,3 +38,19 @@ export function unitLocked(win) {
   return win.width != null || win.height != null || win.depth != null
     || !!((r.width && r.width.length) || (r.height && r.height.length));
 }
+
+// Expert entry: a window saved through it (typing what was measured, or the blind's own size). The ungated 'quick'
+// windows from before are not: they never passed the gate.
+export function isExpert(win) {
+  return !!win && (win.source === 'expert' || win.source === 'expert-size');
+}
+
+// Where the drawer opens. An expert window is edited in expert entry; the doors open it, or its gate the first time;
+// a device that uses expert entry opens it for a new window, except on a curtain's page (expert entry is blinds only).
+export function startScreen({ win = null, startAt, remembered, curtainProduct }) {
+  if (isExpert(win)) return { screen: 'quick', edit: true };
+  if (startAt === 'expert') return { screen: remembered ? 'quick' : 'expert-gate', edit: false };
+  if (startAt) return { screen: startAt, edit: false };
+  if (win) return { screen: resumeAt(win) || 'name', edit: false };
+  return { screen: remembered && !curtainProduct ? 'quick' : 'ready', edit: false };
+}

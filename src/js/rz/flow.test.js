@@ -62,3 +62,27 @@ test('toOutside leaves a curtain as it is', () => {
   const c = { id: 'c', covers: 'window', mount: 'curtain', track: 'wall', width: 57.5, height: 84.75, room: 'Bedroom', next: null };
   assert.deepEqual(toOutside(c), c);
 });
+
+// Expert entry: which screen the drawer opens on.
+import { startScreen, isExpert } from './flow.js';
+test('isExpert knows the two expert sources only', () => {
+  assert.equal(isExpert({ source: 'expert' }), true);
+  assert.equal(isExpert({ source: 'expert-size' }), true);
+  for (const source of ['quick', 'guided', 'cart', undefined]) assert.equal(isExpert({ source }), false, String(source));
+  assert.equal(isExpert(null), false);
+});
+test('startScreen picks the screen', () => {
+  const legacy = { source: 'quick', covers: 'window', mount: 'inside', depth: 3, width: null, height: null };
+  const rows = [
+    [{}, { screen: 'ready', edit: false }],
+    [{ remembered: true }, { screen: 'quick', edit: false }],
+    [{ remembered: true, curtainProduct: true }, { screen: 'ready', edit: false }],
+    [{ startAt: 'expert' }, { screen: 'expert-gate', edit: false }],
+    [{ startAt: 'expert', remembered: true }, { screen: 'quick', edit: false }],
+    [{ win: { source: 'expert', covers: 'window', mount: 'outside' }, startAt: 'width' }, { screen: 'quick', edit: true }],
+    [{ win: { source: 'expert-size', covers: 'window', mount: 'inside' } }, { screen: 'quick', edit: true }],
+    [{ win: legacy, remembered: true }, { screen: resumeAt(legacy), edit: false }],
+    [{ win: { source: 'guided', covers: 'window', mount: 'inside' }, startAt: 'width', remembered: true }, { screen: 'width', edit: false }],
+  ];
+  for (const [input, want] of rows) assert.deepEqual(startScreen({ remembered: false, curtainProduct: false, ...input }), want, JSON.stringify(input));
+});
