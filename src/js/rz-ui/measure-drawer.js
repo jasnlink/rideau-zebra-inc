@@ -9,6 +9,7 @@ import { othersOfKind, curtainFrom, blindFrom, curtainCandidates, blindCandidate
 import { screensFor, resumeAt, nextAfter, unitLocked, startScreen } from '../rz/flow.js';
 import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, quickNameProblems } from '../rz/naming.js';
 import { lineProperties } from '../rz/properties.js';
+import { expertNameRivals, editBlock } from '../rz/expert.js';
 import { planAdd, restoreItems } from '../rz/cart-pairs.js';
 import { priceFor } from '../rz/ladder.js';
 import { fitFor } from '../rz/fit.js';
@@ -583,12 +584,7 @@ registerScreen('name', () => {
     : problem(fmt(T.taken_name, { name }));
 
   if (state.existing && d.id && store.get(d.id)) {
-    const forgetName = displayName(store.get(d.id)) || name;
-    body += state.confirmForget
-      ? `<div class="mt-6 rounded-md border border-content-light p-3" role="alertdialog" aria-labelledby="rz-forget-q"><p id="rz-forget-q" class="text-sm font-medium">${esc(fmt(T.forget_confirm, { name: forgetName }))}</p>` +
-        `<div class="mt-3 flex flex-wrap gap-2"><button type="button" class="rz-btn-sm rz-btn-outline text-danger border-danger" data-forget-yes>${esc(fmt(T.forget_yes, { name: forgetName }))}</button>` +
-        `<button type="button" class="rz-btn-sm rz-btn-outline" data-forget-no>${esc(T.keep)}</button></div></div>`
-      : `<p class="mt-6"><button type="button" class="text-sm text-content-secondary underline underline-offset-2 rz-focus" data-forget>${esc(fmt(T.forget, { name: forgetName }))}</button></p>`;
+    body += forgetControl(displayName(store.get(d.id)) || name, T);
   }
 
   const ready = !!d.room && free && (!inRoom.length || !!d.which);
@@ -666,19 +662,30 @@ registerScreen('name', () => {
       });
       const sv = els.foot.querySelector('[data-save]');
       if (sv) sv.addEventListener('click', () => { if (commitTyped()) go('done'); });
-      const fg = els.body.querySelector('[data-forget]');
-      if (fg) fg.addEventListener('click', () => {
-        // With a blind in the cart, ask first; without, forget at once.
-        if (cartHooks && cartHooks.entryFor(state.draft.id) && cartHooks.entryFor(state.draft.id).blind) { state.confirmForget = true; render(); }
-        else forget(false);
-      });
-      const fy = els.body.querySelector('[data-forget-yes]');
-      if (fy) fy.addEventListener('click', () => { fy.disabled = true; forget(true); });
-      const fn = els.body.querySelector('[data-forget-no]');
-      if (fn) fn.addEventListener('click', () => { state.confirmForget = false; render(); });
+      bindForget();
     },
   };
 });
+// "Forget {name}", on the naming screen and on expert entry's edit: with a blind in the cart it asks first.
+function forgetControl(forgetName, T = drawerWords(strings(), 'blind').name) {
+  return state.confirmForget
+    ? `<div class="mt-6 rounded-md border border-content-light p-3" role="alertdialog" aria-labelledby="rz-forget-q"><p id="rz-forget-q" class="text-sm font-medium">${esc(fmt(T.forget_confirm, { name: forgetName }))}</p>` +
+      `<div class="mt-3 flex flex-wrap gap-2"><button type="button" class="rz-btn-sm rz-btn-outline text-danger border-danger" data-forget-yes>${esc(fmt(T.forget_yes, { name: forgetName }))}</button>` +
+      `<button type="button" class="rz-btn-sm rz-btn-outline" data-forget-no>${esc(T.keep)}</button></div></div>`
+    : `<p class="mt-6"><button type="button" class="text-sm text-content-secondary underline underline-offset-2 rz-focus" data-forget>${esc(fmt(T.forget, { name: forgetName }))}</button></p>`;
+}
+function bindForget() {
+  const fg = els.body.querySelector('[data-forget]');
+  if (fg) fg.addEventListener('click', () => {
+    // With a blind in the cart, ask first; without, forget at once.
+    if (cartHooks && cartHooks.entryFor(state.draft.id) && cartHooks.entryFor(state.draft.id).blind) { state.confirmForget = true; render(); }
+    else forget(false);
+  });
+  const fy = els.body.querySelector('[data-forget-yes]');
+  if (fy) fy.addEventListener('click', () => { fy.disabled = true; forget(true); });
+  const fn = els.body.querySelector('[data-forget-no]');
+  if (fn) fn.addEventListener('click', () => { state.confirmForget = false; render(); });
+}
 async function forget(withBlind) {
   const id = state.draft.id;
   try { if (withBlind && cartHooks) await cartHooks.removeBlind(id); } catch (e) { /* the window stays; the cart shows the blind */ return; }
@@ -773,15 +780,11 @@ registerScreen('quick', () => {
   // Editing a window saved through expert entry: one block, filled from it, in its own unit and its own way of typing.
   const editing = state.quickEdit ? store.get(state.quickEdit) : null;
   if (editing && !state.quick) {
-    const typed = (v) => (v == null ? '' : display(v, editing.unit).replace(new RegExp('\\s*' + (editing.unit === 'cm' ? strings().head.unit_cm : strings().head.unit_in) + '$'), ''));
-    const measured = editing.source === 'expert';
-    const r = editing.readings || {};
+    const typed = (v) => display(v, editing.unit).replace(new RegExp('\\s*' + (editing.unit === 'cm' ? strings().head.unit_cm : strings().head.unit_in) + '$'), '');
+    const { mode: was, ...block } = editBlock(editing, { rooms: ROOM_PICKS.map((k) => N.rooms[k]), typed });
     state.quickUnit = editing.unit;
-    state.quickMode = measured ? 'measured' : 'size';
-    state.quick = [{ covers: editing.covers || 'window', mount: editing.mount || 'inside', room: editing.room || '', which: editing.which || '',
-      w: typed(measured && r.width && r.width.length ? r.width[0] : editing.width),
-      h: typed(measured && r.height && r.height.length ? r.height[0] : editing.height),
-      d: typed(editing.depth) }];
+    state.quickMode = was;
+    state.quick = [block];
   }
   const q = state.quick || (state.quick = [{ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }]);
   const u = state.quickUnit || (state.quickUnit = store.units());
@@ -811,7 +814,8 @@ registerScreen('quick', () => {
   const blocks = q.map((b, i) => {
     const roomCtl = b.roomOther ? `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(T.room)}</span><input type="text" class="mt-1 rz-input w-full px-2 py-2.5" data-q="room-text" data-i="${i}" value="${esc(b.room)}"></label>`
       : sel('room', i, T.room, opts([...rooms, N.other], b.room, ''));
-    const whichCtl = sel('which', i, T.which, opts([...whichPicksFor(b.covers === T.patio ? 'patio' : b.covers).map((k) => N.which[k])], b.which, T.only_one));
+    const picks = whichPicksFor(b.covers === T.patio ? 'patio' : b.covers).map((k) => N.which[k]);
+    const whichCtl = sel('which', i, T.which, opts(b.which && !picks.includes(b.which) ? [...picks, b.which] : picks, b.which, T.only_one));
     const coversCtl = sel('covers', i, T.covers, opts([T.window, T.patio], b.covers === 'patio' ? T.patio : T.window));
     const mount = `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${['inside', 'outside'].map((m) => `<button type="button" data-q="mount" data-i="${i}" data-v="${m}" aria-pressed="${b.mount === m}" class="h-8 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(T[m])}</button>`).join('')}</span>`;
     const problems = b.problems ? b.problems.map(problem).join('') : '';
@@ -826,7 +830,7 @@ registerScreen('quick', () => {
       `<div class="mt-3"><div class="text-sm font-medium mb-1">${esc(T.typing)}</div><span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">` +
       [['measured', T.typing_measured], ['size', T.typing_size]].map(([m, l]) => `<button type="button" data-qmode="${m}" aria-pressed="${mode === m}" class="h-8 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(l)}</button>`).join('') + `</span></div>` +
       blocks + `<p class="mt-3 text-xs text-content-secondary">${esc(mode === 'measured' ? T.note_measured : T.note)}</p>` +
-      (editing ? '' : `<button type="button" class="mt-2 inline-flex items-center gap-2 py-2 text-sm font-semibold" data-qadd>+ ${esc(T.add)}</button>` +
+      (editing ? forgetControl(displayName(editing)) : `<button type="button" class="mt-2 inline-flex items-center gap-2 py-2 text-sm font-semibold" data-qadd>+ ${esc(T.add)}</button>` +
       `<p><button type="button" class="rz-link text-sm font-semibold" data-qguided>${esc(T.guided)} →</button></p>`),
     foot: primary(editing ? T.save_this : q.length === 1 ? T.save_one : fmt(T.save, { n: q.length }), 'data-qsave'),
     bind() {
@@ -850,6 +854,7 @@ registerScreen('quick', () => {
       });
       els.body.querySelectorAll('[data-qunit]').forEach((b) => b.addEventListener('click', () => { state.quickUnit = b.getAttribute('data-qunit'); setUnits(state.quickUnit); render(); }));
       els.body.querySelectorAll('[data-qmode]').forEach((b) => b.addEventListener('click', () => { state.quickMode = b.getAttribute('data-qmode'); render(); }));
+      if (editing) bindForget();
       if (!editing) els.body.querySelector('[data-qadd]').addEventListener('click', () => { q.push({ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }); render(); });
       // Choosing the guide: this device forgets expert entry, so Measure a window opens the guide next time.
       if (!editing) els.body.querySelector('[data-qguided]').addEventListener('click', () => { store.setExpert(false); openMeasuring({ from: state.from, product: state.product }); });
@@ -857,7 +862,7 @@ registerScreen('quick', () => {
         const Lm = strings().limits;
         let bad = false;
         // An edited window doesn't clash with its own name.
-        const names = quickNameProblems(q.map((b) => ({ room: b.room, which: b.which || '' })), store.list().filter((w) => w.room && w.id !== state.quickEdit));
+        const names = quickNameProblems(q.map((b) => ({ room: b.room, which: b.which || '' })), expertNameRivals(store.list(), state.quickEdit));
         const parsed = q.map((b, i) => {
           const w = parseLength(b.w), h = parseLength(b.h), dp = b.mount === 'inside' ? parseLength(b.d) : null;
           // The limits apply to the blind we'll make: an outside reading of 87 in makes a 91-in blind.

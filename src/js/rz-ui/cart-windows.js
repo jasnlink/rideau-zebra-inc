@@ -2,7 +2,7 @@
 // lib.js's renderCartItems asks window.RZCartWindows.render(container, items) first and renders the lines it doesn't
 // claim as before. Windows are saved on the device (store), blinds are cart lines paired by `_window`.
 import { store, openMeasuring, display, addBlindsToCart, setCartHooks, current } from './measure-drawer';
-import { groupCart, orphanInstalls, blindMismatch, rebuildWindow, checkoutCount, showAlso } from '../rz/cart-model.js';
+import { groupCart, orphanInstalls, blindMismatch, keepBlindSize, checkoutCount, showAlso } from '../rz/cart-model.js';
 import { readCatalog, loadLadders, loadLadder } from '../rz/catalog.js';
 import { resizePlan } from '../rz/resize.js';
 import { lineProperties } from '../rz/properties.js';
@@ -382,9 +382,7 @@ function onClick(e) {
     // Put the window back to the size its blind is made at.
     const en = entry(id('data-cw-keep'));
     if (!en || !en.blind) return;
-    const l = rebuildWindow(en.blind, ORDER_LABELS);
-    store.save({ ...en.win, width: l.width, height: l.height, unit: l.unit, mount: l.mount || en.win.mount, ...(l.track ? { track: l.track } : {}),
-      depth: l.mount === 'outside' ? null : (l.depth != null ? l.depth : en.win.depth), readings: { width: [], height: [] }, source: 'cart', next: null });
+    store.save(keepBlindSize(en.win, en.blind, ORDER_LABELS));
   } else if (id('data-cw-change')) {
     // Change blind: the blinds that fit this window, under it; picking one opens it with the window ticked.
     const li = b.closest('[data-cw-window]');

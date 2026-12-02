@@ -34,3 +34,10 @@ test('the windows a blind can be added to: named curtain windows without a blind
   const list = [curtain(), curtain({ id: 'c2', room: 'Living room', which: 'Left' }), curtain({ id: 'c3', room: '' }), blind()];
   assert.deepEqual(blindCandidates(list).map((w) => w.id), ['c1']);
 });
+
+test('a curtain from a blind typed as its size does not take the size as the trim', () => {
+  const blind = { room: 'Bedroom', which: '', covers: 'window', mount: 'outside', unit: 'in', width: 45.5, height: 62, readings: { width: [45.5], height: [62] } };
+  assert.deepEqual(curtainFrom({ ...blind, source: 'expert-size' }).readings.width, []);
+  assert.deepEqual(curtainFrom({ ...blind, source: 'quick' }).readings.width, []);
+  assert.deepEqual(curtainFrom({ ...blind, source: 'expert', readings: { width: [41.5], height: [60] } }).readings.width, [41.5], 'what was measured across the trim is the trim');
+});

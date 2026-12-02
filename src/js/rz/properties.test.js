@@ -119,3 +119,7 @@ test('a legacy quick window is never marked', () => {
   const p = lineProperties({ ...expertOutside, source: 'quick', entry: undefined }, EX);
   assert.equal(p['Measured with'], undefined);
 });
+test('a window measured again with the guide loses the expert mark', () => {
+  const p = lineProperties({ ...expertOutside, source: 'guided', sill: true }, EX);
+  assert.equal(p['Measured with'], undefined);
+});

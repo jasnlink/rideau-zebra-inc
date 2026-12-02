@@ -73,6 +73,15 @@ export function rebuildWindow(item, labelsByLocale) {
   };
 }
 
+// "Keep the blind's size": the window goes back to the size its blind in the cart is made at. An expert window stays
+// one (typed as the blind's size now), so it is still edited in expert entry and keeps its mark.
+export function keepBlindSize(win, line, labelsByLocale) {
+  const l = rebuildWindow(line, labelsByLocale);
+  return { ...win, width: l.width, height: l.height, unit: l.unit, mount: l.mount || win.mount, ...(l.track ? { track: l.track } : {}),
+    depth: l.mount === 'outside' ? null : (l.depth != null ? l.depth : win.depth), readings: { width: [], height: [] },
+    source: win.source === 'expert' || win.source === 'expert-size' ? 'expert-size' : 'cart', next: null };
+}
+
 export function orphanInstalls(items) {
   const withBlind = new Set(items.filter((i) => !isInstall(i) && i.properties && i.properties._window).map((i) => i.properties._window));
   return items.filter((i) => isInstall(i) && i.properties && i.properties._window && !withBlind.has(i.properties._window));

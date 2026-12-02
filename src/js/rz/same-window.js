@@ -14,7 +14,9 @@ export function othersOfKind(windows, win) {
 // A new curtain for a blind's window: the window's name, and the trim reading when the blind was measured across
 // the trim (an outside mount); an inside mount was measured inside the frame, so the curtain measures the trim.
 export function curtainFrom(blind) {
-  const trim = blind.mount === 'outside' && blind.readings && blind.readings.width && blind.readings.width.length ? [blind.readings.width[0]] : [];
+  // A blind typed as its own size (expert entry's "the blind's size", or the old quick form) has no trim reading.
+  const sizesOnly = blind.source === 'expert-size' || blind.source === 'quick';
+  const trim = !sizesOnly && blind.mount === 'outside' && blind.readings && blind.readings.width && blind.readings.width.length ? [blind.readings.width[0]] : [];
   return { covers: blind.covers || 'window', mount: 'curtain', track: null, room: blind.room, which: blind.which || '', unit: blind.unit, sill: null, readings: { width: trim, height: [] }, source: 'guided' };
 }
 

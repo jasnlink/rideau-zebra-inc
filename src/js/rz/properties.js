@@ -60,7 +60,8 @@ export function lineProperties(win, L) {
   }
   out[K.height] = withReason(win.height, h.reason);
   if (!quick && !curtain && win.covers !== 'patio' && win.sill != null) out[K.sill] = win.sill ? W.yes : W.no;
-  if (win.entry === 'expert') out[K.entry] = W.expert_entry; // passed expert entry's gate: on record with the order
+  // Passed expert entry's gate: on record with the order, unless the window was since measured with the guide.
+  if (win.entry === 'expert' && win.source !== 'guided') out[K.entry] = W.expert_entry;
   out._window = win.id;
   return out;
 }

@@ -299,3 +299,14 @@ test("a line marked Measured with: Expert entry rebuilds a window with entry 'ex
   assert.equal(rebuildWindow({ key: 'k', properties: { ...base, 'Mesuré avec': 'Saisie experte' } }, LX).entry, 'expert');
   assert.equal(rebuildWindow({ key: 'k', properties: base }, LX).entry, undefined);
 });
+
+test("keeping the blind's size keeps an expert window an expert one", async () => {
+  const { keepBlindSize } = await import('./cart-model.js');
+  const line = { key: 'k', properties: { 'Room name': 'Den', 'Mount Type': 'Outside', Width: '45 ½ in', Height: '62 in', Depth: 'N/A' } };
+  const expert = { id: 'w_e', room: 'Den', covers: 'window', mount: 'outside', unit: 'in', width: 46, height: 62, readings: { width: [42], height: [60] }, source: 'expert', entry: 'expert' };
+  const kept = keepBlindSize(expert, line, L);
+  assert.equal(kept.source, 'expert-size');
+  assert.equal(kept.entry, 'expert');
+  assert.equal(kept.width, 45.5);
+  assert.equal(keepBlindSize({ ...expert, source: 'guided', entry: undefined }, line, L).source, 'cart');
+});
