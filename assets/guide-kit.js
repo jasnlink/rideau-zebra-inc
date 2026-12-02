@@ -1641,7 +1641,7 @@
     var s = this.t, pullS = s + B.tapeIn, pullE = pullS + B.pull, holdS = pullE + B.bubbleIn, outS = holdS + B.hold;
     var toward = P.add(o.to, f.d, 1), id = G.id + '-' + G.beats.length, past = o.past === undefined ? 1.1 : o.past;
     return this.add({
-      kind: 'measure', length: lengthOf('measure'), parts: copy(B),
+      kind: 'measure', length: lengthOf('measure'), parts: copy(B), tape: { from: o.from, to: o.to, past: o.past === undefined ? 1.1 : o.past },
       draw: function (sc, t, c) {
         var op = Z.fade(t, s, pullS, outS, outS + B.out);
         if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut, layer: o.layer, split: o.layer ? { at: len, layer: o.outLayer || 5.5 } : undefined });
@@ -2049,7 +2049,7 @@
           units: ['in', 'cm'],
           title: opts.title,
           values: G.values,
-          beats: beats.map(function (b) { return { kind: b.kind, start: b.start, length: b.length, parts: b.parts }; }),
+          beats: beats.map(function (b) { return { kind: b.kind, start: b.start, length: b.length, parts: b.parts, tape: b.tape }; }),
           frame: function (t, copyWords, units) {
             var c = { units: units === 'cm' ? 'cm' : 'in', copy: copyWords || {} };
             var cam = Z.cameraAt(shots, t, VW, VH), sc = new Z.Scene();

@@ -356,7 +356,7 @@ test('the depth card’s limit is one dotted line, down from the measured line�
   const two = P.depthCard(cam, { ...o, k: { box: 1, fly: 1, rows: [1, 0] } }), y2 = (s) => +/stroke-dasharray[^>]*y2="([\d.]+)"|y2="([\d.]+)"[^>]*stroke-dasharray/.exec(s).slice(1).find(Boolean);
   assert.ok(y2(two) < y2(svg), 'it reaches only as far as the rows shown');
 });
-test('a depth tape inside the opening: what comes out past the front edge is drawn over the casing', () => {
+test('a depth tape is never drawn under the wall or the casing, inside the opening or out past its edge', () => {
   const sc = guide('measure-patio-inside-depth'), m = sc.beats.find((b) => b.kind === 'measure'), M = G.BEAT.measure;
   const t = m.start + M.tapeIn + M.pull + M.bubbleIn + 500, front = kit.RZPatio.D.front;
   const items = capture(sc, t, (it) => it.kind === 'face' && (it.st.fill === '#3b3734' || it.st.fill === '#f3efe8'));
@@ -364,7 +364,7 @@ test('a depth tape inside the opening: what comes out past the front edge is dra
   const out = items.filter((it) => midZ(it) > front + 0.01), inn = items.filter((it) => midZ(it) < front - 0.01);
   assert.ok(out.length && inn.length);
   for (const it of out) assert.ok(it.st.layer > 4, 'past the front edge: over the casing (layer 4), got ' + it.st.layer);
-  for (const it of inn) assert.ok(it.st.layer < 4, 'inside the opening: behind the casing, got ' + it.st.layer);
+  for (const it of inn) assert.ok(it.st.layer > 4, 'inside the opening: over the wall (3) and the casing (4), which it is in front of, got ' + it.st.layer);
 });
 test('a tape’s case stands up off the surface, its round sides square to the blade’s width', () => {
   for (const [dir, face] of [[[-1, 0, 0], [0, 0, 1]], [[0, 0, 1], [0, -1, 0]], [[0, -1, 0], [0, 0, 1]]]) {
@@ -375,5 +375,38 @@ test('a tape’s case stands up off the surface, its round sides square to the b
     const f = P.frameOn(dir, face);
     assert.ok(span(f.n) > 2.5, `${dir}: it stands about 3 in off the surface, got ${span(f.n).toFixed(2)}`);
     assert.ok(span(f.w) < 1.8, `${dir}: it is about 1 ½ in thick across the blade, got ${span(f.w).toFixed(2)}`);
+  }
+});
+test('a close-up never sits on the tape it reads', () => {
+  const ids = ['measure-outside-width', 'measure-outside-height', 'measure-outside-height-no-sill', 'measure-patio-outside-width', 'measure-patio-outside-height', 'measure-inside-depth', 'measure-patio-inside-depth', 'install-outside'];
+  for (const id of ids) {
+    const sc = guide(id), B = G.BEAT.measure;
+    for (const m of sc.beats.filter((b) => b.kind === 'measure')) {
+      const t = m.start + B.tapeIn + B.pull + B.bubbleIn + B.hold / 2;
+      let cam = null; const orig = kit.RZ3D.cameraAt;
+      kit.RZ3D.cameraAt = function () { cam = orig.apply(this, arguments); return cam; };
+      let svg; try { svg = sc.frame(t, {}, 'in'); } finally { kit.RZ3D.cameraAt = orig; }
+      const mm = /<g transform="matrix\(([^)]*)\)"><clipPath[^>]*><rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)"/.exec(svg);
+      assert.ok(mm, id + ': a close-up');
+      const [a, b, c, d, e, f] = mm[1].split(/\s+/).map(Number), x0 = +mm[2], y0 = +mm[3], w = +mm[4], h = +mm[5];
+      // the tape on screen, hook to reading point, into the close-up's own frame (its matrix is a rotation)
+      const toLocal = (q) => { const dx = q[0] - e, dy = q[1] - f; return [a * dx + b * dy, c * dx + d * dy]; };
+      // the whole tape: from the hook, past the reading, to the far end of its case
+      const dv = m.tape.to.map((v, i) => v - m.tape.from[i]), dl = Math.hypot(...dv), end = m.tape.to.map((v, i) => v + dv[i] / dl * (m.tape.past + 3.1));
+      const A = toLocal(cam.project(m.tape.from)), Bp = toLocal(cam.project(end));
+      for (let k = 0; k <= 40; k++) {
+        const p = [A[0] + (Bp[0] - A[0]) * k / 40, A[1] + (Bp[1] - A[1]) * k / 40];
+        assert.ok(!(p[0] > x0 && p[0] < x0 + w && p[1] > y0 && p[1] < y0 + h), `${id} at ${m.start}: the close-up covers its tape`);
+      }
+    }
+  }
+});
+test('in every guide on the kit, the tape is drawn over the wall, the trim and the casing', () => {
+  const ids = ['measure-outside-width', 'measure-outside-height', 'measure-outside-height-no-sill', 'measure-patio-outside-width', 'measure-patio-outside-height', 'measure-inside-depth', 'measure-patio-inside-depth', 'install-outside'];
+  const B = G.BEAT.measure;
+  for (const id of ids) for (const m of guide(id).beats.filter((b) => b.kind === 'measure')) {
+    const items = capture(kit.RZScenes[id], m.start + B.tapeIn + B.pull, (it) => it.kind === 'face' && (it.st.fill === '#f3efe8' || it.st.fill === '#3b3734'));
+    assert.ok(items.length, id);
+    for (const it of items) assert.ok(it.st.layer > 4, `${id}: a tape face on layer ${it.st.layer}`);
   }
 });
