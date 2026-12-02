@@ -1267,15 +1267,15 @@
       "steps": {
         "1": {
           "label": "Measure across the casing",
-          "text": "For an outside mount the blind hangs on the wall, over the door. Hook the tape on one outer edge of the casing and read it at the other. Here it reads {trim}."
+          "text": "For an outside mount the blind goes on the casing, above the door. Hook the tape on one outer edge of the casing and read it at the other. Here it reads {trim}."
         },
         "2": {
           "label": "Add {extra} each side",
           "text": "Add {extra} on each side, so the blind covers the casing and the light can’t get round the edges."
         },
         "3": {
-          "label": "Order {total}",
-          "text": "Order a blind {total} wide: {trim} plus {extra} twice. It hangs on the wall above the door, a little wider than the casing."
+          "label": "A blind {total} wide",
+          "text": "Order a blind {total} wide: {trim} plus {extra} twice. It goes on the casing, a little wider than it."
         }
       },
       "values": {
@@ -1284,12 +1284,12 @@
           "cm": "195.6 cm"
         },
         "extra": {
-          "in": "2 ½ in",
-          "cm": "6 cm"
+          "in": "2 in",
+          "cm": "5 cm"
         },
         "total": {
-          "in": "82 in",
-          "cm": "207.6 cm"
+          "in": "81 in",
+          "cm": "205.6 cm"
         }
       },
       "copy": {}
@@ -1298,26 +1298,18 @@
       "title": "Patio door, outside mount: the height",
       "steps": {
         "1": {
-          "label": "Mark where the top goes",
-          "text": "For an outside mount the blind hangs on the wall above the door. Hook the tape on the top of the casing and measure {above} up the wall. Draw a light pencil line across there, as wide as the blind: the tops of the brackets go on it, and the blind hangs just under it."
+          "label": "Measure from the top of the casing to the floor",
+          "text": "Stand the end of the tape on the floor beside the door and pull it up the casing to its top. Here it reads {height}."
         },
         "2": {
-          "label": "Measure down to the floor",
-          "text": "Rest the end of the tape on the floor beside the casing and run it up to your line. Read it at the line. Here it reads {height}."
-        },
-        "3": {
-          "label": "Order {height}",
-          "text": "Order a blind {height} high. It hangs on your line, comes down to the floor, rolls all the way up out of the way, and stops anywhere in between."
+          "label": "A blind {height} high, down to the floor",
+          "text": "Order a blind {height} high, with nothing added. It goes on the casing, and all the way down it reaches the floor."
         }
       },
       "values": {
-        "above": {
-          "in": "2 ½ in",
-          "cm": "6 cm"
-        },
         "height": {
-          "in": "83 in",
-          "cm": "210.8 cm"
+          "in": "80 ½ in",
+          "cm": "204.5 cm"
         }
       },
       "copy": {}

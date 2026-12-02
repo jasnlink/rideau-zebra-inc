@@ -2,26 +2,18 @@
   "title": "Patio door, outside mount: the height",
   "steps": [
     {
-      "label": "Mark where the top goes",
-      "text": "For an outside mount the blind hangs on the wall above the door. Hook the tape on the top of the casing and measure {above} up the wall. Draw a light pencil line across there, as wide as the blind: the tops of the brackets go on it, and the blind hangs just under it."
+      "label": "Measure from the top of the casing to the floor",
+      "text": "Stand the end of the tape on the floor beside the door and pull it up the casing to its top. Here it reads {height}."
     },
     {
-      "label": "Measure down to the floor",
-      "text": "Rest the end of the tape on the floor beside the casing and run it up to your line. Read it at the line. Here it reads {height}."
-    },
-    {
-      "label": "Order {height}",
-      "text": "Order a blind {height} high. It hangs on your line, comes down to the floor, rolls all the way up out of the way, and stops anywhere in between."
+      "label": "A blind {height} high, down to the floor",
+      "text": "Order a blind {height} high, with nothing added. It goes on the casing, and all the way down it reaches the floor."
     }
   ],
   "values": {
-    "above": {
-      "in": "2 ½ in",
-      "cm": "6 cm"
-    },
     "height": {
-      "in": "83 in",
-      "cm": "210.8 cm"
+      "in": "80 ½ in",
+      "cm": "204.5 cm"
     }
   }
 }

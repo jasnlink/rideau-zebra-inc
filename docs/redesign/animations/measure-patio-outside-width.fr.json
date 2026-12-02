@@ -3,15 +3,15 @@
   "steps": [
     {
       "label": "Mesurez le cadrage",
-      "text": "En montage extérieur, le store est posé au mur, par-dessus la porte. Accrochez le ruban à un bord extérieur du cadrage et lisez la mesure à l’autre. Ici, il indique {trim}."
+      "text": "En montage extérieur, le store se pose sur le cadrage, au-dessus de la porte. Accrochez le ruban à un bord extérieur du cadrage et lisez la mesure à l’autre. Ici, il indique {trim}."
     },
     {
       "label": "Ajoutez {extra} de chaque côté",
       "text": "Ajoutez {extra} de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
     },
     {
-      "label": "Commandez {total}",
-      "text": "Commandez un store de {total} de large : {trim} plus deux fois {extra}. Il est posé au mur au-dessus de la porte, un peu plus large que le cadrage."
+      "label": "Un store de {total} de large",
+      "text": "Commandez un store de {total} de large : {trim} plus deux fois {extra}. Il se pose sur le cadrage, un peu plus large que lui."
     }
   ],
   "values": {
@@ -20,12 +20,12 @@
       "cm": "195,6 cm"
     },
     "extra": {
-      "in": "2 ½ po",
-      "cm": "6 cm"
+      "in": "2 po",
+      "cm": "5 cm"
     },
     "total": {
-      "in": "82 po",
-      "cm": "207,6 cm"
+      "in": "81 po",
+      "cm": "205,6 cm"
     }
   },
   "copy": {}

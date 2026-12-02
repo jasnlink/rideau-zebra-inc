@@ -1164,7 +1164,12 @@
     var rest = o.sill === false ? W.y0 - W.trim - OUT.extra : W.y0;
     return { x0: edgeL - OUT.past, x1: edgeR + OUT.past, top: top, zb: zb, zf: zf, ch: ch, full: top - ch - rest };
   }
-  function patioBox() { throw new Error('mountBox: the patio door outside mount comes with its guides'); }
+  // The patio door: on the casing's face, its top level with the top of the casing, 2 in past it each side, and
+  // all the way down to the floor (the rail just clear of it). Nothing is added to the height.
+  function patioBox() {
+    var D = root.RZPatio.D, top = D.h + D.trim, ch = 3.1, zb = D.front + 0.1;
+    return { x0: -D.trim - OUT.past, x1: D.w + D.trim + OUT.past, top: top, zb: zb, zf: zb + 1.3, ch: ch, full: top - ch - 0.1 };
+  }
 
   // ---------- what gets made ----------
   // The blind: drop is the fabric showing below the cassette (box.full: all the way down).

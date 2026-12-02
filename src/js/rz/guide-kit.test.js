@@ -150,3 +150,13 @@ test('a tape pulled down to the sill bends out over it, its case in front of the
   // nothing goes below the sill's top while behind its nose (the sill is y 29–30, z 0–2)
   for (const p of pts) assert.ok(!(p[1] < 29.99 && p[2] < 2), JSON.stringify(p));
 });
+
+test('the patio blind goes on the casing to the floor', () => {
+  const D = kit.RZPatio.D, b = P.mountBox('outside', 'patio');
+  assert.equal(b.top, D.h + D.trim);
+  assert.equal(b.x0, -D.trim - 2);
+  assert.equal(b.x1, D.w + D.trim + 2);
+  // today's measure-patio-outside-height stops the rail 0.1 in above the floor
+  assert.ok(Math.abs(b.top - b.ch - b.full - 0.1) < 1e-9);
+  assert.ok(b.zb >= D.front && b.zf - 0.7 <= 1.75);
+});
