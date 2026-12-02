@@ -41,7 +41,8 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const tb = times(before), ta = times(after), n = Math.max(tb.length, ta.length);
 let rows = '';
 for (let i = 0; i < n; i++) {
-  const label = (after.cfg.steps[i] || {}).label || (before && (before.cfg.steps[i] || {}).label) || '';
+  const vals = after.cfg.values || {};
+  const label = ((after.cfg.steps[i] || {}).label || (before && (before.cfg.steps[i] || {}).label) || '').replace(/\{(\w+)\}/g, (m, k) => (vals[k] ? vals[k].in : m));
   for (const at of ['mid', 'end']) {
     rows += `<tr><th>${i + 1} ${at === 'mid' ? 'middle' : 'end'}<small>${esc(label)}</small></th>` +
       ['in', 'cm'].map((u) => `<td>${draw(before, tb[i] && tb[i][at], u)}</td><td>${draw(after, ta[i] && ta[i][at], u)}</td>`).join('') + '</tr>';
