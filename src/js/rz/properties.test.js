@@ -5,13 +5,13 @@ import { readFileSync } from 'node:fs';
 
 const EN = {
   keys: { room: 'Room name', which: 'Window', covers: 'Covers', mount: 'Mount Type', depth: 'Depth', handle: 'Handle clearance', width_measured: 'Width measured', width: 'Width', height_measured: 'Height measured', height: 'Height', sill: 'Sill' },
-  words: { inside: 'Inside', outside: 'Outside', window: 'Window', patio: 'Patio door', yes: 'Yes', no: 'No', na: 'N/A', across_trim: 'across the trim', across_casing: 'across the casing', to_sill: 'line to the sill', to_trim_bottom: 'line to the bottom of the trim', to_floor: 'line to the floor' },
-  reasons: { narrowest: 'the narrowest', longest: 'the longest', shortest: 'the shortest, to clear the floor', overlap: '{x} past the trim each side', past_trim: '{x} past the trim' },
+  words: { inside: 'Inside', outside: 'Outside', window: 'Window', patio: 'Patio door', yes: 'Yes', no: 'No', na: 'N/A', across_trim: 'across the trim', across_casing: 'across the casing', to_sill: 'from the top of the trim to the sill', to_trim_bottom: 'from the top of the trim to its bottom edge', to_floor: 'from the top of the casing to the floor' },
+  reasons: { narrowest: 'the narrowest', longest: 'the longest', shortest: 'the shortest, to clear the floor', overlap: '{x} past the trim each side', past_trim: '{x} past the trim', on_sill: '{x} more, to rest on the sill' },
 };
 const FR = { ...EN, keys: { ...EN.keys, room: 'Nom de la pièce', which: 'Fenêtre', covers: 'Pour', mount: 'Type de montage', depth: 'Profondeur', width: 'Largeur', height: 'Hauteur', width_measured: 'Largeur mesurée', height_measured: 'Hauteur mesurée', sill: 'Rebord' } };
 
 const inside = { id: 'w_a1', room: 'Living room', which: 'Left', covers: 'window', mount: 'inside', unit: 'in', sill: true, depth: 3.25, width: 35, height: 60, readings: { width: [35, 35.125, 35.25], height: [59.875, 60, 59.75] }, source: 'guided' };
-const outsideNoSill = { id: 'w_b2', room: 'Bedroom', which: '', covers: 'window', mount: 'outside', unit: 'in', sill: false, depth: null, width: 28, height: 52, readings: { width: [23], height: [49.5] }, source: 'guided' };
+const outsideNoSill = { id: 'w_b2', room: 'Bedroom', which: '', covers: 'window', mount: 'outside', unit: 'in', sill: false, depth: null, width: 27, height: 51.5, readings: { width: [23], height: [49.5] }, source: 'guided' };
 
 test('an inside window, exactly as checkout shows it', () => {
   const p = lineProperties(inside, EN);
@@ -26,10 +26,21 @@ test('an outside window with no sill', () => {
   assert.equal(p['Window'], undefined);
   assert.equal(p['Depth'], 'N/A');
   assert.equal(p['Width measured'], '23 in across the trim');
-  assert.equal(p['Width'], '28 in, 2 ½ in past the trim each side');
-  assert.equal(p['Height measured'], '49 ½ in, line to the bottom of the trim');
-  assert.equal(p['Height'], '52 in, 2 ½ in past the trim');
+  assert.equal(p['Width'], '27 in, 2 in past the trim each side');
+  assert.equal(p['Height measured'], '49 ½ in, from the top of the trim to its bottom edge');
+  assert.equal(p['Height'], '51 ½ in, 2 in past the trim');
   assert.equal(p['Sill'], 'No');
+});
+test('an outside window with a sill: 2 in more, to rest on it', () => {
+  const p = lineProperties({ ...outsideNoSill, sill: true, width: 45.5, height: 55.75, readings: { width: [41.5], height: [53.75] } }, EN);
+  assert.equal(p['Height measured'], '53 ¾ in, from the top of the trim to the sill');
+  assert.equal(p['Height'], '55 ¾ in, 2 in more, to rest on the sill');
+  assert.equal(p['Sill'], 'Yes');
+});
+test('the store words for an outside window with a sill, both languages', () => {
+  const win = { ...outsideNoSill, sill: true, unit: 'cm', width: 115.4, height: 135.2, readings: { width: [105.4], height: [130.2] } };
+  assert.equal(lineProperties(win, orderOf('en.default'))['Height'], '135.2 cm, 5 cm more, to rest on the sill');
+  assert.equal(lineProperties(win, orderOf('fr'))['Hauteur'], '135.2 cm, 5 cm de plus, pour reposer sur le rebord');
 });
 test('a patio door inside: shortest height and the handle', () => {
   const p = lineProperties({ ...inside, covers: 'patio', sill: null, handle: 3, depth: 5.25, height: 76.875, readings: { width: [70, 69.875, 70.125], height: [77.125, 77, 76.875] } }, EN);

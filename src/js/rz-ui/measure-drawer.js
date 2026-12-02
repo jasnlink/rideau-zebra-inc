@@ -327,7 +327,7 @@ const SCREENS = {
       const h = heightToMake({ covers: d.covers, mount: d.mount, sill, readings: vals, unit: u });
       const lim = checkSize({ width: null, height: h.value, unit: u, kind });
       ok = !lim.length;
-      const key = { longest: 'result_longest', shortest: 'result_shortest', 'past-trim': 'result_past_trim' }[h.reason] || 'result_measured';
+      const key = { longest: 'result_longest', shortest: 'result_shortest', 'past-trim': 'result_past_trim', 'on-sill': 'result_on_sill' }[h.reason] || 'result_measured';
       const dropMax = display(u === 'cm' ? Math.round(CURTAIN_DROP_MAX_IN * 25.4) / 10 : CURTAIN_DROP_MAX_IN, u);
       const dropMin = display(u === 'cm' ? 52 : 52 / 2.54, u);
       result = ok ? answer(curtain ? fmt(C.result_drop, { h: display(h.value, u), x: display(CURTAIN.gap[u], u) }) : fmt(T[key], { h: display(h.value, u), x: display(OVERLAP[u], u) }))

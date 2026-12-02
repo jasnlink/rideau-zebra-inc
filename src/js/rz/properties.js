@@ -21,7 +21,7 @@ export function lineProperties(win, L) {
   const x = formatLength(OVERLAP[unit], unit);
   const reasonText = (reason) => ({
     narrowest: () => R.narrowest, longest: () => R.longest, shortest: () => R.shortest,
-    overlap: () => R.overlap.replace('{x}', x), 'past-trim': () => R.past_trim.replace('{x}', x),
+    overlap: () => R.overlap.replace('{x}', x), 'past-trim': () => R.past_trim.replace('{x}', x), 'on-sill': () => R.on_sill.replace('{x}', x),
     track: () => R.track.replace('{x}', formatLength(CURTAIN.past[unit], unit)),
     'off-floor': () => R.off_floor.replace('{x}', formatLength(CURTAIN.gap[unit], unit)),
   }[reason] || (() => null))();

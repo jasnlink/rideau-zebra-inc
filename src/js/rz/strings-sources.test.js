@@ -19,3 +19,20 @@ test('each strings source matches its locale block, in both languages', () => {
     assert.deepEqual(src.fr, locale('fr')[block], `${file} fr`);
   }
 });
+
+test('the outside mount sits on the trim: 2 in each side, 2 in more to rest on the sill', () => {
+  const en = locale('en.default'), fr = locale('fr');
+  assert.equal(en.measure.mount.outside_desc, 'On the trim around it, a little wider');
+  assert.equal(en.measure.height.to_sill, 'From the top of the trim to the sill');
+  assert.equal(en.measure.height.to_trim_bottom, 'From the top of the trim to its bottom edge');
+  assert.equal(en.measure.height.to_floor, 'From the top of the trim to the floor');
+  assert.equal(en.measure.height.result_on_sill, 'We’ll make it {h} high: {x} more, so it rests on the sill.');
+  assert.match(fr.measure.height.result_on_sill, /\{h\}.*\{x\}/);
+  const order = (l) => l.products.product.cordless_zebra_blinds.order.reasons.on_sill;
+  assert.equal(order(en), '{x} more, to rest on the sill');
+  assert.equal(order(fr), '{x} de plus, pour reposer sur le rebord');
+  for (const l of [en, fr]) {
+    const outside = JSON.stringify([l.measure_page.outside_text, ...Object.entries(l.measure_page.steps).filter(([k]) => k.includes('outside')).map(([, v]) => v)]);
+    assert.doesNotMatch(outside, /2 ½|6 cm|ligne|line|au mur|on the wall/i);
+  }
+});

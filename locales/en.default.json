@@ -314,8 +314,8 @@
     "need_title": "You’ll need",
     "need_inside_1_in": "A drill with a ⅛ in bit; 3/16 in if the top of the frame is drywall",
     "need_inside_1_cm": "A drill with a 3 mm bit; 5 mm if the top of the frame is drywall",
-    "need_outside_1_in": "A drill with a 3/16 in bit for the wall anchors (or the size on the anchor bag); into wood, a ⅛ in bit and no anchor",
-    "need_outside_1_cm": "A drill with a 5 mm bit for the wall anchors (or the size on the anchor bag); into wood, a 3 mm bit and no anchor",
+    "need_outside_1_in": "A drill with a ⅛ in bit: the brackets screw straight into the trim, no anchors",
+    "need_outside_1_cm": "A drill with a 3 mm bit: the brackets screw straight into the trim, no anchors",
     "need_2": "A pencil and a tape measure",
     "need_3": "A little painter’s tape",
     "need_4": "A screwdriver",
@@ -323,8 +323,8 @@
     "brackets_title": "Put up the brackets",
     "brackets_inside_in": "Measure in 1 ½ to 2 in from each side, add a bracket in the middle if the ends are more than about 32 in apart, mark through each bracket, drill small holes and screw the brackets in.",
     "brackets_inside_cm": "Measure in 4 to 5 cm from each side, add a bracket in the middle if the ends are more than about 80 cm apart, mark through each bracket, drill small holes and screw the brackets in.",
-    "brackets_outside_in": "Measure out from the trim, mark both ends, and the middle too if they are more than about 32 in apart; mark through each bracket, drill small holes, put in the wall anchors and screw the brackets on.",
-    "brackets_outside_cm": "Measure out from the trim, mark both ends, and the middle too if they are more than about 80 cm apart; mark through each bracket, drill small holes, put in the wall anchors and screw the brackets on.",
+    "brackets_outside_in": "Mark 1 in in from each end of the trim, and the middle too if the two marks are more than 32 in apart; mark through each bracket, drill small holes and screw the brackets onto the trim.",
+    "brackets_outside_cm": "Mark 2.5 cm in from each end of the trim, and the middle too if the two marks are more than 80 cm apart; mark through each bracket, drill small holes and screw the brackets onto the trim.",
     "clip_title": "Clip in the blind",
     "clip_text": "Hook the back of the blind’s top onto the brackets, push the front up until each clip clicks, then pull the blind down and let it roll back up.",
     "clip_tools": "No tools: just the blind.",
@@ -354,7 +354,7 @@
     "inside_title": "Inside mount",
     "inside_text": "The blind sits in the frame, for a clean, built-in look. It needs 2 ¾ in (70 mm) of depth at the top; premium blinds need 3 ½ in (90 mm).",
     "outside_title": "Outside mount",
-    "outside_text": "The blind hangs on the wall over the window, a little wider than the trim. It fits any frame.",
+    "outside_text": "The blind goes on the trim around the window, a little wider than it. It fits any frame.",
     "step": "Step {n}",
     "ready_title": "Ready to measure yours?",
     "ready_text": "We save each number as you go, so you can stop and finish later.",
@@ -363,7 +363,7 @@
     "steps": {
       "measure_inside_depth": {
         "title": "Is there room at the top?",
-        "rule": "Measure from the window to the front edge of the frame, under the top. You need at least 2 ¾ in (70 mm), or 3 ½ in (90 mm) for a premium blind. Less than 2 ¾ in? Choose an outside mount."
+        "rule": "Measure from the window to the front edge of the frame, under the top. You need at least 2 ¾ in (70 mm). Less than that? Choose an outside mount."
       },
       "measure_inside_width": {
         "title": "Measure the width three times",
@@ -379,19 +379,19 @@
       },
       "measure_outside_width": {
         "title": "Measure across the trim",
-        "rule": "From one outer edge of the trim to the other. Add 2 ½ in (6 cm) on each side, so the blind covers the trim and the light can’t get round the edges."
+        "rule": "From one outer edge of the trim to the other. Add 2 in (5 cm) on each side, so the blind covers the trim and the light can’t get round the edges."
       },
       "measure_outside_height": {
-        "title": "Mark the top, then measure down",
-        "rule": "Draw a light line 2 ½ in (6 cm) above the trim, where the blind will hang, and measure from it down to the top of the sill. Order that height."
+        "title": "Measure from the top of the trim",
+        "rule": "From the top of the trim down to the top of the sill. Add 2 in (5 cm), so the blind rests on the sill when it’s all the way down."
       },
       "measure_outside_height_no_sill": {
-        "title": "Mark the top, then measure down",
-        "rule": "Draw a light line 2 ½ in (6 cm) above the trim and measure from it down to the bottom of the trim. Add 2 ½ in (6 cm), so the blind covers the trim too."
+        "title": "Measure from the top of the trim",
+        "rule": "From the top of the trim down to its bottom edge. Add 2 in (5 cm), so the blind covers the trim too."
       },
       "measure_patio_inside_depth": {
         "title": "Is there room at the top, and past the handle?",
-        "rule": "Measure the depth under the top of the frame, then from the front of the handle to the front edge of the frame. Both need at least 2 ¾ in (70 mm); at the top, a premium blind needs 3 ½ in (90 mm). Less than 2 ¾ in? Choose an outside mount."
+        "rule": "Measure the depth under the top of the frame, then from the front of the handle to the front edge of the frame. Both need at least 2 ¾ in (70 mm). Less than that? Choose an outside mount."
       },
       "measure_patio_inside_width": {
         "title": "Measure the width three times",
@@ -403,11 +403,11 @@
       },
       "measure_patio_outside_width": {
         "title": "Measure across the casing",
-        "rule": "From one outer edge of the casing to the other. Add 2 ½ in (6 cm) on each side, so the blind covers the casing and the light can’t get round the edges."
+        "rule": "From one outer edge of the casing to the other. Add 2 in (5 cm) on each side, so the blind covers the casing and the light can’t get round the edges."
       },
       "measure_patio_outside_height": {
-        "title": "Mark the top, then measure to the floor",
-        "rule": "Draw a light line 2 ½ in (6 cm) above the casing, where the blind will hang, and measure from the floor up to it. Order that height."
+        "title": "Measure from the top of the casing",
+        "rule": "From the top of the casing down to the floor. Order that height: the blind stops at the floor."
       }
     }
   },
@@ -702,7 +702,7 @@
       "inside": "Inside",
       "inside_desc": "In the frame, for a clean, built-in look",
       "outside": "Outside",
-      "outside_desc": "On the wall over it; fits any frame",
+      "outside_desc": "On the trim around it, a little wider",
       "unsure_title": "Not sure?",
       "unsure": "Choose inside, and the next step shows whether there’s room at the top of your frame. If there isn’t, it brings you back here.",
       "next_depth": "Next: room at the top",
@@ -746,12 +746,13 @@
       "left": "Left",
       "middle": "Middle",
       "right": "Right",
-      "to_sill": "From your line to the sill",
-      "to_trim_bottom": "From your line to the bottom of the trim",
-      "to_floor": "From your line to the floor",
+      "to_sill": "From the top of the trim to the sill",
+      "to_trim_bottom": "From the top of the trim to its bottom edge",
+      "to_floor": "From the top of the trim to the floor",
       "result_longest": "We’ll make it {h} high, the longest of the three.",
       "result_shortest": "We’ll make it {h} high, the shortest of the three, so it clears the floor.",
       "result_past_trim": "We’ll make it {h} high: {x} past the trim, so it covers it.",
+      "result_on_sill": "We’ll make it {h} high: {x} more, so it rests on the sill.",
       "result_measured": "We’ll make it {h} high.",
       "next": "Next: name it"
     },
@@ -1793,9 +1794,9 @@
             "na": "N/A",
             "across_trim": "across the trim",
             "across_casing": "across the casing",
-            "to_sill": "line to the sill",
-            "to_trim_bottom": "line to the bottom of the trim",
-            "to_floor": "line to the floor",
+            "to_sill": "from the top of the trim to the sill",
+            "to_trim_bottom": "from the top of the trim to its bottom edge",
+            "to_floor": "from the top of the casing to the floor",
             "curtain": "Curtain",
             "wall": "On the wall",
             "ceiling": "On the ceiling",
@@ -1808,6 +1809,7 @@
             "shortest": "the shortest, to clear the floor",
             "overlap": "{x} past the trim each side",
             "past_trim": "{x} past the trim",
+            "on_sill": "{x} more, to rest on the sill",
             "track": "the trim plus {x} each side for the track",
             "off_floor": "{x} off the floor"
           }

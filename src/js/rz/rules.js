@@ -1,7 +1,8 @@
 // What the drawer works out from the readings, and the store's hard limits.
 import { toInches } from './units.js';
 
-export const OVERLAP = { in: 2.5, cm: 6 };
+// Outside mount, on the trim: 2 in (5 cm) past it each side, and 2 in (5 cm) more under the sill or the trim.
+export const OVERLAP = { in: 2, cm: 5 };
 export const DEPTH_MIN_IN = 2.75;
 export const DEPTH_MIN_PREMIUM_IN = 3.5;
 
@@ -31,7 +32,7 @@ export function heightToMake({ covers, mount, sill, readings, unit, quick }) {
   }
   if (covers === 'patio') return { value: readings[0], reason: 'to-floor' };
   if (sill === false) return { value: readings[0] + OVERLAP[unit], reason: 'past-trim' };
-  return { value: readings[0], reason: 'measured' };
+  return { value: readings[0] + OVERLAP[unit], reason: 'on-sill' };
 }
 
 // A curtain's width is its own product's job (its width steps); only its drop has a limit here.

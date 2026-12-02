@@ -314,8 +314,8 @@
     "need_title": "Il vous faut",
     "need_inside_1_in": "Une perceuse avec une mèche de ⅛ po; 3/16 po si le haut du cadre est en gypse",
     "need_inside_1_cm": "Une perceuse avec une mèche de 3 mm; 5 mm si le haut du cadre est en gypse",
-    "need_outside_1_in": "Une perceuse avec une mèche de 3/16 po pour les chevilles (ou la taille indiquée sur le sachet); dans le bois, une mèche de ⅛ po et pas de cheville",
-    "need_outside_1_cm": "Une perceuse avec une mèche de 5 mm pour les chevilles (ou la taille indiquée sur le sachet); dans le bois, une mèche de 3 mm et pas de cheville",
+    "need_outside_1_in": "Une perceuse avec une mèche de ⅛ po : les supports se vissent directement dans le cadrage, sans chevilles",
+    "need_outside_1_cm": "Une perceuse avec une mèche de 3 mm : les supports se vissent directement dans le cadrage, sans chevilles",
     "need_2": "Un crayon et un ruban à mesurer",
     "need_3": "Un peu de ruban de peintre",
     "need_4": "Un tournevis",
@@ -323,8 +323,8 @@
     "brackets_title": "Posez les supports",
     "brackets_inside_in": "Mesurez 1 ½ à 2 po à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 32 po environ l’une de l’autre, marquez à travers chaque support, percez de petits trous et vissez les supports.",
     "brackets_inside_cm": "Mesurez 4 à 5 cm à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 80 cm environ l’une de l’autre, marquez à travers chaque support, percez de petits trous et vissez les supports.",
-    "brackets_outside_in": "Mesurez vers l’extérieur à partir du cadrage, marquez les deux extrémités, et le milieu aussi si elles sont à plus de 32 po environ l’une de l’autre; marquez à travers chaque support, percez de petits trous, posez les chevilles et vissez les supports.",
-    "brackets_outside_cm": "Mesurez vers l’extérieur à partir du cadrage, marquez les deux extrémités, et le milieu aussi si elles sont à plus de 80 cm environ l’une de l’autre; marquez à travers chaque support, percez de petits trous, posez les chevilles et vissez les supports.",
+    "brackets_outside_in": "Faites un repère à 1 po de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 32 po l’un de l’autre; marquez à travers chaque support, percez de petits trous et vissez les supports sur le cadrage.",
+    "brackets_outside_cm": "Faites un repère à 2,5 cm de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 80 cm l’un de l’autre; marquez à travers chaque support, percez de petits trous et vissez les supports sur le cadrage.",
     "clip_title": "Clipsez le store",
     "clip_text": "Accrochez l’arrière du haut du store aux supports, poussez l’avant vers le haut jusqu’à ce que chaque clip s’enclenche, puis descendez le store et laissez-le remonter.",
     "clip_tools": "Aucun outil : seulement le store.",
@@ -354,7 +354,7 @@
     "inside_title": "Montage intérieur",
     "inside_text": "Le store se place dans le cadre, pour un look net et intégré. Il demande 2 ¾ po (70 mm) de profondeur en haut; les stores haut de gamme demandent 3 ½ po (90 mm).",
     "outside_title": "Montage extérieur",
-    "outside_text": "Le store se pose au mur par-dessus la fenêtre, un peu plus large que le cadrage. Il convient à tous les cadres.",
+    "outside_text": "Le store se pose sur le cadrage autour de la fenêtre, un peu plus large que lui. Il convient à tous les cadres.",
     "step": "Étape {n}",
     "ready_title": "Prêt à mesurer les vôtres?",
     "ready_text": "Nous gardons chaque chiffre au fur et à mesure; vous pouvez arrêter et finir plus tard.",
@@ -363,7 +363,7 @@
     "steps": {
       "measure_inside_depth": {
         "title": "Y a-t-il de la place en haut?",
-        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm), ou 3 ½ po (90 mm) pour un store haut de gamme. Moins de 2 ¾ po? Choisissez un montage extérieur."
+        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
       },
       "measure_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -379,19 +379,19 @@
       },
       "measure_outside_width": {
         "title": "Mesurez le cadrage d’un bord à l’autre",
-        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 ½ po (6 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 po (5 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
       },
       "measure_outside_height": {
-        "title": "Marquez le haut, puis mesurez vers le bas",
-        "rule": "Tracez une ligne légère 2 ½ po (6 cm) au-dessus du cadrage, là où le store sera posé, et mesurez de cette ligne jusqu’au haut du rebord. Commandez cette hauteur."
+        "title": "Mesurez depuis le haut du cadrage",
+        "rule": "Du haut du cadrage jusqu’au haut du rebord. Ajoutez 2 po (5 cm), pour que le store repose sur le rebord une fois descendu."
       },
       "measure_outside_height_no_sill": {
-        "title": "Marquez le haut, puis mesurez vers le bas",
-        "rule": "Tracez une ligne légère 2 ½ po (6 cm) au-dessus du cadrage et mesurez de cette ligne jusqu’au bas du cadrage. Ajoutez 2 ½ po (6 cm), pour que le store couvre aussi le cadrage."
+        "title": "Mesurez depuis le haut du cadrage",
+        "rule": "Du haut du cadrage jusqu’à son bord du bas. Ajoutez 2 po (5 cm), pour que le store couvre aussi le cadrage."
       },
       "measure_patio_inside_depth": {
         "title": "Y a-t-il de la place en haut et devant la poignée?",
-        "rule": "Mesurez la profondeur sous le haut du cadre, puis de l’avant de la poignée jusqu’au bord avant du cadre. Les deux demandent au moins 2 ¾ po (70 mm); en haut, un store haut de gamme demande 3 ½ po (90 mm). Moins de 2 ¾ po? Choisissez un montage extérieur."
+        "rule": "Mesurez la profondeur sous le haut du cadre, puis de l’avant de la poignée jusqu’au bord avant du cadre. Les deux demandent au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
       },
       "measure_patio_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -403,11 +403,11 @@
       },
       "measure_patio_outside_width": {
         "title": "Mesurez le cadrage d’un bord à l’autre",
-        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 ½ po (6 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 po (5 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
       },
       "measure_patio_outside_height": {
-        "title": "Marquez le haut, puis mesurez jusqu’au plancher",
-        "rule": "Tracez une ligne légère 2 ½ po (6 cm) au-dessus du cadrage, là où le store sera posé, et mesurez du plancher jusqu’à cette ligne. Commandez cette hauteur."
+        "title": "Mesurez depuis le haut du cadrage",
+        "rule": "Du haut du cadrage jusqu’au plancher. Commandez cette hauteur : le store s’arrête au plancher."
       }
     }
   },
@@ -702,7 +702,7 @@
       "inside": "Intérieur",
       "inside_desc": "Dans le cadre, pour un look net et intégré",
       "outside": "Extérieur",
-      "outside_desc": "Au mur, par-dessus; convient à tout cadre",
+      "outside_desc": "Sur le cadrage, un peu plus large",
       "unsure_title": "Vous hésitez?",
       "unsure": "Choisissez intérieur : l’étape suivante vous dira s’il y a assez de place en haut de votre cadre. Sinon, elle vous ramène ici.",
       "next_depth": "Suivant : la place en haut",
@@ -746,12 +746,13 @@
       "left": "À gauche",
       "middle": "Au milieu",
       "right": "À droite",
-      "to_sill": "De votre ligne jusqu’au rebord",
-      "to_trim_bottom": "De votre ligne jusqu’au bas du cadrage",
-      "to_floor": "De votre ligne jusqu’au plancher",
+      "to_sill": "Du haut du cadrage jusqu’au rebord",
+      "to_trim_bottom": "Du haut du cadrage jusqu’à son bord du bas",
+      "to_floor": "Du haut du cadrage jusqu’au plancher",
       "result_longest": "Nous le ferons de {h} de haut, la plus longue des trois.",
       "result_shortest": "Nous le ferons de {h} de haut, la plus courte des trois, pour dégager le plancher.",
       "result_past_trim": "Nous le ferons de {h} de haut : {x} sous le cadrage, pour le couvrir.",
+      "result_on_sill": "Nous le ferons de {h} de haut : {x} de plus, pour qu’il repose sur le rebord.",
       "result_measured": "Nous le ferons de {h} de haut.",
       "next": "Suivant : le nommer"
     },
@@ -1794,9 +1795,9 @@
             "na": "S.O.",
             "across_trim": "d’un bord à l’autre du cadrage",
             "across_casing": "d’un bord à l’autre du cadrage",
-            "to_sill": "de la ligne jusqu’au rebord",
-            "to_trim_bottom": "de la ligne jusqu’au bas du cadrage",
-            "to_floor": "de la ligne jusqu’au plancher",
+            "to_sill": "du haut du cadrage jusqu’au rebord",
+            "to_trim_bottom": "du haut du cadrage jusqu’à son bord du bas",
+            "to_floor": "du haut du cadrage jusqu’au plancher",
             "curtain": "Rideau",
             "wall": "Au mur",
             "ceiling": "Au plafond",
@@ -1809,6 +1810,7 @@
             "shortest": "la plus courte, pour dégager le plancher",
             "overlap": "{x} de plus que le cadrage de chaque côté",
             "past_trim": "{x} sous le cadrage",
+            "on_sill": "{x} de plus, pour reposer sur le rebord",
             "track": "le cadrage plus {x} de chaque côté pour le rail",
             "off_floor": "{x} au-dessus du plancher"
           }
