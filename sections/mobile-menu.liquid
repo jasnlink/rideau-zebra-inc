@@ -1,3 +1,4 @@
+{%- comment -%} Placeholders for | replace, assigned in a tag: a '}' inside {{ }} ends the output tag early. {%- endcomment -%}{%- assign tok_n = '{n}' -%}
 {%- comment -%} The mobile menu is a left-side drawer (snippets/component.drawer.liquid); the header's menu button opens it. {%- endcomment -%}
 {% capture drawer_content %}
     <div class="flex flex-col h-full">
@@ -31,7 +32,7 @@
                         {%- if img -%}{{ img | image_url: width: 360 | image_tag: alt: '', loading: 'lazy', class: 'absolute inset-0 h-full w-full object-cover' }}{%- endif -%}
                         <span class="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-content/75" aria-hidden="true"></span>
                         <span class="relative font-serif font-bold text-[17px] leading-tight">{{ label_key | t }}</span>
-                        <span class="relative text-xs">{{ 'catalogue.blinds' | t | replace: '{n}', c.products_count }}</span>
+                        <span class="relative text-xs">{{ 'catalogue.blinds' | t | replace: tok_n, c.products_count }}</span>
                     </a></li>
                 {%- endfor -%}
             </ul>

@@ -1,3 +1,4 @@
+{%- comment -%} Placeholders for | replace, assigned in a tag: a '}' inside {{ }} ends the output tag early. {%- endcomment -%}{%- assign tok_n = '{n}' -%}
 {%- comment -%}
   How to measure (/pages/how-to-measure, template page.measure). For reading ahead, sharing and search; measuring
   itself happens in the drawer, which the buttons open. The three choices swap every step's guide and words, with the
@@ -67,7 +68,7 @@
             {%- assign title_key = 'guide_animations.' | append: key | append: '.title' -%}
             <article class="mt-10 pt-10 border-t border-content-light grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-start">
                 <div class="lg:order-2">
-                    <p class="text-xs font-semibold tracking-widest uppercase text-brand-600">{%- if forloop.last -%}{{ 'curtain_measure.or_ceiling' | t }}{%- else -%}{{ 'measure_page.step' | t | replace: '{n}', forloop.index }}{%- endif -%}</p>
+                    <p class="text-xs font-semibold tracking-widest uppercase text-brand-600">{%- if forloop.last -%}{{ 'curtain_measure.or_ceiling' | t }}{%- else -%}{{ 'measure_page.step' | t | replace: tok_n, forloop.index }}{%- endif -%}</p>
                     <h3 class="mt-1 rz-h3">{{ title_key | t }}</h3>
                     <ol class="mt-4 flex flex-col gap-1.5 text-sm" data-cg-steps="{{ id }}"></ol>
                 </div>

@@ -1,3 +1,4 @@
+{%- comment -%} Placeholders for | replace, assigned in a tag: a '}' inside {{ }} ends the output tag early. {%- endcomment -%}{%- assign tok_n = '{n}' -%}
 {%- comment -%}
   The product page's buy bar: for the shopper who has decided. Their color and the next step, always in reach.
   Desktop and tablets (part: 'top', rendered in the header, so it hangs flush under it); phones (part: 'bottom', fixed
@@ -117,7 +118,7 @@
           {%- endfor -%}
           {%- assign rest = others | minus: shown -%}
           {%- if rest > 0 -%}
-            <button type="button" data-bb-more aria-expanded="false" aria-controls="bb-tray-top" aria-label="{{ 'buy_bar.more' | t | replace: '{n}', rest | escape }}" class="h-9 w-9 rounded-full border border-content-light bg-surface-white aria-expanded:bg-brand-50 text-[13px] font-semibold">+{{ rest }}</button>
+            <button type="button" data-bb-more aria-expanded="false" aria-controls="bb-tray-top" aria-label="{{ 'buy_bar.more' | t | replace: tok_n, rest | escape }}" class="h-9 w-9 rounded-full border border-content-light bg-surface-white aria-expanded:bg-brand-50 text-[13px] font-semibold">+{{ rest }}</button>
           {%- endif -%}
         </div>
       {%- endif -%}
@@ -132,7 +133,7 @@
     </div>
     {%- if count > 0 -%}
       <div id="bb-tray-top" data-bb-tray hidden class="absolute top-full mt-2 left-4 sm:left-8 xl:left-[max(2rem,calc((100%-1280px)/2+2rem))] w-[520px] max-w-[calc(100%-2rem)] p-4 rounded-md border border-content-light bg-surface-white shadow-xl">
-        <p class="rz-overline !text-xs mb-2.5">{{ 'buy_bar.all' | t | replace: '{n}', count }}</p>
+        <p class="rz-overline !text-xs mb-2.5">{{ 'buy_bar.all' | t | replace: tok_n, count }}</p>
         <div class="grid grid-cols-3 gap-1.5">{% render 'rz-buy-bar-tray', product: product, group_tag: group_tag %}</div>
       </div>
     {%- endif -%}
@@ -142,7 +143,7 @@
     {%- if count > 0 -%}
       <div id="bb-tray-bottom" data-bb-tray hidden class="absolute inset-x-0 bottom-full px-4 pt-3.5 pb-4 border-t border-content-light bg-surface-white shadow-[0_-12px_24px_-12px_rgba(28,25,23,0.35)]">
         <div class="flex items-center justify-between gap-3">
-          <p class="rz-overline !text-xs">{{ 'buy_bar.all' | t | replace: '{n}', count }}</p>
+          <p class="rz-overline !text-xs">{{ 'buy_bar.all' | t | replace: tok_n, count }}</p>
           <button type="button" data-bb-tray-close aria-label="{{ 'buy_bar.close' | t }}" class="rz-icon-btn !p-0 h-8 w-8 shrink-0">{% render 'icon-close', class: 'h-3.5 w-3.5 fill-content-inverse' %}</button>
         </div>
         <div class="mt-2.5 grid grid-cols-2 gap-1.5">{% render 'rz-buy-bar-tray', product: product, group_tag: group_tag %}</div>
@@ -179,7 +180,7 @@
           {%- endfor -%}
           {%- if count > 4 -%}
             {%- assign rest = count | minus: 3 -%}
-            <button type="button" data-bb-more aria-expanded="false" aria-controls="bb-tray-bottom" aria-label="{{ 'buy_bar.more' | t | replace: '{n}', rest | escape }}" class="h-8 w-8 rounded-full border border-content-tertiary bg-surface-white aria-expanded:bg-brand-50 text-xs font-semibold">+{{ rest }}</button>
+            <button type="button" data-bb-more aria-expanded="false" aria-controls="bb-tray-bottom" aria-label="{{ 'buy_bar.more' | t | replace: tok_n, rest | escape }}" class="h-8 w-8 rounded-full border border-content-tertiary bg-surface-white aria-expanded:bg-brand-50 text-xs font-semibold">+{{ rest }}</button>
           {%- endif -%}
         </div>
       {%- else -%}

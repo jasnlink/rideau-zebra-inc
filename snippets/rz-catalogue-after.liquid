@@ -1,3 +1,4 @@
+{%- comment -%} Placeholders for | replace, assigned in a tag: a '}' inside {{ }} ends the output tag early. {%- endcomment -%}{%- assign tok_n = '{n}' -%}{%- assign tok_name = '{name}' -%}{%- assign tok_price = '{price}' -%}
 {%- comment -%}
   After the collections, full width, white and grey bands in turn: Compare, What our customers say, How ordering works,
   the questions (in an order that follows the address), Help, then Guides. Every section ends in a next step.
@@ -153,9 +154,9 @@
               </th>
               <td class="py-3 pr-4 text-content-secondary">{{ light_key | t }}</td>
               <td class="py-3 pr-4 text-content-secondary">{{ opens_key | t }}</td>
-              <td class="py-3 pr-4 text-content-secondary whitespace-nowrap">{% if n == 1 %}{{ 'catalogue.color_one' | t }}{% else %}{{ 'catalogue.colors' | t | replace: '{n}', n }}{% endif %}</td>
+              <td class="py-3 pr-4 text-content-secondary whitespace-nowrap">{% if n == 1 %}{{ 'catalogue.color_one' | t }}{% else %}{{ 'catalogue.colors' | t | replace: tok_n, n }}{% endif %}</td>
               <td class="py-3 pr-4 text-content-secondary whitespace-nowrap">{{ depth_key | t }}</td>
-              <td class="py-3 pr-4 whitespace-nowrap">{{ 'catalogue_after.compare.from_price' | t | replace: '{price}', low_money }}</td>
+              <td class="py-3 pr-4 whitespace-nowrap">{{ 'catalogue_after.compare.from_price' | t | replace: tok_price, low_money }}</td>
               <td class="py-3 whitespace-nowrap text-right">
                 {%- if g == focus -%}
                   <span class="text-sm font-semibold text-brand-700">{{ 'catalogue_after.compare.here' | t }}</span>
@@ -196,11 +197,11 @@
           <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
             <dt class="text-content-secondary">{{ 'catalogue_after.compare.light' | t }}</dt><dd>{{ light_key | t }}</dd>
             <dt class="text-content-secondary">{{ 'catalogue_after.compare.opens' | t }}</dt><dd>{{ opens_key | t }}</dd>
-            <dt class="text-content-secondary">{{ 'catalogue_after.compare.colors' | t }}</dt><dd>{% if n == 1 %}{{ 'catalogue.color_one' | t }}{% else %}{{ 'catalogue.colors' | t | replace: '{n}', n }}{% endif %}</dd>
+            <dt class="text-content-secondary">{{ 'catalogue_after.compare.colors' | t }}</dt><dd>{% if n == 1 %}{{ 'catalogue.color_one' | t }}{% else %}{{ 'catalogue.colors' | t | replace: tok_n, n }}{% endif %}</dd>
             <dt class="text-content-secondary">{{ 'catalogue_after.compare.depth_short' | t }}</dt><dd>{{ depth_key | t }}</dd>
           </dl>
           <p class="mt-auto pt-1 flex items-center justify-between gap-3 text-sm">
-            <span class="font-medium">{{ 'catalogue_after.compare.from_price' | t | replace: '{price}', low_money }}</span>
+            <span class="font-medium">{{ 'catalogue_after.compare.from_price' | t | replace: tok_price, low_money }}</span>
             {%- if g == focus -%}
               <span class="font-semibold text-brand-700">{{ 'catalogue_after.compare.here' | t }}</span>
             {%- else -%}
@@ -222,7 +223,7 @@
         <h2 id="rz-reviews-title" class="rz-h2">{{ 'catalogue_after.reviews.title' | t }}</h2>
         <p class="mt-3 flex items-center gap-2 text-content-secondary">
           {% render 'component.star-rating', rating: 5.0, size_class: 'h-[18px] w-[18px]', show_count: false %}
-          {{ 'catalogue_after.reviews.rating' | t | replace: '{n}', review_count }}
+          {{ 'catalogue_after.reviews.rating' | t | replace: tok_n, review_count }}
         </p>
       </div>
     </div>
@@ -283,7 +284,7 @@
 <section class="bg-surface-100" aria-labelledby="rz-faq-title">
   <div class="rz-container rz-section-gap">
     <div class="max-w-3xl mx-auto">
-      <h2 id="rz-faq-title" class="rz-h2 text-center">{{ 'catalogue_after.faq.title' | t | replace: '{name}', faq_name }}</h2>
+      <h2 id="rz-faq-title" class="rz-h2 text-center">{{ 'catalogue_after.faq.title' | t | replace: tok_name, faq_name }}</h2>
       <div class="mt-10 border-t border-content-tertiary">
         {%- for key in faq_keys -%}
           {%- assign q_key = 'components.faq.' | append: key | append: '.question' -%}

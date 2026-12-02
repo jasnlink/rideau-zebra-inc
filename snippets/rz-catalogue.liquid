@@ -1,3 +1,4 @@
+{%- comment -%} Placeholders for | replace, assigned in a tag: a '}' inside {{ }} ends the output tag early. {%- endcomment -%}{%- assign tok_n = '{n}' -%}{%- assign tok_name = '{name}' -%}
 {%- comment -%}
   The catalogue: every collection stacked, a "Find your blinds" panel on desktop, and on phones every pick laid out as
   photo icons that become a bar of photo chips (with a Browse menu) once scrolled past. One page for three addresses:
@@ -271,7 +272,7 @@
                 {%- if img -%}{{ img | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', class: 'absolute inset-0 h-full w-full object-cover' }}{%- endif -%}
                 <span class="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-content/75" aria-hidden="true"></span>
                 <span class="relative font-serif font-bold text-[17px] leading-tight">{{ label_key | t }}</span>
-                <span class="relative mt-0.5 text-[13px]">{{ 'catalogue.blinds' | t | replace: '{n}', c.products_count }}</span>
+                <span class="relative mt-0.5 text-[13px]">{{ 'catalogue.blinds' | t | replace: tok_n, c.products_count }}</span>
               </a></li>
             {%- endfor -%}
           </ul>
@@ -332,7 +333,7 @@
                   <p class="mt-2 max-w-xl text-content-secondary">{{ line_key | t }}</p>
                 </div>
                 <p class="text-sm text-content-secondary" data-rz-group-count="{{ g }}" data-rz-count-unit="{% if g == 'outdoor' %}products{% else %}colors{% endif %}">
-                  {%- if g == 'outdoor' -%}{{ 'catalogue.products' | t | replace: '{n}', shown }}{%- elsif shown == 1 -%}{{ 'catalogue.color_one' | t }}{%- else -%}{{ 'catalogue.colors' | t | replace: '{n}', shown }}{%- endif -%}
+                  {%- if g == 'outdoor' -%}{{ 'catalogue.products' | t | replace: tok_n, shown }}{%- elsif shown == 1 -%}{{ 'catalogue.color_one' | t }}{%- else -%}{{ 'catalogue.colors' | t | replace: tok_n, shown }}{%- endif -%}
                 </p>
               </div>
               <ul class="{% if g == focus %}mt-0{% else %}mt-8{% endif %} grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 list-none">
@@ -412,7 +413,7 @@
     </div>
     {%- if off_main -%}
       {%- if focus != blank -%}{%- assign here_key = 'catalogue.groups.' | append: focus | append: '.name' -%}{%- assign here_name = here_key | t -%}{%- else -%}{%- assign here_name = head_title -%}{%- endif -%}
-      <p class="mt-1.5 text-sm text-content-secondary">{{ 'catalogue.you_are_in' | t | replace: '{name}', '<strong class="font-semibold text-content">NAME</strong>' | replace: 'NAME', here_name }}</p>
+      <p class="mt-1.5 text-sm text-content-secondary">{{ 'catalogue.you_are_in' | t | replace: tok_name, '<strong class="font-semibold text-content">NAME</strong>' | replace: 'NAME', here_name }}</p>
     {%- endif -%}
     {%- capture browse_groups -%}
       <h3 class="rz-overline !text-xs mt-5 mb-1">{{ 'catalogue.collections' | t }}</h3>
@@ -444,7 +445,7 @@
           {%- if img -%}{{ img | image_url: width: 400 | image_tag: alt: '', loading: 'lazy', class: 'absolute inset-0 h-full w-full object-cover' }}{%- endif -%}
           <span class="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-content/75" aria-hidden="true"></span>
           <span class="relative font-serif font-bold text-[17px] leading-tight">{{ label_key | t }}</span>
-          <span class="relative text-xs">{{ 'catalogue.blinds' | t | replace: '{n}', c.products_count }}</span>
+          <span class="relative text-xs">{{ 'catalogue.blinds' | t | replace: tok_n, c.products_count }}</span>
         </a></li>
       {%- endfor -%}
     </ul>
