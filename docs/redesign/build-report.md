@@ -257,8 +257,9 @@ Plan `docs/superpowers/plans/2026-12-02-8-cart-by-window.md`, design
   once, with both underneath, each with its own sizes, price and buttons. The label is the window's "which" ("Right"),
   or its name when it has none, and only shows when the room holds more than one window. A curtain measured but not
   ordered keeps its one quiet line under its window.
-- **Also in this order.** Lines that aren't for a window (the camping chair, an installation on its own) sit under
-  "Also in this order", shown only beside windows; the donation is never what makes it appear.
+- **Also in this order.** Products that aren't for a window (the camping chair) sit under "Also in this order", shown
+  only when something made to measure is in the order; an installation on its own or the donation never makes it
+  appear (an installation with no window shows under the windows without the heading).
 - **Checkout counts honestly.** "Check out, 2 blinds, …" only when everything counted is a blind; with a curtain or
   another product, "Check out, 3 items, …"; installations and the donation are not counted; with nothing made to
   measure (the chair alone) the button keeps its own label. Before, the chair counted as a blind.

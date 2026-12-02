@@ -285,3 +285,8 @@ test('also shows only beside windows', () => {
   const none = groupCart([], [chair()], catalog, ladders, L);
   assert.equal(showAlso(none, [chair()], new Set()), false);
 });
+
+test('no heading when nothing made to measure is in the order', () => {
+  const m = groupCart(windows, [chair()], catalog, ladders, L); // windows measured, none ordered
+  assert.equal(showAlso(m, [chair()], new Set()), false);
+});

@@ -175,9 +175,10 @@ export function checkoutCount(model) {
   return { n, kind: allBlinds ? 'blinds' : 'items' };
 }
 
-// "Also in this order" above the lines the windows don't show: only beside windows, and not for the donation alone.
+// "Also in this order" above the lines the windows don't show: only when something made to measure is in the order
+// ("also" says the windows are), and not for the donation alone.
 export function showAlso(model, items, claimedKeys) {
-  return model.windows > 0 && items.some((i) => !claimedKeys.has(i.key) && !isInstall(i) && !isDonation(i));
+  return model.windows > 0 && model.blinds > 0 && items.some((i) => !claimedKeys.has(i.key) && !isInstall(i) && !isDonation(i));
 }
 
 // The window a product card is priced for: the most recently used (or changed) one this blind fits.
