@@ -31,22 +31,28 @@ the tape shows the reading, then a line with the value stays where it was taken.
 | | `measure-inside-width` | 4 | 36.4 s |
 | | `measure-inside-height` | 5 | 50.4 s |
 | | `measure-inside-height-no-sill` | 5 | 50.4 s |
-| Window, outside mount | `measure-outside-width` | 3 | 27.1 s |
-| | `measure-outside-height` | 3 | 34.8 s |
-| | `measure-outside-height-no-sill` | 3 | 38.7 s |
+| Window, outside mount | `measure-outside-width` | 3 | 27.5 s |
+| | `measure-outside-height` | 3 | 27.5 s |
+| | `measure-outside-height-no-sill` | 3 | 27.7 s |
 | Patio door, inside mount | `measure-patio-inside-depth` | 3 | 36.3 s |
 | | `measure-patio-inside-width` | 4 | 42.1 s |
 | | `measure-patio-inside-height` | 4 | 42.0 s |
-| Patio door, outside mount | `measure-patio-outside-width` | 3 | 30.3 s |
-| | `measure-patio-outside-height` | 3 | 36.7 s |
+| Patio door, outside mount | `measure-patio-outside-width` | 3 | 28.9 s |
+| | `measure-patio-outside-height` | 2 | 23.0 s |
 | A curtain on a track | `measure-curtain-width` | 3 | 29.6 s |
 | | `measure-curtain-drop` | 3 | 37.0 s |
 | | `measure-curtain-drop-ceiling` | 3 | 35.0 s |
 | Installing, inside mount | `install-brackets` | 6 | 109.0 s |
 | | `install-clip-in` | 3 | 27.5 s |
-| Installing, outside mount | `install-outside` | 7 | 111.1 s |
-| | `install-clip-in-outside` | 3 | 27.5 s |
+| Installing, outside mount | `install-outside` | 5 | 88.5 s |
+| | `install-clip-in-outside` | 3 | 28.2 s |
 
+- **Outside mount, on the trim (2026-12-02, the owner's rule):** the blind goes on the face of the trim, its top
+  level with the top of the trim, 2 in (5 cm) past the trim each side, and 2 in (5 cm) longer than the top of the
+  trim to the sill (it rests on the sill) or to the trim's bottom edge with no sill. A patio door: the top of the
+  casing to the floor, nothing added. Brackets 1 in (2.5 cm) in from each outer edge of the trim, a middle one when
+  those are more than 32 in (80 cm) apart, screwed into the trim through ⅛ in (3 mm) pilot holes. These seven
+  guides are built on the kit (below); the other twelve still use their scene files until plan 10.
 - **Curtains (2026-11-29, common practice, to be confirmed by the owner):** the track 4 in (10 cm) above the trim
   or on the ceiling, 8 in (20 cm) past the trim each side, the curtain ½ in (1 cm) off the floor. They end with the
   curtain closing, then opening part way (`RZCurtain` in `models3d.js`).
@@ -89,48 +95,62 @@ The box counts are this example window's. Check them against what the store actu
 
 Each guide is two files:
 
-- **`<id>.json`:** the words.
+- **`<id>.json`** (and `<id>.fr.json`): the words.
   - `title`
   - `steps: [{ label, text }]`, one per step, in order
   - `values: { key: { in, cm } }`: a `{key}` in a step's text is a measurement written in both units
   - `copy: { key: word }`: the few words drawn inside the picture ("Narrowest", "Hooked", "Click"…)
-- **`<id>.scene.js`:** registers `window.RZScenes[id] = { viewBox, durations, units, title, frame }`.
-  - `durations`: milliseconds per step, the same count as `steps`.
-  - `frame(t, copy, units)`: returns the SVG markup for the moment `t` (ms from the start, 0 to the sum of
-    `durations`). `units` is `'in'` or `'cm'`.
-  - It has no state, so you can draw any moment in any order.
-  - `title`: a full text description of the guide for `<title>` / `aria-labelledby`.
+- **`<id>.guide.js`:** the guide, declared on the kit as steps of beats:
 
-They draw with two shared files, which must load first:
+  ```js
+  RZGuide('measure-outside-width', { title, setting: 'window', mount: 'outside', values: { trim: { in: 41.5, cm: 105.4 }, … } })
+    .step((b) => b.hold(300).look(SHOT.trimTop).measure({ name: 'trim', from: HOOK, to: READ, read: 'trim' }))
+    .step((b) => b.look(SHOT.back).addEachSide({ line: 'trim', amount: 'extra' }).ghost().total({ …, clears: ['trim'] }))
+    .step((b) => b.look(SHOT.threeQuarter).blind({ roll: 'down-up' }))
+    .register();
+  ```
 
-- `scene3d.js`: the camera, the renderer, labels, tags and the tape close-up.
-- `models3d.js`: the room, the window frame, the blind, the tape case.
+  `register()` sets `window.RZScenes[id] = { viewBox, durations, units, title, frame, beats, values }`, the
+  player's contract. `durations` are the steps' beats summed; `frame(t, copy, units)` has no state, so any moment
+  can be drawn in any order. `values` are the guide's numbers in both units: the picture writes its own number in
+  the unit shown, and `check.mjs` makes the JSON's words equal them.
+
+  Guides not yet moved (twelve, until plan 10) are still `<id>.scene.js`, timed by hand.
+
+### The kit
+
+Four files, loaded in this order everywhere (`kit.mjs` holds the list; the theme gets them joined as
+`assets/guide-kit.js`, then loads the guide):
+
+- **`scene3d.js`:** the camera, the renderer, labels, tags, the tape close-up.
+- **`models3d.js`:** the room, the window, the patio door, the blind's look, the install models. Plan 10 folds it
+  into the parts.
+- **`parts3d.js` (`RZParts`):** components with plain parameters, each the same everywhere.
+  - `mountBox(mount, setting)`: the one place the outside mount is decided (`OUT`: 2 in past, 2 in extra, brackets
+    1 in in, a middle one past 32 in).
+  - `blind`, `blindGhost`, `tape` (any direction; `bendOut` over a sill), `line3d`.
+  - Over the drawing: `value`, `tag` (both fade before an edge rather than being cut), `bubble` (the close-up,
+    lying the way the tape lies, kept inside the drawing).
+  - Tools placed by `tip` and `aim`: `pencil`, `drill`, `screwdriver`, `screw`; `mark`, `dot`, `hole`; the outside
+    `bracket`, `bracketMarks`, `bracketHoles`. `fmt(v, unit, style, lang)` writes every number.
+- **`beats3d.js` (`RZGuide`):** the beats, each with its length fixed once in `BEAT` (the slowest the owner
+  approved). A guide never writes milliseconds except in `hold(ms)`.
+  - `look(shot)` (its length from the distance, 1.5 to 3.5 s; `{ during }` moves over another beat);
+    `together(…)`; `hold(ms)`.
+  - `measure` (the tape out, the close-up holds the reading, the line and its value stay), `addEachSide`,
+    `addBelow`, `half`, `total` (clears the lines it sums), `clear`, `ghost`, `blind({ roll })`.
+  - Installing: `mark`, `markHoles` (the first slowly), `drill`, `screw` (with `follow`: the camera goes with the
+    tool), `bracket`, `bracketsUp`, `lift`, `clipIn` (the "Hooked"/"Click" close-up).
 
 Every drawing is a `viewBox="0 0 480 400"` SVG. Put `RZ3D.DEFS` (a hidden `<svg>` with the shadow and blur
 filters) on the page once; the drawings refer to its ids.
-
-### Load order: some scenes borrow helpers
-
-Some helper blocks are copied identically into several scene files. Whichever file loads first defines the
-block, and the others reuse it.
-
-| Helper | Defined in | Needed by |
-|---|---|---|
-| `RZInstall` (pencil, drill, screwdriver, screw, bracket for inside mount…) | `install-brackets`, `install-clip-in` | those two, and **both outside install guides**, which don't define it |
-| `RZOutsideInstall` (the L bracket on the wall) | `install-outside`, `install-clip-in-outside` | those two |
-| `RZOutside` | the three `measure-outside-*` files | those three |
-| `RZPatio` (the patio door and its room) | the five `measure-patio-*` files | those five |
-
-So `install-outside` and `install-clip-in-outside` only work if `install-brackets.scene.js` or
-`install-clip-in.scene.js` has loaded before them. The cleanest fix is the clean-up below. Until it's done, load
-one of the inside install scenes first whenever an outside install guide is on the page.
 
 ## Putting them in the theme
 
 1. **Scripts.**
    - All the code together is about 360 KB unminified, and much less gzipped.
-   - Don't load it on every page. Load `scene3d.js`, `models3d.js` and only the scenes a page shows, when the
-     guide drawer opens or the guide nears the viewport, and respect the load order above.
+   - Don't load it on every page. Load `guide-kit.js`, then only the guides a page shows, when the guide drawer
+     opens or the guide nears the viewport (`src/js/rz-ui/guide-loader.js`).
    - Put them in `assets/` as plain scripts; there are no dependencies and no build step.
 2. **The player.**
    - Port the player script from `preview.template.html`; it's about 110 lines and already does what the
@@ -180,34 +200,37 @@ one of the inside install scenes first whenever an outside install guide is on t
 
 ## Clean-up before porting
 
-- **Shared helpers:** move the duplicated helper blocks (`RZInstall`, `RZOutsideInstall`, `RZOutside`,
-  `RZPatio`) into `models3d.js` (or one `install3d.js`), and remove the copies from the scene files. That ends
-  the load-order trap.
+- **The rest on the kit (plan 10):** move the twelve remaining guides from `<id>.scene.js` to `<id>.guide.js`,
+  then fold `models3d.js` (and its `RZInstall`, `RZOutsideInstall`, `RZOutside`, `RZPatio` blocks) into
+  `parts3d.js`. The load-order trap is already gone: the kit loads as one file before any guide.
 - **Old drawings:** delete the seven old flat drawings, `*.svg` next to the scenes. They're from before the 3D
   versions and nothing uses them. `build.mjs` falls back to an `.svg` only when a guide has no `.scene.js`.
 - **The gallery:** `preview.template.html`, `preview.html`, `frame.html` and `build.mjs` are for checking the
   guides, not for the theme.
 
-## Checks to run after any change to a scene
+## Checks to run after any change to a guide
 
-The scripts used during the build were scratch files; recreate them as small Node scripts.
-
-- **Every frame:** using `vm`, load `scene3d.js`, `models3d.js` and the scenes in manifest order, then call
-  every guide's `frame()` every 100 ms in both units. There must be no `NaN`, `undefined` or `Infinity`, and
-  `durations.length` must equal the number of JSON steps.
-- **Camera:** record the camera's `eye` per frame (wrap `RZ3D.cameraAt`). Flag any frame-to-frame jump more
-  than three times larger than its neighbours; that would be a cut.
-- **Tags and labels:** no indigo tag (`#eef2ff` rect) may touch a value label. The clip-in insets'
-  "Hooked" and "Click" sit inside their own card on purpose.
-- **Look at it:** render frames headless with Chrome, using a scratch `--user-data-dir` and never your real
-  profile, and look at them.
+- `node docs/redesign/animations/check.mjs [ids…]`: every guide, every 100 ms, in both units:
+  - no `NaN`, `undefined` or `Infinity`; `durations` match the JSON steps; no camera cut (a frame-to-frame jump
+    more than three times its neighbours');
+  - every close-up, value and tag that shows sits wholly inside the drawing, and no tag sits on a value (a kit
+    guide fails; an old scene guide is noted, for plan 10);
+  - kit guides: every `measure` beat has `BEAT.measure`'s parts, and the JSON values (en and fr) are the guide's
+    numbers, formatted.
+- `node docs/redesign/animations/build.mjs`, then `node scripts/sync-guides.mjs` (the theme's assets, locales and
+  snippet), then `npm test`.
+- `node docs/redesign/animations/contact.mjs <id> [<ref>]`: before (`git show <ref>`, default HEAD) and after,
+  each step's middle and end in both units, side by side in `contact.html` (not committed). Look at it.
+- **Look at it:** `frame.html?id=…&t=…&u=cm` draws one moment large; headless Chrome needs a scratch
+  `--user-data-dir`, never your real profile.
 
 ## Still open with the owner
 
 These calls were made without the owner and haven't been confirmed:
 
-- **Outside install:** brackets go 1¾ in in from each end of the blind, which is ¾ in out past the trim's
-  edge. The brackets' tops go on the pencil line, and the blind hangs about ¾ in under it.
+- **Outside mount (plan 9):** 2 in added under the sill (or under the trim with no sill); brackets 1 in in from
+  each end of the trim, a middle one past 32 in; screws into the trim through ⅛ in pilot holes, no anchors. The
+  brackets' tops are level with the top of the trim, so the clipped-in cassette sits about ¾ in under it.
 - **Patio door:** a sliding door about 70 × 77 in, so an outside mount to the floor (83 in) stays under the tallest blind, 84 in. For an inside mount, the handle must sit at least 2¾ in
   behind the front edge of the frame. The inside height uses the shortest reading so the blind clears the
   floor. The outside height goes to the floor with nothing taken off; the owner asked for that.

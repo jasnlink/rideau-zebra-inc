@@ -268,6 +268,39 @@ Plan `docs/superpowers/plans/2026-12-02-8-cart-by-window.md`, design
   page** (`templates/cart.liquid`) is checked from the code only: look at it on the real preview.
 - **To confirm:** the French "Aussi dans cette commande" (proposed).
 
+## Plan 9: the guide kit, and the outside mount on the trim (2026-12-02)
+
+Plan `docs/superpowers/plans/2026-12-02-9-guide-kit-outside-mount.md`, design
+`docs/superpowers/specs/2026-12-02-guide-kit-and-outside-mount-design.md`.
+
+- **The outside mount is on the trim.** The blind goes on the face of the trim, its top level with the top of the
+  trim, 2 in (5 cm) past it each side (was 2 ½ in on the wall above a pencil line). The height is from the top of the
+  trim to the sill plus 2 in, so it rests on the sill (new order reason "2 in more, to rest on the sill"), or to the
+  trim's bottom edge plus 2 in with no sill. A patio door: the top of the casing to the floor, nothing added.
+  - The size rule (`rules.js`), the drawer's words, the How to measure page, the How to install page (⅛ in bit, no
+    anchors, brackets 1 in in from the trim's ends) and the order lines all say so, in English and French.
+- **The guide kit.** `parts3d.js` (components with plain parameters) and `beats3d.js` (`RZGuide`: a guide declared
+  as steps of beats, each beat's length fixed once). The theme loads one `guide-kit.js`, then the guide; the
+  load-order trap is gone. `check.mjs` now also checks that every mark stays inside the drawing, that every
+  measurement has the same rhythm, and that the JSON words carry the guide's own numbers. `contact.mjs` shows any
+  guide before and after.
+- **Seven guides rebuilt on the kit, on the trim:** the outside width and both heights, the patio door's outside
+  width and height (now 2 steps), installing the outside brackets (now 5 steps, 88.5 s, was 7 and 111 s: no pencil
+  line, no anchors) and clipping the blind in. The other twelve are unchanged and still play; they move in plan 10.
+- **Checked:** `check.mjs` (all 19), `npm test` (202), theme check (34 errors, none new). The gallery plays the seven
+  in inches and centimetres at 1440 and 390.
+- **To confirm with the owner (gallery: `docs/redesign/animations/preview.html`):**
+  - 2 in added under the sill; brackets 1 in in from each end of the trim, a middle one past 32 in; screws into the
+    trim through ⅛ in pilot holes, no anchors.
+  - The brackets' tops level with the top of the trim, so the clipped-in cassette sits about ¾ in under it (the
+    measuring guides draw it level).
+  - The outside blind and its brackets are drawn shallow (1.3 in) so it hangs behind the sill's nose.
+  - The clip-in close-up is framed looser than before.
+  - The French for every changed guide, the drawer's new lines ("Sur le cadrage, un peu plus large", "Du haut du
+    cadrage jusqu’au rebord", "… pour qu’il repose sur le rebord") and the install page are proposed.
+- **Noted for plan 10:** eleven of the old guides let a value label slide off the edge during a camera move (cut
+  for a few frames); the kit's labels fade before the edge instead.
+
 ## Deferred minors (from the final review, not fixed)
 
 - drawer's add label hard-codes $60 (6000) instead of the service price; buying-area total leaves installation out.
