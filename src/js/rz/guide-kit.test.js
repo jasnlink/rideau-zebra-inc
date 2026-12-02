@@ -75,3 +75,60 @@ test('value labels and tags are placed where asked, clear of the point', () => {
   assert.equal(P.value(cam, { at: [17.5, 60, 0], text: 'x', op: 0 }), '');
   assert.match(P.tag(cam, { at: [17.5, 60, 0], text: 'Fits' }), /FITS/);
 });
+
+// ---------- beats (beats3d.js) ----------
+const G = kit.RZGuide;
+const ROOM = { eye: [17.5, 50, 205], target: [17.5, 47, 0], fov: 38 };
+const TRIM = { eye: [17.5, 84, 66], target: [17.5, 73.5, 0], fov: 40 };
+const VALUES = { trim: { in: 41.5, cm: 105.4 }, extra: { in: 2, cm: 5 }, total: { in: 45.5, cm: 115.4 } };
+const across = { name: 'trim', from: [38.25, 79.625, 0.75], to: [-3.25, 79.625, 0.75], read: 'trim' };
+function oneStep(id, measure) {
+  G(id, { title: id, setting: 'window', mount: 'outside', from: ROOM, values: VALUES }).step((b) => b.look(TRIM).measure(measure)).register();
+  return kit.RZScenes[id];
+}
+
+test('durations add up from the beats', () => {
+  const sc = oneStep('t-durations', across);
+  assert.equal(sc.durations[0], G.lookLength(ROOM, TRIM) + G.lengthOf('measure'));
+  const m = G.BEAT.measure; // the close-up goes as the line draws; the value follows; then it rests
+  assert.equal(G.lengthOf('measure'), m.tapeIn + m.pull + m.bubbleIn + m.hold + Math.max(m.out, m.line, m.valueAt + m.value) + m.rest);
+  assert.deepEqual([...sc.units], ['in', 'cm']);
+  assert.equal(sc.viewBox, '0 0 480 400');
+});
+
+test('together lasts as long as its longest', () => {
+  G('t-together', { title: 't', setting: 'window', mount: 'outside', from: ROOM, values: VALUES })
+    .step((b) => b.together((x) => x.hold(1000), (x) => x.hold(2500))).register();
+  assert.deepEqual([...kit.RZScenes['t-together'].durations], [2500]);
+});
+
+test('every measure beat has the same length', () => {
+  const short = oneStep('t-short', { name: 'a', from: [0, 60, 0.75], to: [10, 60, 0.75], read: 'extra' });
+  const long = oneStep('t-long', across);
+  const len = (sc) => [...sc.beats.filter((b) => b.kind === 'measure').map((b) => b.length)];
+  assert.deepEqual(len(short), [G.lengthOf('measure')]);
+  assert.deepEqual(len(long), len(short));
+});
+
+test('frames are stateless', () => {
+  const sc = oneStep('t-stateless', across);
+  const a = sc.frame(9000, {}, 'in'); sc.frame(100, {}, 'cm'); const b = sc.frame(9000, {}, 'in');
+  assert.equal(a, b);
+  assert.doesNotMatch(a, BAD);
+});
+
+test('the line stays, the bubble goes', () => {
+  const sc = oneStep('t-line', across);
+  const m = sc.beats.find((b) => b.kind === 'measure');
+  const svg = sc.frame(m.start + m.length + 50, {}, 'in');
+  assert.match(svg, /#4f46e5/);
+  assert.doesNotMatch(svg, /rz-zoom-/);
+});
+
+test('centimetres draw their own number', () => {
+  const sc = oneStep('t-cm', across);
+  const m = sc.beats.find((b) => b.kind === 'measure'), P0 = G.BEAT.measure;
+  const mid = m.start + P0.tapeIn + P0.pull + P0.bubbleIn + P0.hold / 2;
+  assert.match(sc.frame(mid, {}, 'cm'), /105\.4 cm/);
+  assert.match(sc.frame(mid, {}, 'in'), /41 ½″/);
+});
