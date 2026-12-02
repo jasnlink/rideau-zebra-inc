@@ -366,3 +366,14 @@ test('a depth tape inside the opening: what comes out past the front edge is dra
   for (const it of out) assert.ok(it.st.layer > 4, 'past the front edge: over the casing (layer 4), got ' + it.st.layer);
   for (const it of inn) assert.ok(it.st.layer < 4, 'inside the opening: behind the casing, got ' + it.st.layer);
 });
+test('a tape’s case stands up off the surface, its round sides square to the blade’s width', () => {
+  for (const [dir, face] of [[[-1, 0, 0], [0, 0, 1]], [[0, 0, 1], [0, -1, 0]], [[0, -1, 0], [0, 0, 1]]]) {
+    const s = new kit.RZ3D.Scene();
+    P.tape(s, { hook: [10, 70, 0.75], dir, face, length: 20, units: 'in' });
+    const pts = s.items.filter((it) => it.kind === 'face' && it.st.fill === '#3b3734').flatMap((it) => it.rings[0]);
+    const span = (v) => { const d = pts.map((p) => p[0] * v[0] + p[1] * v[1] + p[2] * v[2]); return Math.max(...d) - Math.min(...d); };
+    const f = P.frameOn(dir, face);
+    assert.ok(span(f.n) > 2.5, `${dir}: it stands about 3 in off the surface, got ${span(f.n).toFixed(2)}`);
+    assert.ok(span(f.w) < 1.8, `${dir}: it is about 1 ½ in thick across the blade, got ${span(f.w).toFixed(2)}`);
+  }
+});
