@@ -111,7 +111,8 @@
 
   // Measure from `from` (where the tape is hooked) to `to` (where it is read), on the surface whose normal is
   // `face`. The close-up shows values[read] in the unit shown; then the line (lineAt { a, b }, or along the tape)
-  // and its value stay, as `name`. off: the value's offset on screen; bubbleAt: a screen point for the close-up.
+  // and its value stay, as `name`. off: the value's offset on screen; bubbleAt: a screen point for the close-up;
+  // past: how far the blade goes past the reading (1.1 in); bendOut: see RZParts.tape.
   Builder.prototype.measure = function (o) {
     var G = this.G, B = BEAT.measure, v = this.value(o.read), face = o.face || [0, 0, 1];
     var d = sub(o.to, o.from), len = Math.sqrt(Z.dot(d, d)), f = P.frameOn(d, face);
@@ -120,12 +121,12 @@
     ln.mid = o.valueAt || Z.lerp3(ln.a, ln.b, 0.5);
     G.lines[o.name] = ln;
     var s = this.t, pullS = s + B.tapeIn, pullE = pullS + B.pull, holdS = pullE + B.bubbleIn, outS = holdS + B.hold;
-    var toward = P.add(o.to, f.d, 1), id = G.id + '-' + G.beats.length;
+    var toward = P.add(o.to, f.d, 1), id = G.id + '-' + G.beats.length, past = o.past === undefined ? 1.1 : o.past;
     return this.add({
       kind: 'measure', length: lengthOf('measure'), parts: copy(B),
       draw: function (sc, t, c) {
         var op = Z.fade(t, s, pullS, outS, outS + B.out);
-        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(2.6, len + 1.1, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip });
+        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(2.6, len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut });
         P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick });
       },
       marks: function (cam, t, c) {

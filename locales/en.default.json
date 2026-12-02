@@ -1088,26 +1088,30 @@
       "title": "Outside mount: the height",
       "steps": {
         "1": {
-          "label": "Mark where the top goes",
-          "text": "For an outside mount the blind hangs on the wall above the window. Hook the tape on the top of the trim and measure {above} up the wall. Draw a light pencil line across there: the tops of the brackets go on it, and the blind hangs just under it."
+          "label": "Measure from the top of the trim to the sill",
+          "text": "Hook the tape on the top of the trim, beside the window, and pull it down to the top of the sill. Here it reads {height}."
         },
         "2": {
-          "label": "Measure down to where it stops",
-          "text": "Measure from your line down to where the blind should stop, here the top of the sill: hook the tape on the sill and read it at the line. Here it reads {height}. To cover more of a tall window, or go past the sill, measure down to where it should stop instead."
+          "label": "Add {extra}, so it rests on the sill",
+          "text": "Add {extra}. All the way down, the bottom of the blind rests on the sill instead of stopping short of it."
         },
         "3": {
-          "label": "Order {height}",
-          "text": "Order a blind {height} high. It hangs on your line, comes down as far as that, rolls all the way up out of the way, and stops anywhere in between."
+          "label": "A blind {total} high",
+          "text": "Order a blind {total} high: {height} plus {extra}. It rests on the sill, and rolls up and down in front of the trim."
         }
       },
       "values": {
-        "above": {
-          "in": "2 ½ in",
-          "cm": "6 cm"
-        },
         "height": {
-          "in": "53 ¾ in",
-          "cm": "136.2 cm"
+          "in": "51 ¼ in",
+          "cm": "130.2 cm"
+        },
+        "extra": {
+          "in": "2 in",
+          "cm": "5 cm"
+        },
+        "total": {
+          "in": "53 ¼ in",
+          "cm": "135.2 cm"
         }
       },
       "copy": {}
@@ -1116,34 +1120,30 @@
       "title": "Outside mount: the height, no sill",
       "steps": {
         "1": {
-          "label": "Mark where the top goes",
-          "text": "For an outside mount the blind hangs on the wall above the window. Hook the tape on the top of the trim and measure {above} up the wall. Draw a light pencil line across there: the tops of the brackets go on it, and the blind hangs just under it."
+          "label": "Measure from the top of the trim to its bottom edge",
+          "text": "Hook the tape on the top of the trim, beside the window, and pull it down past the bottom of the trim. Read it at that edge: here, {height}."
         },
         "2": {
-          "label": "Measure down to the bottom of the trim",
-          "text": "With no sill to stop at, measure from your line down to the bottom edge of the trim: hook the tape under that edge and read it at the line. Here it reads {height}."
+          "label": "Add {extra}, so it covers the trim",
+          "text": "Add {extra}, so the blind comes past the bottom of the trim and covers it."
         },
         "3": {
-          "label": "Add {extra} and order {total}",
-          "text": "Add {extra} so the blind comes a little below the trim and covers it: order a blind {total} high, {height} plus {extra}. It hangs on your line, comes down past the trim, rolls all the way up out of the way, and stops anywhere in between."
+          "label": "A blind {total} high",
+          "text": "Order a blind {total} high: {height} plus {extra}. All the way down, it comes {extra} past the bottom of the trim."
         }
       },
       "values": {
-        "above": {
-          "in": "2 ½ in",
-          "cm": "6 cm"
-        },
         "height": {
-          "in": "57 in",
-          "cm": "144.4 cm"
+          "in": "54 ½ in",
+          "cm": "138.4 cm"
         },
         "extra": {
-          "in": "2 ½ in",
-          "cm": "6 cm"
+          "in": "2 in",
+          "cm": "5 cm"
         },
         "total": {
-          "in": "59 ½ in",
-          "cm": "150.4 cm"
+          "in": "56 ½ in",
+          "cm": "143.4 cm"
         }
       },
       "copy": {}

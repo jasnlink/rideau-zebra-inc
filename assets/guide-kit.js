@@ -1203,7 +1203,8 @@
     s.face(outline.map(function (p) { return P(p[0], p[1], n1); }), f.n, st);
   }
   // One tape, any way: hooked at `hook` (folded over the edge there), running along `dir` on the surface whose
-  // normal is `face`, pulled out `length` to its case. units sets the marks on the blade.
+  // normal is `face`, pulled out `length` to its case. units sets the marks on the blade. bendOut: the blade's end
+  // bends out toward the room that far, to a case held there (a tape pulled down onto a sill: the case clears it).
   function tape(s, o) {
     var op = o.op === undefined ? 1 : o.op;
     if (op <= 0.001) return;
@@ -1222,8 +1223,11 @@
     var hk = { fill: HOOK, stroke: '#3b3734', sw: 0.4, opacity: op, layer: layer, sort: false, shade: false };
     s.face([P(-0.22, -0.75, lift + 0.01), P(0.35, -0.75, lift + 0.01), P(0.35, 0.75, lift + 0.01), P(-0.22, 0.75, lift + 0.01)], f.n, hk);
     s.face([P(-0.22, -0.75, -(o.lip || 0.85)), P(-0.22, -0.75, lift + 0.01), P(-0.22, 0.75, lift + 0.01), P(-0.22, 0.75, -(o.lip || 0.85))], null, hk);
+    // the end of the blade bent out over the edge it was pulled down to, lying on it
+    var out = o.bendOut || 0;
+    if (out > 0) s.face([P(L, -0.5, lift), P(L, 0.5, lift), P(L, 0.5, lift + out), P(L, -0.5, lift + out)], scale(f.d, -1), { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: layer, sort: false });
     // the case, matte graphite, at the end of the blade
-    slab(s, P, f, Z.roundRect(L, -1.0, L + 3.1, 2.1, 0.8, 4), 0.05, 1.7, { fill: '#3b3734', stroke: '#1c1917', sw: 0.4, opacity: op, layer: layer, sort: false });
+    slab(s, P, f, Z.roundRect(L, -1.0, L + 3.1, 2.1, 0.8, 4), out + 0.05, out + 1.7, { fill: '#3b3734', stroke: '#1c1917', sw: 0.4, opacity: op, layer: layer, sort: false });
   }
 
   // ---------- marks on surfaces ----------
@@ -1420,7 +1424,8 @@
 
   // Measure from `from` (where the tape is hooked) to `to` (where it is read), on the surface whose normal is
   // `face`. The close-up shows values[read] in the unit shown; then the line (lineAt { a, b }, or along the tape)
-  // and its value stay, as `name`. off: the value's offset on screen; bubbleAt: a screen point for the close-up.
+  // and its value stay, as `name`. off: the value's offset on screen; bubbleAt: a screen point for the close-up;
+  // past: how far the blade goes past the reading (1.1 in); bendOut: see RZParts.tape.
   Builder.prototype.measure = function (o) {
     var G = this.G, B = BEAT.measure, v = this.value(o.read), face = o.face || [0, 0, 1];
     var d = sub(o.to, o.from), len = Math.sqrt(Z.dot(d, d)), f = P.frameOn(d, face);
@@ -1429,12 +1434,12 @@
     ln.mid = o.valueAt || Z.lerp3(ln.a, ln.b, 0.5);
     G.lines[o.name] = ln;
     var s = this.t, pullS = s + B.tapeIn, pullE = pullS + B.pull, holdS = pullE + B.bubbleIn, outS = holdS + B.hold;
-    var toward = P.add(o.to, f.d, 1), id = G.id + '-' + G.beats.length;
+    var toward = P.add(o.to, f.d, 1), id = G.id + '-' + G.beats.length, past = o.past === undefined ? 1.1 : o.past;
     return this.add({
       kind: 'measure', length: lengthOf('measure'), parts: copy(B),
       draw: function (sc, t, c) {
         var op = Z.fade(t, s, pullS, outS, outS + B.out);
-        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(2.6, len + 1.1, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip });
+        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(2.6, len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut });
         P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick });
       },
       marks: function (cam, t, c) {

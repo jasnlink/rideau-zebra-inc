@@ -1088,26 +1088,30 @@
       "title": "Montage extérieur : la hauteur",
       "steps": {
         "1": {
-          "label": "Marquez le haut",
-          "text": "En montage extérieur, le store est posé au mur au-dessus de la fenêtre. Accrochez le ruban sur le haut du cadrage et mesurez {above} vers le haut. Tracez là une ligne légère au crayon : le haut des supports va sur cette ligne, et le store pend juste en dessous."
+          "label": "Mesurez du haut du cadrage jusqu’au rebord",
+          "text": "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et tirez-le jusqu’au haut du rebord. Ici, il indique {height}."
         },
         "2": {
-          "label": "Mesurez jusqu’où il s’arrête",
-          "text": "Mesurez de votre ligne jusqu’à l’endroit où le store doit s’arrêter, ici le haut du rebord : accrochez le ruban au rebord et lisez la mesure à la ligne. Ici, il indique {height}. Pour couvrir davantage une grande fenêtre, ou descendre plus bas que le rebord, mesurez plutôt jusqu’à l’endroit voulu."
+          "label": "Ajoutez {extra}, pour qu’il repose sur le rebord",
+          "text": "Ajoutez {extra}. Une fois descendu, le bas du store repose sur le rebord au lieu de s’arrêter juste avant."
         },
         "3": {
-          "label": "Commandez {height}",
-          "text": "Commandez un store de {height} de haut. Il est posé sur votre ligne, descend jusque-là, remonte complètement hors du chemin et s’arrête où vous voulez entre les deux."
+          "label": "Un store de {total} de haut",
+          "text": "Commandez un store de {total} de haut : {height} plus {extra}. Il repose sur le rebord, et monte et descend devant le cadrage."
         }
       },
       "values": {
-        "above": {
-          "in": "2 ½ po",
-          "cm": "6 cm"
-        },
         "height": {
-          "in": "53 ¾ po",
-          "cm": "136,2 cm"
+          "in": "51 ¼ po",
+          "cm": "130,2 cm"
+        },
+        "extra": {
+          "in": "2 po",
+          "cm": "5 cm"
+        },
+        "total": {
+          "in": "53 ¼ po",
+          "cm": "135,2 cm"
         }
       },
       "copy": {}
@@ -1116,34 +1120,30 @@
       "title": "Montage extérieur : la hauteur, sans rebord",
       "steps": {
         "1": {
-          "label": "Marquez le haut",
-          "text": "En montage extérieur, le store est posé au mur au-dessus de la fenêtre. Accrochez le ruban sur le haut du cadrage et mesurez {above} vers le haut. Tracez là une ligne légère au crayon : le haut des supports va sur cette ligne, et le store pend juste en dessous."
+          "label": "Mesurez du haut du cadrage jusqu’à son bord du bas",
+          "text": "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et tirez-le plus bas que le bas du cadrage. Lisez la mesure à ce bord : ici, {height}."
         },
         "2": {
-          "label": "Mesurez jusqu’au bas du cadrage",
-          "text": "Sans rebord où s’arrêter, mesurez de votre ligne jusqu’au bord inférieur du cadrage : accrochez le ruban sous ce bord et lisez la mesure à la ligne. Ici, il indique {height}."
+          "label": "Ajoutez {extra}, pour couvrir le cadrage",
+          "text": "Ajoutez {extra}, pour que le store dépasse le bas du cadrage et le couvre."
         },
         "3": {
-          "label": "Ajoutez {extra} et commandez {total}",
-          "text": "Ajoutez {extra} pour que le store descende un peu sous le cadrage et le couvre : commandez un store de {total} de haut, {height} plus {extra}. Il est posé sur votre ligne, descend sous le cadrage, remonte complètement hors du chemin et s’arrête où vous voulez entre les deux."
+          "label": "Un store de {total} de haut",
+          "text": "Commandez un store de {total} de haut : {height} plus {extra}. Une fois descendu, il dépasse le bas du cadrage de {extra}."
         }
       },
       "values": {
-        "above": {
-          "in": "2 ½ po",
-          "cm": "6 cm"
-        },
         "height": {
-          "in": "57 po",
-          "cm": "144,4 cm"
+          "in": "54 ½ po",
+          "cm": "138,4 cm"
         },
         "extra": {
-          "in": "2 ½ po",
-          "cm": "6 cm"
+          "in": "2 po",
+          "cm": "5 cm"
         },
         "total": {
-          "in": "59 ½ po",
-          "cm": "150,4 cm"
+          "in": "56 ½ po",
+          "cm": "143,4 cm"
         }
       },
       "copy": {}

@@ -142,3 +142,11 @@ test('a value label fades before the edge, never cut by it', () => {
   }
   assert.equal(P.value(cam, { at: [17.5, 60, 0], text: '41 ½″', off: [-q[0] + 5, 0] }), '');
 });
+
+test('a tape pulled down to the sill bends out over it, its case in front of the sill', () => {
+  const s = new kit.RZ3D.Scene();
+  P.tape(s, { hook: [36.6, 81.25, 0.75], dir: [0, -1, 0], face: [0, 0, 1], length: 51.25, past: 0, bendOut: 1.4, op: 1, units: 'in' });
+  const pts = s.items.filter((it) => it.kind === 'face').flatMap((it) => it.rings[0]);
+  // nothing goes below the sill's top while behind its nose (the sill is y 29–30, z 0–2)
+  for (const p of pts) assert.ok(!(p[1] < 29.99 && p[2] < 2), JSON.stringify(p));
+});

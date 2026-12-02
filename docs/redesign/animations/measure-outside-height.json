@@ -2,26 +2,30 @@
   "title": "Outside mount: the height",
   "steps": [
     {
-      "label": "Mark where the top goes",
-      "text": "For an outside mount the blind hangs on the wall above the window. Hook the tape on the top of the trim and measure {above} up the wall. Draw a light pencil line across there: the tops of the brackets go on it, and the blind hangs just under it."
+      "label": "Measure from the top of the trim to the sill",
+      "text": "Hook the tape on the top of the trim, beside the window, and pull it down to the top of the sill. Here it reads {height}."
     },
     {
-      "label": "Measure down to where it stops",
-      "text": "Measure from your line down to where the blind should stop, here the top of the sill: hook the tape on the sill and read it at the line. Here it reads {height}. To cover more of a tall window, or go past the sill, measure down to where it should stop instead."
+      "label": "Add {extra}, so it rests on the sill",
+      "text": "Add {extra}. All the way down, the bottom of the blind rests on the sill instead of stopping short of it."
     },
     {
-      "label": "Order {height}",
-      "text": "Order a blind {height} high. It hangs on your line, comes down as far as that, rolls all the way up out of the way, and stops anywhere in between."
+      "label": "A blind {total} high",
+      "text": "Order a blind {total} high: {height} plus {extra}. It rests on the sill, and rolls up and down in front of the trim."
     }
   ],
   "values": {
-    "above": {
-      "in": "2 ½ in",
-      "cm": "6 cm"
-    },
     "height": {
-      "in": "53 ¾ in",
-      "cm": "136.2 cm"
+      "in": "51 ¼ in",
+      "cm": "130.2 cm"
+    },
+    "extra": {
+      "in": "2 in",
+      "cm": "5 cm"
+    },
+    "total": {
+      "in": "53 ¼ in",
+      "cm": "135.2 cm"
     }
   }
 }
