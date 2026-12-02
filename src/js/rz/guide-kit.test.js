@@ -342,3 +342,17 @@ test('the depth card fits a deep frame: its line stays on the card', () => {
   const card = rectBoxes(svg)[0];
   for (const m of svg.matchAll(/<line [^>]*x1="([-\d.]+)"[^>]*x2="([-\d.]+)"/g)) for (const x of [+m[1], +m[2]]) assert.ok(x >= card.x0 && x <= card.x1, `${x} outside ${card.x0}..${card.x1}`);
 });
+test('the depth card’s limit is one dotted line, down from the measured line’s window end', () => {
+  const cam = new kit.RZ3D.Camera([9, 70.5, 12.5], [21, 77.4, -0.4], 40, 480, 400);
+  const o = { from: { a: [18.4, 77.97, -2.6], b: [18.4, 77.97, 0.75] }, depth: { in: 3.75, cm: 9.5 }, units: 'in',
+    rows: [{ name: 'Standard blinds', need: { in: 2.75, cm: 7 } }, { name: 'Premium zebra', need: { in: 3.5, cm: 9 } }], k: { box: 1, fly: 1, rows: [1, 1] } };
+  const svg = P.depthCard(cam, o);
+  const end = /<line data-flying x1="([\d.]+)" y1="([\d.]+)"/.exec(svg);
+  const dashed = [...svg.matchAll(/<line ([^>]*stroke-dasharray[^>]*)>/g)].map((m) => m[1]);
+  assert.equal(dashed.length, 1, 'one limit line, not a piece per row');
+  const n = (k) => +new RegExp(`${k}="([\\d.]+)"`).exec(dashed[0])[1];
+  assert.ok(Math.abs(n('x1') - +end[1]) < 0.6 && Math.abs(n('x2') - +end[1]) < 0.6, 'straight down from the window end');
+  assert.ok(Math.abs(n('y1') - +end[2]) < 8, 'it starts at the measured line');
+  const two = P.depthCard(cam, { ...o, k: { box: 1, fly: 1, rows: [1, 0] } }), y2 = (s) => +/stroke-dasharray[^>]*y2="([\d.]+)"|y2="([\d.]+)"[^>]*stroke-dasharray/.exec(s).slice(1).find(Boolean);
+  assert.ok(y2(two) < y2(svg), 'it reaches only as far as the rows shown');
+});

@@ -323,6 +323,11 @@
       out += '<g opacity="' + (Math.round(op * 100) / 100) + '">' + L(a, b, 'data-flying ') + L([a[0] - px, a[1] - py], [a[0] + px, a[1] + py]) + L([b[0] - px, b[1] - py], [b[0] + px, b[1] + py]) +
         Z.label(lab[0], lab[1], fmt(o.depth[u], u, 'mark')) + '</g>';
     }
+    // the frame's limit: one dotted line straight down from the measured line's window end, as far as the rows shown
+    var shown = (k.rows || []).filter(function (v) { return v > 0.001; }).length, land = Z.clamp(((k.fly || 0) - 0.85) / 0.15, 0, 1);
+    if (shown && land > 0) {
+      out += '<line x1="' + x0 + '" y1="' + (fy + 7) + '" x2="' + x0 + '" y2="' + (fy + shown * rowH + 12) + '" stroke="#4f46e5" stroke-width="1.3" stroke-dasharray="3 2.5" opacity="' + (Math.round(op * land * 100) / 100) + '"/>';
+    }
     o.rows.forEach(function (r, i) {
       var kr = (k.rows || [])[i] || 0;
       if (kr <= 0.001) return;
@@ -330,7 +335,6 @@
       var grow = Z.ease(Z.clamp((kr - 0.1) / 0.45, 0, 1)), verdict = Z.clamp((kr - 0.7) / 0.2, 0, 1);
       var col = fits ? '#6366f1' : '#d97706', ink = fits ? '#3730a3' : '#92400e', xb = F - (F - X(r.need.in)) * grow;
       var g = '<g opacity="' + (Math.round(op * show * 100) / 100) + '">' +
-        '<line x1="' + x0 + '" y1="' + (y - 12) + '" x2="' + x0 + '" y2="' + (y + 12) + '" stroke="#a8a29e" stroke-width="1" stroke-dasharray="2 2"/>' +
         (grow > 0.001 ? '<rect x="' + xb.toFixed(1) + '" y="' + (y - 7) + '" width="' + (F - xb).toFixed(1) + '" height="14" rx="3" fill="' + col + '" opacity=".4"/>' : '') +
         txt(F - 6, y - 10, fmt(r.need[u], u, 'mark'), { end: true, size: 12, fill: ink, op: grow }) + txt(306, y + 1, r.name) +
         (verdict > 0.001 ? txt(306, y + 17, fits ? '✓ ' + (w.fits || 'Fits') : '✕ ' + (w.needs || 'Needs {x} more').replace('{x}', fmt(r.need[u] - o.depth[u], u, 'mark')), { size: 12, fill: fits ? '#4338ca' : '#b45309', op: verdict }) : '') + '</g>';
