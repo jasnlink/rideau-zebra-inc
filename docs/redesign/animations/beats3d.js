@@ -39,6 +39,7 @@
     markHoles: { slow: { up: 1000, slide: 800, dot0: 1900, dot1: 2100, away: 900, gone: 800, rest: 400 },
       quick: { up: 600, slide: 400, dot0: 700, dot1: 1000, away: 600, gone: 500, rest: 100 } },
     drill: { slow: { up: 300, dwell: 1400 }, quick: { up: 180, dwell: 500 }, depth: 1, appear: 400, near: 300, far: 800 },
+    bitTape: { appear: 900, hold: 1000, wrap: 1500, away: 700 },
     screw: { slow: { up: 500, dwell: 1100 }, quick: { up: 350, dwell: 500 }, appear: 400, near: 300, far: 800 },
     bracket: { in: 300, move: 800 },
     lift: { fade: 800, up: 2500, rest: 1000 },
@@ -343,9 +344,30 @@
     var s = beat.start, e = s + beat.length;
     return (beat.joined ? 1 : Z.fade(t, s, s + 300)) * (beat.next ? (t < e ? 1 : 0) : 1 - Z.fade(t, e - 300, e));
   }
+  // Before the first hole: a screw held against the bit, its point level with the bit's tip; a little painter's tape
+  // wrapped round the bit at the screw's head; the screw away. From then on every hole goes in until the tape meets
+  // the trim. at: the first hole (the drill waits backed off from it); length: the screw's, in inches.
+  Builder.prototype.bitTape = function (o) {
+    var G = this.G, T = BEAT.bitTape, s = this.t, aim = o.aim || INTO, len = o.length || 1.25;
+    var tip = P.add(o.at, aim, -1.6), side = [0.42, 0, 0], held = s + T.appear, wrap = held + T.hold, away = wrap + T.wrap, e = away + T.away;
+    G.bitTape = { length: len, wrapped: wrap };
+    var beat = {
+      kind: 'bitTape', length: e - s, joined: false, next: false,
+      draw: function (sc, t) {
+        if (t < e || !beat.next) P.drill(sc, { tip: tip, aim: aim, op: Z.fade(t, s, s + 300) * (beat.next ? 1 : 1 - Z.fade(t, e - 300, e)), tapeAt: len, tapeK: Z.seg(t, wrap, wrap + 400) }); // the drill beat takes it from here
+        var off = 1.2 * (1 - Z.seg(t, held - 600, held)) + 1.2 * Z.seg(t, away, away + 500);
+        P.screw(sc, { at: P.add(P.add(tip, side, 1), [0, 1, 0], off), aim: aim, depth: 0, op: Z.fade(t, held - 600, held - 200, away, away + 500) });
+      },
+      marks: function (cam, t, c) {
+        return P.callout(cam, { at: P.add(tip, aim, -len - 0.14), text: c.copy.depthTape || 'Tape at the screw’s length', side: -1, dy: 30, op: Z.fade(t, wrap + 200, wrap + 600, e + 1500, e + 1900) });
+      }
+    };
+    G.tools.drill = { at: o.at, beat: beat };
+    return this.add(beat);
+  };
   // Drill a pilot hole at `at` (the dot there becomes a hole). bit: a value key; its size shows by the bit.
   Builder.prototype.drill = function (o) {
-    var G = this.G, D = BEAT.drill.depth, hk = G.holes[key(o.at)], v = o.bit ? this.value(o.bit) : null;
+    var G = this.G, tp = G.bitTape, D = tp ? tp.length : BEAT.drill.depth, hk = G.holes[key(o.at)], v = o.bit ? this.value(o.bit) : null;
     return toolBeat(this, 'drill', o, function (beat, T) {
       if (hk) hk.drilled = T.touch + 250;
       beat.draw = function (sc, t) {
@@ -354,7 +376,7 @@
         else P.hole(sc, { at: o.at, op: Z.fade(t, hk.drilled, hk.drilled + 100) });
         if (op <= 0.001) return;
         var p = beat.tip(t), into = t < T.touch ? -1.6 * (1 - p.k) : t <= T.back ? D * Z.seg(t, T.touch, T.touch + (T.back - T.touch) * 0.75) : D - (D + 1.6) * Z.seg(t, T.back, T.e);
-        P.drill(sc, { tip: P.add(p.at, T.aim, into), aim: T.aim, sunk: Math.max(0, into), op: op });
+        P.drill(sc, { tip: P.add(p.at, T.aim, into), aim: T.aim, sunk: Math.max(0, into), op: op, tapeAt: tp ? tp.length : 0 });
       };
       if (v) beat.marks = function (cam, t, c) {
         var text = (c.copy.bit || '{bit} bit').replace('{bit}', P.fmt(v[c.units], c.units, 'mark'));
@@ -366,12 +388,13 @@
   Builder.prototype.screw = function (o) {
     return toolBeat(this, 'screw', o, function (beat, T) {
       beat.draw = function (sc, t) {
+        // the screw's point: held off the hole on the screwdriver's tip, then at the hole as it turns in (sink)
         var p = beat.tip(t), sink = t < T.touch ? 0 : Z.seg(t, T.touch, T.back), turn = sink * 6 * Math.PI;
-        var head = P.add(p.at, T.aim, -1.25 * (1 - sink) - 1.4 * (1 - p.k));
+        var point = P.add(p.at, T.aim, -1.4 * (1 - p.k)), head = P.add(point, T.aim, -1.25 * (1 - sink));
         if (t >= T.back) P.screw(sc, { at: o.at, aim: T.aim, depth: 1, turn: 6 * Math.PI });
         var op = toolOp(beat, t);
         if (op <= 0.001) return;
-        if (t < T.back) P.screw(sc, { at: P.add(head, T.aim, 1.25), aim: T.aim, depth: 1, turn: turn, op: op * Z.fade(t, T.s, T.s + 250) });
+        if (t < T.back) P.screw(sc, { at: point, aim: T.aim, depth: sink, turn: turn, op: op * Z.fade(t, T.s, T.s + 250) });
         P.screwdriver(sc, { tip: P.add(head, T.aim, -0.06), aim: T.aim, turn: turn, op: op });
       };
     });

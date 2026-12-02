@@ -1519,7 +1519,7 @@
         },
         "4": {
           "label": "Percez un avant-trou de {bit} à chaque point",
-          "text": "À chaque point de crayon, percez un petit trou de {bit} bien droit dans le cadrage. Pas de chevilles : les vis tiennent dans le bois."
+          "text": "Tenez une vis contre la mèche, sa pointe au niveau du bout de la mèche, et enroulez un peu de ruban de peintre autour de la mèche à sa tête. À chaque point de crayon, percez un petit trou de {bit} bien droit dans le cadrage jusqu’à ce que le ruban touche le cadrage. Pas de chevilles : les vis tiennent dans le bois."
         },
         "5": {
           "label": "Vissez les supports",
@@ -1551,7 +1551,8 @@
       "copy": {
         "halfway": "À mi-chemin",
         "topTrim": "Haut au ras du cadrage",
-        "bit": "mèche de {bit}"
+        "bit": "mèche de {bit}",
+        "depthTape": "Ruban à la longueur de la vis"
       }
     },
     "install_clip_in_outside": {

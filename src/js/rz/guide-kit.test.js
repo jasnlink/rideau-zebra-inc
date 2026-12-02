@@ -263,3 +263,45 @@ test('mountBox decides where the installed blind and its brackets go', () => {
   assert.ok(Math.abs(b.installed.top - (b.bracketTop - kit.RZInstall.DROP)) < 1e-9);
   assert.ok(Math.abs(b.installed.top - b.installed.ch - b.installed.full - 30) < 1e-9, 'installed, it still rests on the sill');
 });
+
+// ---------- owner feedback: the outside install's screws and the tape on the bit ----------
+function capture(sc, t, pick) {
+  const out = [], render = kit.RZ3D.Scene.prototype.render;
+  kit.RZ3D.Scene.prototype.render = function (cam) { for (const it of this.items) if (pick(it)) out.push(it); return render.call(this, cam); };
+  try { sc.frame(t, {}, 'in'); } finally { kit.RZ3D.Scene.prototype.render = render; }
+  return out;
+}
+test('a screw going in stays on the screwdriver and never shows inside the trim', () => {
+  const sc = guide('install-outside'), box = P.mountBox('outside', 'window');
+  for (const b of sc.beats.filter((x) => x.kind === 'screw')) {
+    for (let t = b.start; t < b.start + b.length; t += 100) {
+      const pts = capture(sc, t, (it) => it.st.fill === '#8a837c' && it.st.layer === 5.55).flatMap((it) => (it.kind === 'face' ? it.rings[0] : [it.a, it.b]));
+      for (const p of pts) assert.ok(p[2] >= box.face - 0.02, `${t}: ${JSON.stringify(p)}`);
+    }
+  }
+});
+test('the drill carries tape at the screw’s length, and drills until it meets the trim', () => {
+  const sc = guide('install-outside');
+  const tape = sc.beats.find((b) => b.kind === 'bitTape');
+  assert.ok(tape, 'a tape-on-the-bit moment');
+  const drill = sc.beats.find((b) => b.kind === 'drill');
+  assert.ok(capture(sc, drill.start + drill.length / 2, (it) => it.st.fill === '#4f8fd6').length > 0, 'the tape is on the bit while drilling');
+  assert.match(sc.frame(tape.start + tape.length - 200, { depthTape: 'Tape at the screw’s length' }, 'in'), /Tape at the screw’s length/);
+});
+test('a callout sits beside its point, never on it', () => {
+  const cam = new kit.RZ3D.Camera([17.5, 60, 90], [17.5, 60, 0], 40, 480, 400), at = [40, 60, 0], q = cam.project(at); // right of centre: room on its left only
+  for (const side of [-1, 1]) {
+    const b = rectBoxes(P.callout(cam, { at, text: 'Tape at the screw’s length', side }))[0];
+    assert.ok(q[0] < b.x0 - 10 || q[0] > b.x1 + 10, `${side}: ${JSON.stringify(b)} vs ${q}`);
+  }
+});
+test('the drill is put away before the screws go in', () => {
+  const sc = guide('install-outside'), first = sc.beats.find((b) => b.kind === 'screw');
+  assert.equal(capture(sc, first.start + first.length / 2, (it) => it.st.fill === '#4f8fd6').length, 0, 'no taped drill while screwing');
+});
+test('a callout with no room either side goes above or below its point, still clear of it', () => {
+  const cam = new kit.RZ3D.Camera([17.5, 60, 90], [17.5, 60, 0], 40, 480, 400), at = [17.5, 60, 0], q = cam.project(at);
+  const b = rectBoxes(P.callout(cam, { at, text: 'Tape at the screw’s length', side: 1, dy: 6 }))[0];
+  assert.ok(b && inside(b), 'it shows, inside the drawing');
+  assert.ok(q[1] < b.y0 - 8 || q[1] > b.y1 + 8, `${JSON.stringify(b)} vs ${q}`);
+});

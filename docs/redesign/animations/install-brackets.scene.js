@@ -354,10 +354,11 @@
     // hole is drilled
     var bigOp = Z.fade(t, BIT_ON, BIT_ON + 400, BIT_OFF, BIT_OFF + 400), pbb = cam.project([XS[0], top - 0.02 - 1.6 - 1.1, HZ[0]]);
     if (pbb && bigOp > 0) marks += hair(pbb, pbb[0] - 70, pbb[1] + 40, bigOp) + Z.label(pbb[0] - 70, pbb[1] + 40, u.bit, { dark: true, size: 16, opacity: bigOp });
-    // the tape at the screw's length, until the first hole is in to it
-    var tapeOp = Z.fade(t, TAPE0 + 200, TAPE0 + 600, touchAt(D0, HT, 0) + HT[0].dwell, touchAt(D0, HT, 0) + HT[0].dwell + 400);
-    var pt5 = cam.project([dr.x + 0.12, tipY - DEPTH - 0.14, dr.z]);
-    if (pt5 && tapeOp > 0) marks += hair(pt5, pt5[0] + 105, pt5[1] + 6, tapeOp) + Z.label(pt5[0] + 105, pt5[1] + 6, copy.depthTape || 'Tape at the screw\'s length', { opacity: tapeOp });
+    // the tape at the screw's length
+    // it gives way to the bit's size as the drill goes up to the first hole
+    var tapeOp = Z.fade(t, TAPE0 + 200, TAPE0 + 600, D0 - 600, D0 - 200);
+    // beside the tape, never over it (the kit's callout: its near edge clear of the tape, on the side with room)
+    if (tapeOp > 0) marks += root.RZParts.callout(cam, { at: [dr.x + 0.12, tipY - DEPTH - 0.14, dr.z], text: copy.depthTape || 'Tape at the screw\'s length', side: 1, gap: 28, dy: 6, op: tapeOp });
     var bitOp = Z.fade(t, D0 - 300, D0 + 100, downAt(D0, HT, 0), downAt(D0, HT, 0) + 400);
     var pb = cam.project([XS[0], top - 1.2, HZ[0]]);
     if (pb && bitOp > 0) {

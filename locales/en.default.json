@@ -1519,7 +1519,7 @@
         },
         "4": {
           "label": "Drill a {bit} pilot hole at each mark",
-          "text": "At each pencil dot, drill a small {bit} hole straight into the trim. No anchors: the screws hold in the wood."
+          "text": "Hold a screw against the bit, its point level with the bit’s tip, and wrap a little painter’s tape round the bit at its head. At each pencil dot, drill a small {bit} hole straight into the trim until the tape meets it. No anchors: the screws hold in the wood."
         },
         "5": {
           "label": "Screw the brackets on",
@@ -1551,7 +1551,8 @@
       "copy": {
         "halfway": "Halfway",
         "topTrim": "Top level with the trim",
-        "bit": "{bit} bit"
+        "bit": "{bit} bit",
+        "depthTape": "Tape at the screw’s length"
       }
     },
     "install_clip_in_outside": {

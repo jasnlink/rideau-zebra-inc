@@ -10,7 +10,8 @@
     3 Hold each bracket, mark its screw holes: close on each mark; a bracket comes to the trim, low, and slides up
       until its top is level with the top of the trim; the pencil marks through its two holes; it comes away. The
       first slowly, the others quicker.
-    4 Drill a 1/8 in pilot hole at each mark: the camera follows the drill from dot to dot; each becomes a hole.
+    4 Drill a 1/8 in pilot hole at each mark: a screw held against the bit, tape wrapped on the bit at its length;
+      the camera follows the drill from dot to dot, each hole in until the tape meets the trim.
     5 Screw the brackets on: each bracket back over its holes, a screw turned into each; then back out, and the
       space the blind's top takes shows faintly under them (it clips in next).
 */
@@ -29,7 +30,8 @@
     finished: { eye: [46, 86, 52], target: [17.5, 77, 0], fov: 42 }
   };
   function atBracket(x) { var s = side(x); return { eye: [x + s * 8, TRIM_TOP - 2, 22], target: [x + s * 2, TRIM_TOP - 2.2, F], fov: 40 }; }
-  function atDrill(x) { var s = side(x); return { eye: [x + s * 13, TRIM_TOP - 5, 30], target: [x + s * 3, TRIM_TOP - 3.5, F], fov: 42 }; }
+  // beside the tools, to see them side on (the approved guide's shot, on the trim)
+  function atDrill(x) { var s = side(x); return { eye: [x + s * 12, TRIM_TOP + 3, 9], target: [x + s * 1.2, TRIM_TOP - 1.2, 2.4], fov: 42 }; }
   var holes = XS.map(function (x) { return P.bracketHoles(x, box); });
 
   root.RZGuide('install-outside', {
@@ -57,7 +59,7 @@
     })
     .step(function (b) {
       // the camera goes with the drill from bracket to bracket
-      b.look(atDrill(XS[0]));
+      b.look(atDrill(XS[0])).bitTape({ at: holes[0][0] });
       XS.forEach(function (x, i) {
         b.drill({ at: holes[i][0], slow: i === 0, bit: i === 0 ? 'bit' : null, follow: i ? atDrill(x) : null })
           .drill({ at: holes[i][1], slow: i === 0 });

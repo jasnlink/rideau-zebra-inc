@@ -1284,8 +1284,20 @@
   var I = root.RZInstall;
   function visible(o) { return o.op === undefined || o.op > 0.001; }
   function pencil(s, o) { if (visible(o)) place(s, function (t) { I.pencil(t, 0, 0, 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim)); }
-  // The drill: sunk is how far its bit is into the wood.
-  function drill(s, o) { if (visible(o)) place(s, function (t) { I.drill(t, 0, 0, 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim, o.sunk)); }
+  // The drill: sunk is how far its bit is into the wood. tapeAt: a flag of blue painter's tape wrapped on the bit that
+  // far from its tip (tapeK 0..1 as it is wrapped on).
+  function drill(s, o) {
+    if (!visible(o)) return;
+    place(s, function (t) {
+      I.drill(t, 0, 0, 0, { opacity: o.op, layer: 5.6 });
+      var k = o.tapeK === undefined ? 1 : o.tapeK;
+      if (o.tapeAt && k > 0) {
+        var y = -o.tapeAt, st = { fill: '#4f8fd6', stroke: '#2f6db0', sw: 0.3, opacity: (o.op === undefined ? 1 : o.op) * Math.min(1, k * 1.5), layer: 5.65, sort: false };
+        t.prism(I.ring(0, 0, 0.13, 8), y - 0.28, y, st, 'y');
+        t.face([[0.12, y - 0.27, 0], [0.12 + 0.5 * k, y - 0.27, 0], [0.12 + 0.5 * k, y - 0.01, 0], [0.12, y - 0.01, 0]], null, st);
+      }
+    }, aimed(o.tip, o.aim, o.sunk));
+  }
   function screwdriver(s, o) { if (visible(o)) place(s, function (t) { I.screwdriver(t, 0, 0, 0, o.turn || 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim)); }
   // A screw going in at `at` along aim: depth 0 its point touching, 1 its head home. Only what is out is drawn.
   function screw(s, o) {
@@ -1355,6 +1367,26 @@
     if (op <= 0.001) return '';
     return Z.label(x, y, o.text, { dark: o.dark, opacity: op, size: o.size });
   }
+  // A label beside a small thing (tape on a bit), joined to it by a hairline: its near edge gap px to one side
+  // (side 1 right, -1 left; the other side when that one has no room), dy px up or down, so it never covers the point.
+  function callout(cam, o) {
+    var q = cam.project(o.at), op = o.op === undefined ? 1 : o.op;
+    if (!q || op <= 0.001) return '';
+    var side = o.side || 1, w = Math.round(textWidth(o.text, 14) + 18), gap = o.gap || 24, y = q[1] + (o.dy || 0);
+    var room = function (sd) { var c = q[0] + sd * (gap + w / 2); return c - w / 2 >= PAD && c + w / 2 <= VW - PAD; };
+    var x;
+    if (!room(side) && room(-side)) side = -side; // the other side, when this one has no room
+    if (room(side)) x = q[0] + side * (gap + w / 2);
+    else { // no room either side: above or below it, kept inside the drawing
+      x = Z.clamp(q[0], PAD + w / 2, VW - PAD - w / 2);
+      y = q[1] + ((o.dy || 0) >= 0 ? 1 : -1) * Math.max(Math.abs(o.dy || 0), gap + 12);
+    }
+    op *= edgeFade(x, y, w, 24);
+    if (op <= 0.001) return '';
+    var beside = Math.abs(y - q[1]) < 24, ex = beside ? x - side * w / 2 : Z.clamp(q[0], x - w / 2 + 6, x + w / 2 - 6), ey = beside ? y : y + (y > q[1] ? -12 : 12);
+    return '<g opacity="' + (Math.round(op * 100) / 100) + '"><line x1="' + q[0].toFixed(1) + '" y1="' + q[1].toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#1c1917" stroke-width="1"/>' +
+      '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.4" fill="#1c1917"/></g>' + Z.label(x, y, o.text, { dark: o.dark, opacity: op });
+  }
   // An indigo tag ("Fits") at a world point, moved off by off.
   function tag(cam, o) {
     var q = cam.project(o.at), op = o.op === undefined ? 1 : o.op;
@@ -1401,7 +1433,7 @@
   root.RZParts = {
     OUT: OUT, fmt: fmt, textWidth: textWidth, add: add, frameOn: frameOn,
     mountBox: mountBox, blind: blind, blindGhost: blindGhost, tape: tape, line3d: line3d,
-    value: value, tag: tag, bubble: bubble, VW: VW, VH: VH,
+    value: value, tag: tag, bubble: bubble, callout: callout, VW: VW, VH: VH,
     place: place, aimed: aimed, shallow: shallow, pencil: pencil, drill: drill, screwdriver: screwdriver, screw: screw,
     mark: mark, dot: dot, hole: hole, bracket: bracket, bracketHoles: bracketHoles, bracketMarks: bracketMarks
   };
@@ -1448,6 +1480,7 @@
     markHoles: { slow: { up: 1000, slide: 800, dot0: 1900, dot1: 2100, away: 900, gone: 800, rest: 400 },
       quick: { up: 600, slide: 400, dot0: 700, dot1: 1000, away: 600, gone: 500, rest: 100 } },
     drill: { slow: { up: 300, dwell: 1400 }, quick: { up: 180, dwell: 500 }, depth: 1, appear: 400, near: 300, far: 800 },
+    bitTape: { appear: 900, hold: 1000, wrap: 1500, away: 700 },
     screw: { slow: { up: 500, dwell: 1100 }, quick: { up: 350, dwell: 500 }, appear: 400, near: 300, far: 800 },
     bracket: { in: 300, move: 800 },
     lift: { fade: 800, up: 2500, rest: 1000 },
@@ -1752,9 +1785,30 @@
     var s = beat.start, e = s + beat.length;
     return (beat.joined ? 1 : Z.fade(t, s, s + 300)) * (beat.next ? (t < e ? 1 : 0) : 1 - Z.fade(t, e - 300, e));
   }
+  // Before the first hole: a screw held against the bit, its point level with the bit's tip; a little painter's tape
+  // wrapped round the bit at the screw's head; the screw away. From then on every hole goes in until the tape meets
+  // the trim. at: the first hole (the drill waits backed off from it); length: the screw's, in inches.
+  Builder.prototype.bitTape = function (o) {
+    var G = this.G, T = BEAT.bitTape, s = this.t, aim = o.aim || INTO, len = o.length || 1.25;
+    var tip = P.add(o.at, aim, -1.6), side = [0.42, 0, 0], held = s + T.appear, wrap = held + T.hold, away = wrap + T.wrap, e = away + T.away;
+    G.bitTape = { length: len, wrapped: wrap };
+    var beat = {
+      kind: 'bitTape', length: e - s, joined: false, next: false,
+      draw: function (sc, t) {
+        if (t < e || !beat.next) P.drill(sc, { tip: tip, aim: aim, op: Z.fade(t, s, s + 300) * (beat.next ? 1 : 1 - Z.fade(t, e - 300, e)), tapeAt: len, tapeK: Z.seg(t, wrap, wrap + 400) }); // the drill beat takes it from here
+        var off = 1.2 * (1 - Z.seg(t, held - 600, held)) + 1.2 * Z.seg(t, away, away + 500);
+        P.screw(sc, { at: P.add(P.add(tip, side, 1), [0, 1, 0], off), aim: aim, depth: 0, op: Z.fade(t, held - 600, held - 200, away, away + 500) });
+      },
+      marks: function (cam, t, c) {
+        return P.callout(cam, { at: P.add(tip, aim, -len - 0.14), text: c.copy.depthTape || 'Tape at the screw’s length', side: -1, dy: 30, op: Z.fade(t, wrap + 200, wrap + 600, e + 1500, e + 1900) });
+      }
+    };
+    G.tools.drill = { at: o.at, beat: beat };
+    return this.add(beat);
+  };
   // Drill a pilot hole at `at` (the dot there becomes a hole). bit: a value key; its size shows by the bit.
   Builder.prototype.drill = function (o) {
-    var G = this.G, D = BEAT.drill.depth, hk = G.holes[key(o.at)], v = o.bit ? this.value(o.bit) : null;
+    var G = this.G, tp = G.bitTape, D = tp ? tp.length : BEAT.drill.depth, hk = G.holes[key(o.at)], v = o.bit ? this.value(o.bit) : null;
     return toolBeat(this, 'drill', o, function (beat, T) {
       if (hk) hk.drilled = T.touch + 250;
       beat.draw = function (sc, t) {
@@ -1763,7 +1817,7 @@
         else P.hole(sc, { at: o.at, op: Z.fade(t, hk.drilled, hk.drilled + 100) });
         if (op <= 0.001) return;
         var p = beat.tip(t), into = t < T.touch ? -1.6 * (1 - p.k) : t <= T.back ? D * Z.seg(t, T.touch, T.touch + (T.back - T.touch) * 0.75) : D - (D + 1.6) * Z.seg(t, T.back, T.e);
-        P.drill(sc, { tip: P.add(p.at, T.aim, into), aim: T.aim, sunk: Math.max(0, into), op: op });
+        P.drill(sc, { tip: P.add(p.at, T.aim, into), aim: T.aim, sunk: Math.max(0, into), op: op, tapeAt: tp ? tp.length : 0 });
       };
       if (v) beat.marks = function (cam, t, c) {
         var text = (c.copy.bit || '{bit} bit').replace('{bit}', P.fmt(v[c.units], c.units, 'mark'));
@@ -1775,12 +1829,13 @@
   Builder.prototype.screw = function (o) {
     return toolBeat(this, 'screw', o, function (beat, T) {
       beat.draw = function (sc, t) {
+        // the screw's point: held off the hole on the screwdriver's tip, then at the hole as it turns in (sink)
         var p = beat.tip(t), sink = t < T.touch ? 0 : Z.seg(t, T.touch, T.back), turn = sink * 6 * Math.PI;
-        var head = P.add(p.at, T.aim, -1.25 * (1 - sink) - 1.4 * (1 - p.k));
+        var point = P.add(p.at, T.aim, -1.4 * (1 - p.k)), head = P.add(point, T.aim, -1.25 * (1 - sink));
         if (t >= T.back) P.screw(sc, { at: o.at, aim: T.aim, depth: 1, turn: 6 * Math.PI });
         var op = toolOp(beat, t);
         if (op <= 0.001) return;
-        if (t < T.back) P.screw(sc, { at: P.add(head, T.aim, 1.25), aim: T.aim, depth: 1, turn: turn, op: op * Z.fade(t, T.s, T.s + 250) });
+        if (t < T.back) P.screw(sc, { at: point, aim: T.aim, depth: sink, turn: turn, op: op * Z.fade(t, T.s, T.s + 250) });
         P.screwdriver(sc, { tip: P.add(head, T.aim, -0.06), aim: T.aim, turn: turn, op: op });
       };
     });
