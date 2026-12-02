@@ -17,13 +17,14 @@ export function lineProperties(win, L) {
   const unit = win.unit;
   // Without the readings behind them (quick entry, or a window rebuilt from a cart line) only the sizes are written.
   const has = (list) => Array.isArray(list) && list.length > 0;
-  const quick = win.source === 'quick' || !(win.readings && has(win.readings.width) && has(win.readings.height));
+  const quick = win.source === 'quick' || win.source === 'expert-size' || !(win.readings && has(win.readings.width) && has(win.readings.height));
   const x = formatLength(OVERLAP[unit], unit);
   const reasonText = (reason) => ({
     narrowest: () => R.narrowest, longest: () => R.longest, shortest: () => R.shortest,
     overlap: () => R.overlap.replace('{x}', x), 'past-trim': () => R.past_trim.replace('{x}', x), 'on-sill': () => R.on_sill.replace('{x}', x),
     track: () => R.track.replace('{x}', formatLength(CURTAIN.past[unit], unit)),
     'off-floor': () => R.off_floor.replace('{x}', formatLength(CURTAIN.gap[unit], unit)),
+    'below-trim-top': () => R.below_trim_top.replace('{x}', x),
   }[reason] || (() => null))();
   const withReason = (value, reason) => {
     const why = reasonText(reason);
@@ -53,12 +54,13 @@ export function lineProperties(win, L) {
     if (win.mount === 'inside') out[K.height_measured] = readings(hr, unit);
     else {
       const where = curtain ? (win.track === 'ceiling' ? W.ceiling_to_floor : W.mark_to_floor)
-        : win.covers === 'patio' ? W.to_floor : win.sill === false ? W.to_trim_bottom : W.to_sill;
+        : win.covers === 'patio' ? W.to_floor : win.sill === false ? W.to_trim_bottom : win.sill == null ? W.from_trim_top : W.to_sill;
       out[K.height_measured] = `${formatLength(hr[0], unit)}, ${where}`;
     }
   }
   out[K.height] = withReason(win.height, h.reason);
   if (!quick && !curtain && win.covers !== 'patio' && win.sill != null) out[K.sill] = win.sill ? W.yes : W.no;
+  if (win.entry === 'expert') out[K.entry] = W.expert_entry; // passed expert entry's gate: on record with the order
   out._window = win.id;
   return out;
 }

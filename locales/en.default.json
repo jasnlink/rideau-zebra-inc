@@ -1758,7 +1758,8 @@
             "height_measured": "Height measured",
             "height": "Height",
             "sill": "Sill",
-            "track": "Track"
+            "track": "Track",
+            "entry": "Measured with"
           },
           "words": {
             "inside": "Inside",
@@ -1777,7 +1778,9 @@
             "wall": "On the wall",
             "ceiling": "On the ceiling",
             "mark_to_floor": "from the mark to the floor",
-            "ceiling_to_floor": "from the ceiling to the floor"
+            "ceiling_to_floor": "from the ceiling to the floor",
+            "expert_entry": "Expert entry",
+            "from_trim_top": "from the top of the trim"
           },
           "reasons": {
             "narrowest": "the narrowest",
@@ -1787,7 +1790,8 @@
             "past_trim": "{x} past the trim",
             "on_sill": "{x} more, to rest on the sill",
             "track": "the trim plus {x} each side for the track",
-            "off_floor": "{x} off the floor"
+            "off_floor": "{x} off the floor",
+            "below_trim_top": "{x} more"
           }
         },
         "have_us_install": "Have us install your blinds (+ {{ installPrice }} each)",

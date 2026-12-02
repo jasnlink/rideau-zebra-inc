@@ -13,7 +13,8 @@ export const ORDER_LABELS = {
       "height_measured": "Height measured",
       "height": "Height",
       "sill": "Sill",
-      "track": "Track"
+      "track": "Track",
+      "entry": "Measured with"
     },
     "words": {
       "inside": "Inside",
@@ -32,7 +33,9 @@ export const ORDER_LABELS = {
       "wall": "On the wall",
       "ceiling": "On the ceiling",
       "mark_to_floor": "from the mark to the floor",
-      "ceiling_to_floor": "from the ceiling to the floor"
+      "ceiling_to_floor": "from the ceiling to the floor",
+      "expert_entry": "Expert entry",
+      "from_trim_top": "from the top of the trim"
     }
   },
   "fr": {
@@ -47,7 +50,8 @@ export const ORDER_LABELS = {
       "height_measured": "Hauteur mesurée",
       "height": "Hauteur",
       "sill": "Rebord",
-      "track": "Rail"
+      "track": "Rail",
+      "entry": "Mesuré avec"
     },
     "words": {
       "inside": "Intérieur",
@@ -66,7 +70,9 @@ export const ORDER_LABELS = {
       "wall": "Au mur",
       "ceiling": "Au plafond",
       "mark_to_floor": "du repère jusqu’au plancher",
-      "ceiling_to_floor": "du plafond jusqu’au plancher"
+      "ceiling_to_floor": "du plafond jusqu’au plancher",
+      "expert_entry": "Saisie experte",
+      "from_trim_top": "à partir du haut du cadrage"
     }
   }
 };

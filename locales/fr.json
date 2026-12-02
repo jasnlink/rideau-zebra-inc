@@ -1759,7 +1759,8 @@
             "height_measured": "Hauteur mesurée",
             "height": "Hauteur",
             "sill": "Rebord",
-            "track": "Rail"
+            "track": "Rail",
+            "entry": "Mesuré avec"
           },
           "words": {
             "inside": "Intérieur",
@@ -1778,7 +1779,9 @@
             "wall": "Au mur",
             "ceiling": "Au plafond",
             "mark_to_floor": "du repère jusqu’au plancher",
-            "ceiling_to_floor": "du plafond jusqu’au plancher"
+            "ceiling_to_floor": "du plafond jusqu’au plancher",
+            "expert_entry": "Saisie experte",
+            "from_trim_top": "à partir du haut du cadrage"
           },
           "reasons": {
             "narrowest": "la plus étroite",
@@ -1788,7 +1791,8 @@
             "past_trim": "{x} sous le cadrage",
             "on_sill": "{x} de plus, pour reposer sur le rebord",
             "track": "le cadrage plus {x} de chaque côté pour le rail",
-            "off_floor": "{x} au-dessus du plancher"
+            "off_floor": "{x} au-dessus du plancher",
+            "below_trim_top": "{x} de plus"
           }
         },
         "have_us_install": "Faites installer vos stores (+ {{ installPrice }} chacun)",

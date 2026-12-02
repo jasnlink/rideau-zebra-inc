@@ -68,6 +68,7 @@ export function rebuildWindow(item, labelsByLocale) {
     depth: mount === 'inside' ? inUnit(depth, unit) : null,
     readings: { width: [], height: [] },
     source: 'cart',
+    ...(isWord(prop(item, labelsByLocale, 'entry'), labelsByLocale, 'expert_entry') ? { entry: 'expert' } : {}),
     next: null,
   };
 }

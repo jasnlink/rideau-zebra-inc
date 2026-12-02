@@ -95,3 +95,27 @@ test('a ceiling curtain in cm, in French', () => {
   assert.equal(p['Profondeur'], undefined);
   assert.equal(p['Rebord'], undefined);
 });
+
+// Expert entry: the order line says how a window was measured, so the gate's tick is on record.
+const EX = { ...EN, keys: { ...EN.keys, entry: 'Measured with' }, words: { ...EN.words, expert_entry: 'Expert entry', from_trim_top: 'from the top of the trim' }, reasons: { ...EN.reasons, below_trim_top: '{x} more' } };
+const expertOutside = { id: 'w_e1', room: 'Bedroom', which: '', covers: 'window', mount: 'outside', unit: 'in', sill: null, depth: null, width: 45.5, height: 62, readings: { width: [41.5], height: [60] }, source: 'expert', entry: 'expert' };
+test('an expert window, what was measured, exactly as checkout shows it', () => {
+  const p = lineProperties(expertOutside, EX);
+  assert.deepEqual(Object.entries(p), [
+    ['Room name', 'Bedroom'], ['Covers', 'Window'], ['Mount Type', 'Outside'], ['Depth', 'N/A'],
+    ['Width measured', '41 ½ in across the trim'], ['Width', '45 ½ in, 2 in past the trim each side'],
+    ['Height measured', '60 in, from the top of the trim'], ['Height', '62 in, 2 in more'],
+    ['Measured with', 'Expert entry'], ['_window', 'w_e1'],
+  ]);
+});
+test("an expert window typed as the blind's size carries only sizes and the mark", () => {
+  const p = lineProperties({ ...expertOutside, source: 'expert-size' }, EX);
+  assert.equal(p['Width measured'], undefined);
+  assert.equal(p['Height measured'], undefined);
+  assert.equal(p['Width'], '45 ½ in');
+  assert.equal(p['Measured with'], 'Expert entry');
+});
+test('a legacy quick window is never marked', () => {
+  const p = lineProperties({ ...expertOutside, source: 'quick', entry: undefined }, EX);
+  assert.equal(p['Measured with'], undefined);
+});

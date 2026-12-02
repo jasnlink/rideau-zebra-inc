@@ -290,3 +290,12 @@ test('no heading when nothing made to measure is in the order', () => {
   const m = groupCart(windows, [chair()], catalog, ladders, L); // windows measured, none ordered
   assert.equal(showAlso(m, [chair()], new Set()), false);
 });
+
+test("a line marked Measured with: Expert entry rebuilds a window with entry 'expert'", () => {
+  const LX = { en: { ...L.en, keys: { ...L.en.keys, entry: 'Measured with' }, words: { ...L.en.words, expert_entry: 'Expert entry' } },
+    fr: { ...L.fr, keys: { ...L.fr.keys, entry: 'Mesuré avec' }, words: { ...L.fr.words, expert_entry: 'Saisie experte' } } };
+  const base = { 'Room name': 'Den', 'Mount Type': 'Outside', Width: '45 ½ in', Height: '62 in', Depth: 'N/A' };
+  assert.equal(rebuildWindow({ key: 'k', properties: { ...base, 'Measured with': 'Expert entry' } }, LX).entry, 'expert');
+  assert.equal(rebuildWindow({ key: 'k', properties: { ...base, 'Mesuré avec': 'Saisie experte' } }, LX).entry, 'expert');
+  assert.equal(rebuildWindow({ key: 'k', properties: base }, LX).entry, undefined);
+});
