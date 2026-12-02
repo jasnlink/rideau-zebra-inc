@@ -138,9 +138,7 @@ function render() {
   if (!list.length) {
     root.innerHTML = `<div class="font-medium text-lg">${esc(step())}${esc(T.heading_one)}</div>` +
       `<div class="mt-3 rounded-md bg-surface-100 p-4"><div class="font-medium">${esc(T.empty_title)}</div>` +
-      `<p class="mt-1 text-sm text-content-secondary">${esc(T.empty_text)}</p><div class="mt-3">${buttons(T.measure)}</div>` +
-      // Typed-in sizes are a blind's (inside or outside); a curtain is measured step by step.
-      (product.kind === 'curtain' ? '' : `<button type="button" class="mt-3 text-sm font-medium underline underline-offset-2 rz-focus" data-yw-quick>${esc(T.have_sizes)}${ARROW}</button>`) + `</div>${offline}${quiet}`;
+      `<p class="mt-1 text-sm text-content-secondary">${esc(T.empty_text)}</p><div class="mt-3">${buttons(T.measure)}</div></div>${offline}${quiet}`;
   } else {
     const inCart = list.filter((r) => r.blind).length;
     const sel = picked();
@@ -234,7 +232,6 @@ function bind() {
     const b = e.target.closest('button');
     if (!b || !root.contains(b)) return;
     if (b.hasAttribute('data-yw-measure')) open({});
-    else if (b.hasAttribute('data-yw-quick')) open({ startAt: 'quick' });
     else if (b.dataset.ywEdit) open({ windowId: b.dataset.ywEdit });
     else if (b.dataset.ywContinue) open({ windowId: b.dataset.ywContinue });
     else if (b.dataset.ywOutside) {

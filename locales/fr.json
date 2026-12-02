@@ -297,7 +297,8 @@
     "help": "Aide",
     "how_to_measure": "Comment mesurer",
     "how_to_install": "Comment installer",
-    "service_line": "Vous préférez les installer vous-même? Chaque étape est dans notre guide."
+    "service_line": "Vous préférez les installer vous-même? Chaque étape est dans notre guide.",
+    "expert_entry": "Saisie experte pour installateurs"
   },
   "install_page": {
     "title": "Comment installer vos stores",
@@ -339,7 +340,10 @@
     "breadcrumb": "Comment mesurer",
     "lede": "Placez-vous à la fenêtre avec un ruban à mesurer en acier. Chaque étape montre où le tenir et quel chiffre garder. En mesurant avec nous, chaque chiffre est gardé au fur et à mesure, et chaque store affiche ensuite son prix pour votre fenêtre.",
     "measure": "Mesurer une fenêtre",
-    "have": "Déjà mesuré? Entrez vos mesures",
+    "expert_eyebrow": "Pour installateurs et designers",
+    "expert_title": "Saisie experte",
+    "expert_text": "Toutes vos fenêtres sur un seul formulaire. Entrez ce que vous avez mesuré et nous ajoutons le chevauchement comme le guide, ou entrez la taille finie de chaque store. Il n’y a pas de guide et rien ne vérifie vos mesures : c’est pour les gens qui mesurent déjà pour des stores.",
+    "expert_open": "Ouvrir la saisie experte",
     "covering": "Que voulez-vous couvrir?",
     "window": "Une fenêtre",
     "patio": "Une porte-patio",
@@ -543,7 +547,6 @@
     },
     "continue": "Continuer à mesurer",
     "another": "Mesurer une autre fenêtre",
-    "several": "Entrer plusieurs mesures d’un coup",
     "not_in_order_one": "{names} n’est pas dans cette commande. Ses mesures restent gardées pour plus tard.",
     "not_in_order": "{names} ne sont pas dans cette commande. Leurs mesures restent gardées pour plus tard.",
     "and": "et",
@@ -552,7 +555,6 @@
     "empty_title": "Commencez par une fenêtre",
     "empty_text": "Mesurez une fois et chaque store affiche son prix pour votre fenêtre. Cela prend environ 5 minutes, et nous vous montrons chaque étape.",
     "empty_measure": "Mesurer une fenêtre",
-    "empty_have": "Déjà mesuré? Entrez vos mesures",
     "empty_shop": "Voir tous les stores",
     "loading": "Recherche des stores qui conviennent…",
     "not_in_order_many": "{n} de vos {total} fenêtres ne sont pas dans cette commande. Leurs mesures restent gardées pour plus tard.",
@@ -597,7 +599,6 @@
     "empty_title": "Mesurons votre fenêtre",
     "empty_text": "Environ 5 minutes avec un ruban à mesurer. Nous vous montrons chaque étape, et gardons tout au fur et à mesure.",
     "measure": "Mesurer une fenêtre",
-    "have_sizes": "Vous avez déjà vos mesures? Entrez-les",
     "another": "Mesurer une autre fenêtre",
     "edit": "Modifier {name}",
     "continue": "Continuer à mesurer",
@@ -695,7 +696,9 @@
       "next": "Commencer : intérieur ou extérieur",
       "unit_locked_in": "Mesurée en pouces",
       "unit_locked_cm": "Mesurée en centimètres",
-      "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?"
+      "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?",
+      "expert_lead": "Installateur ou designer?",
+      "expert_link": "Saisie experte"
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
@@ -818,8 +821,8 @@
       "back_to_cart": "Retour à votre panier"
     },
     "quick": {
-      "title": "Déjà mesuré? Entrez vos fenêtres",
-      "lede": "Un bloc par fenêtre. La pièce et « laquelle » la nomment, comme dans les étapes.",
+      "title": "Saisie experte",
+      "lede": "Un bloc par fenêtre. Rien ici ne vérifie vos mesures.",
       "room": "Pièce",
       "which": "Laquelle (facultatif)",
       "only_one": "La seule",
@@ -834,12 +837,25 @@
       "no_depth": "Pas de profondeur à l’extérieur",
       "note": "Les mesures sont celles du store : une largeur extérieure comprend déjà le débord.",
       "add": "Ajouter une autre fenêtre",
-      "guided": "Vous ne savez pas comment mesurer? Suivez les étapes guidées",
+      "guided": "Mesurer plutôt avec les étapes guidées",
       "save": "Enregistrer {n} fenêtres",
       "save_one": "Enregistrer 1 fenêtre",
       "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur.",
       "need_which": "Vous avez déjà une fenêtre dans la pièce {room}. Choisissez « Laquelle » pour que chacune ait son nom.",
-      "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à « Laquelle »."
+      "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à « Laquelle ».",
+      "typing": "Vous entrez",
+      "typing_measured": "Ce que vous avez mesuré",
+      "typing_size": "La taille du store",
+      "note_measured": "Entrez ce que votre ruban indique. Nous calculons la taille de chaque store comme le guide.",
+      "answer": "Nous le fabriquerons à {w} × {h}.",
+      "save_this": "Enregistrer cette fenêtre",
+      "w_inside": "Largeur la plus étroite",
+      "h_inside": "Hauteur la plus longue",
+      "h_inside_patio": "Hauteur la plus courte",
+      "w_outside": "D’un bord à l’autre du cadrage",
+      "w_outside_patio": "D’un bord à l’autre du cadrage",
+      "h_outside": "Hauteur à partir du haut du cadrage",
+      "h_outside_patio": "Du haut du cadrage au plancher"
     },
     "curtain": {
       "ready_title": "Mesurons pour votre rideau",
@@ -881,6 +897,19 @@
         "update_failed": "Nous n’avons pas pu mettre à jour son rideau dans votre panier. Réessayez Modifier les mesures, ou appelez le (450) 912-9327."
       },
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un store?"
+    },
+    "gate": {
+      "title": "Saisie experte",
+      "lede": "Pour les installateurs, les designers et quiconque mesure déjà pour des stores.",
+      "no_guide_lead": "Pas de guide.",
+      "no_guide": "Toutes les fenêtres vont sur un seul formulaire, en pouces ou en centimètres.",
+      "no_checks_lead": "Aucune vérification.",
+      "no_checks": "Les trois mesures du guide, la vérification de la profondeur et ses avertissements ne s’appliquent pas ici.",
+      "cut_lead": "Vos mesures, coupées telles quelles.",
+      "cut": "Entrez ce que vous avez mesuré et nous ajoutons le chevauchement, ou entrez la taille finie de chaque store.",
+      "tick": "Je mesure pour des stores et je connais la différence entre une pose intérieure et une pose extérieure.",
+      "note": "Cet appareil s’en souviendra : la prochaine fois, Mesurer une fenêtre ouvre la saisie experte.",
+      "open": "Ouvrir la saisie experte"
     }
   },
   "guide_player": {

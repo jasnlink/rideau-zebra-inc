@@ -27,7 +27,9 @@
       "next": "Start: inside or outside",
       "unit_locked_in": "Measured in inches",
       "unit_locked_cm": "Measured in centimetres",
-      "same_window": "Already measured this window for a curtain?"
+      "same_window": "Already measured this window for a curtain?",
+      "expert_lead": "Installer or designer?",
+      "expert_link": "Expert entry"
     },
     "mount": {
       "title": "Inside or outside the frame?",
@@ -150,8 +152,8 @@
       "back_to_cart": "Back to your cart"
     },
     "quick": {
-      "title": "Already measured? Enter your windows",
-      "lede": "One block per window. The room and “which one” name it, as in the steps.",
+      "title": "Expert entry",
+      "lede": "One block per window. Nothing here checks your numbers.",
       "room": "Room",
       "which": "Which one (optional)",
       "only_one": "Only one",
@@ -166,12 +168,25 @@
       "no_depth": "No depth for outside",
       "note": "Sizes are the blind’s own: an outside width already includes the overlap.",
       "add": "Add another window",
-      "guided": "Not sure how to measure? Use the guided steps",
+      "guided": "Measure with the guided steps instead",
       "save": "Save {n} windows",
       "save_one": "Save 1 window",
       "missing_depth": "Add the frame depth for an inside mount, or switch it to outside.",
       "need_which": "You already have a {room} window. Pick “Which one” so each has its own name.",
-      "name_taken": "You already have a window called {name}. Pick another “Which one”."
+      "name_taken": "You already have a window called {name}. Pick another “Which one”.",
+      "typing": "You’re typing",
+      "typing_measured": "What you measured",
+      "typing_size": "The blind’s size",
+      "note_measured": "Type what your tape read. We work out each blind’s size the way the guide does.",
+      "answer": "We’ll make it {w} × {h}.",
+      "save_this": "Save this window",
+      "w_inside": "Narrowest width",
+      "h_inside": "Longest height",
+      "h_inside_patio": "Shortest height",
+      "w_outside": "Across the trim",
+      "w_outside_patio": "Across the casing",
+      "h_outside": "Height from the top of the trim",
+      "h_outside_patio": "Casing top to floor"
     },
     "curtain": {
       "ready_title": "Let’s measure for your curtain",
@@ -213,6 +228,19 @@
         "update_failed": "We couldn’t update its curtain in your cart. Try Change sizes again, or call (450) 912-9327."
       },
       "same_window": "Already measured this window for a blind?"
+    },
+    "gate": {
+      "title": "Expert entry",
+      "lede": "For installers, designers and anyone who already measures for blinds.",
+      "no_guide_lead": "No guide.",
+      "no_guide": "Every window goes on one form, in inches or centimetres.",
+      "no_checks_lead": "No checks.",
+      "no_checks": "The guide’s three readings, its depth check and its warnings don’t run here.",
+      "cut_lead": "Your numbers, cut as given.",
+      "cut": "Type what you measured and we add the overlap, or type each blind’s finished size.",
+      "tick": "I measure for blinds and know the difference between an inside and an outside mount.",
+      "note": "This device will remember it: next time, Measure a window opens expert entry.",
+      "open": "Open expert entry"
     }
   },
   "fr": {
@@ -243,7 +271,9 @@
       "next": "Commencer : intérieur ou extérieur",
       "unit_locked_in": "Mesurée en pouces",
       "unit_locked_cm": "Mesurée en centimètres",
-      "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?"
+      "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?",
+      "expert_lead": "Installateur ou designer?",
+      "expert_link": "Saisie experte"
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
@@ -366,8 +396,8 @@
       "back_to_cart": "Retour à votre panier"
     },
     "quick": {
-      "title": "Déjà mesuré? Entrez vos fenêtres",
-      "lede": "Un bloc par fenêtre. La pièce et « laquelle » la nomment, comme dans les étapes.",
+      "title": "Saisie experte",
+      "lede": "Un bloc par fenêtre. Rien ici ne vérifie vos mesures.",
       "room": "Pièce",
       "which": "Laquelle (facultatif)",
       "only_one": "La seule",
@@ -382,12 +412,25 @@
       "no_depth": "Pas de profondeur à l’extérieur",
       "note": "Les mesures sont celles du store : une largeur extérieure comprend déjà le débord.",
       "add": "Ajouter une autre fenêtre",
-      "guided": "Vous ne savez pas comment mesurer? Suivez les étapes guidées",
+      "guided": "Mesurer plutôt avec les étapes guidées",
       "save": "Enregistrer {n} fenêtres",
       "save_one": "Enregistrer 1 fenêtre",
       "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur.",
       "need_which": "Vous avez déjà une fenêtre dans la pièce {room}. Choisissez « Laquelle » pour que chacune ait son nom.",
-      "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à « Laquelle »."
+      "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à « Laquelle ».",
+      "typing": "Vous entrez",
+      "typing_measured": "Ce que vous avez mesuré",
+      "typing_size": "La taille du store",
+      "note_measured": "Entrez ce que votre ruban indique. Nous calculons la taille de chaque store comme le guide.",
+      "answer": "Nous le fabriquerons à {w} × {h}.",
+      "save_this": "Enregistrer cette fenêtre",
+      "w_inside": "Largeur la plus étroite",
+      "h_inside": "Hauteur la plus longue",
+      "h_inside_patio": "Hauteur la plus courte",
+      "w_outside": "D’un bord à l’autre du cadrage",
+      "w_outside_patio": "D’un bord à l’autre du cadrage",
+      "h_outside": "Hauteur à partir du haut du cadrage",
+      "h_outside_patio": "Du haut du cadrage au plancher"
     },
     "curtain": {
       "ready_title": "Mesurons pour votre rideau",
@@ -429,6 +472,19 @@
         "update_failed": "Nous n’avons pas pu mettre à jour son rideau dans votre panier. Réessayez Modifier les mesures, ou appelez le (450) 912-9327."
       },
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un store?"
+    },
+    "gate": {
+      "title": "Saisie experte",
+      "lede": "Pour les installateurs, les designers et quiconque mesure déjà pour des stores.",
+      "no_guide_lead": "Pas de guide.",
+      "no_guide": "Toutes les fenêtres vont sur un seul formulaire, en pouces ou en centimètres.",
+      "no_checks_lead": "Aucune vérification.",
+      "no_checks": "Les trois mesures du guide, la vérification de la profondeur et ses avertissements ne s’appliquent pas ici.",
+      "cut_lead": "Vos mesures, coupées telles quelles.",
+      "cut": "Entrez ce que vous avez mesuré et nous ajoutons le chevauchement, ou entrez la taille finie de chaque store.",
+      "tick": "Je mesure pour des stores et je connais la différence entre une pose intérieure et une pose extérieure.",
+      "note": "Cet appareil s’en souviendra : la prochaine fois, Mesurer une fenêtre ouvre la saisie experte.",
+      "open": "Ouvrir la saisie experte"
     }
   }
 }

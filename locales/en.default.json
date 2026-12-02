@@ -297,7 +297,8 @@
     "help": "Help",
     "how_to_measure": "How to measure",
     "how_to_install": "How to install",
-    "service_line": "Rather put them up yourself? Each step is in our guide."
+    "service_line": "Rather put them up yourself? Each step is in our guide.",
+    "expert_entry": "Expert entry for installers"
   },
   "install_page": {
     "title": "How to install your blinds",
@@ -339,7 +340,10 @@
     "breadcrumb": "How to measure",
     "lede": "Stand at the window with a steel tape. Each step shows where to hold it and which number to keep. Measuring with us saves every number as you go, and each blind then shows its price for your window.",
     "measure": "Measure a window",
-    "have": "Already measured? Enter your sizes",
+    "expert_eyebrow": "For installers and designers",
+    "expert_title": "Expert entry",
+    "expert_text": "Every window on one form. Type what you measured and we add the overlap the guide would, or type each blind’s finished size. There’s no guide and nothing checks your numbers, so it’s for people who already measure for blinds.",
+    "expert_open": "Open expert entry",
     "covering": "What are you covering?",
     "window": "A window",
     "patio": "A patio door",
@@ -543,7 +547,6 @@
     },
     "continue": "Continue measuring",
     "another": "Measure another window",
-    "several": "Enter several sizes at once",
     "not_in_order_one": "{names} isn’t in this order. It stays measured for later.",
     "not_in_order": "{names} aren’t in this order. They stay measured for later.",
     "and": "and",
@@ -552,7 +555,6 @@
     "empty_title": "Start with a window",
     "empty_text": "Measure once and every blind shows its price for your window. It takes about 5 minutes, and we show you each step.",
     "empty_measure": "Measure a window",
-    "empty_have": "Already measured? Enter your sizes",
     "empty_shop": "Shop all blinds",
     "loading": "Finding the blinds that fit…",
     "not_in_order_many": "{n} of your {total} windows aren’t in this order. They stay measured for later.",
@@ -597,7 +599,6 @@
     "empty_title": "Let’s measure your window",
     "empty_text": "About 5 minutes with a tape measure. We’ll show you each step, and save as you go.",
     "measure": "Measure a window",
-    "have_sizes": "Already have your sizes? Enter them",
     "another": "Measure another window",
     "edit": "Edit {name}",
     "continue": "Continue measuring",
@@ -695,7 +696,9 @@
       "next": "Start: inside or outside",
       "unit_locked_in": "Measured in inches",
       "unit_locked_cm": "Measured in centimetres",
-      "same_window": "Already measured this window for a curtain?"
+      "same_window": "Already measured this window for a curtain?",
+      "expert_lead": "Installer or designer?",
+      "expert_link": "Expert entry"
     },
     "mount": {
       "title": "Inside or outside the frame?",
@@ -818,8 +821,8 @@
       "back_to_cart": "Back to your cart"
     },
     "quick": {
-      "title": "Already measured? Enter your windows",
-      "lede": "One block per window. The room and “which one” name it, as in the steps.",
+      "title": "Expert entry",
+      "lede": "One block per window. Nothing here checks your numbers.",
       "room": "Room",
       "which": "Which one (optional)",
       "only_one": "Only one",
@@ -834,12 +837,25 @@
       "no_depth": "No depth for outside",
       "note": "Sizes are the blind’s own: an outside width already includes the overlap.",
       "add": "Add another window",
-      "guided": "Not sure how to measure? Use the guided steps",
+      "guided": "Measure with the guided steps instead",
       "save": "Save {n} windows",
       "save_one": "Save 1 window",
       "missing_depth": "Add the frame depth for an inside mount, or switch it to outside.",
       "need_which": "You already have a {room} window. Pick “Which one” so each has its own name.",
-      "name_taken": "You already have a window called {name}. Pick another “Which one”."
+      "name_taken": "You already have a window called {name}. Pick another “Which one”.",
+      "typing": "You’re typing",
+      "typing_measured": "What you measured",
+      "typing_size": "The blind’s size",
+      "note_measured": "Type what your tape read. We work out each blind’s size the way the guide does.",
+      "answer": "We’ll make it {w} × {h}.",
+      "save_this": "Save this window",
+      "w_inside": "Narrowest width",
+      "h_inside": "Longest height",
+      "h_inside_patio": "Shortest height",
+      "w_outside": "Across the trim",
+      "w_outside_patio": "Across the casing",
+      "h_outside": "Height from the top of the trim",
+      "h_outside_patio": "Casing top to floor"
     },
     "curtain": {
       "ready_title": "Let’s measure for your curtain",
@@ -881,6 +897,19 @@
         "update_failed": "We couldn’t update its curtain in your cart. Try Change sizes again, or call (450) 912-9327."
       },
       "same_window": "Already measured this window for a blind?"
+    },
+    "gate": {
+      "title": "Expert entry",
+      "lede": "For installers, designers and anyone who already measures for blinds.",
+      "no_guide_lead": "No guide.",
+      "no_guide": "Every window goes on one form, in inches or centimetres.",
+      "no_checks_lead": "No checks.",
+      "no_checks": "The guide’s three readings, its depth check and its warnings don’t run here.",
+      "cut_lead": "Your numbers, cut as given.",
+      "cut": "Type what you measured and we add the overlap, or type each blind’s finished size.",
+      "tick": "I measure for blinds and know the difference between an inside and an outside mount.",
+      "note": "This device will remember it: next time, Measure a window opens expert entry.",
+      "open": "Open expert entry"
     }
   },
   "guide_player": {

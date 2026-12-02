@@ -45,3 +45,26 @@ test('the patio door is checked at the top only: no handle words left', () => {
     assert.doesNotMatch(JSON.stringify(L.measure_page.steps.measure_patio_inside_depth), /handle|poignée/i);
   }
 });
+
+test('expert entry has its words, and the old ways in are gone', () => {
+  for (const f of ['en.default', 'fr']) {
+    const l = locale(f);
+    for (const [path, v] of Object.entries({
+      'measure.gate.open': l.measure.gate?.open, 'measure.ready.expert_link': l.measure.ready.expert_link,
+      'measure.quick.typing_measured': l.measure.quick.typing_measured, 'measure_page.expert_title': l.measure_page.expert_title,
+      'guides_links.expert_entry': l.guides_links.expert_entry,
+    })) assert.ok(v, `${f} ${path}`);
+    assert.equal(l.measure_page.have, undefined, f + ' measure_page.have');
+    assert.equal(l.cart_windows.several, undefined, f + ' cart_windows.several');
+    assert.equal(l.cart_windows.empty_have, undefined, f + ' cart_windows.empty_have');
+    assert.equal(l.your_windows.have_sizes, undefined, f + ' your_windows.have_sizes');
+  }
+  assert.equal(locale('en.default').measure.quick.title, 'Expert entry');
+});
+
+test('nothing opens the old quick screen', () => {
+  for (const f of ['sections/rz-how-to-measure.liquid', 'sections/cart-drawer.liquid', 'templates/cart.liquid', 'src/js/rz-ui/cart-windows.js', 'src/js/rz-ui/your-windows.js']) {
+    const src = readFileSync(new URL(f, root), 'utf8');
+    for (const s of ['data-start-at="quick"', "startAt: 'quick'", 'data-cw-quick', 'data-yw-quick']) assert.ok(!src.includes(s), `${f} still has ${s}`);
+  }
+});

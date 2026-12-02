@@ -18,7 +18,6 @@ const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</
 const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
 const ARROW = ' <span aria-hidden="true">→</span>';
 const PLUS = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M11 5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5Z"/></svg>';
-const LIST = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M4 6a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm0 6a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Zm1 5a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z"/></svg>';
 const routeRoot = () => (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
 const mmOf = (v, u) => Math.round(toInches(v, u) * 25.4);
 const need = (depthMinIn) => Math.round((depthMinIn * 25.4) / 5) * 5;
@@ -176,8 +175,7 @@ export function renderCartWindows(block, model) {
         }).join('')}</ul></section>`;
     }).join('') +
     `<div class="mt-4 flex flex-col items-start gap-2">` +
-    `<button type="button" class="inline-flex items-center gap-2 text-sm font-medium rz-focus" data-cw-measure>${PLUS}<span>${esc(T.another)}</span></button>` +
-    `<button type="button" class="inline-flex items-center gap-2 text-sm font-medium rz-focus" data-cw-quick>${LIST}<span>${esc(T.several)}</span></button></div>`;
+    `<button type="button" class="inline-flex items-center gap-2 text-sm font-medium rz-focus" data-cw-measure>${PLUS}<span>${esc(T.another)}</span></button></div>`;
 }
 
 // ---- cart changes ----
@@ -375,7 +373,6 @@ function onClick(e) {
   if (!b) return;
   const id = (k) => b.getAttribute(k);
   if (b.hasAttribute('data-cw-measure')) openMeasuring({ from: 'cart' });
-  else if (b.hasAttribute('data-cw-quick')) openMeasuring({ from: 'cart', startAt: 'quick' });
   else if (id('data-cw-continue')) openMeasuring({ windowId: id('data-cw-continue'), from: 'cart' });
   else if (id('data-cw-resize')) openMeasuring({ windowId: id('data-cw-resize'), from: 'cart', startAt: 'width' });
   else if (id('data-cw-update')) {
