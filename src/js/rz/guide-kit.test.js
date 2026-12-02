@@ -437,3 +437,19 @@ test('every guide in the manifest is committed, not only on disk', async () => {
   const ids = JSON.parse(readFileSync(new URL('manifest.json', A), 'utf8')).groups.flatMap((g) => g.ids);
   for (const id of ids) assert.ok(['.guide.js', '.scene.js'].some((x) => tracked.has(`docs/redesign/animations/${id}${x}`)), id + ' is not in git');
 });
+test('the screw held against the bit lines up on screen: its point at the bit’s tip, its head at the tape’s near edge', () => {
+  const sc = guide('install-outside'), b = sc.beats.find((x) => x.kind === 'bitTape'), T = G.BEAT.bitTape;
+  const t = b.start + T.appear + T.hold + T.wrap - 200, box = P.mountBox('outside', 'window');
+  const tip = P.add(P.bracketHoles(P.bracketMarks(box)[0], box)[0], [0, 0, -1], -1.6);
+  let cam = null; const orig = kit.RZ3D.cameraAt;
+  kit.RZ3D.cameraAt = function () { cam = orig.apply(this, arguments); return cam; };
+  let items; try { items = capture(sc, t, (it) => it.kind === 'face' && it.st.fill === '#8a837c' && !it.st.zone); } finally { kit.RZ3D.cameraAt = orig; }
+  // along the bit on screen: where the screw's faces reach, against the tip and the tape's near edge
+  const a = cam.project(tip), z = cam.project(P.add(tip, [0, 0, 1], 1.25)), dx = z[0] - a[0], dy = z[1] - a[1], L = Math.hypot(dx, dy);
+  const along = (p) => { const q = cam.project(p); return ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / L; };
+  const s = items.flatMap((it) => it.rings[0]).map(along);
+  assert.ok(Math.abs(Math.min(...s)) < 1.5, 'its point at the tip: ' + Math.min(...s).toFixed(1) + ' px off');
+  // its head starts at the tape's near edge and, with its own thickness, stays short of the tape's far edge
+  const far = along(P.add(tip, [0, 0, 1], 1.25 + 0.28)), head = Math.max(...s);
+  assert.ok(head > L - 1.5 && head < far - 1, `its head from the tape’s near edge (${L.toFixed(1)}) and short of its far edge (${far.toFixed(1)}): ${head.toFixed(1)}`);
+});

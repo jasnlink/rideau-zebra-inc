@@ -433,7 +433,7 @@
   }
 
   root.RZParts = {
-    OUT: OUT, fmt: fmt, textWidth: textWidth, add: add, frameOn: frameOn,
+    OUT: OUT, fmt: fmt, textWidth: textWidth, add: add, cross: cross, frameOn: frameOn,
     mountBox: mountBox, blind: blind, blindGhost: blindGhost, tape: tape, line3d: line3d,
     value: value, tag: tag, bubble: bubble, callout: callout, depthCard: depthCard, VW: VW, VH: VH,
     zone: zone, place: place, aimed: aimed, shallow: shallow, pencil: pencil, drill: drill, screwdriver: screwdriver, screw: screw,

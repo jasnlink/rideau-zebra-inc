@@ -376,14 +376,17 @@
   // the trim. at: the first hole (the drill waits backed off from it); length: the screw's, in inches.
   Builder.prototype.bitTape = function (o) {
     var G = this.G, T = BEAT.bitTape, s = this.t, aim = o.aim || INTO, len = o.length || 1.25;
-    var tip = P.add(o.at, aim, -1.6), side = [0.42, 0, 0], held = s + T.appear, wrap = held + T.hold, away = wrap + T.wrap, e = away + T.away;
+    var tip = P.add(o.at, aim, -1.6), held = s + T.appear, wrap = held + T.hold, away = wrap + T.wrap, e = away + T.away;
     G.bitTape = { length: len, wrapped: wrap };
     var beat = {
       kind: 'bitTape', length: e - s, joined: false, next: false,
-      draw: function (sc, t) {
+      draw: function (sc, t, c) {
         if (t < e || !beat.next) P.drill(sc, { tip: tip, aim: aim, op: Z.fade(t, s, s + 300) * (beat.next ? 1 : 1 - Z.fade(t, e - 300, e)), tapeAt: len, tapeK: Z.seg(t, wrap, wrap + 400) }); // the drill beat takes it from here
+        // beside the bit across the line of sight, so its point reads level with the tip and its head with the tape
+        // from wherever the camera is (an offset toward or away from the camera would slide it along the bit)
+        var side = Z.norm(P.cross(aim, Z.sub(c.cam.eye, tip)));
         var off = 1.2 * (1 - Z.seg(t, held - 600, held)) + 1.2 * Z.seg(t, away, away + 500);
-        P.screw(sc, { at: P.add(P.add(tip, side, 1), [0, 1, 0], off), aim: aim, depth: 0, op: Z.fade(t, held - 600, held - 200, away, away + 500) });
+        P.screw(sc, { at: P.add(tip, side, 0.42 + off), aim: aim, depth: 0, op: Z.fade(t, held - 600, held - 200, away, away + 500) });
       },
       marks: function (cam, t, c) {
         return P.callout(cam, { at: P.add(tip, aim, -len - 0.14), text: c.copy.depthTape || 'Tape at the screw’s length', side: -1, dy: 30, op: Z.fade(t, wrap + 200, wrap + 600, e + 1500, e + 1900) });
@@ -558,6 +561,7 @@
           frame: function (t, copyWords, units) {
             var c = { units: units === 'cm' ? 'cm' : 'in', copy: copyWords || {} };
             var cam = Z.cameraAt(shots, t, VW, VH), sc = new Z.Scene();
+            c.cam = cam; // a beat may need where the camera is (to hold something beside another across the line of sight)
             if (opts.setting === 'patio') { root.RZPatio.room(sc); root.RZPatio.door(sc); }
             else { M.room(sc); M.windowFrame(sc, { sill: opts.sill !== false }); }
             beats.forEach(function (b) { if (b.draw && t >= b.start) b.draw(sc, t, c); });

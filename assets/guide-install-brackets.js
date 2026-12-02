@@ -294,8 +294,14 @@
     }
     // a screw from the box, held against the bit, its point level with the bit's tip, then away
     var holdOp = Z.fade(t, HOLD_IN, HOLD_IN + 400, HOLD_OUT, HOLD_OUT + 500);
-    var hx = XS[0] - 0.45 - 1.2 * (1 - Z.seg(t, HOLD_IN, HOLD_IN + 600)) - 1.2 * Z.seg(t, HOLD_OUT, HOLD_OUT + 500);
-    if (holdOp > 0) I.screw(s, hx, HZ[0], face5 - 1.6 - DEPTH, 999, 0, { opacity: holdOp });
+    // beside the bit across the line of sight (on the side it always came from), so its point reads level with the
+    // tip and its head with the tape from where the camera is
+    if (holdOp > 0) {
+      var hs = Z.norm(root.RZParts.cross([0, 1, 0], Z.sub(cam.eye, [XS[0], face5 - 1.6, HZ[0]])));
+      if (hs[0] > 0) hs = [-hs[0], -hs[1], -hs[2]];
+      var hd = 0.45 + 1.2 * (1 - Z.seg(t, HOLD_IN, HOLD_IN + 600)) + 1.2 * Z.seg(t, HOLD_OUT, HOLD_OUT + 500);
+      I.screw(s, XS[0] + hs[0] * hd, HZ[0] + hs[2] * hd, face5 - 1.6 - DEPTH, 999, 0, { opacity: holdOp });
+    }
 
     // ---- 6 each bracket back up on its holes as the screwdriver gets there; a screw turned into each hole ----
     // a screw is seated once it has turned all the way in: from then on its head stays on the bracket
