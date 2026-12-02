@@ -636,6 +636,14 @@ function renderCartItems(items) {
             }
         });
 
+        // Beside the windows, the other lines go under "Also in this order" (cart-windows.js says when, and its words).
+        if (windowsView && windowsView.also && !container.querySelector('[data-rz-also]')) {
+            var also = document.createElement('p');
+            also.className = 'font-serif font-bold text-lg pb-2 border-b border-content/10';
+            also.setAttribute('data-rz-also', '');
+            also.textContent = windowsView.also;
+            container.appendChild(also);
+        }
         container.appendChild(clone);
     }
 }

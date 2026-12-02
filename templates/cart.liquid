@@ -23,6 +23,8 @@
             <div class="lg:col-span-8">
             {% comment %} Windows by room (src/js/rz-ui/cart-windows.js); it hides the lines it shows with their window. {% endcomment %}
             <div data-rz-cart-page></div>
+            {% comment %} Shown by cart-windows.js when windows are shown and other lines are too. {% endcomment %}
+            <p data-rz-also hidden class="mt-10 font-serif font-bold text-lg pb-2">{{ 'cart_windows.also' | t }}</p>
             <ul class="border-t border-content-tertiary" aria-label="{{ 'sections.cart.caption' | t }}">
                 {% for line_item in cart.items %}
                     <li data-line-key="{{ line_item.key }}" class="flex gap-4 sm:gap-8 py-8 border-b border-content-light">

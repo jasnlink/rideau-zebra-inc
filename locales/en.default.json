@@ -579,7 +579,8 @@
       "heading_one_window": "In this order: {n} of 1 measured window",
       "checkout": "Check out, {n} items, {total}",
       "checkout_one": "Check out, 1 item, {total}"
-    }
+    },
+    "also": "Also in this order"
   },
   "catalog_kinds": {
     "zebra_standard": "Cordless Zebra",

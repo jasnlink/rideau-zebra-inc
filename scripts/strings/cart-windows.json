@@ -73,7 +73,8 @@
       "heading_one_window": "In this order: {n} of 1 measured window",
       "checkout": "Check out, {n} items, {total}",
       "checkout_one": "Check out, 1 item, {total}"
-    }
+    },
+    "also": "Also in this order"
   },
   "fr": {
     "heading": "{blinds} stores pour {windows} fenêtres mesurées",
@@ -149,6 +150,7 @@
       "heading_one_window": "Dans cette commande : {n} sur 1 fenêtre mesurée",
       "checkout": "Passer la commande, {n} articles, {total}",
       "checkout_one": "Passer la commande, 1 article, {total}"
-    }
+    },
+    "also": "Aussi dans cette commande"
   }
 }

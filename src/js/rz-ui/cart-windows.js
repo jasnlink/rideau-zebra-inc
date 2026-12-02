@@ -2,7 +2,7 @@
 // lib.js's renderCartItems asks window.RZCartWindows.render(container, items) first and renders the lines it doesn't
 // claim as before. Windows are saved on the device (store), blinds are cart lines paired by `_window`.
 import { store, openMeasuring, display, addBlindsToCart, setCartHooks, current } from './measure-drawer';
-import { groupCart, orphanInstalls, blindMismatch, rebuildWindow } from '../rz/cart-model.js';
+import { groupCart, orphanInstalls, blindMismatch, rebuildWindow, checkoutCount, showAlso } from '../rz/cart-model.js';
 import { readCatalog, loadLadders, loadLadder } from '../rz/catalog.js';
 import { resizePlan } from '../rz/resize.js';
 import { lineProperties } from '../rz/properties.js';
@@ -44,8 +44,7 @@ const sizeText = (w) => `${display(w.width, w.unit).replace(/\s*(in|po|cm)$/, ''
 const sizeLine = (win, alone) => {
   const T = strings();
   const sz = `${display(win.width, win.unit).replace(/\s*(in|po|cm)$/, '')} × ${display(win.height, win.unit)}`;
-  const parts = [];
-  if (!alone && win.which) parts.push(win.which);
+  const parts = []; // the window's label is on its card, not here
   if (win.mount === 'curtain') { parts.push(sz, win.track === 'ceiling' ? T.curtain.track_ceiling : T.curtain.track_wall); return parts.join(' · '); }
   parts.push(sz, win.mount === 'inside' ? T.inside : T.outside);
   if (win.covers === 'patio') parts.push(T.patio);
@@ -165,10 +164,15 @@ export function renderCartWindows(block, model) {
       const alone = r.count === 1;
       return `<section class="mt-5"><h3 class="flex items-baseline justify-between gap-3 pb-2 border-b border-content/10"><span class="font-serif font-bold text-lg">${esc(r.room || T.new_window)}</span>` +
         `<span class="text-sm text-content-secondary">${esc(fmt(alone ? T.room_count_one : T.room_count, { n: r.count }))}</span></h3>` +
-        `<ul class="flex flex-col">${r.entries.map((e) => {
-          const body = e.state === 'with-blind' ? withBlind(e, alone) : e.state === 'choose' ? choose(e, alone) : e.state === 'nothing-fits' ? nothingFits(e, alone)
-            : e.state === 'curtain' ? curtainWaiting(e, alone) : unfinished(e);
-          return `<li class="py-4 border-b border-content/10" data-cw-window="${esc(e.win.id)}">${body}</li>`;
+        // One item per window: its label once (when the room has more than one), then what's made for it.
+        `<ul class="flex flex-col">${r.windows.map((w) => {
+          const label = alone ? '' : `<div class="text-sm font-semibold">${esc(w.label || T.new_window)}</div>`;
+          const parts = w.entries.map((e, i) => {
+            const body = e.state === 'with-blind' ? withBlind(e, alone) : e.state === 'choose' ? choose(e, alone) : e.state === 'nothing-fits' ? nothingFits(e, alone)
+              : e.state === 'curtain' ? curtainWaiting(e, alone) : unfinished(e);
+            return `<div class="${i ? 'mt-5' : label ? 'mt-1.5' : ''}" data-cw-window="${esc(e.win.id)}">${body}</div>`;
+          }).join('');
+          return `<li class="py-4 border-b border-content/10">${label}${parts}</li>`;
         }).join('')}</ul></section>`;
     }).join('') +
     `<div class="mt-4 flex flex-col items-start gap-2">` +
@@ -245,13 +249,14 @@ function footer(model, items) {
       : names.length > 3 ? fmt(T.not_in_order_many, { n: names.length, total: model.windows })
       : fmt(names.length === 1 ? T.not_in_order_one : T.not_in_order, { names: listNames(names) });
   });
-  const isInstall = (i) => i.handle === 'professional-window-blind-installation-service';
-  const blinds = items.filter((i) => !isInstall(i) && !(i.properties && i.properties.donation_type)).reduce((s, i) => s + (i.quantity || 0), 0);
+  // "blinds" only when it's all blinds; with a curtain or anything else, "items"; with nothing made to measure, the
+  // button's own label.
+  const count = checkoutCount(model);
   const total = items.reduce((s, i) => s + (i.final_line_price || 0), 0);
   document.querySelectorAll('[data-checkout-button]').forEach((b) => {
     if (!b.dataset.cwLabel) b.dataset.cwLabel = b.textContent.trim();
-    const words = model.curtains ? T.curtain : T;
-    b.textContent = blinds ? fmt(blinds === 1 ? words.checkout_one : words.checkout, { n: blinds, total: formatMoney(total, { full: true }) }) : b.dataset.cwLabel;
+    const words = count && count.kind === 'blinds' ? T : T.curtain;
+    b.textContent = count ? fmt(count.n === 1 ? words.checkout_one : words.checkout, { n: count.n, total: formatMoney(total, { full: true }) }) : b.dataset.cwLabel;
   });
 }
 
@@ -276,7 +281,8 @@ function draw(container, items, page) {
       document.querySelectorAll('[data-cw-choose]').forEach((el) => { el.outerHTML = chooseHtml(el.getAttribute('data-cw-choose')); });
     });
   }
-  return { keys: claimed(model, orphans), windows: model.windows };
+  const keys = claimed(model, orphans);
+  return { keys, windows: model.windows, also: showAlso(model, items, keys) ? strings().also : null };
 }
 
 // ---- the cart page (templates/cart.liquid): server-rendered lines, the windows above them ----
@@ -285,6 +291,7 @@ function renderPage(cart) {
   if (!host) return;
   const res = draw(host, cart.items || [], true);
   document.querySelectorAll('[data-line-key]').forEach((li) => { li.hidden = res.keys.has(li.getAttribute('data-line-key')); });
+  document.querySelectorAll('[data-rz-also]').forEach((el) => { el.hidden = !res.also; });
   const empty = document.querySelector('[data-rz-cart-empty]');
   if (empty) empty.hidden = res.windows > 0 || (cart.items || []).length > 0;
 }

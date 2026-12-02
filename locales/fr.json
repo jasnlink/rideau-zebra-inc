@@ -579,7 +579,8 @@
       "heading_one_window": "Dans cette commande : {n} sur 1 fenêtre mesurée",
       "checkout": "Passer la commande, {n} articles, {total}",
       "checkout_one": "Passer la commande, 1 article, {total}"
-    }
+    },
+    "also": "Aussi dans cette commande"
   },
   "catalog_kinds": {
     "zebra_standard": "Store zébré sans cordon",
