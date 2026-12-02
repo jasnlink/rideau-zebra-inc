@@ -2,11 +2,11 @@
 // Open it with openMeasuring({ windowId?, startAt?, from: 'product'|'cart'|'page', product? }).
 import { createStore } from '../rz/store.js';
 import { parseLength, formatLength, toInches } from '../rz/units.js';
-import { widthToMake, heightToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN, CURTAIN, CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
+import { widthToMake, heightToMake, expertToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN, CURTAIN, CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
 import { guideFor } from '../rz/guides.js';
 import { drawerWords } from '../rz/drawer-words.js';
 import { othersOfKind, curtainFrom, blindFrom, curtainCandidates, blindCandidates } from '../rz/same-window.js';
-import { screensFor, resumeAt, nextAfter, unitLocked } from '../rz/flow.js';
+import { screensFor, resumeAt, nextAfter, unitLocked, startScreen } from '../rz/flow.js';
 import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, quickNameProblems } from '../rz/naming.js';
 import { lineProperties } from '../rz/properties.js';
 import { planAdd, restoreItems } from '../rz/cart-pairs.js';
@@ -19,6 +19,8 @@ import { mountPlayer } from './guide-player.js';
 export const store = createStore();
 
 const ICON_ARROW = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.29-4.3H4a1 1 0 1 1 0-2h13.59L13.3 6.7a1 1 0 0 1 0-1.4Z"/></svg>';
+// A filled sheet: expert entry's form.
+const ICON_SHEET = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM7 12h10v2H7v-2Zm0 4h10v2H7v-2Zm0-8h5v2H7V8Z"/></svg>';
 const ICON_CHECK = '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -59,8 +61,8 @@ function save(partial) {
 }
 
 // ---- small parts ----
-function primary(label, attrs = '') {
-  return `<button type="button" class="rz-btn-md rz-btn-primary w-full inline-flex items-center justify-center gap-2" ${attrs}>${ICON_ARROW}<span>${esc(label)}</span></button>`;
+function primary(label, attrs = '', icon = ICON_ARROW) {
+  return `<button type="button" class="rz-btn-md rz-btn-primary w-full inline-flex items-center justify-center gap-2" ${attrs}>${icon}<span>${esc(label)}</span></button>`;
 }
 function tile(key, label, desc, on, svgId) {
   return `<button type="button" class="rz-option-tile flex flex-col p-2 text-center min-w-0" aria-pressed="${on}" data-choice="${key}">` +
@@ -162,7 +164,11 @@ const SCREENS = {
           : `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${['cm', 'in'].map((u) => `<button type="button" data-unit="${u}" aria-pressed="${(d.unit || store.units()) === u}" class="min-w-9 h-7 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(u === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>`) +
         `<p class="mt-4 px-3 py-2.5 rounded-md bg-brand-50 text-sm">${esc(T.note)}</p>` +
         sameWindow +
-        (store.available ? '' : `<p class="mt-3 text-sm text-content-secondary">${esc(strings().storage_off)}</p>`),
+        (store.available ? '' : `<p class="mt-3 text-sm text-content-secondary">${esc(strings().storage_off)}</p>`) +
+        // Expert entry's one door inside the guide: last on its opening screen, named for pros. Never for a curtain
+        // (expert entry is blinds only), nor for a window already started.
+        (curtain || d.id ? '' : `<p class="mt-6 pt-4 border-t border-content-light text-sm text-content-secondary">${esc(T.expert_lead)} ` +
+          `<button type="button" data-expert class="font-semibold text-content underline underline-offset-2 rz-focus">${esc(T.expert_link)} →</button></p>`),
       foot: primary(curtain ? C.ready_next : T.next, 'data-next'),
       bind() {
         els.body.querySelectorAll('[data-group="covers"] [data-choice]').forEach((b) => b.addEventListener('click', () => {
@@ -175,6 +181,8 @@ const SCREENS = {
           state.draft = curtain ? curtainFrom(base) : blindFrom(base);
           go(curtain ? 'track' : 'mount');
         }));
+        const ex = els.body.querySelector('[data-expert]');
+        if (ex) ex.addEventListener('click', () => go(store.expert() ? 'quick' : 'expert-gate'));
         els.foot.querySelector('[data-next]').addEventListener('click', () => {
           save({ covers: state.draft.covers || 'window', unit: state.draft.unit || store.units() });
           go(nextAfter(state.draft, 'ready'));
@@ -383,10 +391,10 @@ function header() {
   const i = steps.indexOf(state.screen);
   els.step.textContent = i >= 0 ? fmt(H.step, { n: i + 1, total: steps.length }) : '';
   els.bar.innerHTML = i >= 0 ? steps.map((s, j) => `<span class="flex-1 h-1 rounded-full ${j <= i ? 'bg-brand-500' : 'bg-content-light'}"></span>`).join('') : '';
-  const label = state.screen === 'quick' ? '' : d.room ? displayName(d)
+  const label = state.screen === 'quick' || state.screen === 'expert-gate' ? '' : d.room ? displayName(d)
     : (d.covers === 'patio' ? H.new_patio : H.new_window) + (d.mount ? ' · ' + H[d.mount] : '');
   els.win.textContent = label;
-  const noBack = state.screen === 'ready' || state.screen === 'done' || state.screen === 'quick';
+  const noBack = state.screen === 'ready' || state.screen === 'done' || state.screen === 'quick' || state.screen === 'expert-gate';
   els.back.hidden = noBack;
   els.back.classList.toggle('hidden', noBack); // inline-flex would override [hidden]
   els.backLabel.textContent = H.back;
@@ -450,7 +458,10 @@ export function openMeasuring({ windowId, startAt, from = 'page', product = null
     // A new window measured from a curtain's page is a curtain (its track, its width, its drop).
     draft: win ? JSON.parse(JSON.stringify(win)) : { covers: null, mount: product && product.rules && product.rules.kind === 'curtain' ? 'curtain' : null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
   };
-  state.screen = startAt || (win ? resumeAt(win) || 'name' : 'ready');
+  // Expert entry: its own windows are edited there; its doors open it (or its gate, the first time on a device).
+  const start = startScreen({ win, startAt, remembered: store.expert(), curtainProduct: !!(product && product.rules && product.rules.kind === 'curtain') });
+  state.screen = start.screen;
+  state.quickEdit = start.edit ? win.id : null;
   render();
   window.RZDrawer && window.RZDrawer.open('measure-drawer');
 }
@@ -735,11 +746,51 @@ registerScreen('done', () => {
   };
 });
 
-// ---- quick entry ----
+// ---- expert entry's gate: what it leaves out, and a tick to say they know mounts ----
+registerScreen('expert-gate', () => {
+  const G = strings().gate, Q = strings().quick;
+  const point = (lead, text) => `<li class="flex gap-3"><span class="mt-2 shrink-0 w-1.5 h-1.5 rounded-full bg-content" aria-hidden="true"></span><span><span class="font-semibold">${esc(lead)}</span> ${esc(text)}</span></li>`;
+  return {
+    body: title(G.title) + `<p class="mt-2 text-content-secondary">${esc(G.lede)}</p>` +
+      `<ul class="mt-5 grid gap-3 text-sm">${point(G.no_guide_lead, G.no_guide)}${point(G.no_checks_lead, G.no_checks)}${point(G.cut_lead, G.cut)}</ul>` +
+      `<label class="mt-6 flex gap-3 items-start rounded-md border border-content-light p-3 text-sm cursor-pointer">` +
+      `<input type="checkbox" class="mt-0.5 w-5 h-5 shrink-0 accent-content rz-focus" data-gate-tick><span>${esc(G.tick)}</span></label>` +
+      `<p class="mt-3 text-xs text-content-secondary">${esc(G.note)}</p>`,
+    foot: primary(G.open, 'data-gate-open disabled', ICON_SHEET) +
+      `<p class="mt-3 text-center"><button type="button" class="rz-link text-sm font-semibold" data-gate-guided>${esc(Q.guided)} →</button></p>`,
+    bind() {
+      const tick = els.body.querySelector('[data-gate-tick]'), open = els.foot.querySelector('[data-gate-open]');
+      tick.addEventListener('change', () => { open.disabled = !tick.checked; });
+      open.addEventListener('click', () => { if (!tick.checked) return; store.setExpert(true); go('quick'); });
+      els.foot.querySelector('[data-gate-guided]').addEventListener('click', () => go('ready'));
+    },
+  };
+});
+
+// ---- quick entry (expert entry) ----
 registerScreen('quick', () => {
   const T = strings().quick, N = strings().name;
   const q = state.quick || (state.quick = [{ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }]);
   const u = state.quickUnit || (state.quickUnit = store.units());
+  // What the numbers mean, for the whole form: what the tape read (we make the blind the way the guide would), or
+  // the blind's own size (made as typed).
+  const mode = state.quickMode || (state.quickMode = 'measured');
+  const unitWord = u === 'cm' ? strings().head.unit_cm : strings().head.unit_in;
+  const labelsFor = (b) => {
+    if (mode === 'size') return [T.width, T.height];
+    const patio = b.covers === 'patio';
+    return b.mount === 'inside' ? [T.w_inside, patio ? T.h_inside_patio : T.h_inside]
+      : [patio ? T.w_outside_patio : T.w_outside, patio ? T.h_outside_patio : T.h_outside];
+  };
+  // "We'll make it 45 ½ × 62 in." under a block whose two sizes read, when typing what was measured.
+  const madeLine = (b) => {
+    if (mode !== 'measured') return '';
+    const w = parseLength(b.w), h = parseLength(b.h);
+    if (!okSize(w) || !okSize(h)) return '';
+    const made = expertToMake({ covers: b.covers, mount: b.mount, w, h, unit: u });
+    const bare = display(made.width, u).replace(new RegExp('\\s*' + unitWord + '$'), '');
+    return answer(fmt(T.answer, { w: bare, h: display(made.height, u) }), true);
+  };
   const rooms = ROOM_PICKS.map((k) => N.rooms[k]);
   const opts = (list, val, empty) => (empty != null ? `<option value="">${esc(empty)}</option>` : '') + list.map((l) => `<option ${l === val ? 'selected' : ''}>${esc(l)}</option>`).join('');
   const sel = (name, i, label, inner) => `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(label)}</span><select class="mt-1 rz-input w-full px-2 py-2.5" data-q="${name}" data-i="${i}">${inner}</select></label>`;
@@ -751,13 +802,17 @@ registerScreen('quick', () => {
     const coversCtl = sel('covers', i, T.covers, opts([T.window, T.patio], b.covers === 'patio' ? T.patio : T.window));
     const mount = `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${['inside', 'outside'].map((m) => `<button type="button" data-q="mount" data-i="${i}" data-v="${m}" aria-pressed="${b.mount === m}" class="h-8 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(T[m])}</button>`).join('')}</span>`;
     const problems = b.problems ? b.problems.map(problem).join('') : '';
+    const [wl, hl] = labelsFor(b);
     return `<div class="py-3 border-b border-content-light"><div class="grid grid-cols-3 gap-2">${roomCtl}${whichCtl}${coversCtl}</div>` +
-      `<div class="mt-2">${mount}</div><div class="mt-2 grid grid-cols-3 gap-2 items-end">${box('w', i, T.width, b.w)}${box('h', i, T.height, b.h)}${b.mount === 'inside' ? box('d', i, T.depth, b.d) : `<span class="text-xs text-content-secondary pb-3">${esc(T.no_depth)}</span>`}</div>${problems}</div>`;
+      `<div class="mt-2">${mount}</div><div class="mt-2 grid grid-cols-3 gap-2 items-end">${box('w', i, wl, b.w)}${box('h', i, hl, b.h)}${b.mount === 'inside' ? box('d', i, T.depth, b.d) : `<span class="text-xs text-content-secondary pb-3">${esc(T.no_depth)}</span>`}</div>` +
+      `<div data-qmade="${i}">${madeLine(b)}</div>${problems}</div>`;
   }).join('');
   return {
     body: title(T.title) + `<div class="mt-2 flex items-center justify-between gap-2"><p class="text-sm text-content-secondary">${esc(T.lede)}</p>` +
       `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100 shrink-0">${['cm', 'in'].map((x) => `<button type="button" data-qunit="${x}" aria-pressed="${u === x}" class="min-w-9 h-7 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(x === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>` +
-      blocks + `<p class="mt-3 text-xs text-content-secondary">${esc(T.note)}</p>` +
+      `<div class="mt-3"><div class="text-sm font-medium mb-1">${esc(T.typing)}</div><span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">` +
+      [['measured', T.typing_measured], ['size', T.typing_size]].map(([m, l]) => `<button type="button" data-qmode="${m}" aria-pressed="${mode === m}" class="h-8 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(l)}</button>`).join('') + `</span></div>` +
+      blocks + `<p class="mt-3 text-xs text-content-secondary">${esc(mode === 'measured' ? T.note_measured : T.note)}</p>` +
       `<button type="button" class="mt-2 inline-flex items-center gap-2 py-2 text-sm font-semibold" data-qadd>+ ${esc(T.add)}</button>` +
       `<p><button type="button" class="rz-link text-sm font-semibold" data-qguided>${esc(T.guided)} →</button></p>`,
     foot: primary(q.length === 1 ? T.save_one : fmt(T.save, { n: q.length }), 'data-qsave'),
@@ -766,6 +821,13 @@ registerScreen('quick', () => {
       els.body.querySelectorAll('[data-q]').forEach((el) => {
         const i = +el.getAttribute('data-i'), k = el.getAttribute('data-q');
         if (k === 'mount') el.addEventListener('click', () => { set(i, 'mount', el.getAttribute('data-v')); render(); });
+        // Sizes keep up as they're typed: the "we'll make it" line changes in place, so Save is never re-drawn
+        // under the pointer.
+        else if (k === 'w' || k === 'h' || k === 'd') el.addEventListener('input', () => {
+          set(i, k, el.value);
+          const line = els.body.querySelector(`[data-qmade="${i}"]`);
+          if (line) line.innerHTML = madeLine(q[i]);
+        });
         else el.addEventListener('change', () => {
           if (k === 'room' && el.value === N.other) { q[i].roomOther = true; q[i].room = ''; render(); return; }
           if (k === 'room-text') set(i, 'room', el.value.trim());
@@ -774,27 +836,35 @@ registerScreen('quick', () => {
         });
       });
       els.body.querySelectorAll('[data-qunit]').forEach((b) => b.addEventListener('click', () => { state.quickUnit = b.getAttribute('data-qunit'); setUnits(state.quickUnit); render(); }));
+      els.body.querySelectorAll('[data-qmode]').forEach((b) => b.addEventListener('click', () => { state.quickMode = b.getAttribute('data-qmode'); render(); }));
       els.body.querySelector('[data-qadd]').addEventListener('click', () => { q.push({ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }); render(); });
-      els.body.querySelector('[data-qguided]').addEventListener('click', () => openMeasuring({ from: state.from, product: state.product }));
+      // Choosing the guide: this device forgets expert entry, so Measure a window opens the guide next time.
+      els.body.querySelector('[data-qguided]').addEventListener('click', () => { store.setExpert(false); openMeasuring({ from: state.from, product: state.product }); });
       els.foot.querySelector('[data-qsave]').addEventListener('click', () => {
         const Lm = strings().limits;
         let bad = false;
         const names = quickNameProblems(q.map((b) => ({ room: b.room, which: b.which || '' })), store.list().filter((w) => w.room));
         const parsed = q.map((b, i) => {
           const w = parseLength(b.w), h = parseLength(b.h), dp = b.mount === 'inside' ? parseLength(b.d) : null;
+          // The limits apply to the blind we'll make: an outside reading of 87 in makes a 91-in blind.
+          const made = mode === 'measured' && w != null && h != null ? expertToMake({ covers: b.covers, mount: b.mount, w, h, unit: u }) : null;
           const problems = [];
           if (!b.room) problems.push(T.room);
           else if (names[i] === 'which') problems.push(fmt(T.need_which, { room: b.room.toLowerCase() }));
           else if (names[i] === 'taken') problems.push(fmt(T.name_taken, { name: displayName(b) }));
           if (w == null || h == null) problems.push(Lm.not_a_size);
-          else checkSize({ width: w, height: h, unit: u }).forEach((p) => problems.push(Lm[`${p.field}_${p.problem === 'too-large' ? 'large' : 'small'}`]));
+          else checkSize({ width: made ? made.width : w, height: made ? made.height : h, unit: u }).forEach((p) => problems.push(Lm[`${p.field}_${p.problem === 'too-large' ? 'large' : 'small'}`]));
           if (b.mount === 'inside' && dp == null) problems.push(T.missing_depth);
           b.problems = problems;
           if (problems.length) bad = true;
-          return { b, w, h, dp };
+          return { b, w, h, dp, made };
         });
         if (bad) { render(); return; }
-        parsed.forEach(({ b, w, h, dp }) => store.save({ room: b.room, which: b.which || '', covers: b.covers, mount: b.mount, unit: u, sill: null, width: w, height: h, depth: dp, readings: { width: [w], height: [h] }, source: 'quick', next: null }));
+        // Saved as expert entries: 'expert' keeps what was measured (the order line shows it and why), 'expert-size'
+        // only the sizes. Both carry the mark that they came through the gate.
+        parsed.forEach(({ b, w, h, dp, made }) => store.save({ room: b.room, which: b.which || '', covers: b.covers, mount: b.mount, unit: u, sill: null,
+          width: made ? made.width : w, height: made ? made.height : h, depth: dp, readings: { width: [w], height: [h] },
+          source: made ? 'expert' : 'expert-size', entry: 'expert', next: null }));
         state.quick = null;
         window.RZDrawer.close('measure-drawer');
       });

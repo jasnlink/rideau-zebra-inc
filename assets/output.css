@@ -2341,6 +2341,10 @@ html[data-units="in"] .u-cm {
   height: 0.25rem;
 }
 
+.h-1\.5 {
+  height: 0.375rem;
+}
+
 .h-1\/2 {
   height: 50%;
 }
@@ -2492,6 +2496,10 @@ html[data-units="in"] .u-cm {
 
 .w-1 {
   width: 0.25rem;
+}
+
+.w-1\.5 {
+  width: 0.375rem;
 }
 
 .w-1\/2 {
@@ -5123,6 +5131,10 @@ html[data-units="in"] .u-cm {
 
 .accent-brand-500 {
   accent-color: #6366f1;
+}
+
+.accent-content {
+  accent-color: #1c1917;
 }
 
 .opacity-0 {
