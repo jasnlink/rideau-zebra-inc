@@ -9,7 +9,11 @@ import { displayName } from './naming.js';
 import { windowKey } from './same-window.js';
 import { parseLength, toInches } from './units.js';
 
-const isDonation = (item) => !!(item.properties && (item.properties.donation_type || item.properties._orbis_tax_receipt_consent));
+// The donation: by its properties, or by its title as the cart drawer finds it.
+export function isDonation(item) {
+  const p = item.properties || {};
+  return !!(p.donation_type || p._orbis_tax_receipt_consent || /Charity|Donation/.test(item.product_title || ''));
+}
 const fold = (s) => String(s || '').trim().toLowerCase();
 
 // A value from either language's key.
@@ -132,6 +136,12 @@ export function groupCart(windows, items, catalog, ladders, labelsByLocale) {
   for (const r of rooms) {
     const order = [...r.keys];
     r.entries.sort((a, b) => order.indexOf(windowKey(a.win)) - order.indexOf(windowKey(b.win))); // stable: a window's blind, then its curtain
+    // Each window once, with what's made for it: its label is its "which" ("Left"), else its room.
+    r.windows = order.map((key) => {
+      const entries = r.entries.filter((e) => windowKey(e.win) === key);
+      const w = entries[0].win, which = (w.which || '').trim();
+      return { key, label: which ? which.charAt(0).toUpperCase() + which.slice(1) : w.room || '', entries };
+    });
     delete r.keys;
   }
   const entries = rooms.flatMap((r) => r.entries);
@@ -151,6 +161,23 @@ export function groupCart(windows, items, catalog, ladders, labelsByLocale) {
     notInOrder: notInOrder.map((x) => x.name),
     others,
   };
+}
+
+// What the checkout button counts: everything made to measure and every other product, not installations or the
+// donation. "blinds" only when it's all blinds; null without anything made to measure (the theme's label stays).
+export function checkoutCount(model) {
+  const made = model.rooms.flatMap((r) => r.entries).filter((e) => e.state === 'with-blind');
+  if (!made.length) return null;
+  const others = model.others.filter((i) => !isInstall(i) && !isDonation(i));
+  const qty = (i) => i.quantity || 0;
+  const n = made.reduce((s, e) => s + qty(e.blind), 0) + others.reduce((s, i) => s + qty(i), 0);
+  const allBlinds = !others.length && made.every((e) => e.win.mount !== 'curtain');
+  return { n, kind: allBlinds ? 'blinds' : 'items' };
+}
+
+// "Also in this order" above the lines the windows don't show: only beside windows, and not for the donation alone.
+export function showAlso(model, items, claimedKeys) {
+  return model.windows > 0 && items.some((i) => !claimedKeys.has(i.key) && !isInstall(i) && !isDonation(i));
 }
 
 // The window a product card is priced for: the most recently used (or changed) one this blind fits.

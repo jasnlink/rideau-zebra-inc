@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { groupCart, rebuildWindow, orphanInstalls } from './cart-model.js';
+import { groupCart, rebuildWindow, orphanInstalls, checkoutCount, showAlso } from './cart-model.js';
 
 const L = {
   en: { keys: { room: 'Room name', which: 'Window', covers: 'Covers', mount: 'Mount Type', depth: 'Depth', width: 'Width', height: 'Height', sill: 'Sill' },
@@ -11,7 +11,7 @@ const L = {
 const INSTALL = 'professional-window-blind-installation-service';
 const T = 1000;
 const win = (id, room, which, extra = {}) => ({ id, room, which, covers: 'window', mount: 'inside', unit: 'in', depth: 3.25, width: 35, height: 60, next: null, changedAt: T, ...extra });
-const blind = (key, w, extra = {}) => ({ key, handle: 'cordless-zebra-white', product_title: 'Cordless Zebra - Snow White', final_line_price: 20500, properties: { _window: w }, ...extra });
+const blind = (key, w, extra = {}) => ({ key, quantity: 1, handle: 'cordless-zebra-white', product_title: 'Cordless Zebra - Snow White', final_line_price: 20500, properties: { _window: w }, ...extra });
 const install = (key, w) => ({ key, handle: INSTALL, final_line_price: 6000, properties: { _window: w } });
 const steps = (from, to, cents) => Array.from({ length: to - from + 1 }, (_, i) => ({ width: from + i, id: 1000 + from + i, priceCents: cents + i * 100 }));
 
@@ -228,4 +228,60 @@ test('a blind and a curtain on the same window are one window in the cart', () =
   assert.deepEqual(m.notInOrder, []);
   const half = groupCart([b, c], [blind('k1', 'w_lr')], catalog, ladders, L);
   assert.deepEqual(half.notInOrder, []); // the window is in the order with its blind
+});
+
+// ---- the cart by window (plan 8) ----
+const lr = () => [
+  win('w_lr', 'Living room', '', { mount: 'outside', depth: null }),
+  { id: 'c_lr', room: 'Living room', which: '', covers: 'window', mount: 'curtain', track: 'wall', unit: 'in', depth: null, width: 57.5, height: 84.75, next: null, changedAt: T },
+];
+const chair = (qty = 1) => ({ key: 'ch', handle: 'camping-chair-with-4-inclination-modes', product_title: 'Camping Chair', quantity: qty, final_line_price: 11900 * qty, properties: {} });
+const curtainIn = () => ({ ...curtainLine('k2', { _window: 'c_lr' }), quantity: 1 });
+
+test("a window's blind and curtain sit in one window", () => {
+  const m = groupCart([...lr(), win('w_x', 'Living room', 'Right')], [blind('k1', 'w_lr'), curtainIn()], catalog, ladders, L);
+  assert.deepEqual(m.rooms[0].windows.map((w) => [w.label, w.entries.length]), [['Living room', 2], ['Right', 1]]);
+  assert.equal(m.rooms[0].entries.length, 3);
+});
+
+test("a window's label is its which, capitalised", () => {
+  const m = groupCart([win('w_l', 'Living room', 'left'), win('w_r', 'Living room', 'right')], [], catalog, ladders, L);
+  assert.deepEqual(m.rooms[0].windows.map((w) => w.label), ['Left', 'Right']);
+});
+
+test('a line from another device without a room is its own window', () => {
+  const m = groupCart([], [blind('k9', null, { properties: { Width: '35 in', Height: '60 in' } })], catalog, ladders, L);
+  assert.equal(m.rooms.length, 1);
+  assert.equal(m.rooms[0].windows.length, 1);
+  assert.equal(m.rooms[0].windows[0].entries.length, 1);
+});
+
+test('the checkout counts blinds when everything is a blind', () => {
+  assert.deepEqual(checkoutCount(groupCart(windows, [blind('k1', 'w_l'), install('k2', 'w_l'), blind('k3', 'w_c')], catalog, ladders, L)), { n: 2, kind: 'blinds' });
+});
+
+test('the checkout counts items with a chair or a curtain', () => {
+  assert.deepEqual(checkoutCount(groupCart(windows, [blind('k1', 'w_l'), chair(2)], catalog, ladders, L)), { n: 3, kind: 'items' });
+  assert.deepEqual(checkoutCount(groupCart(lr(), [blind('k1', 'w_lr'), curtainIn()], catalog, ladders, L)), { n: 2, kind: 'items' });
+});
+
+test("no made-to-measure line keeps the theme's label", () => {
+  assert.equal(checkoutCount(groupCart(windows, [chair()], catalog, ladders, L)), null);
+  assert.equal(checkoutCount(groupCart([], [{ key: 'd', product_title: 'Charity Donation', quantity: 1, properties: {} }], catalog, ladders, L)), null);
+});
+
+test('a donation is never counted', () => {
+  const d = { key: 'd', product_title: 'Charity Donation', quantity: 1, properties: {} };
+  assert.deepEqual(checkoutCount(groupCart(windows, [blind('k1', 'w_l'), d], catalog, ladders, L)), { n: 1, kind: 'blinds' });
+});
+
+test('also shows only beside windows', () => {
+  const items2 = [blind('k1', 'w_l'), chair()];
+  const m = groupCart(windows, items2, catalog, ladders, L);
+  assert.equal(showAlso(m, items2, new Set(['k1'])), true);
+  assert.equal(showAlso(m, items2, new Set(['k1', 'ch'])), false);
+  const d = { key: 'd', product_title: 'Charity Donation', quantity: 1, properties: {} };
+  assert.equal(showAlso(m, [blind('k1', 'w_l'), d], new Set(['k1'])), false);
+  const none = groupCart([], [chair()], catalog, ladders, L);
+  assert.equal(showAlso(none, [chair()], new Set()), false);
 });
