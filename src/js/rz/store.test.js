@@ -83,3 +83,26 @@ test('a browser that blocks site data (reading localStorage throws) still gets a
     if (had) Object.defineProperty(globalThis, 'localStorage', had); else delete globalThis.localStorage;
   }
 });
+
+// Expert entry, remembered on the device once someone passes its gate.
+test('expert entry is off until set, and on after setExpert(true)', () => {
+  const storage = memory();
+  const s = createStore({ storage });
+  assert.equal(s.expert(), false);
+  s.setExpert(true);
+  assert.equal(s.expert(), true);
+  assert.equal(storage.data['rz-expert'], '1');
+  assert.equal(createStore({ storage }).expert(), true, 'a new visit still knows');
+});
+test('setExpert(false) turns it off', () => {
+  const s = createStore({ storage: memory({ 'rz-expert': '1' }) });
+  assert.equal(s.expert(), true);
+  s.setExpert(false);
+  assert.equal(s.expert(), false);
+});
+test('expert entry holds for the visit when storage refuses', () => {
+  const storage = { getItem: () => null, setItem: () => { throw new Error('quota'); }, removeItem: () => {} };
+  const s = createStore({ storage });
+  assert.doesNotThrow(() => s.setExpert(true));
+  assert.equal(s.expert(), true);
+});
