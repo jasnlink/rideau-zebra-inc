@@ -77,9 +77,10 @@ These are the lists the guides assume:
   - In the box: 3 brackets, 6 screws and 6 wall anchors. A narrower blind comes with 2 brackets, 4 screws and 4
     anchors.
 - **`install-outside`:**
-  - Tools: as above, but the drill takes a 3/16 in (5 mm) bit for the wall anchors (or the size on the anchor
-    bag). Into wood, use a ⅛ in (3 mm) bit and no anchor.
-  - In the box: the same as `install-brackets`.
+  - Tools: a tape, a pencil, a drill with a ⅛ in (3 mm) bit, a screwdriver. The brackets go on the trim and the screws
+    go straight into its wood through the pilot holes: no wall anchors.
+  - In the box: the same as `install-brackets` (its wall anchors are for an inside mount into drywall; on the trim
+    they stay in the box).
 - **Both clip-in guides:** no tools, only the blind.
 
 The box counts are this example window's. Check them against what the store actually ships before they go live.

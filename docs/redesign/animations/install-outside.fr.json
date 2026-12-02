@@ -2,67 +2,51 @@
   "title": "Installation : montage extérieur",
   "steps": [
     {
-      "label": "Mesurez depuis le cadrage",
-      "text": "Partez de la ligne au crayon tracée à {above} au-dessus du cadrage. À côté du coin supérieur du cadrage, appuyez le bout du ruban contre son bord extérieur et mesurez {out} vers l’extérieur. De là, tracez une ligne bien droite vers le haut du mur, qui croise la ligne au crayon. Un support va dessus."
+      "label": "Marquez les supports, à {in} de chaque bout du cadrage",
+      "text": "Près du haut du cadrage, accrochez le ruban sur un bord extérieur du cadrage et mesurez {in} vers l’intérieur. À cet endroit, tracez une petite ligne vers le bas depuis le haut du cadrage : un support va dessus. Faites de même à l’autre bout."
     },
     {
-      "label": "Marquez l’autre bout",
-      "text": "Faites de même de l’autre côté : appuyez le bout du ruban contre ce bord du cadrage, mesurez {out} vers l’extérieur et tracez une ligne vers le haut qui croise la ligne au crayon."
+      "label": "Une marque au milieu au-delà de {gap}",
+      "text": "Si vos deux marques sont à plus de {gap} l’une de l’autre, le store a aussi besoin d’un support au milieu (c’est le cas ici). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite : ici {span}. Divisez par deux, ici {half}, et marquez le milieu à cet endroit. Votre fenêtre donne ses propres nombres."
     },
     {
-      "label": "Trouvez le milieu",
-      "text": "Si vos deux marques sont à plus d’environ {gap} l’une de l’autre, il faut aussi un support au milieu (c’est le cas ici : ajoutez-en un). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite : ici {span}. Divisez par deux, ici {half}, et tracez la marque du milieu là où le ruban indique ce nombre. Votre fenêtre et votre store donnent leurs propres nombres."
+      "label": "Tenez chaque support, marquez ses trous de vis",
+      "text": "Tenez un support à plat sur le cadrage, centré sur la première marque, son haut au ras du haut du cadrage. Marquez le cadrage à travers ses deux trous de vis. Retirez-le et faites de même à chaque marque : deux points à chacune."
     },
     {
-      "label": "Marquez à travers chaque support",
-      "text": "Tenez un support à plat contre le mur, centré sur la première marque, et glissez-le vers le haut jusqu’à ce que son haut touche la ligne au crayon. Marquez le mur au crayon à travers ses deux trous de vis. Retirez-le et faites de même à chacune des autres marques : deux points à chacune."
-    },
-    {
-      "label": "Percez de petits trous",
-      "text": "À chaque point de crayon, percez un trou bien droit dans le mur. Utilisez une mèche de {bit} pour les chevilles, ou la taille indiquée sur leur sachet; dans le bois, une mèche de {woodBit} et pas de cheville. Tenez une cheville contre la mèche et enroulez un peu de ruban de peintre autour de la mèche à son bout : percez chaque trou jusqu’à ce que le ruban touche le mur."
-    },
-    {
-      "label": "Posez les chevilles",
-      "text": "Placez une cheville au bout du tournevis et enfoncez sa pointe dans le premier trou. Retournez ensuite le tournevis et tapez la cheville avec le bout du manche jusqu’à ce qu’elle soit au ras du mur. Faites de même à chaque trou. Si un trou est dans le bois, ne mettez pas de cheville : la vis tient seule dans le bois."
+      "label": "Percez un avant-trou de {bit} à chaque point",
+      "text": "À chaque point de crayon, percez un petit trou de {bit} bien droit dans le cadrage. Pas de chevilles : les vis tiennent dans le bois."
     },
     {
       "label": "Vissez les supports",
-      "text": "Remettez chaque support sur ses deux trous, son haut sur la ligne. Placez une vis au bout du tournevis, poussez-la à travers le support dans la cheville et tournez jusqu’à ce que sa tête appuie bien; puis l’autre. Le store s’enclenche ensuite dessus."
+      "text": "Remettez chaque support sur ses deux trous, son haut au ras du haut du cadrage. Placez une vis au bout du tournevis et tournez jusqu’à ce que sa tête appuie bien; puis l’autre. Le store s’enclenche ensuite dessus."
     }
   ],
   "values": {
-    "above": {
-      "in": "2 ½ po",
-      "cm": "6 cm"
-    },
-    "out": {
-      "in": "¾ po",
-      "cm": "1,5 cm"
+    "in": {
+      "in": "1 po",
+      "cm": "2,5 cm"
     },
     "gap": {
       "in": "32 po",
       "cm": "80 cm"
     },
     "span": {
-      "in": "43 po",
-      "cm": "108,4 cm"
+      "in": "39 ½ po",
+      "cm": "100,3 cm"
     },
     "half": {
-      "in": "21 ½ po",
-      "cm": "54,2 cm"
+      "in": "19 ¾ po",
+      "cm": "50,2 cm"
     },
     "bit": {
-      "in": "3/16 po",
-      "cm": "5 mm"
-    },
-    "woodBit": {
-      "in": "1/8 po",
+      "in": "⅛ po",
       "cm": "3 mm"
     }
   },
   "copy": {
     "halfway": "À mi-chemin",
-    "topLine": "Haut sur la ligne",
-    "depthTape": "Ruban à la longueur de la cheville"
+    "topTrim": "Haut au ras du cadrage",
+    "bit": "mèche de {bit}"
   }
 }

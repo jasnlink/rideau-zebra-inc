@@ -221,3 +221,16 @@ test('clip-in beats: lifted, hooked and clicked, then checked', () => {
   const c = sc.beats.find((b) => b.kind === 'clipIn');
   assert.match(sc.frame(c.start + c.length - 1500, { click: 'Click' }, 'in'), /CLICK/);
 });
+
+test('half of a line: its value and its tag, the whole line put away', () => {
+  G('t-half', { title: 't', setting: 'window', mount: 'outside', from: ROOM, values: { span: { in: 39.5, cm: 100.3 }, half: { in: 19.75, cm: 50.2 } } })
+    .step((b) => b.look(TRIM).measure({ name: 'span', from: [-2.25, 78.85, 0.75], to: [37.25, 78.85, 0.75], read: 'span' }).half({ line: 'span', value: 'half', tag: 'halfway' }))
+    .step((b) => b.clear({ lines: ['half'] }).hold(1000))
+    .register();
+  const sc = kit.RZScenes['t-half'], end0 = sc.durations[0];
+  const svg = sc.frame(end0 - 10, { halfway: 'Halfway' }, 'cm');
+  assert.match(svg, /50\.2 cm/);
+  assert.match(svg, /HALFWAY/);
+  assert.doesNotMatch(svg, /100\.3 cm/, 'the whole line went');
+  assert.doesNotMatch(sc.frame(end0 + 900, { halfway: 'Halfway' }, 'cm'), /HALFWAY|50\.2 cm/);
+});

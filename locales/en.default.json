@@ -1506,68 +1506,52 @@
       "title": "Installing: outside mount",
       "steps": {
         "1": {
-          "label": "Measure out from the trim",
-          "text": "Start with the pencil line you drew {above} above the trim. Beside the top corner of the trim, press the end of the tape against its outer edge and measure out {out}. From there, draw a line straight up the wall, across the pencil line. A bracket goes on it."
+          "label": "Mark the brackets, {in} from each end of the trim",
+          "text": "Near the top of the trim, hook the tape over one outer edge of the trim and measure in {in}. There, draw a short line down from the top of the trim: a bracket goes on it. Do the same at the other end."
         },
         "2": {
-          "label": "Mark the other end",
-          "text": "Do the same on the other side: press the end of the tape against that edge of the trim, measure out {out} and draw a line up across the pencil line."
+          "label": "A middle mark when they’re more than {gap} apart",
+          "text": "If your two marks are more than {gap} apart, the blind needs a bracket in the middle too (here they are). Hold the end of the tape on your left mark and read it at the right one: here {span}. Halve that, here {half}, and mark the middle there. Your window gives its own numbers."
         },
         "3": {
-          "label": "Find the middle",
-          "text": "If your two marks are more than about {gap} apart, you also need a bracket in the middle (here they are, so add one). Hold the end of the tape on your left mark and read it at the right one: here {span}. Halve that, here {half}, and draw the middle mark where the tape reads that number. Your window and blind give their own numbers."
+          "label": "Hold each bracket, mark its screw holes",
+          "text": "Hold a bracket flat on the trim, centred on the first mark, its top level with the top of the trim. Mark the trim through its two screw holes. Take it away and do the same at each mark: two dots at each."
         },
         "4": {
-          "label": "Mark through each bracket",
-          "text": "Hold a bracket flat against the wall, centred on the first mark, and slide it up until its top meets the pencil line. Mark the wall through its two screw holes with the pencil. Take it away and do the same at each of the other marks: two dots at each."
+          "label": "Drill a {bit} pilot hole at each mark",
+          "text": "At each pencil dot, drill a small {bit} hole straight into the trim. No anchors: the screws hold in the wood."
         },
         "5": {
-          "label": "Drill small holes",
-          "text": "At each pencil dot, drill a hole straight into the wall. Use a {bit} bit for the wall anchors, or the size printed on their bag; into wood, a {woodBit} bit and no anchor. Hold an anchor against the bit and wrap a little painter’s tape round the bit at its end: drill each hole until the tape meets the wall."
-        },
-        "6": {
-          "label": "Put in the wall anchors",
-          "text": "Put a wall anchor on the tip of the screwdriver and push its point into the first hole. Then turn the screwdriver round and tap the anchor in with the end of the handle until it sits flush with the wall. Do the same at every hole. If a hole goes into wood, leave the anchor out: the screw holds in wood on its own."
-        },
-        "7": {
-          "label": "Screw on the brackets",
-          "text": "Hold each bracket back over its two holes, its top on the line. Put a screw on the tip of the screwdriver, push it through the bracket into the anchor and turn it until its head sits snug; then the other one. The blind clips onto them next."
+          "label": "Screw the brackets on",
+          "text": "Hold each bracket back over its two holes, its top level with the top of the trim. Put a screw on the tip of the screwdriver and turn it in until its head sits snug; then the other one. The blind clips onto them next."
         }
       },
       "values": {
-        "above": {
-          "in": "2 ½ in",
-          "cm": "6 cm"
-        },
-        "out": {
-          "in": "¾ in",
-          "cm": "1.5 cm"
+        "in": {
+          "in": "1 in",
+          "cm": "2.5 cm"
         },
         "gap": {
           "in": "32 in",
           "cm": "80 cm"
         },
         "span": {
-          "in": "43 in",
-          "cm": "108.4 cm"
+          "in": "39 ½ in",
+          "cm": "100.3 cm"
         },
         "half": {
-          "in": "21 ½ in",
-          "cm": "54.2 cm"
+          "in": "19 ¾ in",
+          "cm": "50.2 cm"
         },
         "bit": {
-          "in": "3/16 in",
-          "cm": "5 mm"
-        },
-        "woodBit": {
-          "in": "1/8 in",
+          "in": "⅛ in",
           "cm": "3 mm"
         }
       },
       "copy": {
         "halfway": "Halfway",
-        "topLine": "Top on the line",
-        "depthTape": "Tape at the anchor’s length"
+        "topTrim": "Top level with the trim",
+        "bit": "{bit} bit"
       }
     },
     "install_clip_in_outside": {
@@ -1575,11 +1559,11 @@
       "steps": {
         "1": {
           "label": "Lift the blind to the brackets",
-          "text": "Hold the blind under the brackets on the wall with its front tipped slightly down, and lift it up to them."
+          "text": "Hold the blind under the brackets on the trim with its front tipped slightly down, and lift it up to them."
         },
         "2": {
           "label": "Hook the back, then click the front",
-          "text": "Each bracket has a hook at the back, by the wall, and a spring clip at the front. Slide the lip along the back of the blind’s top onto the hooks, then push the front up until the clips snap over it."
+          "text": "Each bracket has a hook at the back, by the trim, and a spring clip at the front. Slide the lip along the back of the blind’s top onto the hooks, then push the front up until the clips snap over it."
         },
         "3": {
           "label": "Pull it down to check",

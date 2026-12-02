@@ -189,6 +189,30 @@
     return extend(this, o, [ln.a[1] < ln.b[1] ? 'a' : 'b']);
   };
 
+  // Half of a measured line: the line from its start to its middle, with values[value]; a tag (copy[tag]) at the
+  // middle. The whole line goes. It stays as `name` until a later beat clears it.
+  Builder.prototype.half = function (o) {
+    var G = this.G, T = BEAT.total, ln = this.line(o.line), v = this.value(o.value), s = this.t, L = lengthOf('total');
+    ln.clearAt = s;
+    var mid = Z.lerp3(ln.a, ln.b, 0.5), h = { a: ln.a, b: mid, tick: ln.tick, clearAt: null };
+    G.lines[o.name || 'half'] = h;
+    return this.add({
+      kind: 'half', length: L, parts: copy(T),
+      draw: function (sc, t) { P.line3d(sc, { a: h.a, b: h.b, k: Z.seg(t, s, s + T.line), op: kept(h, t), tick: h.tick }); },
+      marks: function (cam, t, c) {
+        var op = Z.fade(t, s + T.valueAt, s + T.valueAt + T.value) * kept(h, t);
+        return P.value(cam, { at: Z.lerp3(h.a, h.b, 0.5), text: P.fmt(v[c.units], c.units, 'mark'), off: o.off || [0, -18], op: op }) +
+          (o.tag ? P.tag(cam, { at: mid, text: c.copy[o.tag] || o.tag, off: o.tagOff || [0, -40], op: op }) : '');
+      }
+    });
+  };
+  // Put lines away: they fade over the next moment.
+  Builder.prototype.clear = function (o) {
+    var G = this.G, s = this.t;
+    (o.lines || []).forEach(function (name) { if (G.lines[name]) G.lines[name].clearAt = s; });
+    return this.add({ kind: 'clear', length: 0 });
+  };
+
   // The outline of what gets made (box: the guide's own by default), for a while.
   // { top: true }: only the blind's top, where it clips in (an install guide's end); { stay: true }: it stays.
   Builder.prototype.ghost = function (o) {
@@ -292,7 +316,7 @@
 
   // A tool going from hole to hole (the drill, the screwdriver): it moves from where it last was (or appears),
   // goes in along aim, dwells, comes back out. Consecutive visits share the tool: it only fades in at the first and
-  // out after the last.
+  // out after the last. o.follow: the camera moves to that shot while the tool travels.
   function toolBeat(b, kind, o, extra) {
     var G = b.G, T = BEAT[kind], h = T[o.slow ? 'slow' : 'quick'], aim = o.aim || INTO;
     var prev = G.tools[kind], s = b.t, joined = prev && prev.beat.start + prev.beat.length === s;
@@ -310,6 +334,11 @@
     };
     if (joined) prev.beat.next = true;
     G.tools[kind] = { at: o.at, beat: beat };
+    // follow: a shot the camera moves to while the tool travels to this hole (as the approved guides do)
+    if (o.follow) {
+      G.shots.push({ t: s, eye: b.cam.eye, target: b.cam.target, fov: b.cam.fov }, { t: a, eye: o.follow.eye, target: o.follow.target, fov: o.follow.fov });
+      b.cam = o.follow;
+    }
     extra(beat, { s: s, a: a, touch: touch, back: back, e: e, aim: aim });
     return b.add(beat);
   }
