@@ -146,6 +146,11 @@ Four files, loaded in this order everywhere (`kit.mjs` holds the list; the theme
   - Installing: `mark`, `markHoles` (the first slowly), `drill`, `screw` (with `follow`: the camera goes with the
     tool), `bracket`, `bracketsUp`, `lift`, `clipIn` (the "Hooked"/"Click" close-up).
 
+**Drawing order is the kit's job.** The renderer draws by layer (then far to near), and the room's surfaces have fixed
+layers: the opening's insides 1–2, the wall 3, the trim or casing's face 4, what hangs in front of it 5. Moving parts
+(tapes, measured lines, tools) are marked `zone`, and before each frame `RZParts.zone` cuts them where they cross the
+wall and the trim's face and puts each piece on its band's layer (2.5, 3.5, 5.5). A guide never sets a layer.
+
 Every drawing is a `viewBox="0 0 480 400"` SVG. Put `RZ3D.DEFS` (a hidden `<svg>` with the shadow and blur
 filters) on the page once; the drawings refer to its ids.
 
@@ -214,13 +219,18 @@ filters) on the page once; the drawings refer to its ids.
 
 ## Checks to run after any change to a guide
 
-- `node docs/redesign/animations/check.mjs [ids…]`: every guide, every 100 ms, in both units:
+- `node docs/redesign/animations/check.mjs [ids…]`: every guide, every 100 ms, in both units (the picture checks
+  every 200 ms, on the kit's guides):
   - no `NaN`, `undefined` or `Infinity`; `durations` match the JSON steps; no camera cut (a frame-to-frame jump
     more than three times its neighbours');
   - every close-up, value and tag that shows sits wholly inside the drawing, and no tag sits on a value (a kit
     guide fails; an old scene guide is noted, for plan 10);
   - kit guides: every `measure` beat has `BEAT.measure`'s parts, and the JSON values (en and fr) are the guide's
-    numbers, formatted.
+    numbers, formatted;
+  - kit guides, the picture: every tape piece and measured line drawn over each surface it reaches in front of, and
+    under the trim's face when behind it; no drill, pencil or screwdriver on screen outside its own moments; no screw
+    inside the wood; no close-up sitting on the tape it reads.
+- `npm test` also checks that every guide in the manifest is committed (a new `.guide.js` left untracked fails it).
 - `node docs/redesign/animations/build.mjs`, then `node scripts/sync-guides.mjs` (the theme's assets, locales and
   snippet), then `npm test`.
 - `node docs/redesign/animations/contact.mjs <id> [<ref>]`: before (`git show <ref>`, default HEAD) and after,

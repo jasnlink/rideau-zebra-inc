@@ -356,16 +356,6 @@ test('the depth card’s limit is one dotted line, down from the measured line�
   const two = P.depthCard(cam, { ...o, k: { box: 1, fly: 1, rows: [1, 0] } }), y2 = (s) => +/stroke-dasharray[^>]*y2="([\d.]+)"|y2="([\d.]+)"[^>]*stroke-dasharray/.exec(s).slice(1).find(Boolean);
   assert.ok(y2(two) < y2(svg), 'it reaches only as far as the rows shown');
 });
-test('a depth tape is never drawn under the wall or the casing, inside the opening or out past its edge', () => {
-  const sc = guide('measure-patio-inside-depth'), m = sc.beats.find((b) => b.kind === 'measure'), M = G.BEAT.measure;
-  const t = m.start + M.tapeIn + M.pull + M.bubbleIn + 500, front = kit.RZPatio.D.front;
-  const items = capture(sc, t, (it) => it.kind === 'face' && (it.st.fill === '#3b3734' || it.st.fill === '#f3efe8'));
-  const midZ = (it) => it.rings[0].reduce((a, p) => a + p[2], 0) / it.rings[0].length; // judged by each face's middle
-  const out = items.filter((it) => midZ(it) > front + 0.01), inn = items.filter((it) => midZ(it) < front - 0.01);
-  assert.ok(out.length && inn.length);
-  for (const it of out) assert.ok(it.st.layer > 4, 'past the front edge: over the casing (layer 4), got ' + it.st.layer);
-  for (const it of inn) assert.ok(it.st.layer > 4, 'inside the opening: over the wall (3) and the casing (4), which it is in front of, got ' + it.st.layer);
-});
 test('a tape’s case stands up off the surface, its round sides square to the blade’s width', () => {
   for (const [dir, face] of [[[-1, 0, 0], [0, 0, 1]], [[0, 0, 1], [0, -1, 0]], [[0, -1, 0], [0, 0, 1]]]) {
     const s = new kit.RZ3D.Scene();
@@ -401,12 +391,49 @@ test('a close-up never sits on the tape it reads', () => {
     }
   }
 });
-test('in every guide on the kit, the tape is drawn over the wall, the trim and the casing', () => {
+test('in every guide on the kit, each piece of a tape is drawn over every surface it is in front of', () => {
   const ids = ['measure-outside-width', 'measure-outside-height', 'measure-outside-height-no-sill', 'measure-patio-outside-width', 'measure-patio-outside-height', 'measure-inside-depth', 'measure-patio-inside-depth', 'install-outside'];
-  const B = G.BEAT.measure;
+  const B = G.BEAT.measure, front = 0.75;
   for (const id of ids) for (const m of guide(id).beats.filter((b) => b.kind === 'measure')) {
-    const items = capture(kit.RZScenes[id], m.start + B.tapeIn + B.pull, (it) => it.kind === 'face' && (it.st.fill === '#f3efe8' || it.st.fill === '#3b3734'));
-    assert.ok(items.length, id);
-    for (const it of items) assert.ok(it.st.layer > 4, `${id}: a tape face on layer ${it.st.layer}`);
+    for (const t of [m.start + B.tapeIn + B.pull, m.start + B.tapeIn + B.pull + B.bubbleIn + 800]) {
+      const items = capture(kit.RZScenes[id], t, (it) => it.kind === 'face' && (it.st.fill === '#f3efe8' || it.st.fill === '#3b3734'));
+      assert.ok(items.length, id);
+      for (const it of items) {
+        const zs = it.rings[0].map((p) => p[2]), lo = Math.min(...zs), hi = Math.max(...zs); // its whole depth
+        if (hi > 0.01) assert.ok(it.st.layer > 3, `${id}: reaching in front of the wall, on layer ${it.st.layer}`);
+        if (hi > front + 0.01) assert.ok(it.st.layer > 4, `${id}: reaching in front of the trim, on layer ${it.st.layer}`);
+        if (lo < front - 0.01) assert.ok(it.st.layer < 4, `${id}: reaching behind the trim's face, on layer ${it.st.layer}`);
+      }
+    }
   }
+});
+
+// ---------- automatic drawing order (P.zone) ----------
+test('zone: a moving part is cut at the wall and the front of the trim, each piece on its band’s layer', () => {
+  const s = new kit.RZ3D.Scene();
+  s.face([[0, 78, -2], [1, 78, -2], [1, 78, 2], [0, 78, 2]], [0, -1, 0], { fill: '#f3efe8', layer: 6, zone: true });
+  s.line([5, 78, -2], [5, 78, 2], { stroke: '#4f46e5', layer: 6.5, zone: true });
+  s.face([[0, 0, -2], [1, 0, -2], [1, 0, 2]], [0, 1, 0], { fill: '#e6dccd', layer: 0 }); // not a moving part: untouched
+  P.zone(s, { front: 0.75 });
+  const pieces = s.items.filter((it) => it.st.fill === '#f3efe8'), lines = s.items.filter((it) => it.kind === 'line');
+  assert.equal(pieces.length, 3, 'behind the wall, between the wall and the trim front, in front of it');
+  const band = (it) => { const zs = (it.kind === 'line' ? [it.a, it.b] : it.rings[0]).map((p) => p[2]); return (Math.min(...zs) + Math.max(...zs)) / 2; };
+  for (const it of pieces.concat(lines)) {
+    const z = band(it);
+    if (z < 0) assert.ok(it.st.layer > 1.5 && it.st.layer < 3, 'behind the wall plane: after the opening, before the wall: ' + it.st.layer);
+    else if (z < 0.75) assert.ok(it.st.layer > 3 && it.st.layer < 4, 'in front of the wall, behind the trim face: ' + it.st.layer);
+    else assert.ok(it.st.layer > 5.3, 'in front of the trim: over it and the blind outline: ' + it.st.layer);
+  }
+  assert.equal(lines.length, 3);
+  assert.equal(s.items.find((it) => it.st.fill === '#e6dccd').st.layer, 0);
+  // within a band, the old order holds: the line over the blade
+  const z2 = (arr) => arr.filter((it) => band(it) > 0.75)[0].st.layer;
+  assert.ok(z2(lines) > z2(pieces));
+});
+test('every guide in the manifest is committed, not only on disk', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const root = new URL('../../../', import.meta.url).pathname;
+  const tracked = new Set(execFileSync('git', ['ls-files', 'docs/redesign/animations'], { cwd: root, encoding: 'utf8' }).split('\n'));
+  const ids = JSON.parse(readFileSync(new URL('manifest.json', A), 'utf8')).groups.flatMap((g) => g.ids);
+  for (const id of ids) assert.ok(['.guide.js', '.scene.js'].some((x) => tracked.has(`docs/redesign/animations/${id}${x}`)), id + ' is not in git');
 });

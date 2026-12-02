@@ -24,7 +24,7 @@
   })
     .step(function (b) {
       b.hold(300).look(SHOT.up).measure({
-        name: 'depth', from: [TAPE_X, top, back], to: [TAPE_X, top, W.front], face: [0, -1, 0], read: 'depth', lip: 0.01, layer: 5,
+        name: 'depth', from: [TAPE_X, top, back], to: [TAPE_X, top, W.front], face: [0, -1, 0], read: 'depth', lip: 0.01,
         lineAt: { a: [LX, top - 0.012, back], b: [LX, top - 0.012, W.front] }, tick: [1, 0, 0], valueAt: [LX - 2.2, top - 0.012, (back + W.front) / 2], off: [0, 16], bubbleAt: [150, 290]
       });
     })

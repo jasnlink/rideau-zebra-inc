@@ -134,8 +134,8 @@
   // Measure from `from` (where the tape is hooked) to `to` (where it is read), on the surface whose normal is
   // `face`. The close-up shows values[read] in the unit shown; then the line (lineAt { a, b }, or along the tape)
   // and its value stay, as `name`. off: the value's offset on screen; bubbleAt: a screen point for the close-up;
-  // past: how far the blade goes past the reading (1.1 in); bendOut: see RZParts.tape; layer: for a tape inside the
-  // opening, behind the trim (an inside mount's depth); past the reading it comes out over the trim (outLayer, 5.5).
+  // past: how far the blade goes past the reading (1.1 in); bendOut: see RZParts.tape. Where it is drawn in the
+  // order (inside an opening, in front of the trim) is worked out from where it is (RZParts.zone).
   Builder.prototype.measure = function (o) {
     var G = this.G, B = BEAT.measure, v = this.value(o.read), face = o.face || [0, 0, 1];
     var d = sub(o.to, o.from), len = Math.sqrt(Z.dot(d, d)), f = P.frameOn(d, face);
@@ -149,8 +149,8 @@
       kind: 'measure', length: lengthOf('measure'), parts: copy(B), tape: { from: o.from, to: o.to, past: o.past === undefined ? 1.1 : o.past },
       draw: function (sc, t, c) {
         var op = Z.fade(t, s, pullS, outS, outS + B.out);
-        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut, layer: o.layer, split: o.layer ? { at: len, layer: o.outLayer || 5.5 } : undefined });
-        P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick, layer: o.layer ? o.layer + 0.1 : undefined });
+        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut });
+        P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick });
       },
       marks: function (cam, t, c) {
         var text = P.fmt(v[c.units], c.units, 'mark');
@@ -561,6 +561,7 @@
             if (opts.setting === 'patio') { root.RZPatio.room(sc); root.RZPatio.door(sc); }
             else { M.room(sc); M.windowFrame(sc, { sill: opts.sill !== false }); }
             beats.forEach(function (b) { if (b.draw && t >= b.start) b.draw(sc, t, c); });
+            P.zone(sc, { front: opts.setting === 'patio' ? root.RZPatio.D.front : M.WIN.front }); // tapes and tools take their place
             var out = sc.render(cam);
             beats.forEach(function (b) { if (b.marks && t >= b.start) out += b.marks(cam, t, c); });
             return out;

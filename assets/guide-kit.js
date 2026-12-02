@@ -1226,32 +1226,68 @@
     var op = o.op === undefined ? 1 : o.op;
     if (op <= 0.001) return;
     var f = frameOn(o.dir, o.face), L = Math.max(0, o.length || 0), lift = 0.03, layer = o.layer || 6;
-    // split: { at, layer }: past `at` along the blade (out of an opening, past its front edge) the tape is drawn on
-    // its own layer, over the trim or casing that would otherwise hide it; the case is out there too
-    var cut = o.split ? Z.clamp(o.split.at, 0, L) : L, outer = o.split ? o.split.layer : layer;
-    var layerAt = function (u) { return u > cut + 1e-6 ? outer : layer; };
     var P = function (u, v, n) { return add(add(add(o.hook, f.d, u), f.w, v), f.n, n); };
     // the blade, 1 in wide, its marks hanging from its +w edge
     if (L > 0.01) {
-      [[0, cut, layer], [cut, L, outer]].forEach(function (part) {
-        if (part[1] - part[0] > 0.005) s.face([P(part[0], -0.5, lift), P(part[1], -0.5, lift), P(part[1], 0.5, lift), P(part[0], 0.5, lift)], f.n, { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: part[2], sort: false });
-      });
+      s.face([P(0, -0.5, lift), P(L, -0.5, lift), P(L, 0.5, lift), P(0, 0.5, lift)], f.n, { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: layer, sort: false, zone: true });
       var tk = ticks(o.units, L);
       for (var k = 1; k * tk.step < L - 0.05; k++) {
         var u = k * tk.step, ln = k % tk.long === 0 ? 0.55 : 0.28;
-        s.line(P(u, 0.5, lift + 0.01), P(u, 0.5 - ln, lift + 0.01), { stroke: '#57534e', sw: 0.6, opacity: op, layer: layerAt(u), sort: false });
+        s.line(P(u, 0.5, lift + 0.01), P(u, 0.5 - ln, lift + 0.01), { stroke: '#57534e', sw: 0.6, opacity: op, layer: layer + 0.01, sort: false, zone: true });
       }
     }
     // the hook: a dark tab on the surface, its lip folded down over the edge behind it
-    var hk = { fill: HOOK, stroke: '#3b3734', sw: 0.4, opacity: op, layer: layer, sort: false, shade: false };
+    var hk = { fill: HOOK, stroke: '#3b3734', sw: 0.4, opacity: op, layer: layer + 0.02, sort: false, shade: false, zone: true };
     s.face([P(-0.22, -0.75, lift + 0.01), P(0.35, -0.75, lift + 0.01), P(0.35, 0.75, lift + 0.01), P(-0.22, 0.75, lift + 0.01)], f.n, hk);
     s.face([P(-0.22, -0.75, -(o.lip || 0.85)), P(-0.22, -0.75, lift + 0.01), P(-0.22, 0.75, lift + 0.01), P(-0.22, 0.75, -(o.lip || 0.85))], null, hk);
     // the end of the blade bent out over the edge it was pulled down to, lying on it
     var out = o.bendOut || 0;
-    if (out > 0) s.face([P(L, -0.5, lift), P(L, 0.5, lift), P(L, 0.5, lift + out), P(L, -0.5, lift + out)], scale(f.d, -1), { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: outer, sort: false });
+    if (out > 0) s.face([P(L, -0.5, lift), P(L, 0.5, lift), P(L, 0.5, lift + out), P(L, -0.5, lift + out)], scale(f.d, -1), { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: layer, sort: false, zone: true });
     // the case, matte graphite, at the end of the blade: it stands up off the surface, the blade coming out of its
     // bottom; its round sides square to the blade's width, as a tape is held
-    standing(s, P, f, Z.roundRect(L, out + 0.02, L + 3.1, out + 2.9, 0.75, 4), -0.8, 0.8, { fill: '#3b3734', stroke: '#1c1917', sw: 0.4, opacity: op, layer: outer, sort: false });
+    standing(s, P, f, Z.roundRect(L, out + 0.02, L + 3.1, out + 2.9, 0.75, 4), -0.8, 0.8, { fill: '#3b3734', stroke: '#1c1917', sw: 0.4, opacity: op, layer: layer + 0.03, sort: false, zone: true });
+  }
+
+  // ---------- drawing order, worked out from where things are ----------
+  // The renderer draws by layer (then far to near inside a layer), and the room's surfaces have fixed layers:
+  // the opening's insides 1–2, the wall (z = 0) 3, the trim or casing's face (z = front) 4, what hangs in front
+  // of it 5. A moving part (a tape, a measured line, a tool: st.zone) can cross those surfaces, so it is cut where
+  // it does and each piece takes its band's layer: behind the wall plane 2.5, between the wall and the trim's face
+  // 3.5, in front of the face 5.5. The camera is always in the room, so a surface is in front of what is behind it.
+  // Inside a band, the old order holds (a line over its tape): st.layer becomes a small offset.
+  var BANDS = [2.5, 3.5, 5.5];
+  function clipZ(pts, c, keepFront) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) {
+      var a = pts[i], b = pts[(i + 1) % pts.length], ain = keepFront ? a[2] >= c : a[2] <= c, bin = keepFront ? b[2] >= c : b[2] <= c;
+      if (ain) out.push(a);
+      if (ain !== bin) { var k = (c - a[2]) / (b[2] - a[2]); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, c]); }
+    }
+    return out;
+  }
+  function zone(s, o) {
+    var front = o && o.front !== undefined ? o.front : W.front, items = [];
+    var layerOf = function (st, band) { return BANDS[band] + Z.clamp((st.layer || 6) - 5, 0, 2) * 0.05; };
+    var withLayer = function (st, band) { var c = {}; for (var k in st) c[k] = st[k]; c.layer = layerOf(st, band); return c; };
+    s.items.forEach(function (it) {
+      if (!it.st.zone) { items.push(it); return; }
+      if (it.kind === 'line') {
+        var cuts = [0, front].map(function (c) { var d = it.b[2] - it.a[2]; return Math.abs(d) < 1e-9 ? -1 : (c - it.a[2]) / d; })
+          .filter(function (k) { return k > 1e-6 && k < 1 - 1e-6; }).sort();
+        var ks = [0].concat(cuts, [1]);
+        for (var j = 0; j < ks.length - 1; j++) {
+          var A = Z.lerp3(it.a, it.b, ks[j]), B = Z.lerp3(it.a, it.b, ks[j + 1]), zm = (A[2] + B[2]) / 2;
+          items.push({ kind: 'line', a: A, b: B, st: withLayer(it.st, zm < 0 ? 0 : zm < front ? 1 : 2), i: it.i });
+        }
+        return;
+      }
+      var ring = it.rings[0], behind = clipZ(ring, 0, false), rest = clipZ(ring, 0, true);
+      [[behind, 0], [clipZ(rest, front, false), 1], [clipZ(rest, front, true), 2]].forEach(function (pc) {
+        if (pc[0].length >= 3) items.push({ kind: 'face', rings: [pc[0]], n: it.n, st: withLayer(it.st, pc[1]), i: it.i });
+      });
+    });
+    s.items = items;
+    return s;
   }
 
   // ---------- marks on surfaces ----------
@@ -1260,7 +1296,7 @@
   function line3d(s, o) {
     var op = o.op === undefined ? 1 : o.op, k = o.k === undefined ? 1 : o.k;
     if (op <= 0.001 || k <= 0.001) return;
-    var st = { stroke: '#4f46e5', sw: o.sw || 1.4, opacity: op, layer: o.layer || 6.5, sort: false, cap: 'round' };
+    var st = { stroke: '#4f46e5', sw: o.sw || 1.4, opacity: op, layer: o.layer || 6.5, sort: false, cap: 'round', zone: true };
     var d = o.tick || [0, 1, 0], e = Z.lerp3(o.a, o.b, k);
     var tickAt = function (p) { s.line(add(p, d, -0.5), add(p, d, 0.5), st); };
     s.line(o.a, e, st);
@@ -1270,14 +1306,16 @@
 
   // ---------- tools, placed by where their tip is and the way they point ----------
   // Something built into its own scene, then added to s with every point moved by fn (normals follow, unit length).
-  function place(s, build, fn) {
+  function place(s, build, fn, extra) {
     var tmp = new Z.Scene();
     build(tmp);
+    var style = function (st) { if (!extra) return st; var c = {}; for (var k in st) c[k] = st[k]; for (var e in extra) c[e] = extra[e]; return c; };
     tmp.items.forEach(function (it) {
-      if (it.kind === 'line') { s.line(fn(it.a), fn(it.b), it.st); return; }
+      if (it.kind === 'line') { s.line(fn(it.a), fn(it.b), style(it.st)); return; }
       var p0 = it.rings[0][0], q0 = fn(p0), n = it.n;
       if (n) { var q1 = fn([p0[0] + n[0], p0[1] + n[1], p0[2] + n[2]]); n = Z.norm([q1[0] - q0[0], q1[1] - q0[1], q1[2] - q0[2]]); }
-      var st = {}; for (var k in it.st) st[k] = it.st[k];
+      var st = style(it.st);
+      if (st === it.st) { st = {}; for (var k in it.st) st[k] = it.st[k]; }
       st.holes = it.rings.slice(1).map(function (r) { return r.map(fn); });
       s.face(it.rings[0].map(fn), n, st);
     });
@@ -1291,7 +1329,8 @@
   }
   var I = root.RZInstall;
   function visible(o) { return o.op === undefined || o.op > 0.001; }
-  function pencil(s, o) { if (visible(o)) place(s, function (t) { I.pencil(t, 0, 0, 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim)); }
+  var MOVING = { zone: true }; // a tool moves through the room: its drawing order is worked out (zone)
+  function pencil(s, o) { if (visible(o)) place(s, function (t) { I.pencil(t, 0, 0, 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim), MOVING); }
   // The drill: sunk is how far its bit is into the wood. tapeAt: a flag of blue painter's tape wrapped on the bit that
   // far from its tip (tapeK 0..1 as it is wrapped on).
   function drill(s, o) {
@@ -1304,9 +1343,9 @@
         t.prism(I.ring(0, 0, 0.13, 8), y - 0.28, y, st, 'y');
         t.face([[0.12, y - 0.27, 0], [0.12 + 0.5 * k, y - 0.27, 0], [0.12 + 0.5 * k, y - 0.01, 0], [0.12, y - 0.01, 0]], null, st);
       }
-    }, aimed(o.tip, o.aim, o.sunk));
+    }, aimed(o.tip, o.aim, o.sunk), MOVING);
   }
-  function screwdriver(s, o) { if (visible(o)) place(s, function (t) { I.screwdriver(t, 0, 0, 0, o.turn || 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim)); }
+  function screwdriver(s, o) { if (visible(o)) place(s, function (t) { I.screwdriver(t, 0, 0, 0, o.turn || 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim), MOVING); }
   // A screw going in at `at` along aim: depth 0 its point touching, 1 its head home. Only what is out is drawn.
   function screw(s, o) {
     if (!visible(o)) return;
@@ -1488,7 +1527,7 @@
     OUT: OUT, fmt: fmt, textWidth: textWidth, add: add, frameOn: frameOn,
     mountBox: mountBox, blind: blind, blindGhost: blindGhost, tape: tape, line3d: line3d,
     value: value, tag: tag, bubble: bubble, callout: callout, depthCard: depthCard, VW: VW, VH: VH,
-    place: place, aimed: aimed, shallow: shallow, pencil: pencil, drill: drill, screwdriver: screwdriver, screw: screw,
+    zone: zone, place: place, aimed: aimed, shallow: shallow, pencil: pencil, drill: drill, screwdriver: screwdriver, screw: screw,
     mark: mark, dot: dot, hole: hole, bracket: bracket, bracketHoles: bracketHoles, bracketMarks: bracketMarks
   };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -1629,8 +1668,8 @@
   // Measure from `from` (where the tape is hooked) to `to` (where it is read), on the surface whose normal is
   // `face`. The close-up shows values[read] in the unit shown; then the line (lineAt { a, b }, or along the tape)
   // and its value stay, as `name`. off: the value's offset on screen; bubbleAt: a screen point for the close-up;
-  // past: how far the blade goes past the reading (1.1 in); bendOut: see RZParts.tape; layer: for a tape inside the
-  // opening, behind the trim (an inside mount's depth); past the reading it comes out over the trim (outLayer, 5.5).
+  // past: how far the blade goes past the reading (1.1 in); bendOut: see RZParts.tape. Where it is drawn in the
+  // order (inside an opening, in front of the trim) is worked out from where it is (RZParts.zone).
   Builder.prototype.measure = function (o) {
     var G = this.G, B = BEAT.measure, v = this.value(o.read), face = o.face || [0, 0, 1];
     var d = sub(o.to, o.from), len = Math.sqrt(Z.dot(d, d)), f = P.frameOn(d, face);
@@ -1644,8 +1683,8 @@
       kind: 'measure', length: lengthOf('measure'), parts: copy(B), tape: { from: o.from, to: o.to, past: o.past === undefined ? 1.1 : o.past },
       draw: function (sc, t, c) {
         var op = Z.fade(t, s, pullS, outS, outS + B.out);
-        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut, layer: o.layer, split: o.layer ? { at: len, layer: o.outLayer || 5.5 } : undefined });
-        P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick, layer: o.layer ? o.layer + 0.1 : undefined });
+        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut });
+        P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick });
       },
       marks: function (cam, t, c) {
         var text = P.fmt(v[c.units], c.units, 'mark');
@@ -2056,6 +2095,7 @@
             if (opts.setting === 'patio') { root.RZPatio.room(sc); root.RZPatio.door(sc); }
             else { M.room(sc); M.windowFrame(sc, { sill: opts.sill !== false }); }
             beats.forEach(function (b) { if (b.draw && t >= b.start) b.draw(sc, t, c); });
+            P.zone(sc, { front: opts.setting === 'patio' ? root.RZPatio.D.front : M.WIN.front }); // tapes and tools take their place
             var out = sc.render(cam);
             beats.forEach(function (b) { if (b.marks && t >= b.start) out += b.marks(cam, t, c); });
             return out;
