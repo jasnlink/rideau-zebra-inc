@@ -4,7 +4,7 @@ import vm from 'node:vm';
 const A = new URL('.', import.meta.url).pathname;
 const read = (n) => readFileSync(A + n, 'utf8');
 const sb = vm.createContext({});
-vm.runInContext(read('scene3d.js') + '\n' + read('models3d.js'), sb);
+vm.runInContext(read('scene3d.js') + '\n' + read('models3d.js') + '\n' + read('parts3d.js'), sb);
 const man = JSON.parse(read('manifest.json'));
 const only = process.argv.slice(3);
 let bad = 0;
