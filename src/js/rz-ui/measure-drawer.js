@@ -770,6 +770,19 @@ registerScreen('expert-gate', () => {
 // ---- quick entry (expert entry) ----
 registerScreen('quick', () => {
   const T = strings().quick, N = strings().name;
+  // Editing a window saved through expert entry: one block, filled from it, in its own unit and its own way of typing.
+  const editing = state.quickEdit ? store.get(state.quickEdit) : null;
+  if (editing && !state.quick) {
+    const typed = (v) => (v == null ? '' : display(v, editing.unit).replace(new RegExp('\\s*' + (editing.unit === 'cm' ? strings().head.unit_cm : strings().head.unit_in) + '$'), ''));
+    const measured = editing.source === 'expert';
+    const r = editing.readings || {};
+    state.quickUnit = editing.unit;
+    state.quickMode = measured ? 'measured' : 'size';
+    state.quick = [{ covers: editing.covers || 'window', mount: editing.mount || 'inside', room: editing.room || '', which: editing.which || '',
+      w: typed(measured && r.width && r.width.length ? r.width[0] : editing.width),
+      h: typed(measured && r.height && r.height.length ? r.height[0] : editing.height),
+      d: typed(editing.depth) }];
+  }
   const q = state.quick || (state.quick = [{ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }]);
   const u = state.quickUnit || (state.quickUnit = store.units());
   // What the numbers mean, for the whole form: what the tape read (we make the blind the way the guide would), or
@@ -813,9 +826,9 @@ registerScreen('quick', () => {
       `<div class="mt-3"><div class="text-sm font-medium mb-1">${esc(T.typing)}</div><span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">` +
       [['measured', T.typing_measured], ['size', T.typing_size]].map(([m, l]) => `<button type="button" data-qmode="${m}" aria-pressed="${mode === m}" class="h-8 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(l)}</button>`).join('') + `</span></div>` +
       blocks + `<p class="mt-3 text-xs text-content-secondary">${esc(mode === 'measured' ? T.note_measured : T.note)}</p>` +
-      `<button type="button" class="mt-2 inline-flex items-center gap-2 py-2 text-sm font-semibold" data-qadd>+ ${esc(T.add)}</button>` +
-      `<p><button type="button" class="rz-link text-sm font-semibold" data-qguided>${esc(T.guided)} →</button></p>`,
-    foot: primary(q.length === 1 ? T.save_one : fmt(T.save, { n: q.length }), 'data-qsave'),
+      (editing ? '' : `<button type="button" class="mt-2 inline-flex items-center gap-2 py-2 text-sm font-semibold" data-qadd>+ ${esc(T.add)}</button>` +
+      `<p><button type="button" class="rz-link text-sm font-semibold" data-qguided>${esc(T.guided)} →</button></p>`),
+    foot: primary(editing ? T.save_this : q.length === 1 ? T.save_one : fmt(T.save, { n: q.length }), 'data-qsave'),
     bind() {
       const set = (i, k, v) => { q[i][k] = v; };
       els.body.querySelectorAll('[data-q]').forEach((el) => {
@@ -837,13 +850,14 @@ registerScreen('quick', () => {
       });
       els.body.querySelectorAll('[data-qunit]').forEach((b) => b.addEventListener('click', () => { state.quickUnit = b.getAttribute('data-qunit'); setUnits(state.quickUnit); render(); }));
       els.body.querySelectorAll('[data-qmode]').forEach((b) => b.addEventListener('click', () => { state.quickMode = b.getAttribute('data-qmode'); render(); }));
-      els.body.querySelector('[data-qadd]').addEventListener('click', () => { q.push({ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }); render(); });
+      if (!editing) els.body.querySelector('[data-qadd]').addEventListener('click', () => { q.push({ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }); render(); });
       // Choosing the guide: this device forgets expert entry, so Measure a window opens the guide next time.
-      els.body.querySelector('[data-qguided]').addEventListener('click', () => { store.setExpert(false); openMeasuring({ from: state.from, product: state.product }); });
+      if (!editing) els.body.querySelector('[data-qguided]').addEventListener('click', () => { store.setExpert(false); openMeasuring({ from: state.from, product: state.product }); });
       els.foot.querySelector('[data-qsave]').addEventListener('click', () => {
         const Lm = strings().limits;
         let bad = false;
-        const names = quickNameProblems(q.map((b) => ({ room: b.room, which: b.which || '' })), store.list().filter((w) => w.room));
+        // An edited window doesn't clash with its own name.
+        const names = quickNameProblems(q.map((b) => ({ room: b.room, which: b.which || '' })), store.list().filter((w) => w.room && w.id !== state.quickEdit));
         const parsed = q.map((b, i) => {
           const w = parseLength(b.w), h = parseLength(b.h), dp = b.mount === 'inside' ? parseLength(b.d) : null;
           // The limits apply to the blind we'll make: an outside reading of 87 in makes a 91-in blind.
@@ -862,10 +876,18 @@ registerScreen('quick', () => {
         if (bad) { render(); return; }
         // Saved as expert entries: 'expert' keeps what was measured (the order line shows it and why), 'expert-size'
         // only the sizes. Both carry the mark that they came through the gate.
-        parsed.forEach(({ b, w, h, dp, made }) => store.save({ room: b.room, which: b.which || '', covers: b.covers, mount: b.mount, unit: u, sill: null,
+        parsed.forEach(({ b, w, h, dp, made }) => store.save({ ...(editing ? { id: editing.id } : {}), room: b.room, which: b.which || '', covers: b.covers, mount: b.mount, unit: u, sill: null,
           width: made ? made.width : w, height: made ? made.height : h, depth: dp, readings: { width: [w], height: [h] },
           source: made ? 'expert' : 'expert-size', entry: 'expert', next: null }));
         state.quick = null;
+        // An edited window whose blind is in the cart: the done screen moves the blind to the new size (or says why
+        // it can't), as it does after the guided steps.
+        if (editing && cartHooks && (cartHooks.entryFor(editing.id) || {}).blind) {
+          state.draft = JSON.parse(JSON.stringify(store.get(editing.id)));
+          state.quickEdit = null;
+          go('done');
+          return;
+        }
         window.RZDrawer.close('measure-drawer');
       });
     },

@@ -45,3 +45,11 @@ test('quick entry: a room already used needs "which one", and no two windows sha
     { room: 'Living room', which: 'Right' },// fine
   ], saved), [null, 'which', 'which', 'taken', null]);
 });
+
+test('editing one window leaves it out of the name check', async () => {
+  const { quickNameProblems } = await import('./naming.js');
+  const saved = [{ id: 'w_1', room: 'Bedroom', which: '' }, { id: 'w_2', room: 'Office', which: '' }];
+  const others = saved.filter((w) => w.id !== 'w_1');
+  assert.deepEqual(quickNameProblems([{ room: 'Bedroom', which: '' }], others), [null]);
+  assert.deepEqual(quickNameProblems([{ room: 'Office', which: '' }], others), ['which'], 'another window’s name is still taken');
+});
