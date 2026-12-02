@@ -1680,6 +1680,489 @@
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /*
+  The guide kit's components: the pieces every guide is drawn from, each with plain parameters and no state.
+  Built on scene3d.js (the renderer) and models3d.js (the room, the window, the patio door, the blind's look).
+
+  Two kinds:
+    in the scene   (scene, params): blind, blindGhost, tape, line3d. Positions are world inches.
+    over it, 2D    (camera, params) -> svg: value, tag, bubble. They stay the same size on screen.
+  Opacity is always op. Numbers shown to the person go through fmt, in the unit they chose.
+
+  mountBox is the one place the outside mount's geometry is decided (the owner's rule):
+    on the face of the trim, its top level with the top of the trim, 2 in past the trim's outer edges,
+    and long enough to rest on the sill, or to come 2 in under the trim when there is no sill.
+*/
+(function (root) {
+  'use strict';
+  var Z = root.RZ3D, M = root.RZModels, W = M.WIN;
+
+  // The outside mount's numbers, in inches: past the trim each side; extra under the sill or the trim;
+  // brackets in from the trim's outer edges; a middle bracket when the outer two are further apart than this.
+  var OUT = { past: 2, extra: 2, bracketIn: 1, middleOver: 32 };
+
+  // ---------- numbers, as the person reads them ----------
+  var EIGHTHS = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'];
+  // v in unit ('in' or 'cm'); style 'mark' (41 ½″, drawn in the picture) or 'words' (41 ½ in, in the text);
+  // lang 'fr' writes po and a decimal comma. Inches to the nearest ⅛; cm to one decimal, under 1 cm in mm.
+  function fmt(v, unit, style, lang) {
+    var fr = lang === 'fr';
+    if (unit === 'cm') {
+      if (v < 1) return Math.round(v * 10) + ' mm';
+      var c = String(Math.round(v * 10) / 10);
+      return (fr ? c.replace('.', ',') : c) + ' cm';
+    }
+    var n = Math.round(v * 8), whole = Math.floor(n / 8), f = EIGHTHS[n % 8];
+    var t = whole ? (f ? whole + ' ' + f : String(whole)) : (f || '0');
+    return style === 'mark' ? t + '″' : t + (fr ? ' po' : ' in');
+  }
+  // Rough width on screen of a reading at size px (as scene3d draws labels): fractions are narrower than digits.
+  function textWidth(s, size) {
+    var w = 0;
+    for (var i = 0; i < s.length; i++) { var c = s.charAt(i); w += /[0-9]/.test(c) ? 0.58 : c === ' ' ? 0.28 : /[⅛¼⅜½⅝¾⅞]/.test(c) ? 0.62 : /[″"]/.test(c) ? 0.3 : 0.62; }
+    return w * size;
+  }
+
+  // ---------- vectors ----------
+  function add(a, v, k) { return [a[0] + v[0] * k, a[1] + v[1] * k, a[2] + v[2] * k]; }
+  function scale(v, k) { return [v[0] * k, v[1] * k, v[2] * k]; }
+  function cross(a, b) { return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }
+  function length(v) { return Math.sqrt(Z.dot(v, v)); }
+  // An orthonormal frame for something lying along d on a surface whose normal is n: d, across (w) and n.
+  // The across direction leans up (or left, for something running up and down), so marks sit on the top edge
+  // of a tape across, and the left edge of one running up and down, as in the approved guides.
+  function frameOn(d, n) {
+    d = Z.norm(d);
+    var nn = add(n, d, -Z.dot(n, d));
+    if (length(nn) < 1e-6) nn = Math.abs(d[1]) < 0.9 ? [0, 1, 0] : [0, 0, 1];
+    nn = Z.norm(add(nn, d, -Z.dot(nn, d)));
+    var w = Z.norm(cross(nn, d));
+    if (Math.abs(w[1]) > 1e-6 ? w[1] < 0 : w[0] > 0) w = scale(w, -1);
+    return { d: d, w: w, n: nn };
+  }
+
+  // ---------- where the blind goes ----------
+  // mount 'outside', setting 'window' (o.sill: true by default) or 'patio'.
+  // Returns { x0, x1 (its ends), top (the top of its cassette), zb, zf (the cassette's back and front),
+  //           ch (the cassette's height), full (the fabric showing when it is all the way down) }.
+  function mountBox(mount, setting, o) {
+    o = o || {};
+    if (mount !== 'outside') throw new Error('mountBox: only the outside mount lives here so far');
+    if (setting === 'patio') return patioBox();
+    var edgeL = -W.trim, edgeR = W.w + W.trim, top = W.y1 + W.trim, ch = 3.1;
+    // On the face of the trim (its front is at W.front), shallow, so the fabric hangs behind the sill's nose.
+    var zb = W.front + 0.1, zf = zb + 1.3;
+    var rest = o.sill === false ? W.y0 - W.trim - OUT.extra : W.y0;
+    return { x0: edgeL - OUT.past, x1: edgeR + OUT.past, top: top, zb: zb, zf: zf, ch: ch, full: top - ch - rest };
+  }
+  function patioBox() { throw new Error('mountBox: the patio door outside mount comes with its guides'); }
+
+  // ---------- what gets made ----------
+  // The blind: drop is the fabric showing below the cassette (box.full: all the way down).
+  function blind(s, o) {
+    var b = o.box, op = o.op === undefined ? 1 : o.op;
+    if (op <= 0.001) return;
+    M.blind(s, { x0: b.x0, x1: b.x1, top: b.top, zb: b.zb, zf: b.zf, drop: o.drop, opacity: op, layer: 5 });
+  }
+  // A see-through outline of the whole blind, all the way down: what it will cover.
+  function blindGhost(s, o) {
+    var b = o.box, op = o.op === undefined ? 1 : o.op;
+    if (op <= 0.001) return;
+    var st = { fill: '#c7d2fe', group: 'rz-ghost', groupOpacity: op * 0.45, layer: 5.2, sort: false };
+    var cy = b.top - b.ch, fz = b.zf - 0.7, yb = cy - b.full;
+    s.face([[b.x0 + 0.35, yb, fz], [b.x1 - 0.35, yb, fz], [b.x1 - 0.35, cy, fz], [b.x0 + 0.35, cy, fz]], [0, 0, 1], st);
+    s.prism(Z.roundRect(b.zb, cy, b.zf, b.top, 0.9), b.x0, b.x1, st);
+  }
+
+  // ---------- the tape ----------
+  var HOOK = '#5f5852';
+  // Marks from the hook: every inch (longer each 6) or every 2 cm (longer each 10); under a foot, every ¼ in
+  // (longer at the inch) or every ½ cm.
+  function ticks(units, L) {
+    if (L < 12) return units === 'cm' ? { step: 0.5 / 2.54, long: 2 } : { step: 0.25, long: 4 };
+    return units === 'cm' ? { step: 2 / 2.54, long: 5 } : { step: 1, long: 6 };
+  }
+  // Faces of a rounded outline in the (d, w) plane, raised along n from n0 to n1, from local to world.
+  function slab(s, P, f, outline, n0, n1, st) {
+    var k = outline.length, cu = 0, cv = 0;
+    outline.forEach(function (p) { cu += p[0]; cv += p[1]; }); cu /= k; cv /= k;
+    for (var i = 0; i < k; i++) {
+      var a = outline[i], b = outline[(i + 1) % k], q = [b[1] - a[1], -(b[0] - a[0])], m = [(a[0] + b[0]) / 2 - cu, (a[1] + b[1]) / 2 - cv];
+      if (q[0] * m[0] + q[1] * m[1] < 0) q = [-q[0], -q[1]];
+      s.face([P(a[0], a[1], n0), P(b[0], b[1], n0), P(b[0], b[1], n1), P(a[0], a[1], n1)], Z.norm(add(scale(f.d, q[0]), f.w, q[1])), st);
+    }
+    s.face(outline.map(function (p) { return P(p[0], p[1], n1); }), f.n, st);
+  }
+  // One tape, any way: hooked at `hook` (folded over the edge there), running along `dir` on the surface whose
+  // normal is `face`, pulled out `length` to its case. units sets the marks on the blade.
+  function tape(s, o) {
+    var op = o.op === undefined ? 1 : o.op;
+    if (op <= 0.001) return;
+    var f = frameOn(o.dir, o.face), L = Math.max(0, o.length || 0), lift = 0.03, layer = o.layer || 6;
+    var P = function (u, v, n) { return add(add(add(o.hook, f.d, u), f.w, v), f.n, n); };
+    // the blade, 1 in wide, its marks hanging from its +w edge
+    if (L > 0.01) {
+      s.face([P(0, -0.5, lift), P(L, -0.5, lift), P(L, 0.5, lift), P(0, 0.5, lift)], f.n, { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: layer, sort: false });
+      var tk = ticks(o.units, L), ls = { stroke: '#57534e', sw: 0.6, opacity: op, layer: layer, sort: false };
+      for (var k = 1; k * tk.step < L - 0.05; k++) {
+        var u = k * tk.step, ln = k % tk.long === 0 ? 0.55 : 0.28;
+        s.line(P(u, 0.5, lift + 0.01), P(u, 0.5 - ln, lift + 0.01), ls);
+      }
+    }
+    // the hook: a dark tab on the surface, its lip folded down over the edge behind it
+    var hk = { fill: HOOK, stroke: '#3b3734', sw: 0.4, opacity: op, layer: layer, sort: false, shade: false };
+    s.face([P(-0.22, -0.75, lift + 0.01), P(0.35, -0.75, lift + 0.01), P(0.35, 0.75, lift + 0.01), P(-0.22, 0.75, lift + 0.01)], f.n, hk);
+    s.face([P(-0.22, -0.75, -(o.lip || 0.85)), P(-0.22, -0.75, lift + 0.01), P(-0.22, 0.75, lift + 0.01), P(-0.22, 0.75, -(o.lip || 0.85))], null, hk);
+    // the case, matte graphite, at the end of the blade
+    slab(s, P, f, Z.roundRect(L, -1.0, L + 3.1, 2.1, 0.8, 4), 0.05, 1.7, { fill: '#3b3734', stroke: '#1c1917', sw: 0.4, opacity: op, layer: layer, sort: false });
+  }
+
+  // ---------- marks on surfaces ----------
+  // The summary of a measurement: an indigo line from a to b that draws itself (k 0..1), short ticks across its
+  // ends (tick: the unit direction of the ticks).
+  function line3d(s, o) {
+    var op = o.op === undefined ? 1 : o.op, k = o.k === undefined ? 1 : o.k;
+    if (op <= 0.001 || k <= 0.001) return;
+    var st = { stroke: '#4f46e5', sw: o.sw || 1.4, opacity: op, layer: o.layer || 6.5, sort: false, cap: 'round' };
+    var d = o.tick || [0, 1, 0], e = Z.lerp3(o.a, o.b, k);
+    var tickAt = function (p) { s.line(add(p, d, -0.5), add(p, d, 0.5), st); };
+    s.line(o.a, e, st);
+    tickAt(o.a);
+    if (k >= 0.999) tickAt(o.b);
+  }
+
+  // ---------- marks over the drawing ----------
+  var VW = 480, VH = 400, PAD = 8;
+  // How much of a mark w × h centred at (x, y) to show: all of it well inside the drawing, fading over the last
+  // 12 px before an edge, none once it would touch one (a camera move takes it out of view; never cut it).
+  function edgeFade(x, y, w, h) {
+    var m = Math.min(x - w / 2, VW - x - w / 2, y - h / 2, VH - y - h / 2);
+    return Z.clamp(m / 12, 0, 1);
+  }
+  // A value label at a world point, moved off on screen by off (dx, dy) so it sits clear of what it labels.
+  function value(cam, o) {
+    var q = cam.project(o.at), op = o.op === undefined ? 1 : o.op;
+    if (!q || op <= 0.001) return '';
+    var off = o.off || [0, 0], x = q[0] + off[0], y = q[1] + off[1], size = o.size || 14;
+    op *= edgeFade(x, y, Math.round(textWidth(o.text, size) + 18), size + 10);
+    if (op <= 0.001) return '';
+    return Z.label(x, y, o.text, { dark: o.dark, opacity: op, size: o.size });
+  }
+  // An indigo tag ("Fits") at a world point, moved off by off.
+  function tag(cam, o) {
+    var q = cam.project(o.at), op = o.op === undefined ? 1 : o.op;
+    if (!q || op <= 0.001) return '';
+    var off = o.off || [0, 0], x = q[0] + off[0], y = q[1] + off[1];
+    op *= edgeFade(x, y, Math.round(o.text.length * 11 * 0.72 + 34), 22);
+    if (op <= 0.001) return '';
+    return Z.tag(x, y, o.text, { opacity: op });
+  }
+  // The close-up of the tape where it is read: at (the world point read), toward (a world point further along the
+  // way the numbers grow). It lies the way the tape lies on screen, sits clear of the point on the side with more
+  // room (or at o.place, a screen point), and keeps itself, and the reading under it, inside the drawing.
+  function bubble(cam, o) {
+    var q = cam.project(o.at);
+    if (!q || (o.op !== undefined && o.op <= 0.001)) return '';
+    var d = Z.dirOf(cam, o.at, o.toward), dl = Math.sqrt(d[0] * d[0] + d[1] * d[1]) || 1, ux = d[0] / dl, uy = d[1] / dl;
+    var vx = -uy, vy = ux;
+    if (Math.abs(ux) >= Math.abs(uy) ? vy < 0 : vx < 0) { vx = -vx; vy = -vy; } // as zoom turns it
+    // its size, as zoom draws it: the close-up w × h, and the dark reading past its far (+v) edge
+    var cm = o.unit === 'cm', sub = cm ? 10 : 8, px = cm ? 5.6 : 14, w = 216;
+    var mw = textWidth(String(Math.ceil(o.reading + w / (sub * px))), 14);
+    var extV = function (bw, bh) { return Math.abs(vx) * bw + Math.abs(vy) * bh; };
+    var h = 23 + Math.max(34, Math.round(21 + extV(mw, 10) + 4)) + 17;
+    var lw = Math.round(textWidth(o.text, 14) + 18), lh = 24, lv = h / 2 + extV(lw, lh) / 2 - 8;
+    var ex = Math.abs(ux) * w / 2 + Math.abs(vx) * h / 2, ey = Math.abs(uy) * w / 2 + Math.abs(vy) * h / 2;
+    var box = { x0: Math.min(-ex, vx * lv - lw / 2), x1: Math.max(ex, vx * lv + lw / 2), y0: Math.min(-ey, vy * lv - lh / 2), y1: Math.max(ey, vy * lv + lh / 2) };
+    var fit = function (c) {
+      return [Z.clamp(c[0], PAD - box.x0, VW - PAD - box.x1), Z.clamp(c[1], PAD - box.y0, VH - PAD - box.y1)];
+    };
+    var c;
+    if (o.place) c = fit(o.place);
+    else {
+      var gap = h / 2 + (o.gap || 28), best = null;
+      [1, -1].forEach(function (side) {
+        var want = [q[0] + vx * gap * side, q[1] + vy * gap * side], got = fit(want);
+        var miss = Math.hypot(got[0] - want[0], got[1] - want[1]);
+        if (!best || miss < best.miss - 0.5) best = { c: got, miss: miss };
+      });
+      c = best.c;
+    }
+    return Z.zoom(c[0], c[1], { id: o.id, unit: cm ? 'cm' : 'in', reading: o.reading, text: o.text, opacity: o.op, from: q, dir: d, center: o.center });
+  }
+
+  root.RZParts = {
+    OUT: OUT, fmt: fmt, textWidth: textWidth, add: add, frameOn: frameOn,
+    mountBox: mountBox, blind: blind, blindGhost: blindGhost, tape: tape, line3d: line3d,
+    value: value, tag: tag, bubble: bubble, VW: VW, VH: VH
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/*
+  The guide kit's beats: a guide is declared as steps of beats, never timed by hand.
+
+    RZGuide('measure-outside-width', { title, setting: 'window', mount: 'outside', sill, from, values })
+      .step((b) => b.look(SHOT).measure({ name: 'trim', from: HOOK, to: READ, read: 'trim' }))
+      .step((b) => b.look(BACK).addEachSide({ line: 'trim', amount: 'extra' }).ghost().total({ … }))
+      .step((b) => b.look(THREE_Q).blind({ roll: 'down-up' }))
+      .register();
+
+  A beat is one recurring moment with its length fixed in BEAT (the slowest the owner approved). Inside a step,
+  beats run one after another; together() runs some at once and lasts as long as the longest; look(shot,
+  { during }) moves the camera while another beat plays. A step lasts as long as its beats, and the guide's
+  durations are those sums. What a beat leaves (a line, a mark) stays until a later beat clears it.
+
+  values: { key: { in: Number, cm: Number } }, each measurement's number in both units: the drawing writes its own
+  number in the unit shown (fmt), never an inch number relabelled. The guide's JSON words carry the same numbers
+  (check.mjs compares them). from: the opening shot (the room); each look moves on from the one before.
+
+  RZScenes[id] = { viewBox, durations, units, title, frame(t, copy, units), beats, values } — the player's contract,
+  plus the beats ({ kind, start, length, parts }) and the values' numbers, for the checks. frame(t) is stateless: any t, any order.
+*/
+(function (root) {
+  'use strict';
+  var Z = root.RZ3D, P = root.RZParts, M = root.RZModels;
+
+  var BEAT = {
+    // the tape goes out, the close-up holds the reading, then it goes as the line draws; the value follows
+    measure: { tapeIn: 300, pull: 1500, bubbleIn: 500, hold: 2500, out: 400, line: 800, valueAt: 500, value: 400, rest: 1500 },
+    // a little added at an end of a line, with its value
+    add: { line: 800, valueAt: 500, value: 400, rest: 200 },
+    // the total's line and its dark value; the lines it sums fade as the next step starts
+    total: { line: 800, valueAt: 500, value: 400, rest: 1000, clear: 400 },
+    ghost: 3000, ghostFade: 500,
+    lookMin: 1500, lookMax: 3500, lookPerIn: 25,
+    blindFade: 800, blindDown: 3000, blindPause: 200, blindUp: 2500, blindRest: 1000, blindUpBy: 0.4
+  };
+  var VW = 480, VH = 400;
+  var ROOM = { eye: [17.5, 50, 205], target: [17.5, 47, 0], fov: 38 };
+
+  function dist(a, b) { return Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])); }
+  function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+  function lookLength(a, b) {
+    var d = Math.max(dist(a.eye, b.eye), dist(a.target, b.target), Math.abs((a.fov || 40) - (b.fov || 40)));
+    return d < 0.01 ? 0 : Math.round(Z.clamp(BEAT.lookPerIn * d, BEAT.lookMin, BEAT.lookMax));
+  }
+  function addLength(o) { return Math.max(o.line, o.valueAt + o.value) + o.rest; }
+  function lengthOf(kind, o) {
+    var m = BEAT.measure;
+    if (kind === 'measure') return m.tapeIn + m.pull + m.bubbleIn + m.hold + Math.max(m.out, m.line, m.valueAt + m.value) + m.rest;
+    if (kind === 'add') return addLength(BEAT.add);
+    if (kind === 'total') return addLength(BEAT.total);
+    if (kind === 'ghost') return BEAT.ghost;
+    if (kind === 'blind') return BEAT.blindFade + BEAT.blindDown + (o && o.roll === 'down' ? 0 : BEAT.blindPause + BEAT.blindUp) + BEAT.blindRest;
+    throw new Error('lengthOf: no beat ' + kind);
+  }
+  function copy(o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }
+  // A line's opacity once a later beat has cleared it.
+  function kept(line, t) { return line.clearAt === null ? 1 : 1 - Z.fade(t, line.clearAt, line.clearAt + BEAT.total.clear); }
+
+  // ---------- the builder a step's function gets ----------
+  function Builder(G, t, cam) { this.G = G; this.t = t; this.cam = cam; }
+  Builder.prototype.add = function (beat) {
+    beat.start = this.t;
+    beat.index = this.G.beats.length;
+    this.G.beats.push(beat);
+    this.t += beat.length;
+    return this;
+  };
+  Builder.prototype.value = function (key) {
+    var v = this.G.values[key];
+    if (!v || typeof v.in !== 'number' || typeof v.cm !== 'number') throw new Error(this.G.id + ': no value "' + key + '" in both units');
+    return v;
+  };
+  Builder.prototype.line = function (name) {
+    var l = this.G.lines[name];
+    if (!l) throw new Error(this.G.id + ': no line "' + name + '"');
+    return l;
+  };
+
+  // A camera move from where the camera is to shot { eye, target, fov }, eased. Its length comes from how far it
+  // goes; with { during: fn }, it moves over the beats fn adds instead, and lasts as long as they do.
+  Builder.prototype.look = function (shot, o) {
+    var from = this.cam, start = this.t, L;
+    if (o && o.during) {
+      var inner = new Builder(this.G, start, from);
+      o.during(inner);
+      L = inner.t - start;
+    } else L = lookLength(from, shot);
+    this.G.shots.push({ t: start, eye: from.eye, target: from.target, fov: from.fov }, { t: start + L, eye: shot.eye, target: shot.target, fov: shot.fov });
+    this.G.beats.push({ kind: 'look', start: start, length: L, index: this.G.beats.length });
+    this.cam = shot;
+    this.t = start + L;
+    return this;
+  };
+
+  // Beats that run at once: each fn gets its own builder from now. The group lasts as long as the longest.
+  Builder.prototype.together = function () {
+    var start = this.t, end = start, cam = this.cam, G = this.G, self = this;
+    Array.prototype.slice.call(arguments).forEach(function (fn) {
+      var b = new Builder(G, start, self.cam);
+      fn(b);
+      end = Math.max(end, b.t);
+      if (b.cam !== self.cam) cam = b.cam;
+    });
+    this.t = end;
+    this.cam = cam;
+    return this;
+  };
+
+  Builder.prototype.hold = function (ms) { return this.add({ kind: 'hold', length: ms }); };
+
+  // Measure from `from` (where the tape is hooked) to `to` (where it is read), on the surface whose normal is
+  // `face`. The close-up shows values[read] in the unit shown; then the line (lineAt { a, b }, or along the tape)
+  // and its value stay, as `name`. off: the value's offset on screen; bubbleAt: a screen point for the close-up.
+  Builder.prototype.measure = function (o) {
+    var G = this.G, B = BEAT.measure, v = this.value(o.read), face = o.face || [0, 0, 1];
+    var d = sub(o.to, o.from), len = Math.sqrt(Z.dot(d, d)), f = P.frameOn(d, face);
+    var lift = function (p) { return P.add(p, f.n, 0.05); };
+    var ln = { a: o.lineAt ? o.lineAt.a : lift(o.from), b: o.lineAt ? o.lineAt.b : lift(o.to), tick: o.tick || f.w, read: o.read, clearAt: null };
+    ln.mid = o.valueAt || Z.lerp3(ln.a, ln.b, 0.5);
+    G.lines[o.name] = ln;
+    var s = this.t, pullS = s + B.tapeIn, pullE = pullS + B.pull, holdS = pullE + B.bubbleIn, outS = holdS + B.hold;
+    var toward = P.add(o.to, f.d, 1), id = G.id + '-' + G.beats.length;
+    return this.add({
+      kind: 'measure', length: lengthOf('measure'), parts: copy(B),
+      draw: function (sc, t, c) {
+        var op = Z.fade(t, s, pullS, outS, outS + B.out);
+        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(2.6, len + 1.1, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip });
+        P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick });
+      },
+      marks: function (cam, t, c) {
+        var text = P.fmt(v[c.units], c.units, 'mark');
+        return P.bubble(cam, { at: o.to, toward: toward, reading: v[c.units], unit: c.units, text: text, op: Z.fade(t, pullE, holdS, outS, outS + B.out), id: id, place: o.bubbleAt }) +
+          P.value(cam, { at: ln.mid, text: text, off: o.off || [0, 20], op: Z.fade(t, outS + B.valueAt, outS + B.valueAt + B.value) * kept(ln, t) });
+      }
+    });
+  };
+
+  // A little added at the ends of a line: both ends (addEachSide) or its lower end (addBelow), values[amount] long,
+  // each with its value beside it.
+  function extend(b, o, ends) {
+    var A = BEAT.add, ln = b.line(o.line), v = b.value(o.amount), s = b.t;
+    var parts = ends.map(function (e) {
+      var inner = e === 'a' ? ln.a : ln.b, other = e === 'a' ? ln.b : ln.a;
+      var u = Z.norm(sub(inner, other));
+      return { inner: inner, outer: P.add(inner, u, v.in) };
+    });
+    return b.add({
+      kind: 'add', length: lengthOf('add'), parts: copy(A),
+      draw: function (sc, t) {
+        var k = Z.seg(t, s, s + A.line), op = kept(ln, t);
+        parts.forEach(function (p) { P.line3d(sc, { a: p.inner, b: p.outer, k: k, op: op, tick: ln.tick }); });
+      },
+      marks: function (cam, t, c) {
+        var op = Z.fade(t, s + A.valueAt, s + A.valueAt + A.value) * kept(ln, t), text = P.fmt(v[c.units], c.units, 'mark'), out = '';
+        parts.forEach(function (p) {
+          var off = o.off;
+          if (!off) { // outward along the line on screen, clear of its end
+            var qi = cam.project(p.inner), qo = cam.project(p.outer);
+            if (!qi || !qo) return;
+            var dx = qo[0] - qi[0], dy = qo[1] - qi[1], dl = Math.sqrt(dx * dx + dy * dy) || 1;
+            off = [dx / dl * 30, dy / dl * 30];
+          }
+          out += P.value(cam, { at: p.outer, text: text, off: off, op: op, size: 13 });
+        });
+        return out;
+      }
+    });
+  }
+  Builder.prototype.addEachSide = function (o) { return extend(this, o, ['a', 'b']); };
+  Builder.prototype.addBelow = function (o) {
+    var ln = this.line(o.line);
+    return extend(this, o, [ln.a[1] < ln.b[1] ? 'a' : 'b']);
+  };
+
+  // The outline of what gets made (box: the guide's own by default), for a while.
+  Builder.prototype.ghost = function (o) {
+    var G = this.G, box = (o && o.box) || G.box(), s = this.t, L = BEAT.ghost, F = BEAT.ghostFade;
+    return this.add({
+      kind: 'ghost', length: L,
+      draw: function (sc, t) { P.blindGhost(sc, { box: box, op: Z.fade(t, s, s + F, s + L - F, s + L) }); }
+    });
+  };
+
+  // The total: a line from `from` to `to` with its value, dark. The lines named in clears fade as it ends.
+  Builder.prototype.total = function (o) {
+    var G = this.G, T = BEAT.total, v = this.value(o.value), s = this.t, L = lengthOf('total');
+    (o.clears || []).forEach(function (name) { G.lines[name] && (G.lines[name].clearAt = s + L); });
+    var mid = o.valueAt || Z.lerp3(o.from, o.to, 0.5);
+    return this.add({
+      kind: 'total', length: L, parts: copy(T),
+      draw: function (sc, t) { P.line3d(sc, { a: o.from, b: o.to, k: Z.seg(t, s, s + T.line), tick: o.tick || [0, 1, 0] }); },
+      marks: function (cam, t, c) {
+        return P.value(cam, { at: mid, text: P.fmt(v[c.units], c.units, 'mark'), dark: true, off: o.off || [0, -16], op: Z.fade(t, s + T.valueAt, s + T.valueAt + T.value) });
+      }
+    });
+  };
+
+  // The blind they order: it appears, comes all the way down, and (roll 'down-up') goes back up part way.
+  Builder.prototype.blind = function (o) {
+    o = o || {};
+    var G = this.G, box = o.box || G.box(), s = this.t, downS = s + BEAT.blindFade, downE = downS + BEAT.blindDown;
+    var upS = downE + BEAT.blindPause, upE = upS + BEAT.blindUp, up = o.roll !== 'down';
+    return this.add({
+      kind: 'blind', length: lengthOf('blind', o),
+      draw: function (sc, t) {
+        var drop = box.full * Z.seg(t, downS, downE);
+        if (up && t >= upS) drop = box.full * (1 - BEAT.blindUpBy * Z.seg(t, upS, upE));
+        P.blind(sc, { box: box, drop: drop, op: Z.fade(t, s, downS) });
+      }
+    });
+  };
+
+  // ---------- the guide ----------
+  function RZGuide(id, opts) {
+    opts = opts || {};
+    var from = opts.from || ROOM, boxCache = null;
+    var G = {
+      id: id, values: opts.values || {}, beats: [], lines: {}, durations: [], t: 0, cam: from,
+      shots: [{ t: 0, eye: from.eye, target: from.target, fov: from.fov }],
+      box: function () { return boxCache || (boxCache = P.mountBox(opts.mount, opts.setting, { sill: opts.sill })); }
+    };
+    var api = {
+      step: function (fn) {
+        var b = new Builder(G, G.t, G.cam);
+        fn(b);
+        G.durations.push(b.t - G.t);
+        G.t = b.t;
+        G.cam = b.cam;
+        return api;
+      },
+      register: function () {
+        var shots = G.shots.slice().sort(function (a, b) { return a.t - b.t; });
+        var beats = G.beats.slice();
+        root.RZScenes[id] = {
+          viewBox: '0 0 ' + VW + ' ' + VH,
+          durations: G.durations.slice(),
+          units: ['in', 'cm'],
+          title: opts.title,
+          values: G.values,
+          beats: beats.map(function (b) { return { kind: b.kind, start: b.start, length: b.length, parts: b.parts }; }),
+          frame: function (t, copyWords, units) {
+            var c = { units: units === 'cm' ? 'cm' : 'in', copy: copyWords || {} };
+            var cam = Z.cameraAt(shots, t, VW, VH), sc = new Z.Scene();
+            if (opts.setting === 'patio') { root.RZPatio.room(sc); root.RZPatio.door(sc); }
+            else { M.room(sc); M.windowFrame(sc, { sill: opts.sill !== false }); }
+            beats.forEach(function (b) { if (b.draw && t >= b.start) b.draw(sc, t, c); });
+            var out = sc.render(cam);
+            beats.forEach(function (b) { if (b.marks && t >= b.start) out += b.marks(cam, t, c); });
+            return out;
+          }
+        };
+        return root.RZScenes[id];
+      }
+    };
+    return api;
+  }
+  RZGuide.BEAT = BEAT;
+  RZGuide.ROOM = ROOM;
+  RZGuide.lookLength = lookLength;
+  RZGuide.lengthOf = lengthOf;
+  root.RZGuide = RZGuide;
+  root.RZScenes = root.RZScenes || {};
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/*
   Inside mount: is the frame deep enough? Three steps, seen from the person's side: they have a tape and a
   window, no blind yet, and want to know if a blind will fit inside the frame.
     1 Measure (11.2 s): from the room, one camera move (3.5 s) up into the top of the window frame, close on

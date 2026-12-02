@@ -151,19 +151,29 @@
 
   // ---------- marks over the drawing ----------
   var VW = 480, VH = 400, PAD = 8;
+  // How much of a mark w × h centred at (x, y) to show: all of it well inside the drawing, fading over the last
+  // 12 px before an edge, none once it would touch one (a camera move takes it out of view; never cut it).
+  function edgeFade(x, y, w, h) {
+    var m = Math.min(x - w / 2, VW - x - w / 2, y - h / 2, VH - y - h / 2);
+    return Z.clamp(m / 12, 0, 1);
+  }
   // A value label at a world point, moved off on screen by off (dx, dy) so it sits clear of what it labels.
   function value(cam, o) {
-    var q = cam.project(o.at);
-    if (!q || (o.op !== undefined && o.op <= 0.001)) return '';
-    var off = o.off || [0, 0];
-    return Z.label(q[0] + off[0], q[1] + off[1], o.text, { dark: o.dark, opacity: o.op, size: o.size });
+    var q = cam.project(o.at), op = o.op === undefined ? 1 : o.op;
+    if (!q || op <= 0.001) return '';
+    var off = o.off || [0, 0], x = q[0] + off[0], y = q[1] + off[1], size = o.size || 14;
+    op *= edgeFade(x, y, Math.round(textWidth(o.text, size) + 18), size + 10);
+    if (op <= 0.001) return '';
+    return Z.label(x, y, o.text, { dark: o.dark, opacity: op, size: o.size });
   }
   // An indigo tag ("Fits") at a world point, moved off by off.
   function tag(cam, o) {
-    var q = cam.project(o.at);
-    if (!q || (o.op !== undefined && o.op <= 0.001)) return '';
-    var off = o.off || [0, 0];
-    return Z.tag(q[0] + off[0], q[1] + off[1], o.text, { opacity: o.op });
+    var q = cam.project(o.at), op = o.op === undefined ? 1 : o.op;
+    if (!q || op <= 0.001) return '';
+    var off = o.off || [0, 0], x = q[0] + off[0], y = q[1] + off[1];
+    op *= edgeFade(x, y, Math.round(o.text.length * 11 * 0.72 + 34), 22);
+    if (op <= 0.001) return '';
+    return Z.tag(x, y, o.text, { opacity: op });
   }
   // The close-up of the tape where it is read: at (the world point read), toward (a world point further along the
   // way the numbers grow). It lies the way the tape lies on screen, sits clear of the point on the side with more

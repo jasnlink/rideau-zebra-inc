@@ -16,8 +16,8 @@
   number in the unit shown (fmt), never an inch number relabelled. The guide's JSON words carry the same numbers
   (check.mjs compares them). from: the opening shot (the room); each look moves on from the one before.
 
-  RZScenes[id] = { viewBox, durations, units, title, frame(t, copy, units), beats } — the player's contract, plus
-  the beats ({ kind, start, length, parts }) for the checks. frame(t) is stateless: any t, any order.
+  RZScenes[id] = { viewBox, durations, units, title, frame(t, copy, units), beats, values } — the player's contract,
+  plus the beats ({ kind, start, length, parts }) and the values' numbers, for the checks. frame(t) is stateless: any t, any order.
 */
 (function (root) {
   'use strict';
@@ -237,6 +237,7 @@
           durations: G.durations.slice(),
           units: ['in', 'cm'],
           title: opts.title,
+          values: G.values,
           beats: beats.map(function (b) { return { kind: b.kind, start: b.start, length: b.length, parts: b.parts }; }),
           frame: function (t, copyWords, units) {
             var c = { units: units === 'cm' ? 'cm' : 'in', copy: copyWords || {} };

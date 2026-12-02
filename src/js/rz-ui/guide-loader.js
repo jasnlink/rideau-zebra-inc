@@ -1,4 +1,4 @@
-// Loads the animated guides' scripts on demand (the renderer, the shared models, then each guide), once.
+// Loads the animated guides' scripts on demand (the guide kit, then each guide), once.
 // URLs and words come from the #rz-guides JSON that snippets/rz-guide-assets.liquid renders.
 
 let data = null;
@@ -29,8 +29,7 @@ function script(src) {
 let defsAdded = false;
 export async function loadGuides(ids) {
   const d = guidesData();
-  await script(d.scene3d);
-  await script(d.models3d);
+  await script(d.kit);
   if (!defsAdded && window.RZ3D && window.RZ3D.DEFS) {
     document.body.insertAdjacentHTML('beforeend', window.RZ3D.DEFS);
     defsAdded = true;

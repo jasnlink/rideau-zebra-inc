@@ -132,3 +132,13 @@ test('centimetres draw their own number', () => {
   assert.match(sc.frame(mid, {}, 'cm'), /105\.4 cm/);
   assert.match(sc.frame(mid, {}, 'in'), /41 ½″/);
 });
+
+test('a value label fades before the edge, never cut by it', () => {
+  const cam = new kit.RZ3D.Camera([17.5, 60, 90], [17.5, 60, 0], 40, 480, 400);
+  const q = cam.project([17.5, 60, 0]);
+  for (const dx of [-q[0] - 10, -q[0] + 5, -q[0] + 20, -q[0] + 60]) {
+    const svg = P.value(cam, { at: [17.5, 60, 0], text: '41 ½″', off: [dx, 0] });
+    for (const b of rectBoxes(svg)) assert.ok(inside(b), `${dx}: ${JSON.stringify(b)}`);
+  }
+  assert.equal(P.value(cam, { at: [17.5, 60, 0], text: '41 ½″', off: [-q[0] + 5, 0] }), '');
+});

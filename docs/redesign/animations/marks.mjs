@@ -25,7 +25,8 @@ export function rectBoxes(svg) {
     if (tag !== 'rect' || close || defs || top.clipped) continue;
     const M = top.M, x = num(attrs, 'x'), y = num(attrs, 'y'), w = num(attrs, 'width'), h = num(attrs, 'height');
     const pts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => [M[0] * a + M[2] * b + M[4], M[1] * a + M[3] * b + M[5]]);
-    out.push({ x0: Math.min(...pts.map((p) => p[0])), y0: Math.min(...pts.map((p) => p[1])), x1: Math.max(...pts.map((p) => p[0])), y1: Math.max(...pts.map((p) => p[1])) });
+    const fill = (/\bfill="([^"]*)"/.exec(attrs) || [])[1];
+    out.push({ x0: Math.min(...pts.map((p) => p[0])), y0: Math.min(...pts.map((p) => p[1])), x1: Math.max(...pts.map((p) => p[0])), y1: Math.max(...pts.map((p) => p[1])), fill });
   }
   return out;
 }
@@ -34,3 +35,8 @@ export function rectBoxes(svg) {
 export function inside(box, w = 480, h = 400, pad = 0) {
   return box.x0 >= pad - 0.5 && box.y0 >= pad - 0.5 && box.x1 <= w - pad + 0.5 && box.y1 <= h - pad + 0.5;
 }
+
+// A tag (the indigo "Fits") is the rect filled #eef2ff; a value label is filled white or near-black.
+export const isTag = (b) => b.fill === '#eef2ff';
+export const isLabel = (b) => b.fill === '#ffffff' || b.fill === '#1c1917';
+export const overlap = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
