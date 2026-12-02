@@ -107,7 +107,9 @@ When they reverse something, replace its line. The dated sections below keep the
   arithmetic (narrowest, longest, overlap) and names windows by room and "which one", always with "Other…"
   (2026-11-28).
 - The cart is where windows live: windows by room, each with its blind or the blinds that fit it; no separate "Your
-  windows" list or header control (2026-11-28).
+  windows" list or header control (2026-11-28). Each window shows once, with its blind and/or its curtain under it;
+  products that aren't for a window go under "Also in this order"; the checkout button says "blinds" only when
+  everything is a blind, otherwise "items" (2026-12-02).
 - Everything the shopper entered goes into the order as line properties and shows at checkout; only the window link
   is hidden (2026-11-28).
 - Unit switch: the small, light pill (2026-11-26).

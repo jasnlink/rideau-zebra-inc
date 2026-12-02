@@ -248,6 +248,25 @@ change them if the curtain's size changes.
 **Deferred minors (plan 7's final review):** the French "Notre plus étroit rail" / "Notre plus large rail" should read
 "Notre rail le plus étroit" / "le plus large".
 
+## Plan 8: the cart by window (2026-12-02)
+
+Plan `docs/superpowers/plans/2026-12-02-8-cart-by-window.md`, design
+`docs/superpowers/specs/2026-12-02-cart-by-window-design.md`.
+
+- **One window, once.** In the cart drawer and on the cart page, a window with a blind and a curtain shows its label
+  once, with both underneath, each with its own sizes, price and buttons. The label is the window's "which" ("Right"),
+  or its name when it has none, and only shows when the room holds more than one window. A curtain measured but not
+  ordered keeps its one quiet line under its window.
+- **Also in this order.** Lines that aren't for a window (the camping chair, an installation on its own) sit under
+  "Also in this order", shown only beside windows; the donation is never what makes it appear.
+- **Checkout counts honestly.** "Check out, 2 blinds, …" only when everything counted is a blind; with a curtain or
+  another product, "Check out, 3 items, …"; installations and the donation are not counted; with nothing made to
+  measure (the chair alone) the button keeps its own label. Before, the chair counted as a blind.
+- **Checked** on the local test page's cart drawer at 1440 and 390, English and French: the shared window, Change blind
+  opening under the blind, Remove curtain leaving the curtain's quiet line, blinds only, the chair only. **The cart
+  page** (`templates/cart.liquid`) is checked from the code only: look at it on the real preview.
+- **To confirm:** the French "Aussi dans cette commande" (proposed).
+
 ## Deferred minors (from the final review, not fixed)
 
 - drawer's add label hard-codes $60 (6000) instead of the service price; buying-area total leaves installation out.
