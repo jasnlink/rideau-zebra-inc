@@ -1225,14 +1225,20 @@
     var op = o.op === undefined ? 1 : o.op;
     if (op <= 0.001) return;
     var f = frameOn(o.dir, o.face), L = Math.max(0, o.length || 0), lift = 0.03, layer = o.layer || 6;
+    // split: { at, layer }: past `at` along the blade (out of an opening, past its front edge) the tape is drawn on
+    // its own layer, over the trim or casing that would otherwise hide it; the case is out there too
+    var cut = o.split ? Z.clamp(o.split.at, 0, L) : L, outer = o.split ? o.split.layer : layer;
+    var layerAt = function (u) { return u > cut + 1e-6 ? outer : layer; };
     var P = function (u, v, n) { return add(add(add(o.hook, f.d, u), f.w, v), f.n, n); };
     // the blade, 1 in wide, its marks hanging from its +w edge
     if (L > 0.01) {
-      s.face([P(0, -0.5, lift), P(L, -0.5, lift), P(L, 0.5, lift), P(0, 0.5, lift)], f.n, { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: layer, sort: false });
-      var tk = ticks(o.units, L), ls = { stroke: '#57534e', sw: 0.6, opacity: op, layer: layer, sort: false };
+      [[0, cut, layer], [cut, L, outer]].forEach(function (part) {
+        if (part[1] - part[0] > 0.005) s.face([P(part[0], -0.5, lift), P(part[1], -0.5, lift), P(part[1], 0.5, lift), P(part[0], 0.5, lift)], f.n, { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: part[2], sort: false });
+      });
+      var tk = ticks(o.units, L);
       for (var k = 1; k * tk.step < L - 0.05; k++) {
         var u = k * tk.step, ln = k % tk.long === 0 ? 0.55 : 0.28;
-        s.line(P(u, 0.5, lift + 0.01), P(u, 0.5 - ln, lift + 0.01), ls);
+        s.line(P(u, 0.5, lift + 0.01), P(u, 0.5 - ln, lift + 0.01), { stroke: '#57534e', sw: 0.6, opacity: op, layer: layerAt(u), sort: false });
       }
     }
     // the hook: a dark tab on the surface, its lip folded down over the edge behind it
@@ -1241,9 +1247,9 @@
     s.face([P(-0.22, -0.75, -(o.lip || 0.85)), P(-0.22, -0.75, lift + 0.01), P(-0.22, 0.75, lift + 0.01), P(-0.22, 0.75, -(o.lip || 0.85))], null, hk);
     // the end of the blade bent out over the edge it was pulled down to, lying on it
     var out = o.bendOut || 0;
-    if (out > 0) s.face([P(L, -0.5, lift), P(L, 0.5, lift), P(L, 0.5, lift + out), P(L, -0.5, lift + out)], scale(f.d, -1), { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: layer, sort: false });
+    if (out > 0) s.face([P(L, -0.5, lift), P(L, 0.5, lift), P(L, 0.5, lift + out), P(L, -0.5, lift + out)], scale(f.d, -1), { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: outer, sort: false });
     // the case, matte graphite, at the end of the blade
-    slab(s, P, f, Z.roundRect(L, -1.0, L + 3.1, 2.1, 0.8, 4), out + 0.05, out + 1.7, { fill: '#3b3734', stroke: '#1c1917', sw: 0.4, opacity: op, layer: layer, sort: false });
+    slab(s, P, f, Z.roundRect(L, -1.0, L + 3.1, 2.1, 0.8, 4), out + 0.05, out + 1.7, { fill: '#3b3734', stroke: '#1c1917', sw: 0.4, opacity: op, layer: outer, sort: false });
   }
 
   // ---------- marks on surfaces ----------
@@ -1622,7 +1628,7 @@
   // `face`. The close-up shows values[read] in the unit shown; then the line (lineAt { a, b }, or along the tape)
   // and its value stay, as `name`. off: the value's offset on screen; bubbleAt: a screen point for the close-up;
   // past: how far the blade goes past the reading (1.1 in); bendOut: see RZParts.tape; layer: for a tape inside the
-  // opening, behind the trim (an inside mount's depth).
+  // opening, behind the trim (an inside mount's depth); past the reading it comes out over the trim (outLayer, 5.5).
   Builder.prototype.measure = function (o) {
     var G = this.G, B = BEAT.measure, v = this.value(o.read), face = o.face || [0, 0, 1];
     var d = sub(o.to, o.from), len = Math.sqrt(Z.dot(d, d)), f = P.frameOn(d, face);
@@ -1636,7 +1642,7 @@
       kind: 'measure', length: lengthOf('measure'), parts: copy(B),
       draw: function (sc, t, c) {
         var op = Z.fade(t, s, pullS, outS, outS + B.out);
-        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut, layer: o.layer });
+        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut, layer: o.layer, split: o.layer ? { at: len, layer: o.outLayer || 5.5 } : undefined });
         P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick, layer: o.layer ? o.layer + 0.1 : undefined });
       },
       marks: function (cam, t, c) {

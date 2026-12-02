@@ -356,3 +356,13 @@ test('the depth cardâ€™s limit is one dotted line, down from the measured lineâ€
   const two = P.depthCard(cam, { ...o, k: { box: 1, fly: 1, rows: [1, 0] } }), y2 = (s) => +/stroke-dasharray[^>]*y2="([\d.]+)"|y2="([\d.]+)"[^>]*stroke-dasharray/.exec(s).slice(1).find(Boolean);
   assert.ok(y2(two) < y2(svg), 'it reaches only as far as the rows shown');
 });
+test('a depth tape inside the opening: what comes out past the front edge is drawn over the casing', () => {
+  const sc = guide('measure-patio-inside-depth'), m = sc.beats.find((b) => b.kind === 'measure'), M = G.BEAT.measure;
+  const t = m.start + M.tapeIn + M.pull + M.bubbleIn + 500, front = kit.RZPatio.D.front;
+  const items = capture(sc, t, (it) => it.kind === 'face' && (it.st.fill === '#3b3734' || it.st.fill === '#f3efe8'));
+  const midZ = (it) => it.rings[0].reduce((a, p) => a + p[2], 0) / it.rings[0].length; // judged by each face's middle
+  const out = items.filter((it) => midZ(it) > front + 0.01), inn = items.filter((it) => midZ(it) < front - 0.01);
+  assert.ok(out.length && inn.length);
+  for (const it of out) assert.ok(it.st.layer > 4, 'past the front edge: over the casing (layer 4), got ' + it.st.layer);
+  for (const it of inn) assert.ok(it.st.layer < 4, 'inside the opening: behind the casing, got ' + it.st.layer);
+});
