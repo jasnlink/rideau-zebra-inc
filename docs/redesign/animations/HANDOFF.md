@@ -158,11 +158,11 @@ filters) on the page once; the drawings refer to its ids.
 
 Every guide's frames, on the kit or not, go through `RZParts.brand` (it wraps `RZScenes`):
 - **Visible:** the Rideau Zebra mark (the logo's square of zebra bands) on both round sides of the tape's case, and a
-  small, quiet "rideauzebra.ca" in the top right corner.
+  the store's logo (from `snippets/logo-main.liquid`), about 16 px tall and quiet, in the top right corner.
 - **Invisible:** an ID (0x2026) in the tenths of the first 64 path coordinates, each moved 0.1 px at most: it survives a
   copied drawing or a saved SVG, and `node docs/redesign/animations/watermark.mjs <file>` reads it back.
-  "rideauzebra.ca" at 1.5% opacity across the frame: it survives a screenshot (pull the levels hard around the wall's
-  tone and it shows). A copyright note in each drawing's `<metadata>`, and on every guide file.
+  "rideauzebra.ca" at 0.6% opacity across the frame, about one shade on the wall: it survives a screenshot (pull the
+  levels hard around the wall's tone and it shows). A copyright note in each drawing's `<metadata>`, and on every guide file.
 - **In the code:** the code word `rz-guide-kit-4c1e7a`, findable with code search; the tape's 7th mark, 0.013 in longer
   than its neighbours, on purpose.
 - **The theme's guard** (`guard.js`, joined to the end of `assets/guide-kit.js` by `sync-guides.mjs`, never in the

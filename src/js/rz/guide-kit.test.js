@@ -462,7 +462,7 @@ test('watermark: every frame of every guide carries the corner mark, the faint p
     const sc = loadAny(id), total = sc.durations.reduce((a, b) => a + b, 0);
     for (const t of [0, total / 3, total - 1]) for (const u of ['in', 'cm']) {
       const svg = sc.frame(t, {}, u);
-      assert.match(svg, /rideauzebra\.ca/, `${id} ${t}: the corner mark`);
+      assert.match(svg, /<g data-rz-corner[^>]*>[\s\S]*M2179\.2,980\.7/, `${id} ${t}: the logo in the corner`);
       assert.match(svg, /data-rz-pattern/, `${id} ${t}: the faint pattern`);
       assert.equal(P.watermarkId(svg), P.WATERMARK_ID, `${id} ${t} ${u}: the hidden ID reads back`);
       assert.doesNotMatch(svg, /NaN|undefined/);
@@ -472,18 +472,21 @@ test('watermark: every frame of every guide carries the corner mark, the faint p
 test('watermark: the hidden ID moves no point by more than a tenth of a pixel, and frames stay stateless', () => {
   const sc = loadAny('measure-outside-width'), raw = P.unbranded(sc, 9000, 'in'), marked = sc.frame(9000, {}, 'in');
   const nums = (s) => [...s.matchAll(/ d="([^"]*)"/g)].flatMap((m) => m[1].match(/-?\d+(\.\d+)?/g).map(Number));
-  const a = nums(raw), b = nums(marked);
+  const a = nums(raw), b = nums(marked).slice(0, a.length); // the drawing's own paths (the corner logo follows them)
   assert.equal(a.length, b.length);
   assert.ok(a.every((v, i) => Math.abs(v - b[i]) <= 0.1 + 1e-9));
   assert.equal(sc.frame(9000, {}, 'in'), marked);
   assert.equal(P.watermarkId(raw), null, 'a frame without it reads nothing');
 });
-test('watermark: the faint pattern is too faint to see, the corner mark small and quiet', () => {
+test('watermark: the faint pattern is too faint to see, the corner logo small and quiet', () => {
   const svg = loadAny('measure-inside-width').frame(5000, {}, 'in');
   const pat = /<g data-rz-pattern opacity="([\d.]+)"/.exec(svg);
-  assert.ok(pat && +pat[1] <= 0.02, 'pattern opacity ' + (pat && pat[1]));
-  const corner = /<text data-rz-corner[^>]*font-size="([\d.]+)"[^>]*opacity="([\d.]+)"/.exec(svg);
-  assert.ok(corner && +corner[1] <= 10 && +corner[2] <= 0.6);
+  assert.ok(pat && +pat[1] <= 0.008, 'pattern opacity ' + (pat && pat[1]));
+  const corner = /<g data-rz-corner opacity="([\d.]+)" transform="translate\(([\d.]+) ([\d.]+)\) scale\(([\d.]+)\)/.exec(svg);
+  assert.ok(corner, 'the logo in the corner');
+  assert.ok(+corner[1] <= 0.5, 'quiet');
+  assert.ok(Math.abs(1764 * +corner[4] - 16) < 0.5, 'about 16 px tall');
+  assert.ok(+corner[2] + 6115 * +corner[4] <= 472 && +corner[3] >= 6, 'inside the top right corner');
 });
 test('the tape case carries the mark on both round sides', () => {
   const s = new kit.RZ3D.Scene();

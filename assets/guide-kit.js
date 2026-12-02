@@ -1543,9 +1543,9 @@
   }
 
   // ---------- watermarks, on every guide's frames ----------
-  // Visible: the mark on the tape case (above) and a small, quiet "rideauzebra.ca" in the top right corner.
+  // Visible: the mark on the tape case (above) and the store's logo, small and quiet, in the top right corner.
   // Invisible: an ID in the tenths of the first 64 path coordinates (each moved by at most 0.1 px), which survives a
-  // copied drawing or a saved SVG (watermark.mjs reads it back); "rideauzebra.ca" at 1.5% opacity across the frame,
+  // copied drawing or a saved SVG (watermark.mjs reads it back); "rideauzebra.ca" at 0.6% opacity across the frame,
   // which survives a screenshot (raise the contrast to see it); a copyright note in the drawing's metadata.
   // RZParts.foreign (set by the theme's guard on a site that isn't the store) draws "rideauzebra.ca" over it all.
   var WATERMARK_ID = 0x2026, WORD = ((0x525A << 16) | WATERMARK_ID) >>> 0, CODE_WORD = 'rz-guide-kit-4c1e7a';
@@ -1573,17 +1573,21 @@
     var a = word(0), b = word(32);
     return a === b && Math.floor(a / 65536) === 0x525A ? a % 65536 : null;
   }
+  // the store's logo (snippets/logo-main.liquid), its shapes only, for the corner: 6115 × 1764 units from (71, 243)
+  var LOGO_S = 16 / 1764;
+  var LOGO = "<g> <g> <path d=\"M2179.2,980.7V244.3h264.0c61.7,0,114.6,9.8,158.8,29.4s78.2,47.8,102.0,84.6s35.7,81.5,35.7,134.1 c0,51.2-11.9,95.2-35.7,132.0s-57.8,65.2-102.0,85.2c-44.1,20-97.1,29.9-158.8,29.9h-234.5l24.2-25.2v266.1 H2179.2z M2232.9,717.7l-24.2-25.2h234.5c79.2,0,139.3-17.5,180.4-52.5s61.5-84.1,61.5-147.2 c0-63.8-20.5-113.0-61.5-147.8s-101.1-52.0-180.4-52.0h-234.5l24.2-26.3V717.7z M2690.5,980.7l-191.4-267.2h61.0 l191.4,267.2H2690.5z\"/> <path d=\"M2928.2,980.7V244.3h53.6v736.4H2928.2z\"/> <path d=\"M3230.1,980.7V244.3h291.4c77.8,0,146.2,15.7,205.1,47.3s104.6,75.0,137.3,130.4 c32.6,55.4,48.9,118.8,48.9,190.4c0,71.5-16.3,135.0-48.9,190.4c-32.6,55.4-78.3,98.8-137.3,130.4 s-127.2,47.3-205.1,47.3H3230.1z M3283.8,932.3h233.5c69.4,0,129.7-13.6,180.9-41.0 c51.1-27.3,90.8-65.0,118.8-113.0c28.0-48.0,42.0-103.2,42.0-165.6c0-62.4-14.0-117.6-42.0-165.6 c-28.0-48.0-67.6-85.7-118.8-113.0c-51.2-27.3-111.5-41.0-180.9-41.0h-233.5V932.3z\"/> <path d=\"M4144.3,932.3h454.4v48.3h-508.1V244.3h492.3v48.3h-438.6V932.3z M4138.0,583.0h398.7v47.3h-398.7V583.0z\"/> <path d=\"M4662.9,980.7l338.7-736.4h53.6l338.7,736.4h-57.8l-319.8-702.7h23.1l-318.7,702.7H4662.9z M4787.1,773.4 l17.8-45.2h440.7l17.8,45.2H4787.1z\"/> <path d=\"M5791.7,985.9c-91.1,0-163.0-26.6-215.6-79.9c-52.5-53.3-78.8-132.5-78.8-237.7V244.3h53.6v421.8 c0,91.8,21.0,159.9,63.1,204.0s101.6,66.2,178.8,66.2c76.4,0,135.7-22.0,177.7-66.2s63.1-112.2,63.1-204.0V244.3 h53.6v423.9c0,105.2-26.3,184.4-78.9,237.7C5955.8,959.3,5883.6,985.9,5791.7,985.9z\"/> </g>  <g> <path fill=\"#333333\" d=\"M2172.4,2007.0v-96.9l503.5-614.9l16.7,54.5h-512.4v-122.5h642.7v96.9l-503.5,614.9l-17.8-54.5 h535.8v122.5H2172.4z\"/> <path fill=\"#333333\" d=\"M3132.7,1885.6h440.0v121.4h-584.8v-779.8h569.2v121.4h-424.4V1885.6z M3121.5,1551.4h387.6v119.2 h-387.6V1551.4z\"/> <path fill=\"#333333\" d=\"M3752.1,2007.0v-779.8h365.3c93.5,0,164.8,18.3,213.8,55.1c49.0,36.7,73.5,85.9,73.5,147.6 c0,41.5-9.6,77.0-28.9,106.3s-45.1,51.9-77.4,67.9s-67.3,23.9-105.2,23.9l20.0-40.0 c43.8,0,83.1,7.9,118.0,23.9s62.5,39.1,82.9,69.6s30.6,68.3,30.6,113.6c0,66.8-25.6,118.8-76.8,155.9 c-51.2,37.1-127.3,55.7-228.3,55.7H3752.1z M3896.9,1893.4h233.9c54.2,0,95.8-8.9,124.7-26.7 c28.9-17.8,43.4-46.4,43.4-85.7c0-38.6-14.4-67.0-43.4-85.2c-28.9-18.1-70.5-27.3-124.7-27.3H3885.8v-112.5 h216.1c50.5,0,89.3-8.9,116.4-26.7c27.1-17.8,40.6-44.5,40.6-80.2c0-36.3-13.5-63.5-40.6-81.3 c-27.1-17.8-65.9-26.7-116.4-26.7h-204.9V1893.4z\"/> <path fill=\"#333333\" d=\"M4617.6,2007.0v-779.8h320.8c69.0,0,128.3,11.1,177.6,33.4c49.3,22.2,87.4,54.2,114.1,95.8 s40.1,90.9,40.1,148.1s-13.3,106.3-40.1,147.5s-64.8,72.8-114.1,94.7c-49.3,21.9-108.6,32.8-177.6,32.8h-240.6 l64.6-65.7v292.9H4617.6z M4762.5,1729.6l-64.6-69.0h233.9c63.8,0,111.9-13.7,144.2-41.2 c32.3-27.4,48.4-65.7,48.4-114.7c0-49.7-16.1-88-48.4-114.7c-32.3-26.7-80.3-40.1-144.2-40.1h-233.9l64.6-71.3 V1729.6z M5127.8,2007.0l-197.1-282.9h154.8l198.3,282.9H5127.8z\"/> <path fill=\"#333333\" d=\"M5339.5,2007.0l350.9-779.8h142.5l352.0,779.8h-151.5l-301.8-702.9h57.9l-300.7,702.9H5339.5z M5501.0,1826.5l39-113.6h421.0l38.9,113.6H5501.0z\"/> </g> </g> <g> <path fill=\"#1a1a1a\" d=\"M1995,455.9H71V245.0c0-1.1,0.9-2,2-2h1920c1.1,0,2,0.9,2,2V455.9z\"/> <rect x=\"71\" y=\"638.4\" fill=\"#1a1a1a\" width=\"1924\" height=\"212.8\"/> <rect x=\"71\" y=\"1003.3\" fill=\"#1a1a1a\" width=\"1924\" height=\"212.8\"/> <rect x=\"71\" y=\"1398.7\" fill=\"#1a1a1a\" width=\"1924\" height=\"212.8\"/> <path fill=\"#1a1a1a\" d=\"M1993,2007H73c-1.1,0-2-0.9-2-2v-210.8h1924V2005C1995,2006.1,1994.1,2007,1993,2007z\"/>  </g> ";
   var FONT = Z.FONT;
-  function rows(text, opacity, size, attrs) {
-    var line = new Array(9).join(text + '   '), out = '<g ' + attrs + ' opacity="' + opacity + '" fill="#1c1917" font-family="' + FONT + '" font-size="' + size + '" font-weight="600" transform="rotate(-24 240 200)">';
+  function rows(text, opacity, size, attrs, weight) {
+    var line = new Array(9).join(text + '   '), out = '<g ' + attrs + ' opacity="' + opacity + '" fill="#1c1917" font-family="' + FONT + '" font-size="' + size + '" font-weight="' + (weight || 600) + '" transform="rotate(-24 240 200)">';
     for (var y = -160; y <= 560; y += size * 3.2) out += '<text x="-260" y="' + y.toFixed(0) + '">' + line + '</text>';
     return out + '</g>';
   }
   function brand(svg) {
     var out = markId(svg) +
       '<metadata data-rz="' + CODE_WORD + '">© Rideau Zebra Inc. rideauzebra.ca. Guide drawings and code: all rights reserved.</metadata>' +
-      rows('rideauzebra.ca', 0.015, 14, 'data-rz-pattern') +
-      '<text data-rz-corner x="471" y="15" text-anchor="end" font-family="' + FONT + '" font-size="9" font-weight="500" letter-spacing=".04em" fill="#78716c" opacity=".5">rideauzebra.ca</text>';
+      rows('rideauzebra.ca', 0.006, 14, 'data-rz-pattern', 500) +
+      // the logo, 16 px tall, in the top right corner, quiet
+      '<g data-rz-corner opacity=".42" transform="translate(' + (471 - 6115 * LOGO_S).toFixed(1) + ' 7) scale(' + LOGO_S + ') translate(-71 -243)">' + LOGO + '</g>';
     if (root.RZParts && root.RZParts.foreign) out += rows('rideauzebra.ca', 0.35, 30, 'data-rz-foreign');
     return out;
   }

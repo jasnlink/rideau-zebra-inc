@@ -1,8 +1,8 @@
 /* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 // Reads the guides' hidden ID back from a copied drawing: node docs/redesign/animations/watermark.mjs <file>…
 // A file is an SVG, an HTML page or a script output holding a frame's paths. Prints the ID, or that none was found.
-// Screenshots and recordings carry "rideauzebra.ca" at 1.5% opacity across the frame instead: raise the contrast
-// (Levels or Curves, pulling the white point down hard) and the words show.
+// Screenshots and recordings carry "rideauzebra.ca" at 0.6% opacity across the frame instead (about one shade):
+// pull the levels tight around the wall's tone (Levels: black point 240, white point 250, or so) and the words show.
 // Copied code: look for the code word, rz-guide-kit-4c1e7a, and the tape's 7th mark, 0.013 in longer than its
 // neighbours.
 import { readFileSync } from 'node:fs';
