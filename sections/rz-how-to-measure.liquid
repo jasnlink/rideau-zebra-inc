@@ -76,6 +76,17 @@
             </article>
         {%- endfor -%}
     </section>
+
+    {%- comment -%} Expert entry, for whoever read the steps and doesn't need them: who it's for and what it leaves out, before anyone clicks. {%- endcomment -%}
+    <section id="expert" class="mt-16 pt-10 border-t border-content-tertiary scroll-mt-32" aria-labelledby="expert-title">
+        <p class="text-xs font-semibold tracking-widest uppercase text-brand-600">{{ 'measure_page.expert_eyebrow' | t }}</p>
+        <h2 id="expert-title" class="mt-1 rz-h2">{{ 'measure_page.expert_title' | t }}</h2>
+        <p class="mt-3 max-w-2xl text-content-secondary leading-relaxed">{{ 'measure_page.expert_text' | t }}</p>
+        <button type="button" data-measure-open data-from="page" data-start-at="expert" class="mt-6 rz-btn-md rz-btn-outline inline-flex items-center gap-2">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM7 12h10v2H7v-2Zm0 4h10v2H7v-2Zm0-8h5v2H7V8Z"/></svg>
+            <span>{{ 'measure_page.expert_open' | t }}</span>
+        </button>
+    </section>
 </div>
 {% render 'rz-measure-page-strings' %}
 

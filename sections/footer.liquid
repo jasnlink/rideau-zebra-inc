@@ -56,6 +56,9 @@
                                 <div class="{{ help_gap }}"><a href="{{ pages['how-to-install'].url }}" class="no-underline hover:underline">{{ 'guides_links.how_to_install' | t }}</a></div>
                                 {%- assign help_gap = 'mt-4' -%}
                             {%- endif -%}
+                            {%- comment -%} Expert entry: the full measuring form, for pros; opens its gate the first time on a device. {%- endcomment -%}
+                            <div class="{{ help_gap }}"><button type="button" data-measure-open data-from="page" data-start-at="expert" class="text-left no-underline hover:underline rz-focus">{{ 'guides_links.expert_entry' | t }}</button></div>
+                            {%- assign help_gap = 'mt-4' -%}
                             <div class="{{ help_gap }}">
                                 <a href="{{ pages['contact'].url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_1.contact_us' | t }}">{{ 'sections.footer.links_1.contact_us' | t }}</a>
                             </div>
