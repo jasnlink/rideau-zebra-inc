@@ -32,8 +32,8 @@ the tape shows the reading, then a line with the value stays where it was taken.
 | | `measure-inside-height` | 5 | 50.4 s |
 | | `measure-inside-height-no-sill` | 5 | 50.4 s |
 | Window, outside mount | `measure-outside-width` | 3 | 27.5 s |
-| | `measure-outside-height` | 3 | 27.5 s |
-| | `measure-outside-height-no-sill` | 3 | 27.7 s |
+| | `measure-outside-height` | 3 | 26.0 s |
+| | `measure-outside-height-no-sill` | 3 | 26.0 s |
 | Patio door, inside mount | `measure-patio-inside-depth` | 3 | 36.3 s |
 | | `measure-patio-inside-width` | 4 | 42.1 s |
 | | `measure-patio-inside-height` | 4 | 42.0 s |

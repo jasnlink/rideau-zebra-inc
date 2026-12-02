@@ -234,3 +234,32 @@ test('half of a line: its value and its tag, the whole line put away', () => {
   assert.doesNotMatch(svg, /100\.3 cm/, 'the whole line went');
   assert.doesNotMatch(sc.frame(end0 + 900, { halfway: 'Halfway' }, 'cm'), /HALFWAY|50\.2 cm/);
 });
+
+// ---------- final review fixes ----------
+const guide = (id) => { vm.runInContext(readFileSync(new URL(id + '.guide.js', A), 'utf8'), kit); return kit.RZScenes[id]; };
+test('an outside height shows its reading before its first step ends', () => {
+  for (const [id, text] of [['measure-outside-height', '51 ¼″'], ['measure-outside-height-no-sill', '54 ½″']]) {
+    const sc = guide(id);
+    assert.ok(sc.frame(sc.durations[0] - 1, {}, 'in').includes(text), id);
+  }
+});
+test('the clipped-in blind covers the screws behind it', () => {
+  const sc = guide('install-clip-in-outside'), layers = { screw: [], cassette: [] };
+  const render = kit.RZ3D.Scene.prototype.render;
+  kit.RZ3D.Scene.prototype.render = function (cam) {
+    for (const it of this.items) {
+      if (it.st.fill === '#8a837c') layers.screw.push(it.st.layer);
+      if (it.st.fill === '#f6f5f2') layers.cassette.push(it.st.layer);
+    }
+    return render.call(this, cam);
+  };
+  try { sc.frame(sc.durations.reduce((a, b) => a + b, 0) - 1, {}, 'in'); } finally { kit.RZ3D.Scene.prototype.render = render; }
+  assert.ok(layers.screw.length && layers.cassette.length);
+  assert.ok(Math.max(...layers.screw) < Math.min(...layers.cassette), JSON.stringify(layers));
+});
+test('mountBox decides where the installed blind and its brackets go', () => {
+  const b = P.mountBox('outside', 'window');
+  assert.equal(b.bracketTop, b.top);
+  assert.ok(Math.abs(b.installed.top - (b.bracketTop - kit.RZInstall.DROP)) < 1e-9);
+  assert.ok(Math.abs(b.installed.top - b.installed.ch - b.installed.full - 30) < 1e-9, 'installed, it still rests on the sill');
+});

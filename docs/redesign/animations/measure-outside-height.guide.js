@@ -11,6 +11,7 @@
   'use strict';
   var W = root.RZModels.WIN, P = root.RZParts, B = root.RZGuide.BEAT;
   var TRIM_TOP = W.y1 + W.trim, TAPE_X = W.w + W.trim / 2; // the tape runs down the right side of the trim
+  var M = B.measure, READ_AT = M.tapeIn + M.pull + M.bubbleIn + M.hold;
   var V = { height: { in: 51.25, cm: 130.2 }, extra: { in: 2, cm: 5 }, total: { in: 53.25, cm: 135.2 } };
   var box = P.mountBox('outside', 'window');
   var ORDER_X = box.x1 + 2.2; // the height to order, beside the blind
@@ -28,7 +29,8 @@
     .step(function (b) {
       b.hold(300).look(SHOT.top).together(
         function (x) { x.measure({ name: 'height', from: [TAPE_X, TRIM_TOP, W.front], to: [TAPE_X, W.y0, W.front], read: 'height', past: 0, bendOut: 1.4, off: [-40, 0] }); },
-        function (x) { x.hold(B.measure.tapeIn).look(SHOT.sill); }
+        // down with the tape, held while it is read, then back to see the whole height and its value
+        function (x) { x.hold(B.measure.tapeIn).look(SHOT.sill); x.hold(Math.max(0, READ_AT - (x.t - b.t))).look(SHOT.back); }
       );
     })
     .step(function (b) {

@@ -218,7 +218,7 @@
   Builder.prototype.ghost = function (o) {
     o = o || {};
     var G = this.G, box = o.box || G.box(), s = this.t, L = BEAT.ghost, F = BEAT.ghostFade;
-    var clipped = clippedBox(box);
+    var clipped = box.installed;
     return this.add({
       kind: 'ghost', length: L,
       draw: function (sc, t) {
@@ -264,9 +264,6 @@
   };
 
   // ---------- installing ----------
-  // The blind's box when it is clipped into brackets whose tops are level with the top of the trim: its top sits
-  // the clip-in drop (RZInstall.DROP) below them.
-  function clippedBox(box) { var c = copy(box); c.top = box.top - root.RZInstall.DROP; c.full = c.top - c.ch - (box.top - box.ch - box.full); return c; }
   var INTO = [0, 0, -1]; // tools point into the trim
   // The pencil's point at tip, lifted off the face by off; held as a hand holds it, the far end a little lower.
   function pencilAt(sc, tip, off, op) { P.pencil(sc, { tip: [tip[0], tip[1], tip[2] + off], aim: [0, 0.33, -1], op: op }); }
@@ -398,7 +395,7 @@
         var p = G.clip ? clipPose(G.clip, t) : {};
         P.bracketMarks(box).forEach(function (x) {
           P.bracket(sc, { kind: 'outside', at: [x], box: box, hook: 'back', bend: p.bend });
-          P.bracketHoles(x, box).forEach(function (h) { P.screw(sc, { at: [h[0], h[1], h[2] + 0.01], aim: INTO, depth: 1, turn: 2 }); });
+          P.bracketHoles(x, box).forEach(function (h) { P.screw(sc, { at: [h[0], h[1], h[2] + 0.01], aim: INTO, depth: 1, turn: 2, layer: 5.12 }); }); // under the blind's top
         });
       }
     });
@@ -419,7 +416,7 @@
   // rests on the hook, then made as shallow as the box (as the bracket is).
   function blindAt(sc, C, p, x0, x1, drop, op, only, tint) {
     var I = root.RZInstall, OI = root.RZOutsideInstall, M0 = root.RZModels, zb = OI.ZB, zf = OI.ZF, ct = OI.CT;
-    var g = I.geom(zb, zf), tilt = I.tiltX(p.deg, ct + 0.22, g.rb + sH * 0.2, p.dy, p.dz), mz = P.shallow(C.box), dy = C.box.top - OI.TOP;
+    var g = I.geom(zb, zf), tilt = I.tiltX(p.deg, ct + 0.22, g.rb + sH * 0.2, p.dy, p.dz), mz = P.shallow(C.box), dy = C.box.bracketTop - OI.TOP;
     var hi = tint ? { back: p.hook, front: p.clip } : {};
     P.place(sc, function (tmp) {
       M0.blind(tmp, { x0: x0, x1: x1, top: ct, zf: zf, zb: zb, drop: drop, opacity: op, layer: 2 });
@@ -429,7 +426,7 @@
   }
   function clipDrop(C, t) {
     if (!C.check) return 0;
-    var k = C.check, full = clippedBox(C.box).top - 3.1 - (C.box.top - C.box.ch - C.box.full) - 0.06;
+    var k = C.check, full = C.box.installed.full - 0.06;
     var d = full * Z.seg(t, k.downS, k.downE);
     return k.up && t >= k.upS ? full * (1 - BEAT.blindUpBy * Z.seg(t, k.upS, k.upE)) : d;
   }
@@ -451,7 +448,7 @@
     var G = this.G, C = G.clip, K = BEAT.clipIn, s = this.t;
     if (!C) throw new Error(G.id + ': clipIn needs lift first');
     C.clip = s;
-    var box = C.box, x = P.bracketMarks(box)[0], ct = clippedBox(box).top, zc = (box.zb + box.zf) / 2;
+    var box = C.box, x = P.bracketMarks(box)[0], ct = box.installed.top, zc = (box.zb + box.zf) / 2;
     var IW = 270, IH = 186, IX = 12, IY = 204;
     var cam2 = new Z.Camera([x - 12, ct + 0.9, zc + 4.8], [x + 1.6, ct - 1.2, zc - 1.0], 29, IW, IH);
     return this.add({

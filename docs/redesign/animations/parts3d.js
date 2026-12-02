@@ -63,7 +63,7 @@
   // mount 'outside', setting 'window' (o.sill: true by default) or 'patio'.
   // Returns { x0, x1 (its ends), top (the top of its cassette), zb, zf (the cassette's back and front),
   //           ch (the cassette's height), full (the fabric showing when it is all the way down),
-  //           face (the trim's face, where its brackets go) }.
+  //           face (the trim's face, where its brackets go), bracketTop, installed (the blind clipped in) }.
   function mountBox(mount, setting, o) {
     o = o || {};
     if (mount !== 'outside') throw new Error('mountBox: only the outside mount lives here so far');
@@ -72,13 +72,23 @@
     // On the face of the trim (its front is at W.front), shallow, so the fabric hangs behind the sill's nose.
     var zb = W.front + 0.1, zf = zb + 1.3;
     var rest = o.sill === false ? W.y0 - W.trim - OUT.extra : W.y0;
-    return { x0: edgeL - OUT.past, x1: edgeR + OUT.past, top: top, zb: zb, zf: zf, ch: ch, full: top - ch - rest, face: W.front };
+    return installed({ x0: edgeL - OUT.past, x1: edgeR + OUT.past, top: top, zb: zb, zf: zf, ch: ch, full: top - ch - rest, face: W.front });
   }
   // The patio door: on the casing's face, its top level with the top of the casing, 2 in past it each side, and
   // all the way down to the floor (the rail just clear of it). Nothing is added to the height.
   function patioBox() {
     var D = root.RZPatio.D, top = D.h + D.trim, ch = 3.1, zb = D.front + 0.1;
-    return { x0: -D.trim - OUT.past, x1: D.w + D.trim + OUT.past, top: top, zb: zb, zf: zb + 1.3, ch: ch, full: top - ch - 0.1, face: D.front };
+    return installed({ x0: -D.trim - OUT.past, x1: D.w + D.trim + OUT.past, top: top, zb: zb, zf: zb + 1.3, ch: ch, full: top - ch - 0.1, face: D.front });
+  }
+  // Where its brackets go and where the blind is once clipped into them. The brackets' tops are level with the top of
+  // the trim (a person can line them up), so the clipped-in blind's top sits the clip-in drop (RZInstall.DROP) under
+  // it, resting at the same place. To confirm with the owner: raise bracketTop by the drop to make the installed
+  // blind's top level with the trim, as the measuring guides draw it.
+  function installed(b) {
+    b.bracketTop = b.top;
+    var rest = b.top - b.ch - b.full, top = b.bracketTop - root.RZInstall.DROP;
+    b.installed = { x0: b.x0, x1: b.x1, top: top, zb: b.zb, zf: b.zf, ch: b.ch, full: top - b.ch - rest, face: b.face };
+    return b;
   }
 
   // ---------- what gets made ----------
@@ -190,7 +200,7 @@
   function screw(s, o) {
     if (!visible(o)) return;
     var head = -1.25 * (1 - Z.clamp(o.depth === undefined ? 1 : o.depth, 0, 1));
-    place(s, function (t) { I.screw(t, 0, 0, head, 0, o.turn || 0, { opacity: o.op, layer: 5.55 }); }, aimed(o.at, o.aim));
+    place(s, function (t) { I.screw(t, 0, 0, head, 0, o.turn || 0, { opacity: o.op, layer: o.layer || 5.55 }); }, aimed(o.at, o.aim));
   }
 
   // ---------- marks on a surface (face: its normal) ----------
@@ -211,7 +221,7 @@
 
   // ---------- the outside bracket ----------
   // The L bracket of the approved install guides (RZOutsideInstall.bracketL), on the face of the trim at x = at[0],
-  // its top level with the top of the trim (box.top). Its clip-in part is made as shallow as the outside blind's top
+  // its top at box.bracketTop (level with the top of the trim). Its clip-in part is made as shallow as the outside blind's top
   // (box.zb to box.zf), so the blind it holds is the one mountBox describes. dz: how far out from the trim (being
   // brought to it); dy: how far below its place; hook, bend, hi: as bracketL (the clip-in moment).
   var OI = root.RZOutsideInstall;
@@ -221,14 +231,14 @@
   }
   function bracket(s, o) {
     if (!visible(o)) return;
-    var box = o.box, mz = shallow(box), dy = (box.top - OI.TOP) - (o.dy || 0), dz = o.dz || 0;
+    var box = o.box, mz = shallow(box), dy = (box.bracketTop - OI.TOP) - (o.dy || 0), dz = o.dz || 0;
     place(s, function (t) { OI.bracketL(t, o.at[0], { opacity: o.op, hook: o.hook, bend: o.bend, hi: o.hi }); },
       function (p) { return [p[0], p[1] + dy, mz(p[2]) + dz]; });
   }
   // Where a bracket's two screw holes are on the trim, for a bracket at x.
   function bracketHoles(x, box) {
     var face = box.face === undefined ? W.front : box.face;
-    return OI.HY.map(function (y) { return [x, y - OI.TOP + box.top, face]; });
+    return OI.HY.map(function (y) { return [x, y - OI.TOP + box.bracketTop, face]; });
   }
   // Where the brackets go: 1 in in from each outer edge of the trim, and the middle when those two are more than
   // 32 in apart.
