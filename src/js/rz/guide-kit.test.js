@@ -160,3 +160,64 @@ test('the patio blind goes on the casing to the floor', () => {
   assert.ok(Math.abs(b.top - b.ch - b.full - 0.1) < 1e-9);
   assert.ok(b.zb >= D.front && b.zf - 0.7 <= 1.75);
 });
+
+// ---------- tools and install (Task 8) ----------
+const CAM = () => new kit.RZ3D.Camera([10, 82, 30], [12, 80, 0], 40, 480, 400);
+test('tools point any way', () => {
+  for (const aim of [[0, 0, -1], [0, 1, 0]]) {
+    const s = new kit.RZ3D.Scene();
+    P.pencil(s, { tip: [12, 80, 0.75], aim, op: 1 });
+    P.drill(s, { tip: [12, 80, 0.75], aim, op: 1 });
+    P.screwdriver(s, { tip: [12, 80, 0.75], aim, turn: 0.4, op: 1 });
+    P.screw(s, { at: [12, 80, 0.75], aim, depth: 0.5, turn: 0.4, op: 1 });
+    P.bracket(s, { kind: 'outside', at: [12], box: P.mountBox('outside', 'window'), op: 1 });
+    P.mark(s, { at: [12, 81.25, 0.75], face: [0, 0, 1], op: 1 });
+    P.dot(s, { at: [12, 80, 0.75], face: [0, 0, 1], op: 1 });
+    P.hole(s, { at: [12, 79.5, 0.75], face: [0, 0, 1], op: 1 });
+    const svg = s.render(CAM());
+    assert.doesNotMatch(svg, BAD, String(aim));
+    assert.ok(s.items.length > 20);
+  }
+});
+
+test('brackets 1 in in from the trim, a middle one when wide', () => {
+  assert.deepEqual([...P.bracketMarks(P.mountBox('outside', 'window'))], [-2.25, 17.5, 37.25]);
+  assert.deepEqual([...P.bracketMarks({ x0: -2, x1: 22 })], [1, 19]);
+});
+
+test('an outside bracket sits on the trim, its top level with the top of the trim', () => {
+  const box = P.mountBox('outside', 'window'), s = new kit.RZ3D.Scene();
+  P.bracket(s, { kind: 'outside', at: [17.5], box, op: 1 });
+  const pts = s.items.flatMap((it) => (it.kind === 'face' ? it.rings[0] : [it.a, it.b]));
+  assert.ok(Math.abs(Math.max(...pts.map((p) => p[1])) - box.top) < 0.01, 'top level with the trim');
+  assert.ok(Math.min(...pts.map((p) => p[2])) >= 0.75 - 1e-6, 'nothing behind the trim face');
+  for (const [, y] of P.bracketHoles(17.5, box)) assert.ok(y > 78 && y < 81.25, 'its screw holes are on the trim');
+});
+
+test('install beats: a declared install plays, statelessly, every frame clean', () => {
+  const box = P.mountBox('outside', 'window'), xs = P.bracketMarks(box), H = P.bracketHoles(xs[0], box);
+  G('t-install', { title: 't', setting: 'window', mount: 'outside', from: ROOM, values: { bit: { in: 0.125, cm: 0.3 } } })
+    .step((b) => b.look(TRIM).mark({ at: [xs[0], box.top, box.face] }).markHoles({ at: xs[0], slow: true }).markHoles({ at: xs[1] }))
+    .step((b) => b.drill({ at: H[0], bit: 'bit' }).drill({ at: H[1] }).bracket({ at: xs[0] }).screw({ at: H[0] }).screw({ at: H[1] }))
+    .step((b) => b.ghost({ top: true, stay: true }))
+    .register();
+  const sc = kit.RZScenes['t-install'];
+  const total = sc.durations.reduce((a, b) => a + b, 0);
+  for (let t = 0; t <= total; t += 250) for (const u of ['in', 'cm']) assert.doesNotMatch(sc.frame(t, {}, u), BAD, `${u} ${t}`);
+  const mh = sc.beats.filter((b) => b.kind === 'markHoles');
+  assert.ok(mh[0].length > mh[1].length, 'the first bracket slowly, the others quicker');
+  assert.equal(sc.frame(total - 1, {}, 'in'), sc.frame(total - 1, {}, 'in'));
+  assert.match(sc.frame(sc.beats.find((b) => b.kind === 'drill').start + 900, {}, 'cm'), /3 mm/);
+});
+
+test('clip-in beats: lifted, hooked and clicked, then checked', () => {
+  G('t-clip', { title: 't', setting: 'window', mount: 'outside', from: ROOM, values: {} })
+    .step((b) => b.bracketsUp().look(TRIM).lift())
+    .step((b) => b.clipIn())
+    .step((b) => b.blind({ roll: 'down-up' }))
+    .register();
+  const sc = kit.RZScenes['t-clip'], total = sc.durations.reduce((a, b) => a + b, 0);
+  for (let t = 0; t <= total; t += 250) assert.doesNotMatch(sc.frame(t, { hooked: 'Hooked', click: 'Click' }, 'in'), BAD, String(t));
+  const c = sc.beats.find((b) => b.kind === 'clipIn');
+  assert.match(sc.frame(c.start + c.length - 1500, { click: 'Click' }, 'in'), /CLICK/);
+});

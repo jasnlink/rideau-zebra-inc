@@ -32,7 +32,17 @@
     total: { line: 800, valueAt: 500, value: 400, rest: 1000, clear: 400 },
     ghost: 3000, ghostFade: 500,
     lookMin: 1500, lookMax: 3500, lookPerIn: 25,
-    blindFade: 800, blindDown: 3000, blindPause: 200, blindUp: 2500, blindRest: 1000, blindUpBy: 0.4
+    blindFade: 800, blindDown: 3000, blindPause: 200, blindUp: 2500, blindRest: 1000, blindUpBy: 0.4,
+    // installing (install-outside's approved timings): a pencil mark; a bracket held up and marked through, the
+    // first slowly; the drill and the screwdriver at a hole, the first slowly; a bracket brought back; the clip-in
+    mark: { in: 700, draw: 1200, out: 600 },
+    markHoles: { slow: { up: 1000, slide: 800, dot0: 1900, dot1: 2100, away: 900, gone: 800, rest: 400 },
+      quick: { up: 600, slide: 400, dot0: 700, dot1: 1000, away: 600, gone: 500, rest: 100 } },
+    drill: { slow: { up: 300, dwell: 1400 }, quick: { up: 180, dwell: 500 }, depth: 1, appear: 400, near: 300, far: 800 },
+    screw: { slow: { up: 500, dwell: 1100 }, quick: { up: 350, dwell: 500 }, appear: 400, near: 300, far: 800 },
+    bracket: { in: 300, move: 800 },
+    lift: { fade: 800, up: 2500, rest: 1000 },
+    clipIn: { on: 500, slide: 700, slid: 1900, set: 2200, swing: 4800, click: 6300, off: 8900, gone: 400, rest: 800 }
   };
   var VW = 480, VH = 400;
   var ROOM = { eye: [17.5, 50, 205], target: [17.5, 47, 0], fov: 38 };
@@ -51,6 +61,11 @@
     if (kind === 'total') return addLength(BEAT.total);
     if (kind === 'ghost') return BEAT.ghost;
     if (kind === 'blind') return BEAT.blindFade + BEAT.blindDown + (o && o.roll === 'down' ? 0 : BEAT.blindPause + BEAT.blindUp) + BEAT.blindRest;
+    if (kind === 'mark') return BEAT.mark.in + BEAT.mark.draw + BEAT.mark.out;
+    if (kind === 'markHoles') { var h = BEAT.markHoles[o && o.slow ? 'slow' : 'quick']; return 200 + h.up + h.slide + h.dot0 + h.dot1 + h.away + h.gone + h.rest; }
+    if (kind === 'bracket') return BEAT.bracket.in + BEAT.bracket.move;
+    if (kind === 'lift') return BEAT.lift.fade + BEAT.lift.up + BEAT.lift.rest;
+    if (kind === 'clipIn') return BEAT.clipIn.off + BEAT.clipIn.gone + BEAT.clipIn.rest;
     throw new Error('lengthOf: no beat ' + kind);
   }
   function copy(o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }
@@ -126,7 +141,7 @@
       kind: 'measure', length: lengthOf('measure'), parts: copy(B),
       draw: function (sc, t, c) {
         var op = Z.fade(t, s, pullS, outS, outS + B.out);
-        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(2.6, len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut });
+        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut });
         P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick });
       },
       marks: function (cam, t, c) {
@@ -175,11 +190,18 @@
   };
 
   // The outline of what gets made (box: the guide's own by default), for a while.
+  // { top: true }: only the blind's top, where it clips in (an install guide's end); { stay: true }: it stays.
   Builder.prototype.ghost = function (o) {
-    var G = this.G, box = (o && o.box) || G.box(), s = this.t, L = BEAT.ghost, F = BEAT.ghostFade;
+    o = o || {};
+    var G = this.G, box = o.box || G.box(), s = this.t, L = BEAT.ghost, F = BEAT.ghostFade;
+    var clipped = clippedBox(box);
     return this.add({
       kind: 'ghost', length: L,
-      draw: function (sc, t) { P.blindGhost(sc, { box: box, op: Z.fade(t, s, s + F, s + L - F, s + L) }); }
+      draw: function (sc, t) {
+        var op = o.stay ? Z.fade(t, s, s + F) : Z.fade(t, s, s + F, s + L - F, s + L);
+        if (o.top) { if (op > 0.001) sc.prism(Z.roundRect(clipped.zb, clipped.top - clipped.ch, clipped.zf, clipped.top, 0.9), clipped.x0, clipped.x1, { fill: '#c7d2fe', group: 'rz-ghost-top', groupOpacity: op * 0.45, layer: 5.3, sort: false }); }
+        else P.blindGhost(sc, { box: box, op: op });
+      }
     });
   };
 
@@ -198,10 +220,15 @@
   };
 
   // The blind they order: it appears, comes all the way down, and (roll 'down-up') goes back up part way.
+  // In a clip-in guide, it is the clipped-in blind that is pulled down to check it.
   Builder.prototype.blind = function (o) {
     o = o || {};
     var G = this.G, box = o.box || G.box(), s = this.t, downS = s + BEAT.blindFade, downE = downS + BEAT.blindDown;
     var upS = downE + BEAT.blindPause, upE = upS + BEAT.blindUp, up = o.roll !== 'down';
+    if (G.clip && !o.box) {
+      G.clip.check = { downS: downS, downE: downE, upS: upS, upE: upE, up: up };
+      return this.add({ kind: 'blind', length: lengthOf('blind', o) });
+    }
     return this.add({
       kind: 'blind', length: lengthOf('blind', o),
       draw: function (sc, t) {
@@ -212,12 +239,224 @@
     });
   };
 
+  // ---------- installing ----------
+  // The blind's box when it is clipped into brackets whose tops are level with the top of the trim: its top sits
+  // the clip-in drop (RZInstall.DROP) below them.
+  function clippedBox(box) { var c = copy(box); c.top = box.top - root.RZInstall.DROP; c.full = c.top - c.ch - (box.top - box.ch - box.full); return c; }
+  var INTO = [0, 0, -1]; // tools point into the trim
+  // The pencil's point at tip, lifted off the face by off; held as a hand holds it, the far end a little lower.
+  function pencilAt(sc, tip, off, op) { P.pencil(sc, { tip: [tip[0], tip[1], tip[2] + off], aim: [0, 0.33, -1], op: op }); }
+  function dab(t, t0) { return t < t0 - 300 ? 0 : t < t0 ? Z.seg(t, t0 - 300, t0) : t < t0 + 500 ? 1 : 1 - Z.seg(t, t0 + 500, t0 + 800); }
+  function key(p) { return p.map(function (v) { return Math.round(v * 100); }).join(','); }
+
+  // A pencil mark on the trim at `at`: the pencil comes in, draws a short line down (along, length), goes.
+  Builder.prototype.mark = function (o) {
+    var M0 = BEAT.mark, s = this.t, a = s + M0.in, b = a + M0.draw, e = b + M0.out;
+    var along = o.along || [0, -1, 0], len = o.length || 1.6, face = o.face || [0, 0, 1];
+    return this.add({
+      kind: 'mark', length: lengthOf('mark'),
+      draw: function (sc, t) {
+        var k = Z.seg(t, a, b);
+        P.mark(sc, { at: o.at, face: face, along: along, length: len, k: k });
+        var op = Z.fade(t, s, s + 300, e - 300, e);
+        if (op > 0) pencilAt(sc, P.add(o.at, along, len * k), 1.4 * (1 - Z.seg(t, s + 300, a)) + 1.4 * Z.seg(t, b, b + 300), op);
+      }
+    });
+  };
+
+  // A bracket held on its mark (x = at), low, slid up until its top is level with the top of the trim; the pencil
+  // marks through its two screw holes; it comes away, the two dots stay. slow: the first, with its tag.
+  Builder.prototype.markHoles = function (o) {
+    var G = this.G, box = o.box || G.box(), h = BEAT.markHoles[o.slow ? 'slow' : 'quick'], H = P.bracketHoles(o.at, box);
+    var up0 = this.t + 200, up1 = up0 + h.up, slide1 = up1 + h.slide, dot0 = slide1 + h.dot0, dot1 = dot0 + h.dot1;
+    var away0 = dot1 + h.away, away1 = away0 + h.gone;
+    H.forEach(function (p, j) { G.holes[key(p)] = { made: j ? dot1 : dot0, drilled: null }; });
+    return this.add({
+      kind: 'markHoles', length: lengthOf('markHoles', o),
+      draw: function (sc, t) {
+        var dz = 2.2 * (1 - Z.seg(t, up0, up1)) + 2.2 * Z.seg(t, away0, away1);
+        P.bracket(sc, { kind: 'outside', at: [o.at], box: box, op: Z.fade(t, up0 - 200, up0 + 100, away0 + 400, away1), dz: dz, dy: 0.55 * (1 - Z.seg(t, up1, slide1)) });
+        H.forEach(function (p) {
+          var made = G.holes[key(p)];
+          P.dot(sc, { at: p, op: Z.fade(t, made.made, made.made + 100, made.drilled || Infinity, (made.drilled || Infinity) + 100) });
+        });
+        var hy = Z.lerp(H[0][1], H[1][1], Z.seg(t, dot0 + 800, dot1 - 300)), lift = t < dot0 + 800 ? dab(t, dot0) : dab(t, dot1);
+        var op = Z.fade(t, dot0 - 900, dot0 - 600, dot1 + 800, dot1 + 1100);
+        if (op > 0) pencilAt(sc, [o.at, hy, box.face], 0.075 + 1.4 * (1 - lift), op);
+      },
+      marks: o.slow ? function (cam, t, c) {
+        return P.tag(cam, { at: [o.at - 1.7, box.top, box.face], off: [-12, -26], text: c.copy.topTrim || 'Top level with the trim', op: Z.fade(t, slide1, slide1 + 400, dot0 - 600, dot0 - 200) });
+      } : null
+    });
+  };
+
+  // A tool going from hole to hole (the drill, the screwdriver): it moves from where it last was (or appears),
+  // goes in along aim, dwells, comes back out. Consecutive visits share the tool: it only fades in at the first and
+  // out after the last.
+  function toolBeat(b, kind, o, extra) {
+    var G = b.G, T = BEAT[kind], h = T[o.slow ? 'slow' : 'quick'], aim = o.aim || INTO;
+    var prev = G.tools[kind], s = b.t, joined = prev && prev.beat.start + prev.beat.length === s;
+    var from = joined ? prev.at : o.at;
+    var move = joined ? (Math.abs(prev.at[0] - o.at[0]) > 3 ? T.far : T.near) : T.appear;
+    var a = s + move, touch = a + h.up, back = touch + h.dwell, e = back + h.up;
+    var beat = {
+      kind: kind, length: e - s, parts: copy(h), joined: joined, next: false,
+      // where the tool's tip is at t: k 0 backed off .. 1 at the surface, and how far in
+      tip: function (t) {
+        var at = Z.lerp3(from, o.at, Z.seg(t, s, a));
+        var k = t < touch ? Z.seg(t, a, touch) : t <= back ? 1 : 1 - Z.seg(t, back, e);
+        return { at: at, k: k, aim: aim, a: a, touch: touch, back: back, e: e };
+      }
+    };
+    if (joined) prev.beat.next = true;
+    G.tools[kind] = { at: o.at, beat: beat };
+    extra(beat, { s: s, a: a, touch: touch, back: back, e: e, aim: aim });
+    return b.add(beat);
+  }
+  function toolOp(beat, t) {
+    var s = beat.start, e = s + beat.length;
+    return (beat.joined ? 1 : Z.fade(t, s, s + 300)) * (beat.next ? (t < e ? 1 : 0) : 1 - Z.fade(t, e - 300, e));
+  }
+  // Drill a pilot hole at `at` (the dot there becomes a hole). bit: a value key; its size shows by the bit.
+  Builder.prototype.drill = function (o) {
+    var G = this.G, D = BEAT.drill.depth, hk = G.holes[key(o.at)], v = o.bit ? this.value(o.bit) : null;
+    return toolBeat(this, 'drill', o, function (beat, T) {
+      if (hk) hk.drilled = T.touch + 250;
+      beat.draw = function (sc, t) {
+        var op = toolOp(beat, t);
+        if (!hk) P.hole(sc, { at: o.at, op: Z.fade(t, T.touch + 250, T.touch + 350) });
+        else P.hole(sc, { at: o.at, op: Z.fade(t, hk.drilled, hk.drilled + 100) });
+        if (op <= 0.001) return;
+        var p = beat.tip(t), into = t < T.touch ? -1.6 * (1 - p.k) : t <= T.back ? D * Z.seg(t, T.touch, T.touch + (T.back - T.touch) * 0.75) : D - (D + 1.6) * Z.seg(t, T.back, T.e);
+        P.drill(sc, { tip: P.add(p.at, T.aim, into), aim: T.aim, sunk: Math.max(0, into), op: op });
+      };
+      if (v) beat.marks = function (cam, t, c) {
+        var text = (c.copy.bit || '{bit} bit').replace('{bit}', P.fmt(v[c.units], c.units, 'mark'));
+        return P.value(cam, { at: P.add(o.at, T.aim, -2.2), text: text, off: [44, -30], dark: true, op: Z.fade(t, T.s + 200, T.a, T.e - 200, T.e + 300) });
+      };
+    });
+  };
+  // A screw on the tip of the screwdriver, through the bracket at `at`, turned in until its head is home. It stays.
+  Builder.prototype.screw = function (o) {
+    return toolBeat(this, 'screw', o, function (beat, T) {
+      beat.draw = function (sc, t) {
+        var p = beat.tip(t), sink = t < T.touch ? 0 : Z.seg(t, T.touch, T.back), turn = sink * 6 * Math.PI;
+        var head = P.add(p.at, T.aim, -1.25 * (1 - sink) - 1.4 * (1 - p.k));
+        if (t >= T.back) P.screw(sc, { at: o.at, aim: T.aim, depth: 1, turn: 6 * Math.PI });
+        var op = toolOp(beat, t);
+        if (op <= 0.001) return;
+        if (t < T.back) P.screw(sc, { at: P.add(head, T.aim, 1.25), aim: T.aim, depth: 1, turn: turn, op: op * Z.fade(t, T.s, T.s + 250) });
+        P.screwdriver(sc, { tip: P.add(head, T.aim, -0.06), aim: T.aim, turn: turn, op: op });
+      };
+    });
+  };
+  // A bracket brought back to the trim on its mark (x = at), where it stays.
+  Builder.prototype.bracket = function (o) {
+    var box = o.box || this.G.box(), s = this.t, B0 = BEAT.bracket;
+    return this.add({
+      kind: 'bracket', length: lengthOf('bracket'),
+      draw: function (sc, t) { P.bracket(sc, { kind: 'outside', at: [o.at], box: box, op: Z.fade(t, s, s + B0.in), dz: 2.2 * (1 - Z.seg(t, s, s + B0.in + B0.move)) }); }
+    });
+  };
+
+  // ---------- clipping the blind in (the moment of install-clip-in-outside) ----------
+  // The brackets already up, screwed to the trim. Their spring clips give as the blind clicks in.
+  Builder.prototype.bracketsUp = function (o) {
+    var G = this.G, box = (o && o.box) || G.box();
+    return this.add({
+      kind: 'bracketsUp', length: 0,
+      draw: function (sc, t) {
+        var p = G.clip ? clipPose(G.clip, t) : {};
+        P.bracketMarks(box).forEach(function (x) {
+          P.bracket(sc, { kind: 'outside', at: [x], box: box, hook: 'back', bend: p.bend });
+          P.bracketHoles(x, box).forEach(function (h) { P.screw(sc, { at: [h[0], h[1], h[2] + 0.01], aim: INTO, depth: 1, turn: 2 }); });
+        });
+      }
+    });
+  };
+  var TILT = 16, sH = -1; // the blind is tipped while it goes up; the hook is at the back (sH -1), as indoors
+  // Where the blind is at t: lifted (dy), slid out from the hook (dz), tipped (deg); the clip's bend; what meets.
+  function clipPose(C, t) {
+    var L = BEAT.lift, K = BEAT.clipIn, l0 = C.lift + L.fade, c0 = C.clip === null ? Infinity : C.clip;
+    var dy = Z.lerp(-9, 0.08, Z.seg(t, l0, l0 + L.up)) - 0.08 * Z.seg(t, c0 + K.slid, c0 + K.set);
+    var dz = -sH * 0.35 * (1 - Z.seg(t, c0 + K.slide, c0 + K.slid));
+    var k = Z.seg(t, c0 + K.swing, c0 + K.click), sw = c0 + K.swing, ck = c0 + K.click;
+    var bump = t > sw && t < ck ? Math.sin(Math.PI * Z.clamp(((t - sw) / (ck - sw) - 0.62) / 0.38, 0, 1)) : 0;
+    var settle = t > ck && t < ck + 260 ? Math.sin((t - ck) / 260 * Math.PI) * 0.05 : 0;
+    return { dy: dy + settle, dz: dz, deg: -sH * TILT * (1 - k), bend: bump,
+      hook: Z.fade(t, c0 + K.slide, c0 + K.slide + 400, sw, sw + 400), clip: Z.fade(t, sw + 500, sw + 900, c0 + K.off, c0 + K.off + 400) };
+  }
+  // The blind with its top's lips and end caps, built at the approved true depth, tipped about where its back lip
+  // rests on the hook, then made as shallow as the box (as the bracket is).
+  function blindAt(sc, C, p, x0, x1, drop, op, only, tint) {
+    var I = root.RZInstall, OI = root.RZOutsideInstall, M0 = root.RZModels, zb = OI.ZB, zf = OI.ZF, ct = OI.CT;
+    var g = I.geom(zb, zf), tilt = I.tiltX(p.deg, ct + 0.22, g.rb + sH * 0.2, p.dy, p.dz), mz = P.shallow(C.box), dy = C.box.top - OI.TOP;
+    var hi = tint ? { back: p.hook, front: p.clip } : {};
+    P.place(sc, function (tmp) {
+      M0.blind(tmp, { x0: x0, x1: x1, top: ct, zf: zf, zb: zb, drop: drop, opacity: op, layer: 2 });
+      if (tint) I.lips(tmp, x0 + 0.1, x1 - 0.1, ct, zb, zf, { opacity: op, hi: hi });
+      I.endCaps(tmp, x0, x1, ct, zb, zf, { opacity: op, only: only });
+    }, function (q) { var r = tilt(q); return [r[0], r[1] + dy, mz(r[2])]; });
+  }
+  function clipDrop(C, t) {
+    if (!C.check) return 0;
+    var k = C.check, full = clippedBox(C.box).top - 3.1 - (C.box.top - C.box.ch - C.box.full) - 0.06;
+    var d = full * Z.seg(t, k.downS, k.downE);
+    return k.up && t >= k.upS ? full * (1 - BEAT.blindUpBy * Z.seg(t, k.upS, k.upE)) : d;
+  }
+  // The blind lifted, tipped, up under the brackets.
+  Builder.prototype.lift = function (o) {
+    var G = this.G, C = G.clip = { box: (o && o.box) || G.box(), lift: this.t, clip: null, check: null };
+    var bx = C.box;
+    return this.add({
+      kind: 'lift', length: lengthOf('lift'),
+      draw: function (sc, t) {
+        var n = sc.items.length;
+        blindAt(sc, C, clipPose(C, t), bx.x0, bx.x1, clipDrop(C, t), Z.fade(t, C.lift, C.lift + BEAT.lift.fade));
+        for (var i = n; i < sc.items.length; i++) { var st = sc.items[i].st; if (st.layer < 5) st.layer += 3.2; }
+      }
+    });
+  };
+  // Hook the back, then click the front: a close-up of the left end, in its own frame, shows what meets what.
+  Builder.prototype.clipIn = function () {
+    var G = this.G, C = G.clip, K = BEAT.clipIn, s = this.t;
+    if (!C) throw new Error(G.id + ': clipIn needs lift first');
+    C.clip = s;
+    var box = C.box, x = P.bracketMarks(box)[0], ct = clippedBox(box).top, zc = (box.zb + box.zf) / 2;
+    var IW = 270, IH = 186, IX = 12, IY = 204;
+    var cam2 = new Z.Camera([x - 12, ct + 0.9, zc + 4.8], [x + 1.6, ct - 1.2, zc - 1.0], 29, IW, IH);
+    return this.add({
+      kind: 'clipIn', length: lengthOf('clipIn'),
+      marks: function (cam, t, c) {
+        var op = Z.fade(t, s, s + K.on, s + K.off, s + K.off + K.gone);
+        if (op <= 0.001) return '';
+        var p = clipPose(C, t), s2 = new Z.Scene(), w = c.copy;
+        root.RZModels.room(s2);
+        root.RZModels.windowFrame(s2);
+        P.bracket(s2, { kind: 'outside', at: [x], box: box, hook: 'back', bend: p.bend, hi: { hook: p.hook, clip: p.clip } });
+        var n = s2.items.length;
+        blindAt(s2, C, p, box.x0, box.x0 + 24, 0, 1, 'left', true);
+        for (var i = n; i < s2.items.length; i++) { var st = s2.items[i].st; if (st.layer < 5) st.layer += 3.2; }
+        var hooked = Z.fade(t, s + K.set + 100, s + K.set + 450, s + K.swing, s + K.swing + 300), click = Z.fade(t, s + K.click, s + K.click + 350);
+        var word = function (x0, anchor, text) { return '<text x="' + x0 + '" y="' + (IY + 20) + '"' + (anchor ? ' text-anchor="end"' : '') + ' font-family="' + Z.FONT + '" font-size="11" font-weight="600" letter-spacing=".08em" fill="#78716c">' + Z.esc(text.toUpperCase()) + '</text>'; };
+        var tags = word(IX + 12, false, w.back || 'Back') + word(IX + IW - 12, true, w.front || 'Front');
+        if (hooked > 0) tags += Z.tag(IX + 62, IY + IH - 20, w.hooked || 'Hooked', { opacity: hooked });
+        if (click > 0) tags += Z.tag(IX + IW - 62, IY + IH - 20, w.click || 'Click', { opacity: click });
+        var at = cam.project([x, ct, zc]), lead = at ? '<line x1="' + at[0].toFixed(1) + '" y1="' + at[1].toFixed(1) + '" x2="' + (IX + IW * 0.55) + '" y2="' + IY + '" stroke="#1c1917" stroke-width="1"/><circle cx="' + at[0].toFixed(1) + '" cy="' + at[1].toFixed(1) + '" r="2.6" fill="#1c1917"/>' : '';
+        return '<g opacity="' + op.toFixed(2) + '">' + lead +
+          '<rect x="' + IX + '" y="' + IY + '" width="' + IW + '" height="' + IH + '" rx="10" fill="#fff" filter="url(#rz-lift)"/>' +
+          '<svg x="' + IX + '" y="' + IY + '" width="' + IW + '" height="' + IH + '" viewBox="0 0 ' + IW + ' ' + IH + '">' + s2.render(cam2) + '</svg>' +
+          '<rect x="' + IX + '" y="' + IY + '" width="' + IW + '" height="' + IH + '" rx="10" fill="none" stroke="#a8a29e" stroke-width="1"/>' + tags + '</g>';
+      }
+    });
+  };
+
   // ---------- the guide ----------
   function RZGuide(id, opts) {
     opts = opts || {};
     var from = opts.from || ROOM, boxCache = null;
     var G = {
-      id: id, values: opts.values || {}, beats: [], lines: {}, durations: [], t: 0, cam: from,
+      id: id, values: opts.values || {}, beats: [], lines: {}, holes: {}, tools: {}, clip: null, durations: [], t: 0, cam: from,
       shots: [{ t: 0, eye: from.eye, target: from.target, fov: from.fov }],
       box: function () { return boxCache || (boxCache = P.mountBox(opts.mount, opts.setting, { sill: opts.sill })); }
     };

@@ -62,7 +62,8 @@
   // ---------- where the blind goes ----------
   // mount 'outside', setting 'window' (o.sill: true by default) or 'patio'.
   // Returns { x0, x1 (its ends), top (the top of its cassette), zb, zf (the cassette's back and front),
-  //           ch (the cassette's height), full (the fabric showing when it is all the way down) }.
+  //           ch (the cassette's height), full (the fabric showing when it is all the way down),
+  //           face (the trim's face, where its brackets go) }.
   function mountBox(mount, setting, o) {
     o = o || {};
     if (mount !== 'outside') throw new Error('mountBox: only the outside mount lives here so far');
@@ -71,13 +72,13 @@
     // On the face of the trim (its front is at W.front), shallow, so the fabric hangs behind the sill's nose.
     var zb = W.front + 0.1, zf = zb + 1.3;
     var rest = o.sill === false ? W.y0 - W.trim - OUT.extra : W.y0;
-    return { x0: edgeL - OUT.past, x1: edgeR + OUT.past, top: top, zb: zb, zf: zf, ch: ch, full: top - ch - rest };
+    return { x0: edgeL - OUT.past, x1: edgeR + OUT.past, top: top, zb: zb, zf: zf, ch: ch, full: top - ch - rest, face: W.front };
   }
   // The patio door: on the casing's face, its top level with the top of the casing, 2 in past it each side, and
   // all the way down to the floor (the rail just clear of it). Nothing is added to the height.
   function patioBox() {
     var D = root.RZPatio.D, top = D.h + D.trim, ch = 3.1, zb = D.front + 0.1;
-    return { x0: -D.trim - OUT.past, x1: D.w + D.trim + OUT.past, top: top, zb: zb, zf: zb + 1.3, ch: ch, full: top - ch - 0.1 };
+    return { x0: -D.trim - OUT.past, x1: D.w + D.trim + OUT.past, top: top, zb: zb, zf: zb + 1.3, ch: ch, full: top - ch - 0.1, face: D.front };
   }
 
   // ---------- what gets made ----------
@@ -158,6 +159,84 @@
     if (k >= 0.999) tickAt(o.b);
   }
 
+  // ---------- tools, placed by where their tip is and the way they point ----------
+  // Something built into its own scene, then added to s with every point moved by fn (normals follow, unit length).
+  function place(s, build, fn) {
+    var tmp = new Z.Scene();
+    build(tmp);
+    tmp.items.forEach(function (it) {
+      if (it.kind === 'line') { s.line(fn(it.a), fn(it.b), it.st); return; }
+      var p0 = it.rings[0][0], q0 = fn(p0), n = it.n;
+      if (n) { var q1 = fn([p0[0] + n[0], p0[1] + n[1], p0[2] + n[2]]); n = Z.norm([q1[0] - q0[0], q1[1] - q0[1], q1[2] - q0[2]]); }
+      var st = {}; for (var k in it.st) st[k] = it.st[k];
+      st.holes = it.rings.slice(1).map(function (r) { return r.map(fn); });
+      s.face(it.rings[0].map(fn), n, st);
+    });
+  }
+  // The models in models3d.js are built pointing up (+y), their tip at y = 0. This turns one to point along aim
+  // with its tip at tip; sunk: how far the tip is into a surface (what has gone in is not drawn).
+  function aimed(tip, aim, sunk) {
+    var a = Z.norm(aim), up = Math.abs(a[1]) > 0.9 ? [0, 0, 1] : [0, 1, 0];
+    var r = Z.norm(cross(a, up)), q = cross(r, a), cut = -(sunk || 0);
+    return function (p) { var y = sunk ? Math.min(p[1], cut) : p[1]; return add(add(add(tip, r, p[0]), a, y), q, p[2]); };
+  }
+  var I = root.RZInstall;
+  function visible(o) { return o.op === undefined || o.op > 0.001; }
+  function pencil(s, o) { if (visible(o)) place(s, function (t) { I.pencil(t, 0, 0, 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim)); }
+  // The drill: sunk is how far its bit is into the wood.
+  function drill(s, o) { if (visible(o)) place(s, function (t) { I.drill(t, 0, 0, 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim, o.sunk)); }
+  function screwdriver(s, o) { if (visible(o)) place(s, function (t) { I.screwdriver(t, 0, 0, 0, o.turn || 0, { opacity: o.op, layer: 5.6 }); }, aimed(o.tip, o.aim)); }
+  // A screw going in at `at` along aim: depth 0 its point touching, 1 its head home. Only what is out is drawn.
+  function screw(s, o) {
+    if (!visible(o)) return;
+    var head = -1.25 * (1 - Z.clamp(o.depth === undefined ? 1 : o.depth, 0, 1));
+    place(s, function (t) { I.screw(t, 0, 0, head, 0, o.turn || 0, { opacity: o.op, layer: 5.55 }); }, aimed(o.at, o.aim));
+  }
+
+  // ---------- marks on a surface (face: its normal) ----------
+  function onFace(at, face, r, n) {
+    var f = frameOn(Math.abs(face[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0], face), pts = [];
+    for (var i = 0; i < n; i++) { var a = i * 2 * Math.PI / n; pts.push(add(add(add(at, f.d, r * Math.cos(a)), f.w, r * Math.sin(a)), f.n, 0.01)); }
+    return { pts: pts, n: f.n };
+  }
+  // A pencil mark: a short line from at along `along` (down the face, by default), drawn as far as k.
+  function mark(s, o) {
+    var k = o.k === undefined ? 1 : o.k;
+    if (!visible(o) || k <= 0.001) return;
+    var face = o.face || [0, 0, 1], a = add(o.at, face, 0.01), b = add(a, o.along || [0, -1, 0], (o.length || 1.6) * k);
+    s.line(a, b, { stroke: '#44403c', sw: 1.3, cap: 'round', opacity: o.op, layer: 4.4, sort: false });
+  }
+  function dot(s, o) { if (visible(o)) { var c = onFace(o.at, o.face || [0, 0, 1], 0.08, 8); s.face(c.pts, c.n, { fill: '#292524', shade: false, opacity: o.op, layer: 4.45, sort: false }); } }
+  function hole(s, o) { if (visible(o)) { var c = onFace(o.at, o.face || [0, 0, 1], 0.11, 10); s.face(c.pts, c.n, { fill: '#44403c', shade: false, opacity: o.op, layer: 4.46, sort: false }); } }
+
+  // ---------- the outside bracket ----------
+  // The L bracket of the approved install guides (RZOutsideInstall.bracketL), on the face of the trim at x = at[0],
+  // its top level with the top of the trim (box.top). Its clip-in part is made as shallow as the outside blind's top
+  // (box.zb to box.zf), so the blind it holds is the one mountBox describes. dz: how far out from the trim (being
+  // brought to it); dy: how far below its place; hook, bend, hi: as bracketL (the clip-in moment).
+  var OI = root.RZOutsideInstall;
+  function shallow(box) {
+    var zb0 = OI.ZB, zf0 = OI.ZF, face = box.face === undefined ? W.front : box.face;
+    return function (z) { return z <= zb0 ? face + z * (box.zb - face) / zb0 : box.zb + (z - zb0) * (box.zf - box.zb) / (zf0 - zb0); };
+  }
+  function bracket(s, o) {
+    if (!visible(o)) return;
+    var box = o.box, mz = shallow(box), dy = (box.top - OI.TOP) - (o.dy || 0), dz = o.dz || 0;
+    place(s, function (t) { OI.bracketL(t, o.at[0], { opacity: o.op, hook: o.hook, bend: o.bend, hi: o.hi }); },
+      function (p) { return [p[0], p[1] + dy, mz(p[2]) + dz]; });
+  }
+  // Where a bracket's two screw holes are on the trim, for a bracket at x.
+  function bracketHoles(x, box) {
+    var face = box.face === undefined ? W.front : box.face;
+    return OI.HY.map(function (y) { return [x, y - OI.TOP + box.top, face]; });
+  }
+  // Where the brackets go: 1 in in from each outer edge of the trim, and the middle when those two are more than
+  // 32 in apart.
+  function bracketMarks(box) {
+    var a = box.x0 + OUT.past + OUT.bracketIn, b = box.x1 - OUT.past - OUT.bracketIn;
+    return b - a > OUT.middleOver ? [a, (a + b) / 2, b] : [a, b];
+  }
+
   // ---------- marks over the drawing ----------
   var VW = 480, VH = 400, PAD = 8;
   // How much of a mark w × h centred at (x, y) to show: all of it well inside the drawing, fading over the last
@@ -221,6 +300,8 @@
   root.RZParts = {
     OUT: OUT, fmt: fmt, textWidth: textWidth, add: add, frameOn: frameOn,
     mountBox: mountBox, blind: blind, blindGhost: blindGhost, tape: tape, line3d: line3d,
-    value: value, tag: tag, bubble: bubble, VW: VW, VH: VH
+    value: value, tag: tag, bubble: bubble, VW: VW, VH: VH,
+    place: place, aimed: aimed, shallow: shallow, pencil: pencil, drill: drill, screwdriver: screwdriver, screw: screw,
+    mark: mark, dot: dot, hole: hole, bracket: bracket, bracketHoles: bracketHoles, bracketMarks: bracketMarks
   };
 })(typeof window !== 'undefined' ? window : globalThis);
