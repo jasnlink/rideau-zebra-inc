@@ -6,12 +6,12 @@
       "text": "Hold the tape up under the top of the window frame. Put its end against the window, and read it at the front edge of the frame. Here it reads {depth}."
     },
     {
-      "label": "Compare with {min} and {premium}",
-      "text": "A blind needs {min} there, and a premium blind {premium}. You have {depth}, more than both, so any of our blinds fits inside the frame."
+      "label": "Compare with standard and premium",
+      "text": "Standard blinds (zebra, motorized and blackout) need {min} at the top of the frame, and premium zebra blinds {premium}. You have {depth}, so both fit."
     },
     {
       "label": "Order an inside mount",
-      "text": "Choose an inside mount: your blind will hang right here, inside the frame. With less than {premium}, choose a standard blind for an inside mount. With less than {min}, choose an outside mount instead."
+      "text": "Choose an inside mount: your blind will hang right here, inside the frame. With less than {premium}, choose a standard blind. With less than {min}, choose an outside mount instead."
     }
   ],
   "values": {
@@ -29,6 +29,10 @@
     }
   },
   "copy": {
-    "fits": "Any blind fits"
+    "yourFrame": "Your frame",
+    "standard": "Standard blinds",
+    "premium": "Premium zebra",
+    "fits": "Fits",
+    "needsMore": "Needs {x} more"
   }
 }

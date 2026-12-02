@@ -40,6 +40,8 @@
       quick: { up: 600, slide: 400, dot0: 700, dot1: 1000, away: 600, gone: 500, rest: 100 } },
     drill: { slow: { up: 300, dwell: 1400 }, quick: { up: 180, dwell: 500 }, depth: 1, appear: 400, near: 300, far: 800 },
     bitTape: { appear: 900, hold: 1000, wrap: 1500, away: 700 },
+    // the depth card: the line flies in; each blind's row comes in on its own and is held as the close-up is
+    compare: { box: 500, flyAt: 300, fly: 1100, rows: [3000, 7200], row: 1800, end: 12400, gone: 400 },
     screw: { slow: { up: 500, dwell: 1100 }, quick: { up: 350, dwell: 500 }, appear: 400, near: 300, far: 800 },
     bracket: { in: 300, move: 800 },
     lift: { fade: 800, up: 2500, rest: 1000 },
@@ -62,6 +64,7 @@
     if (kind === 'total') return addLength(BEAT.total);
     if (kind === 'ghost') return BEAT.ghost;
     if (kind === 'blind') return BEAT.blindFade + BEAT.blindDown + (o && o.roll === 'down' ? 0 : BEAT.blindPause + BEAT.blindUp) + BEAT.blindRest;
+    if (kind === 'compare') return BEAT.compare.end;
     if (kind === 'mark') return BEAT.mark.in + BEAT.mark.draw + BEAT.mark.out;
     if (kind === 'markHoles') { var h = BEAT.markHoles[o && o.slow ? 'slow' : 'quick']; return 200 + h.up + h.slide + h.dot0 + h.dot1 + h.away + h.gone + h.rest; }
     if (kind === 'bracket') return BEAT.bracket.in + BEAT.bracket.move;
@@ -71,7 +74,10 @@
   }
   function copy(o) { var c = {}; for (var k in o) c[k] = o[k]; return c; }
   // A line's opacity once a later beat has cleared it.
-  function kept(line, t) { return line.clearAt === null ? 1 : 1 - Z.fade(t, line.clearAt, line.clearAt + BEAT.total.clear); }
+  function kept(line, t) {
+    if (line.hideAt !== undefined && t >= line.hideAt) return 0; // it has become something else (the depth card's line)
+    return line.clearAt === null ? 1 : 1 - Z.fade(t, line.clearAt, line.clearAt + BEAT.total.clear);
+  }
 
   // ---------- the builder a step's function gets ----------
   function Builder(G, t, cam) { this.G = G; this.t = t; this.cam = cam; }
@@ -128,7 +134,8 @@
   // Measure from `from` (where the tape is hooked) to `to` (where it is read), on the surface whose normal is
   // `face`. The close-up shows values[read] in the unit shown; then the line (lineAt { a, b }, or along the tape)
   // and its value stay, as `name`. off: the value's offset on screen; bubbleAt: a screen point for the close-up;
-  // past: how far the blade goes past the reading (1.1 in); bendOut: see RZParts.tape.
+  // past: how far the blade goes past the reading (1.1 in); bendOut: see RZParts.tape; layer: for a tape inside the
+  // opening, behind the trim (an inside mount's depth).
   Builder.prototype.measure = function (o) {
     var G = this.G, B = BEAT.measure, v = this.value(o.read), face = o.face || [0, 0, 1];
     var d = sub(o.to, o.from), len = Math.sqrt(Z.dot(d, d)), f = P.frameOn(d, face);
@@ -142,8 +149,8 @@
       kind: 'measure', length: lengthOf('measure'), parts: copy(B),
       draw: function (sc, t, c) {
         var op = Z.fade(t, s, pullS, outS, outS + B.out);
-        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut });
-        P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick });
+        if (op > 0) P.tape(sc, { hook: o.from, dir: d, face: face, length: Z.lerp(Math.min(2.6, len + past), len + past, Z.seg(t, pullS, pullE)), op: op, units: c.units, lip: o.lip, bendOut: o.bendOut, layer: o.layer });
+        P.line3d(sc, { a: ln.a, b: ln.b, k: Z.seg(t, outS, outS + B.line), op: kept(ln, t), tick: ln.tick, layer: o.layer ? o.layer + 0.1 : undefined });
       },
       marks: function (cam, t, c) {
         var text = P.fmt(v[c.units], c.units, 'mark');
@@ -212,6 +219,26 @@
     var G = this.G, s = this.t;
     (o.lines || []).forEach(function (name) { if (G.lines[name]) G.lines[name].clearAt = s; });
     return this.add({ kind: 'clear', length: 0 });
+  };
+
+  // Is the frame deep enough? The line just measured (`line`) moves into the depth card, then a row for a standard
+  // blind (values[standard]) and one for a premium zebra (values[premium]), one at a time. The camera holds still.
+  // Words from copy: yourFrame, standard, premium, fits, needsMore. The card goes as the next step starts.
+  Builder.prototype.compare = function (o) {
+    var C = BEAT.compare, ln = this.line(o.line), d = this.value(o.depth), sv = this.value(o.standard), pv = this.value(o.premium), s = this.t, e = s + C.end;
+    ln.hideAt = s;
+    return this.add({
+      kind: 'compare', length: C.end, parts: copy(C),
+      marks: function (cam, t, c) {
+        var w = c.copy;
+        return P.depthCard(cam, {
+          from: { a: ln.a, b: ln.b }, depth: d, units: c.units, op: 1 - Z.fade(t, e, e + C.gone),
+          rows: [{ name: w.standard || 'Standard blinds', need: sv }, { name: w.premium || 'Premium zebra', need: pv }],
+          words: { frame: w.yourFrame, fits: w.fits, needs: w.needsMore },
+          k: { box: Z.fade(t, s, s + C.box), fly: Z.clamp((t - s - C.flyAt) / C.fly, 0, 1), rows: C.rows.map(function (r) { return Z.clamp((t - s - r) / C.row, 0, 1); }) }
+        });
+      }
+    });
   };
 
   // The outline of what gets made (box: the guide's own by default), for a while.

@@ -6,12 +6,12 @@
       "text": "Tenez le ruban sous le haut du cadre de la fenêtre. Appuyez son bout contre la fenêtre et lisez la mesure au bord avant du cadre. Ici, il indique {depth}."
     },
     {
-      "label": "Comparez avec {min} et {premium}",
-      "text": "Un store a besoin de {min} à cet endroit, et un store haut de gamme, de {premium}. Vous avez {depth}, plus que les deux : n’importe lequel de nos stores entre dans le cadre."
+      "label": "Comparez avec standard et premium",
+      "text": "Les stores standard (zébrés, motorisés et occultants) demandent {min} en haut du cadre, et les zébrés premium {premium}. Vous avez {depth} : les deux entrent."
     },
     {
       "label": "Commandez un montage intérieur",
-      "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {premium}, choisissez un store standard pour un montage intérieur. Avec moins de {min}, choisissez plutôt un montage extérieur."
+      "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, choisissez plutôt un montage extérieur."
     }
   ],
   "values": {
@@ -29,6 +29,10 @@
     }
   },
   "copy": {
-    "fits": "Tous nos stores entrent"
+    "yourFrame": "Votre cadre",
+    "standard": "Stores standard",
+    "premium": "Zébré premium",
+    "fits": "Entre",
+    "needsMore": "Il manque {x}"
   }
 }

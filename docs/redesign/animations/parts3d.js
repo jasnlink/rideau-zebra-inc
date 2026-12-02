@@ -96,7 +96,7 @@
   function blind(s, o) {
     var b = o.box, op = o.op === undefined ? 1 : o.op;
     if (op <= 0.001) return;
-    M.blind(s, { x0: b.x0, x1: b.x1, top: b.top, zb: b.zb, zf: b.zf, drop: o.drop, opacity: op, layer: 5 });
+    M.blind(s, { x0: b.x0, x1: b.x1, top: b.top, zb: b.zb, zf: b.zf, drop: o.drop, opacity: op, layer: b.layer || 5 }); // an inside blind's box says layer 2
   }
   // A see-through outline of the whole blind, all the way down: what it will cover.
   function blindGhost(s, o) {
@@ -296,6 +296,48 @@
     return '<g opacity="' + (Math.round(op * 100) / 100) + '"><line x1="' + q[0].toFixed(1) + '" y1="' + q[1].toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#1c1917" stroke-width="1"/>' +
       '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="2.4" fill="#1c1917"/></g>' + Z.label(x, y, o.text, { dark: o.dark, opacity: op });
   }
+  // The depth card: is the frame deep enough for each kind of blind? The line just measured (from { a, b }, world
+  // points) moves off the frame into the card's top row, its value with it; then a row per blind: its name, a bar
+  // from the front edge back as deep as it needs, and whether it fits ("Needs ¼″ more" when it doesn't).
+  // depth and each row's need: { in, cm }. k: { box, fly, rows: [..] }, each 0..1 (the beat sets them).
+  // words: { frame, fits, needs ("Needs {x} more") }. One idea at a time: the rows come in on their own.
+  function depthCard(cam, o) {
+    var k = o.k || {}, op = o.op === undefined ? 1 : o.op, u = o.units === 'cm' ? 'cm' : 'in', w = o.words || {};
+    if (op <= 0.001 || !(k.box > 0.001)) return '';
+    var scale = Math.max.apply(null, [4, o.depth.in].concat(o.rows.map(function (r) { return r.need.in; }))); // the deepest of them fits
+    var BL = 44, F = 290, X = function (v) { return F - (F - BL) * v / scale; }, rowH = 44, n = o.rows.length;
+    var h = 22 + (n + 1) * rowH, y0 = 392 - h, x0 = X(o.depth.in), fy = y0 + 30;
+    var txt = function (x, y, t, st) {
+      st = st || {};
+      return '<text x="' + x + '" y="' + y + '"' + (st.end ? ' text-anchor="end"' : '') + ' font-family="' + Z.FONT + '" font-size="' + (st.size || 14) + '" font-weight="' + (st.w || 600) + '" fill="' + (st.fill || '#1c1917') + '"' + (st.op !== undefined && st.op < 1 ? ' opacity="' + (Math.round(st.op * 100) / 100) + '"' : '') + '>' + Z.esc(t) + '</text>';
+    };
+    var out = '<g opacity="' + (Math.round(op * k.box * 100) / 100) + '"><rect x="24" y="' + y0 + '" width="432" height="' + h + '" rx="10" fill="#fff" filter="url(#rz-lift)"/>' +
+      '<rect x="24" y="' + y0 + '" width="432" height="' + h + '" rx="10" fill="none" stroke="#e7e5e4"/>' + txt(306, fy + 5, w.frame || 'Your frame') + '</g>';
+    // the measured line, flying from where it was measured to the card's top row
+    var A = cam.project(o.from.a), B = cam.project(o.from.b), f = Z.ease(Z.clamp(k.fly || 0, 0, 1));
+    if (A && B) {
+      var mix = function (p, q) { return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]; };
+      var a = mix(A, [x0, fy]), b = mix(B, [F, fy]), dx = b[0] - a[0], dy = b[1] - a[1], ln = Math.sqrt(dx * dx + dy * dy) || 1, px = -dy / ln * 6, py = dx / ln * 6;
+      var mid = [(A[0] + B[0]) / 2 - 46, (A[1] + B[1]) / 2], lab = mix(mid, [(x0 + F) / 2, fy - 16]);
+      var L = function (p, q, extra) { return '<line ' + (extra || '') + 'x1="' + p[0].toFixed(1) + '" y1="' + p[1].toFixed(1) + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '" stroke="#4f46e5" stroke-width="' + (1.6 + 0.4 * f).toFixed(2) + '" stroke-linecap="round"/>'; };
+      out += '<g opacity="' + (Math.round(op * 100) / 100) + '">' + L(a, b, 'data-flying ') + L([a[0] - px, a[1] - py], [a[0] + px, a[1] + py]) + L([b[0] - px, b[1] - py], [b[0] + px, b[1] + py]) +
+        Z.label(lab[0], lab[1], fmt(o.depth[u], u, 'mark')) + '</g>';
+    }
+    o.rows.forEach(function (r, i) {
+      var kr = (k.rows || [])[i] || 0;
+      if (kr <= 0.001) return;
+      var y = fy + (i + 1) * rowH, fits = r.need.in <= o.depth.in + 1e-9, show = Z.clamp(kr / 0.15, 0, 1);
+      var grow = Z.ease(Z.clamp((kr - 0.1) / 0.45, 0, 1)), verdict = Z.clamp((kr - 0.7) / 0.2, 0, 1);
+      var col = fits ? '#6366f1' : '#d97706', ink = fits ? '#3730a3' : '#92400e', xb = F - (F - X(r.need.in)) * grow;
+      var g = '<g opacity="' + (Math.round(op * show * 100) / 100) + '">' +
+        '<line x1="' + x0 + '" y1="' + (y - 12) + '" x2="' + x0 + '" y2="' + (y + 12) + '" stroke="#a8a29e" stroke-width="1" stroke-dasharray="2 2"/>' +
+        (grow > 0.001 ? '<rect x="' + xb.toFixed(1) + '" y="' + (y - 7) + '" width="' + (F - xb).toFixed(1) + '" height="14" rx="3" fill="' + col + '" opacity=".4"/>' : '') +
+        txt(F - 6, y - 10, fmt(r.need[u], u, 'mark'), { end: true, size: 12, fill: ink, op: grow }) + txt(306, y + 1, r.name) +
+        (verdict > 0.001 ? txt(306, y + 17, fits ? '✓ ' + (w.fits || 'Fits') : '✕ ' + (w.needs || 'Needs {x} more').replace('{x}', fmt(r.need[u] - o.depth[u], u, 'mark')), { size: 12, fill: fits ? '#4338ca' : '#b45309', op: verdict }) : '') + '</g>';
+      out += g;
+    });
+    return out;
+  }
   // An indigo tag ("Fits") at a world point, moved off by off.
   function tag(cam, o) {
     var q = cam.project(o.at), op = o.op === undefined ? 1 : o.op;
@@ -342,7 +384,7 @@
   root.RZParts = {
     OUT: OUT, fmt: fmt, textWidth: textWidth, add: add, frameOn: frameOn,
     mountBox: mountBox, blind: blind, blindGhost: blindGhost, tape: tape, line3d: line3d,
-    value: value, tag: tag, bubble: bubble, callout: callout, VW: VW, VH: VH,
+    value: value, tag: tag, bubble: bubble, callout: callout, depthCard: depthCard, VW: VW, VH: VH,
     place: place, aimed: aimed, shallow: shallow, pencil: pencil, drill: drill, screwdriver: screwdriver, screw: screw,
     mark: mark, dot: dot, hole: hole, bracket: bracket, bracketHoles: bracketHoles, bracketMarks: bracketMarks
   };

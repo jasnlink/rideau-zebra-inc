@@ -25,7 +25,9 @@ test('limits outside the range', () => {
 });
 test('depth', () => {
   assert.equal(checkDepth({ covers: 'window', depth: 3.25, unit: 'in' }).fits, true);
-  assert.deepEqual(checkDepth({ covers: 'patio', depth: 5.25, handle: 2.5, unit: 'in' }), { fits: false, short: ['handle'] });
+  // a patio door is checked at the top only: its handle is no longer asked about
+  assert.deepEqual(checkDepth({ covers: 'patio', depth: 5.25, handle: 2.5, unit: 'in' }), { fits: true, short: [] });
+  assert.deepEqual(checkDepth({ covers: 'patio', depth: 2.5, unit: 'in' }), { fits: false, short: ['depth'] });
   assert.equal(checkDepth({ covers: 'window', depth: 6.2, unit: 'cm' }).fits, false); // 62 mm, typed in the shopper's unit
   assert.equal(checkDepth({ covers: 'window', depth: 3.25, unit: 'in', minIn: DEPTH_MIN_PREMIUM_IN }).fits, false); // premium
 });

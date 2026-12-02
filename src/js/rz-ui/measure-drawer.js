@@ -228,37 +228,34 @@ const SCREENS = {
     const T = strings().depth, d = state.draft, u = d.unit;
     const patio = d.covers === 'patio';
     const minIn = (state.product && state.product.rules && state.product.rules.depthMinIn) || DEPTH_MIN_IN;
-    const fieldsHtml = patio
-      ? `<div class="mt-3 grid grid-cols-2 gap-2">${field('depth-0', T.field_top, d.depth != null ? display(d.depth, u).replace(/ \S+$/, '') : '', u)}${field('depth-1', T.field_handle, d.handle != null ? display(d.handle, u).replace(/ \S+$/, '') : '', u)}</div>`
-      : `<div class="mt-3">${field('depth-0', T.field, d.depth != null ? display(d.depth, u).replace(/ \S+$/, '') : '', u)}</div>`;
+    const fieldsHtml = `<div class="mt-3">${field('depth-0', T.field, d.depth != null ? display(d.depth, u).replace(/ \S+$/, '') : '', u)}</div>`;
     let result = '', ok = false;
-    if (d.depth != null && (!patio || d.handle != null)) {
-      const c = checkDepth({ covers: d.covers, depth: d.depth, handle: d.handle, unit: u, minIn });
+    if (d.depth != null) {
+      const c = checkDepth({ depth: d.depth, unit: u, minIn });
       const mm = Math.round(toInches(d.depth, u) * 25.4);
       ok = c.fits;
-      result = ok ? answer(patio ? T.fits_patio : fmt(T.fits, { mm }), true)
-        : problem(c.short.includes('handle') ? T.short_handle : fmt(T.short, { mm })) +
+      result = ok ? answer(fmt(T.fits, { mm }), true)
+        : problem(fmt(T.short, { mm })) +
           `<button type="button" class="mt-2 rz-btn-sm rz-btn-outline" data-outside>${esc(T.use_outside)}</button>`;
     }
     return {
-      body: title(patio ? T.title_patio : T.title) + '<div class="mt-3" data-guide></div>' + fieldsHtml + sizeNote('depth-', patio ? [d.depth, d.handle] : [d.depth]) + `<div data-result>${result}</div>` +
+      body: title(patio ? T.title_patio : T.title) + '<div class="mt-3" data-guide></div>' + fieldsHtml + sizeNote('depth-', [d.depth]) + `<div data-result>${result}</div>` +
         `<p class="mt-1.5 text-sm text-content-secondary">${esc(T.premium)}</p>`,
       foot: primary(T.next, 'data-next'),
       guide: guideFor({ covers: d.covers, mount: 'inside', sill: d.sill, screen: 'depth' }),
       bind() {
         const onInput = () => {
-          const [depth, handle] = parsedFields('depth-', patio ? 2 : 1);
-          if (depth != null && (!patio || handle != null)) save({ depth, handle: patio ? handle : null });
-          else { state.draft.depth = depth; state.draft.handle = patio ? handle : null; }
+          const [depth] = parsedFields('depth-', 1);
+          if (depth != null) save({ depth });
+          else state.draft.depth = depth;
           renderKeepFocus();
         };
         els.body.querySelectorAll('[data-field^="depth-"]').forEach((i) => i.addEventListener('change', onInput));
         const out = els.body.querySelector('[data-outside]');
-        if (out) out.addEventListener('click', () => { save({ mount: 'outside', depth: null, handle: null }); go('width'); });
+        if (out) out.addEventListener('click', () => { save({ mount: 'outside', depth: null }); go('width'); });
         els.foot.querySelector('[data-next]').onclick = () => {
           onInput();
-          const c = state.draft.depth != null && (!patio || state.draft.handle != null)
-            && checkDepth({ covers: d.covers, depth: state.draft.depth, handle: state.draft.handle, unit: u, minIn }).fits;
+          const c = state.draft.depth != null && checkDepth({ depth: state.draft.depth, unit: u, minIn }).fits;
           if (c) go('width'); else { state.tried = true; renderKeepFocus(); }
         };
       },
@@ -797,7 +794,7 @@ registerScreen('quick', () => {
           return { b, w, h, dp };
         });
         if (bad) { render(); return; }
-        parsed.forEach(({ b, w, h, dp }) => store.save({ room: b.room, which: b.which || '', covers: b.covers, mount: b.mount, unit: u, sill: null, width: w, height: h, depth: dp, handle: null, readings: { width: [w], height: [h] }, source: 'quick', next: null }));
+        parsed.forEach(({ b, w, h, dp }) => store.save({ room: b.room, which: b.which || '', covers: b.covers, mount: b.mount, unit: u, sill: null, width: w, height: h, depth: dp, readings: { width: [w], height: [h] }, source: 'quick', next: null }));
         state.quick = null;
         window.RZDrawer.close('measure-drawer');
       });

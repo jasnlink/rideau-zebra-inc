@@ -1,27 +1,23 @@
 {
-  "title": "Porte-patio, montage intérieur : y a-t-il assez de place?",
+  "title": "Porte-patio, montage intérieur : y a-t-il de la place en haut?",
   "steps": [
     {
       "label": "Mesurez la profondeur en haut",
-      "text": "Tenez le ruban sous le haut du cadre de la porte. Appuyez son bout contre le cadre de la porte et lisez la mesure au bord avant. Ici, il indique {depth}. Un store a besoin de {min} à cet endroit, et un store haut de gamme, de {premium} : n’importe lequel de nos stores entre."
+      "text": "Tenez le ruban sous le haut du cadre de la porte. Appuyez son bout contre le cadre de la porte et lisez la mesure au bord avant. Ici, il indique {depth}."
     },
     {
-      "label": "Vérifiez la poignée",
-      "text": "La poignée dépasse vers la pièce. Posez le bout du ruban sur l’avant de la poignée et lisez la mesure vis-à-vis du bord avant du cadre. Ici, il indique {clear}. Il faut au moins {min}, pour que le store passe devant la poignée."
+      "label": "Comparez avec standard et premium",
+      "text": "Les stores standard (zébrés, motorisés et occultants) demandent {min} en haut du cadre, et les zébrés premium {premium}. Vous avez {depth} : les deux entrent."
     },
     {
       "label": "Commandez un montage intérieur",
-      "text": "Choisissez un montage intérieur : votre store est posé dans le cadre, devant la porte et sans toucher la poignée. Avec moins de {premium} en haut, choisissez un store standard. Si l’une des deux mesures était inférieure à {min}, vous choisiriez plutôt un montage extérieur."
+      "text": "Choisissez un montage intérieur : votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, choisissez plutôt un montage extérieur."
     }
   ],
   "values": {
     "depth": {
       "in": "5 ¼ po",
       "cm": "13,3 cm"
-    },
-    "clear": {
-      "in": "3 po",
-      "cm": "7,6 cm"
     },
     "min": {
       "in": "2 ¾ po",
@@ -33,6 +29,10 @@
     }
   },
   "copy": {
-    "fits": "Tous nos stores entrent"
+    "yourFrame": "Votre cadre",
+    "standard": "Stores standard",
+    "premium": "Zébré premium",
+    "fits": "Entre",
+    "needsMore": "Il manque {x}"
   }
 }

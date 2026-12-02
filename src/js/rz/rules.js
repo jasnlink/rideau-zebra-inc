@@ -50,9 +50,9 @@ export function checkSize({ width, height, unit, kind = 'blind' }) {
   return problems;
 }
 
-export function checkDepth({ covers, depth, handle, unit, minIn = DEPTH_MIN_IN }) {
+// The depth at the top of the frame, window or patio door alike (a patio door's handle isn't asked about).
+export function checkDepth({ depth, unit, minIn = DEPTH_MIN_IN }) {
   const short = [];
   if (!(toInches(depth, unit) >= minIn - TOLERANCE_IN)) short.push('depth');
-  if (covers === 'patio' && !(toInches(handle, unit) >= DEPTH_MIN_IN - TOLERANCE_IN)) short.push('handle');
   return { fits: short.length === 0, short };
 }

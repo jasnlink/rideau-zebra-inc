@@ -37,7 +37,6 @@ export function lineProperties(win, L) {
   out[K.mount] = curtain ? W.curtain : win.mount === 'inside' ? W.inside : W.outside;
   if (curtain) out[K.track] = win.track === 'ceiling' ? W.ceiling : W.wall;
   else out[K.depth] = win.mount === 'inside' && win.depth != null ? depthText(win) : W.na;
-  if (win.covers === 'patio' && win.mount === 'inside' && win.handle != null) out[K.handle] = formatLength(win.handle, unit);
 
   const wr = win.readings && has(win.readings.width) ? win.readings.width : [win.width];
   const hr = win.readings && has(win.readings.height) ? win.readings.height : [win.height];

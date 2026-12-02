@@ -390,8 +390,8 @@
         "rule": "Du haut du cadrage jusqu’à son bord du bas. Ajoutez 2 po (5 cm), pour que le store couvre aussi le cadrage."
       },
       "measure_patio_inside_depth": {
-        "title": "Y a-t-il de la place en haut et devant la poignée?",
-        "rule": "Mesurez la profondeur sous le haut du cadre, puis de l’avant de la poignée jusqu’au bord avant du cadre. Les deux demandent au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
+        "title": "Y a-t-il de la place en haut?",
+        "rule": "Mesurez la profondeur sous le haut du cadre, du cadre de la porte jusqu’au bord avant. Un store standard demande au moins 2 ¾ po (7 cm), un zébré premium 3 ½ po (9 cm)."
       },
       "measure_patio_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -712,12 +712,8 @@
       "title": "Y a-t-il assez de place en haut?",
       "title_patio": "Y a-t-il assez de place pour un montage intérieur?",
       "field": "Profondeur en haut du cadre",
-      "field_top": "En haut",
-      "field_handle": "Devant la poignée",
       "fits": "{mm} mm : un montage intérieur convient.",
-      "fits_patio": "Les deux font au moins 2 ¾ po (70 mm) : le store entre, sans toucher la poignée.",
       "short": "{mm} mm, c’est moins que les 2 ¾ po (70 mm) qu’il faut pour un montage intérieur.",
-      "short_handle": "Devant la poignée, il y a moins de 2 ¾ po (70 mm) : le store la toucherait.",
       "use_outside": "Choisir un montage extérieur",
       "premium": "Les stores Premium demandent 3 ½ po (90 mm).",
       "next": "Suivant : la largeur"
@@ -904,12 +900,12 @@
           "text": "Tenez le ruban sous le haut du cadre de la fenêtre. Appuyez son bout contre la fenêtre et lisez la mesure au bord avant du cadre. Ici, il indique {depth}."
         },
         "2": {
-          "label": "Comparez avec {min} et {premium}",
-          "text": "Un store a besoin de {min} à cet endroit, et un store haut de gamme, de {premium}. Vous avez {depth}, plus que les deux : n’importe lequel de nos stores entre dans le cadre."
+          "label": "Comparez avec standard et premium",
+          "text": "Les stores standard (zébrés, motorisés et occultants) demandent {min} en haut du cadre, et les zébrés premium {premium}. Vous avez {depth} : les deux entrent."
         },
         "3": {
           "label": "Commandez un montage intérieur",
-          "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {premium}, choisissez un store standard pour un montage intérieur. Avec moins de {min}, choisissez plutôt un montage extérieur."
+          "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, choisissez plutôt un montage extérieur."
         }
       },
       "values": {
@@ -927,7 +923,11 @@
         }
       },
       "copy": {
-        "fits": "Tous nos stores entrent"
+        "yourFrame": "Votre cadre",
+        "standard": "Stores standard",
+        "premium": "Zébré premium",
+        "fits": "Entre",
+        "needsMore": "Il manque {x}"
       }
     },
     "measure_inside_width": {
@@ -1149,29 +1149,25 @@
       "copy": {}
     },
     "measure_patio_inside_depth": {
-      "title": "Porte-patio, montage intérieur : y a-t-il assez de place?",
+      "title": "Porte-patio, montage intérieur : y a-t-il de la place en haut?",
       "steps": {
         "1": {
           "label": "Mesurez la profondeur en haut",
-          "text": "Tenez le ruban sous le haut du cadre de la porte. Appuyez son bout contre le cadre de la porte et lisez la mesure au bord avant. Ici, il indique {depth}. Un store a besoin de {min} à cet endroit, et un store haut de gamme, de {premium} : n’importe lequel de nos stores entre."
+          "text": "Tenez le ruban sous le haut du cadre de la porte. Appuyez son bout contre le cadre de la porte et lisez la mesure au bord avant. Ici, il indique {depth}."
         },
         "2": {
-          "label": "Vérifiez la poignée",
-          "text": "La poignée dépasse vers la pièce. Posez le bout du ruban sur l’avant de la poignée et lisez la mesure vis-à-vis du bord avant du cadre. Ici, il indique {clear}. Il faut au moins {min}, pour que le store passe devant la poignée."
+          "label": "Comparez avec standard et premium",
+          "text": "Les stores standard (zébrés, motorisés et occultants) demandent {min} en haut du cadre, et les zébrés premium {premium}. Vous avez {depth} : les deux entrent."
         },
         "3": {
           "label": "Commandez un montage intérieur",
-          "text": "Choisissez un montage intérieur : votre store est posé dans le cadre, devant la porte et sans toucher la poignée. Avec moins de {premium} en haut, choisissez un store standard. Si l’une des deux mesures était inférieure à {min}, vous choisiriez plutôt un montage extérieur."
+          "text": "Choisissez un montage intérieur : votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, choisissez plutôt un montage extérieur."
         }
       },
       "values": {
         "depth": {
           "in": "5 ¼ po",
           "cm": "13,3 cm"
-        },
-        "clear": {
-          "in": "3 po",
-          "cm": "7,6 cm"
         },
         "min": {
           "in": "2 ¾ po",
@@ -1183,7 +1179,11 @@
         }
       },
       "copy": {
-        "fits": "Tous nos stores entrent"
+        "yourFrame": "Votre cadre",
+        "standard": "Stores standard",
+        "premium": "Zébré premium",
+        "fits": "Entre",
+        "needsMore": "Il manque {x}"
       }
     },
     "measure_patio_inside_width": {
@@ -1754,7 +1754,6 @@
             "covers": "Pour",
             "mount": "Type de montage",
             "depth": "Profondeur",
-            "handle": "Dégagement de la poignée",
             "width_measured": "Largeur mesurée",
             "width": "Largeur",
             "height_measured": "Hauteur mesurée",

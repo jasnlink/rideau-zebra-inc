@@ -13,7 +13,7 @@ test('resume at the first missing answer', () => {
   assert.equal(resumeAt({ covers: 'window', mount: 'inside' }), 'depth');
   assert.equal(resumeAt({ covers: 'window', mount: 'outside' }), 'width');
   assert.equal(resumeAt({ covers: 'window', mount: 'inside', depth: 3.25, width: 35 }), 'height');
-  assert.equal(resumeAt({ covers: 'patio', mount: 'inside', depth: 5.25, handle: null, width: 70 }), 'depth');
+  assert.equal(resumeAt({ covers: 'patio', mount: 'inside', depth: 5.25, width: 70 }), 'height'); // no handle to ask about
   assert.equal(resumeAt({ covers: 'window', mount: 'inside', depth: 3.25, width: 35, height: 60 }), 'name');
   assert.equal(resumeAt({ covers: 'window', mount: 'inside', depth: 3.25, width: 35, height: 60, room: 'Office' }), null);
 });
@@ -41,7 +41,6 @@ test('a window keeps its unit once anything is measured', async () => {
   assert.equal(unitLocked({ unit: 'cm', width: 88.6 }), true);
   assert.equal(unitLocked({ unit: 'cm', height: 120 }), true);
   assert.equal(unitLocked({ unit: 'cm', depth: 8.3 }), true);
-  assert.equal(unitLocked({ unit: 'cm', handle: 5 }), true);
   assert.equal(unitLocked({ unit: 'cm', readings: { width: [88.6], height: [] } }), true);
 });
 

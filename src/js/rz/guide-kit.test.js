@@ -305,3 +305,40 @@ test('a callout with no room either side goes above or below its point, still cl
   assert.ok(b && inside(b), 'it shows, inside the drawing');
   assert.ok(q[1] < b.y0 - 8 || q[1] > b.y1 + 8, `${JSON.stringify(b)} vs ${q}`);
 });
+
+// ---------- the depth card (standard vs premium) ----------
+test('the depth card: the measured line starts where it was measured, and lands in the card', () => {
+  const cam = new kit.RZ3D.Camera([9, 70.5, 12.5], [21, 77.4, -0.4], 40, 480, 400);
+  const from = { a: [18.4, 77.97, -2.6], b: [18.4, 77.97, 0.75] }, A = cam.project(from.a);
+  const o = { from, depth: { in: 3.75, cm: 9.5 }, units: 'in', rows: [{ name: 'Standard blinds', need: { in: 2.75, cm: 7 } }, { name: 'Premium zebra', need: { in: 3.5, cm: 9 } }], words: {} };
+  const start = P.depthCard(cam, { ...o, k: { box: 1, fly: 0, rows: [0, 0] } });
+  const m = /<line[^>]*data-flying[^>]*x1="([\d.]+)" y1="([\d.]+)"/.exec(start);
+  assert.ok(m && Math.abs(+m[1] - A[0]) < 0.6 && Math.abs(+m[2] - A[1]) < 0.6, 'starts on the measured line');
+  assert.doesNotMatch(start, /Standard blinds/, 'no rows yet');
+  const end = P.depthCard(cam, { ...o, k: { box: 1, fly: 1, rows: [1, 1] } });
+  assert.match(end, /Standard blinds/); assert.match(end, /Premium zebra/);
+  for (const b of rectBoxes(end)) assert.ok(inside(b), JSON.stringify(b));
+  const short = P.depthCard(cam, { ...o, depth: { in: 3.25, cm: 8.3 }, units: 'cm', k: { box: 1, fly: 1, rows: [1, 1] } });
+  assert.match(short, /Needs 0\.7 cm more|Needs 7 mm more/);
+});
+test('compare: the line moves into the card, then standard, then premium, one at a time', () => {
+  G('t-compare', { title: 't', setting: 'window', mount: 'inside', from: ROOM, values: { depth: { in: 3.75, cm: 9.5 }, min: { in: 2.75, cm: 7 }, premium: { in: 3.5, cm: 9 } } })
+    .step((b) => b.look(TRIM).measure({ name: 'depth', from: [21, 77.98, -2.6], to: [21, 77.98, 0.75], face: [0, -1, 0], read: 'depth' }))
+    .step((b) => b.compare({ line: 'depth', depth: 'depth', standard: 'min', premium: 'premium' }))
+    .register();
+  const sc = kit.RZScenes['t-compare'], c = sc.beats.find((b) => b.kind === 'compare'), W = { standard: 'Standard blinds', premium: 'Premium zebra' };
+  assert.equal(c.length, G.lengthOf('compare'));
+  const at = (ms) => sc.frame(c.start + ms, W, 'in');
+  assert.doesNotMatch(at(2000), /Standard blinds|Premium zebra/);
+  assert.match(at(5000), /Standard blinds/); assert.doesNotMatch(at(5000), /Premium zebra/);
+  assert.match(at(c.length - 100), /Premium zebra/);
+  const lines = (ms) => capture(sc, c.start + ms, (it) => it.kind === 'line' && it.st.stroke === '#4f46e5').length;
+  assert.equal(lines(100), 0, 'the line in the frame has become the card’s');
+});
+test('the depth card fits a deep frame: its line stays on the card', () => {
+  const cam = new kit.RZ3D.Camera([38, 69, 12.5], [50, 76.4, -0.4], 40, 480, 400);
+  const svg = P.depthCard(cam, { from: { a: [47.4, 76.97, -4.47], b: [47.4, 76.97, 0.75] }, depth: { in: 5.25, cm: 13.3 }, units: 'in',
+    rows: [{ name: 'Standard blinds', need: { in: 2.75, cm: 7 } }, { name: 'Premium zebra', need: { in: 3.5, cm: 9 } }], k: { box: 1, fly: 1, rows: [1, 1] } });
+  const card = rectBoxes(svg)[0];
+  for (const m of svg.matchAll(/<line [^>]*x1="([-\d.]+)"[^>]*x2="([-\d.]+)"/g)) for (const x of [+m[1], +m[2]]) assert.ok(x >= card.x0 && x <= card.x1, `${x} outside ${card.x0}..${card.x1}`);
+});

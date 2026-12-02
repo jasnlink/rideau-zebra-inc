@@ -36,3 +36,12 @@ test('the outside mount sits on the trim: 2 in each side, 2 in more to rest on t
     assert.doesNotMatch(outside, /2 ½|6 cm|ligne|line|au mur|on the wall/i);
   }
 });
+
+test('the patio door is checked at the top only: no handle words left', () => {
+  for (const f of ['en.default', 'fr']) {
+    const L = locale(f);
+    for (const k of ['field_top', 'field_handle', 'fits_patio', 'short_handle']) assert.equal(L.measure.depth[k], undefined, `${f} measure.depth.${k}`);
+    assert.equal(L.products.product.cordless_zebra_blinds.order.keys.handle, undefined, f + ' order.keys.handle');
+    assert.doesNotMatch(JSON.stringify(L.measure_page.steps.measure_patio_inside_depth), /handle|poignée/i);
+  }
+});

@@ -390,8 +390,8 @@
         "rule": "From the top of the trim down to its bottom edge. Add 2 in (5 cm), so the blind covers the trim too."
       },
       "measure_patio_inside_depth": {
-        "title": "Is there room at the top, and past the handle?",
-        "rule": "Measure the depth under the top of the frame, then from the front of the handle to the front edge of the frame. Both need at least 2 ¾ in (70 mm). Less than that? Choose an outside mount."
+        "title": "Is there room at the top?",
+        "rule": "Measure the depth under the top of the frame, from the door’s frame to the front edge. A standard blind needs at least 2 ¾ in (7 cm) there, a premium zebra 3 ½ in (9 cm)."
       },
       "measure_patio_inside_width": {
         "title": "Measure the width three times",
@@ -712,12 +712,8 @@
       "title": "Is there room at the top?",
       "title_patio": "Is there room for an inside mount?",
       "field": "Depth at the top of the frame",
-      "field_top": "At the top",
-      "field_handle": "In front of the handle",
       "fits": "{mm} mm: an inside mount fits.",
-      "fits_patio": "Both are at least 2 ¾ in (70 mm): the blind fits inside, clear of the handle.",
       "short": "{mm} mm is less than the 2 ¾ in (70 mm) an inside mount needs.",
-      "short_handle": "In front of the handle is less than 2 ¾ in (70 mm), so the blind would touch it.",
       "use_outside": "Choose an outside mount",
       "premium": "Premium blinds need 3 ½ in (90 mm).",
       "next": "Next: width"
@@ -904,12 +900,12 @@
           "text": "Hold the tape up under the top of the window frame. Put its end against the window, and read it at the front edge of the frame. Here it reads {depth}."
         },
         "2": {
-          "label": "Compare with {min} and {premium}",
-          "text": "A blind needs {min} there, and a premium blind {premium}. You have {depth}, more than both, so any of our blinds fits inside the frame."
+          "label": "Compare with standard and premium",
+          "text": "Standard blinds (zebra, motorized and blackout) need {min} at the top of the frame, and premium zebra blinds {premium}. You have {depth}, so both fit."
         },
         "3": {
           "label": "Order an inside mount",
-          "text": "Choose an inside mount: your blind will hang right here, inside the frame. With less than {premium}, choose a standard blind for an inside mount. With less than {min}, choose an outside mount instead."
+          "text": "Choose an inside mount: your blind will hang right here, inside the frame. With less than {premium}, choose a standard blind. With less than {min}, choose an outside mount instead."
         }
       },
       "values": {
@@ -927,7 +923,11 @@
         }
       },
       "copy": {
-        "fits": "Any blind fits"
+        "yourFrame": "Your frame",
+        "standard": "Standard blinds",
+        "premium": "Premium zebra",
+        "fits": "Fits",
+        "needsMore": "Needs {x} more"
       }
     },
     "measure_inside_width": {
@@ -1149,29 +1149,25 @@
       "copy": {}
     },
     "measure_patio_inside_depth": {
-      "title": "Patio door, inside mount: is there room?",
+      "title": "Patio door, inside mount: is there room at the top?",
       "steps": {
         "1": {
           "label": "Measure the depth at the top",
-          "text": "Hold the tape up under the top of the door frame. Put its end against the door’s frame and read it at the front edge. Here it reads {depth}. A blind needs {min} there, and a premium blind {premium}, so any of our blinds fits inside."
+          "text": "Hold the tape up under the top of the door frame. Put its end against the door’s frame and read it at the front edge. Here it reads {depth}."
         },
         "2": {
-          "label": "Check the handle",
-          "text": "The handle sticks out toward the room. Put the end of the tape on the front of the handle and read it where it lines up with the front edge of the frame. Here it reads {clear}. It must be at least {min}, so the blind hangs clear of the handle."
+          "label": "Compare with standard and premium",
+          "text": "Standard blinds (zebra, motorized and blackout) need {min} at the top of the frame, and premium zebra blinds {premium}. You have {depth}, so both fit."
         },
         "3": {
           "label": "Order an inside mount",
-          "text": "Choose an inside mount: your blind hangs inside the frame, in front of the door and clear of the handle. With less than {premium} at the top, choose a standard blind. If either reading were less than {min}, you would choose an outside mount instead."
+          "text": "Choose an inside mount: your blind hangs inside the frame, in front of the door. With less than {premium}, choose a standard blind. With less than {min}, choose an outside mount instead."
         }
       },
       "values": {
         "depth": {
           "in": "5 ¼ in",
           "cm": "13.3 cm"
-        },
-        "clear": {
-          "in": "3 in",
-          "cm": "7.6 cm"
         },
         "min": {
           "in": "2 ¾ in",
@@ -1183,7 +1179,11 @@
         }
       },
       "copy": {
-        "fits": "Any blind fits"
+        "yourFrame": "Your frame",
+        "standard": "Standard blinds",
+        "premium": "Premium zebra",
+        "fits": "Fits",
+        "needsMore": "Needs {x} more"
       }
     },
     "measure_patio_inside_width": {
@@ -1753,7 +1753,6 @@
             "covers": "Covers",
             "mount": "Mount Type",
             "depth": "Depth",
-            "handle": "Handle clearance",
             "width_measured": "Width measured",
             "width": "Width",
             "height_measured": "Height measured",

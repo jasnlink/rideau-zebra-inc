@@ -4,7 +4,7 @@ import { lineProperties, visibleProperties } from './properties.js';
 import { readFileSync } from 'node:fs';
 
 const EN = {
-  keys: { room: 'Room name', which: 'Window', covers: 'Covers', mount: 'Mount Type', depth: 'Depth', handle: 'Handle clearance', width_measured: 'Width measured', width: 'Width', height_measured: 'Height measured', height: 'Height', sill: 'Sill' },
+  keys: { room: 'Room name', which: 'Window', covers: 'Covers', mount: 'Mount Type', depth: 'Depth', width_measured: 'Width measured', width: 'Width', height_measured: 'Height measured', height: 'Height', sill: 'Sill' },
   words: { inside: 'Inside', outside: 'Outside', window: 'Window', patio: 'Patio door', yes: 'Yes', no: 'No', na: 'N/A', across_trim: 'across the trim', across_casing: 'across the casing', to_sill: 'from the top of the trim to the sill', to_trim_bottom: 'from the top of the trim to its bottom edge', to_floor: 'from the top of the casing to the floor' },
   reasons: { narrowest: 'the narrowest', longest: 'the longest', shortest: 'the shortest, to clear the floor', overlap: '{x} past the trim each side', past_trim: '{x} past the trim', on_sill: '{x} more, to rest on the sill' },
 };
@@ -42,10 +42,11 @@ test('the store words for an outside window with a sill, both languages', () => 
   assert.equal(lineProperties(win, orderOf('en.default'))['Height'], '135.2 cm, 5 cm more, to rest on the sill');
   assert.equal(lineProperties(win, orderOf('fr'))['Hauteur'], '135.2 cm, 5 cm de plus, pour reposer sur le rebord');
 });
-test('a patio door inside: shortest height and the handle', () => {
-  const p = lineProperties({ ...inside, covers: 'patio', sill: null, handle: 3, depth: 5.25, height: 76.875, readings: { width: [70, 69.875, 70.125], height: [77.125, 77, 76.875] } }, EN);
+test('a patio door inside: the shortest height, and no handle line (even from an older saved window)', () => {
+  const withHandleKey = { ...EN, keys: { ...EN.keys, handle: 'Handle clearance' } }; // an older locale that still had the key
+  const p = lineProperties({ ...inside, covers: 'patio', sill: null, handle: 3, depth: 5.25, height: 76.875, readings: { width: [70, 69.875, 70.125], height: [77.125, 77, 76.875] } }, withHandleKey);
   assert.equal(p['Covers'], 'Patio door');
-  assert.equal(p['Handle clearance'], '3 in');
+  assert.equal(p['Handle clearance'], undefined);
   assert.equal(p['Height'], '76 ⅞ in, the shortest, to clear the floor');
   assert.equal(p['Sill'], undefined);
 });

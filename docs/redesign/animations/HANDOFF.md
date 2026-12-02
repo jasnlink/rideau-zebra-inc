@@ -27,14 +27,14 @@ the tape shows the reading, then a line with the value stays where it was taken.
 
 | Group | Id | Steps | Length |
 |---|---|---|---|
-| Window, inside mount | `measure-inside-depth` | 3 | 24.8 s |
+| Window, inside mount | `measure-inside-depth` | 3 | 33.3 s |
 | | `measure-inside-width` | 4 | 36.4 s |
 | | `measure-inside-height` | 5 | 50.4 s |
 | | `measure-inside-height-no-sill` | 5 | 50.4 s |
 | Window, outside mount | `measure-outside-width` | 3 | 27.5 s |
 | | `measure-outside-height` | 3 | 26.0 s |
 | | `measure-outside-height-no-sill` | 3 | 26.0 s |
-| Patio door, inside mount | `measure-patio-inside-depth` | 3 | 36.3 s |
+| Patio door, inside mount | `measure-patio-inside-depth` | 3 | 34.4 s |
 | | `measure-patio-inside-width` | 4 | 42.1 s |
 | | `measure-patio-inside-height` | 4 | 42.0 s |
 | Patio door, outside mount | `measure-patio-outside-width` | 3 | 28.9 s |
@@ -53,6 +53,10 @@ the tape shows the reading, then a line with the value stays where it was taken.
   casing to the floor, nothing added. Brackets 1 in (2.5 cm) in from each outer edge of the trim, a middle one when
   those are more than 32 in (80 cm) apart, screwed into the trim through ⅛ in (3 mm) pilot holes. These seven
   guides are built on the kit (below); the other twelve still use their scene files until plan 10.
+- **Depth, inside mount (2026-12-02):** both depth guides (window and patio door) are on the kit. Their second step
+  is the depth card (`compare` beat, `RZParts.depthCard`): the line just measured moves into the card, then a row
+  for standard blinds (2 ¾ in) and one for premium zebra (3 ½ in), one at a time, each saying whether it fits.
+  Which blinds are which is in the step's words. The patio door is measured at the top only; no handle.
 - **Curtains (2026-11-29, common practice, to be confirmed by the owner):** the track 4 in (10 cm) above the trim
   or on the ceiling, 8 in (20 cm) past the trim each side, the curtain ½ in (1 cm) off the floor. They end with the
   curtain closing, then opening part way (`RZCurtain` in `models3d.js`).
@@ -231,9 +235,7 @@ These calls were made without the owner and haven't been confirmed:
 - **Outside mount (plan 9):** 2 in added under the sill (or under the trim with no sill); brackets 1 in in from
   each end of the trim, a middle one past 32 in; screws into the trim through ⅛ in pilot holes, no anchors. The
   brackets' tops are level with the top of the trim, so the clipped-in cassette sits about ¾ in under it.
-- **Patio door:** a sliding door about 70 × 77 in, so an outside mount to the floor (83 in) stays under the tallest blind, 84 in. For an inside mount, the handle must sit at least 2¾ in
-  behind the front edge of the frame. The inside height uses the shortest reading so the blind clears the
-  floor. The outside height goes to the floor with nothing taken off; the owner asked for that.
+- **Patio door:** a sliding door about 70 × 77 in, so an outside mount to the floor (80 ½ in) stays under the tallest blind, 84 in. For an inside mount only the depth at the top is checked (the owner dropped the handle, 2026-12-02). The inside height uses the shortest reading so the blind clears the floor. The outside height goes to the floor with nothing added; the owner asked for that.
 - **Box counts and bit sizes:** as listed above.
 
 Live playback has only been checked frame by frame, not watched end to end on a phone. Watch each guide once
