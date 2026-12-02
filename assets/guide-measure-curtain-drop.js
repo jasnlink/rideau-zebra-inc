@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   A curtain: the drop to the floor. Three steps, from the person's side: the track goes on the wall a little above
   the window, so they mark where it goes, measure from the floor up to the mark, and take a little off so the curtain

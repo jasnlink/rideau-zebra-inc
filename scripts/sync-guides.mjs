@@ -1,6 +1,7 @@
 // Copies the animated guides from docs/redesign/animations into the theme and checks them.
 //   node scripts/sync-guides.mjs            (add --stills to also write the product page's installation stills)
-// - assets/guide-kit.js (the kit's files joined, in order: docs/redesign/animations/kit.mjs) and assets/guide-<id>.js
+// - assets/guide-kit.js (the kit's files joined, in order: docs/redesign/animations/kit.mjs, then guard.js) and
+//   assets/guide-<id>.js
 // - the guide words into both locales, under the top-level key "guide_animations" (only that block is rewritten)
 // - snippets/rz-guide-assets.liquid: a JSON script tag with the asset URLs and the words for the current language
 // Exits non-zero if the guides' own checks fail.
@@ -14,7 +15,8 @@ const ids = JSON.parse(readFileSync(A + 'manifest.json', 'utf8')).groups.flatMap
 
 execFileSync('node', [A + 'check.mjs'], { stdio: 'inherit' });
 
-writeFileSync(ROOT + 'assets/guide-kit.js', kitSource());
+// the theme's copy ends with the guard (domain check and report-back); the gallery and checks never load it
+writeFileSync(ROOT + 'assets/guide-kit.js', kitSource() + '\n' + readFileSync(A + 'guard.js', 'utf8'));
 for (const f of ['guide-scene3d.js', 'guide-models3d.js']) rmSync(ROOT + 'assets/' + f, { force: true });
 for (const id of ids) copyFileSync(A + guideFile(id), ROOT + `assets/guide-${id}.js`);
 

@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Patio door, inside mount: the height. Four steps, seen from the person's side: a tape and a sliding patio
   door, no blind yet. Every reading has the shared beat: the tape goes out, a close-up of the tape holds the

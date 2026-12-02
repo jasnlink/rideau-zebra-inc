@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Patio door, inside mount: is there room at the top? Three steps, as the window's: measured under the top of the
   frame, from the door's frame to the front edge; the same card, standard then premium; then the blind inside

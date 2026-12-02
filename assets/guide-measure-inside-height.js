@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Inside mount: the height. Five steps, seen from the person's side: they have a tape and a window, and
   need the one height to order. The camera stays close, the way the width guide does: it follows the tape

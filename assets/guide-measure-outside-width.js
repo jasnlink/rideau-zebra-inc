@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Outside mount: the width. The blind goes on the trim, around the window, so they measure across the trim and
   add a little each side.

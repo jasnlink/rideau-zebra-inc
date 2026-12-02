@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   The things in every guide, built in inches for scene3d.js: the room, a window with its trim and sill,
   the zebra blind, the tape. One window everywhere, so the guides feel like one room.

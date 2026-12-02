@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   A curtain: the width of the track. Three steps, from the person's side: the curtain hangs from a track on the wall,
   above the window and past it each side, so they measure the trim and add a little each side. The same beat as every

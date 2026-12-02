@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Clipping the blind in (outside mount): the brackets are on the trim, their tops level with the top of the trim;
   the blind is in their hands. The same clip-in parts as the inside mount, made as shallow as the outside blind.

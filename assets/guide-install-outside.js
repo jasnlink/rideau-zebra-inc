@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Installing the brackets for an outside mount: on the trim, the way it is done for real. Five steps, with a tape,
   a pencil, a drill with a 1/8 in (3 mm) bit and a screwdriver (the UI lists them; the brackets and screws are in

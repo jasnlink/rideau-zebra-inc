@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Inside mount: the height, for a window with no sill (the opening has a plain flat bottom, and the trim
   runs round all four sides). The same guide as measure-inside-height; the end of the tape rests on the

@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Installing the brackets (inside mount), the way it is done for real. Six steps, from the person's side:
   brackets and screws in the box, a tape, a pencil and a drill. Unhurried, on the shared pace of the guides.

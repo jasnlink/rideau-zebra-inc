@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Patio door, outside mount: the height. The blind goes on the casing, its top level with the top of the casing,
   and comes down to the floor: nothing is added.

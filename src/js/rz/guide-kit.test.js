@@ -453,3 +453,77 @@ test('the screw held against the bit lines up on screen: its point at the bit’
   const far = along(P.add(tip, [0, 0, 1], 1.25 + 0.28)), head = Math.max(...s);
   assert.ok(head > L - 1.5 && head < far - 1, `its head from the tape’s near edge (${L.toFixed(1)}) and short of its far edge (${far.toFixed(1)}): ${head.toFixed(1)}`);
 });
+
+// ---------- watermarks ----------
+const allIds = () => JSON.parse(readFileSync(new URL('manifest.json', A), 'utf8')).groups.flatMap((g) => g.ids);
+const loadAny = (id) => { for (const f of [id + '.guide.js', id + '.scene.js']) if (existsSync(new URL(f, A))) { vm.runInContext(readFileSync(new URL(f, A), 'utf8'), kit); break; } return kit.RZScenes[id]; };
+test('watermark: every frame of every guide carries the corner mark, the faint pattern and the hidden ID', () => {
+  for (const id of allIds()) {
+    const sc = loadAny(id), total = sc.durations.reduce((a, b) => a + b, 0);
+    for (const t of [0, total / 3, total - 1]) for (const u of ['in', 'cm']) {
+      const svg = sc.frame(t, {}, u);
+      assert.match(svg, /rideauzebra\.ca/, `${id} ${t}: the corner mark`);
+      assert.match(svg, /data-rz-pattern/, `${id} ${t}: the faint pattern`);
+      assert.equal(P.watermarkId(svg), P.WATERMARK_ID, `${id} ${t} ${u}: the hidden ID reads back`);
+      assert.doesNotMatch(svg, /NaN|undefined/);
+    }
+  }
+});
+test('watermark: the hidden ID moves no point by more than a tenth of a pixel, and frames stay stateless', () => {
+  const sc = loadAny('measure-outside-width'), raw = P.unbranded(sc, 9000, 'in'), marked = sc.frame(9000, {}, 'in');
+  const nums = (s) => [...s.matchAll(/ d="([^"]*)"/g)].flatMap((m) => m[1].match(/-?\d+(\.\d+)?/g).map(Number));
+  const a = nums(raw), b = nums(marked);
+  assert.equal(a.length, b.length);
+  assert.ok(a.every((v, i) => Math.abs(v - b[i]) <= 0.1 + 1e-9));
+  assert.equal(sc.frame(9000, {}, 'in'), marked);
+  assert.equal(P.watermarkId(raw), null, 'a frame without it reads nothing');
+});
+test('watermark: the faint pattern is too faint to see, the corner mark small and quiet', () => {
+  const svg = loadAny('measure-inside-width').frame(5000, {}, 'in');
+  const pat = /<g data-rz-pattern opacity="([\d.]+)"/.exec(svg);
+  assert.ok(pat && +pat[1] <= 0.02, 'pattern opacity ' + (pat && pat[1]));
+  const corner = /<text data-rz-corner[^>]*font-size="([\d.]+)"[^>]*opacity="([\d.]+)"/.exec(svg);
+  assert.ok(corner && +corner[1] <= 10 && +corner[2] <= 0.6);
+});
+test('the tape case carries the mark on both round sides', () => {
+  const s = new kit.RZ3D.Scene();
+  P.tape(s, { hook: [10, 70, 0.75], dir: [-1, 0, 0], face: [0, 0, 1], length: 20, units: 'in' });
+  const marks = s.items.filter((it) => it.kind === 'face' && it.st.rzMark);
+  assert.equal(marks.length, 10, 'five bands a side');
+});
+
+// ---------- the theme's guard: the domain check and the report-back ----------
+function guardIn(host, href) {
+  const sent = [], store = {};
+  const sb = vm.createContext({ location: { hostname: host, href, origin: 'https://' + host, pathname: new URL(href).pathname },
+    navigator: { sendBeacon: (u) => { sent.push(u); return true; } }, sessionStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = v; } } });
+  for (const f of KIT.concat(['guard.js'])) vm.runInContext(readFileSync(new URL(f, A), 'utf8'), sb);
+  return { sb, sent };
+}
+test('guard: the store and its previews are home; anywhere else is not', () => {
+  const { sb } = guardIn('rideauzebra.ca', 'https://rideauzebra.ca/');
+  for (const h of ['rideauzebra.ca', 'www.rideauzebra.ca', 'rideau-zebra.myshopify.com', 'abc123.shopifypreview.com', '127.0.0.1', 'localhost']) assert.ok(sb.RZGuard.allowed(h), h);
+  for (const h of ['example.com', 'rideauzebra.ca.evil.com', 'notrideauzebra.ca', 'other-store.myshopify.com']) assert.ok(!sb.RZGuard.allowed(h), h);
+});
+test('guard: at home, nothing is sent and the guides draw as usual', () => {
+  const { sb, sent } = guardIn('www.rideauzebra.ca', 'https://www.rideauzebra.ca/pages/how-to-measure');
+  assert.equal(sent.length, 0);
+  assert.ok(!sb.RZParts.foreign);
+  vm.runInContext(readFileSync(new URL('measure-outside-width.guide.js', A), 'utf8'), sb);
+  assert.doesNotMatch(sb.RZScenes['measure-outside-width'].frame(5000, {}, 'in'), /data-rz-foreign/);
+});
+test('guard: on another site, one report to the store’s analytics with that page’s address (no query), and the big mark', () => {
+  const { sb, sent } = guardIn('copycat.example', 'https://copycat.example/blinds?email=a@b.c');
+  assert.equal(sent.length, 1);
+  const u = new URL(sent[0]);
+  assert.equal(u.origin + u.pathname, 'https://www.google-analytics.com/g/collect');
+  assert.equal(u.searchParams.get('tid'), 'G-KGG6TWJPM9');
+  assert.equal(u.searchParams.get('en'), 'guide_elsewhere');
+  assert.equal(u.searchParams.get('dl'), 'https://copycat.example/blinds');
+  assert.doesNotMatch(sent[0], /email|a%40b/);
+  assert.ok(sb.RZParts.foreign);
+  vm.runInContext(readFileSync(new URL('measure-outside-width.guide.js', A), 'utf8'), sb);
+  assert.match(sb.RZScenes['measure-outside-width'].frame(5000, {}, 'in'), /data-rz-foreign/, 'the big mark over the guide');
+  vm.runInContext(readFileSync(new URL('guard.js', A), 'utf8'), sb); // loaded again in the same visit: no second report
+  assert.equal(sent.length, 1);
+});

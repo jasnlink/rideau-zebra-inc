@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Clipping the blind in (inside mount). Three steps, from the person's side: brackets are up, the blind is in
   their hands. Unhurried, on the shared pace of the guides.

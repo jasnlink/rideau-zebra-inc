@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Patio door, outside mount: the width. As the window's, on the door's casing.
     1 Measure across the casing: up to the top right corner of the casing; the tape is hooked on its right edge and

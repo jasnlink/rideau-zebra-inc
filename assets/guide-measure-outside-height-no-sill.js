@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Outside mount: the height, no sill. The blind goes on the trim, its top level with the top of the trim, and
   comes a little past the trim's bottom edge: so they measure from the top of the trim to its bottom edge and add.

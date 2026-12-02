@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   The guide kit's beats: a guide is declared as steps of beats, never timed by hand.
 

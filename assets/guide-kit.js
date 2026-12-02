@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   A very small 3D renderer for the measuring and installing guides.
 
@@ -356,6 +357,7 @@
   root.RZScenes = root.RZScenes || {};
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   The things in every guide, built in inches for scene3d.js: the room, a window with its trim and sill,
   the zebra blind, the tape. One window everywhere, so the guides feel like one room.
@@ -1089,6 +1091,7 @@
   })();
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   The guide kit's components: the pieces every guide is drawn from, each with plain parameters and no state.
   Built on scene3d.js (the renderer) and models3d.js (the room, the window, the patio door, the blind's look).
@@ -1219,6 +1222,16 @@
     s.face(outline.map(function (p) { return P(p[0], w0, p[1]); }), scale(f.w, -1), st);
     s.face(outline.map(function (p) { return P(p[0], w1, p[1]); }), f.w, st);
   }
+  // The mark: nine equal bands across a square, the 1st, 3rd, 5th, 7th and 9th inked, on a surface (centre c, across u,
+  // up v, normal n).
+  function brandSquare(s, c, u, v, size, n, st) {
+    var h = size / 9;
+    for (var k = 0; k < 9; k += 2) {
+      var a = add(add(c, u, -size / 2), v, size / 2 - k * h), b = add(a, u, size);
+      var sty = { shade: false, sort: false, rzMark: true }; for (var key in st) sty[key] = st[key];
+      s.face([a, b, add(b, v, -h), add(a, v, -h)], n, sty);
+    }
+  }
   // One tape, any way: hooked at `hook` (folded over the edge there), running along `dir` on the surface whose
   // normal is `face`, pulled out `length` to its case. units sets the marks on the blade. bendOut: the blade's end
   // bends out toward the room that far, to a case held there (a tape pulled down onto a sill: the case clears it).
@@ -1232,7 +1245,7 @@
       s.face([P(0, -0.5, lift), P(L, -0.5, lift), P(L, 0.5, lift), P(0, 0.5, lift)], f.n, { fill: '#f3efe8', stroke: '#c9c3ba', sw: 0.4, opacity: op, layer: layer, sort: false, zone: true });
       var tk = ticks(o.units, L);
       for (var k = 1; k * tk.step < L - 0.05; k++) {
-        var u = k * tk.step, ln = k % tk.long === 0 ? 0.55 : 0.28;
+        var u = k * tk.step, ln = (k % tk.long === 0 ? 0.55 : 0.28) + (k === 7 ? 0.013 : 0); // the 7th mark: deliberate
         s.line(P(u, 0.5, lift + 0.01), P(u, 0.5 - ln, lift + 0.01), { stroke: '#57534e', sw: 0.6, opacity: op, layer: layer + 0.01, sort: false, zone: true });
       }
     }
@@ -1246,6 +1259,12 @@
     // the case, matte graphite, at the end of the blade: it stands up off the surface, the blade coming out of its
     // bottom; its round sides square to the blade's width, as a tape is held
     standing(s, P, f, Z.roundRect(L, out + 0.02, L + 3.1, out + 2.9, 0.75, 4), -0.8, 0.8, { fill: '#3b3734', stroke: '#1c1917', sw: 0.4, opacity: op, layer: layer + 0.03, sort: false, zone: true });
+    // the Rideau Zebra mark (the logo's square of zebra bands) on both round sides of the case, like a tape's brand
+    var centre = P(L + 1.55, 0, out + 1.46);
+    [-1, 1].forEach(function (sgn) {
+      brandSquare(s, add(centre, f.w, sgn * 0.81), sgn < 0 ? f.d : scale(f.d, -1), f.n, 1.25, sgn < 0 ? scale(f.w, -1) : f.w,
+        { fill: '#e7e2da', opacity: op, layer: layer + 0.04, zone: true });
+    });
   }
 
   // ---------- drawing order, worked out from where things are ----------
@@ -1523,15 +1542,77 @@
     return Z.zoom(c[0], c[1], { id: o.id, unit: cm ? 'cm' : 'in', reading: o.reading, text: o.text, opacity: o.op, from: q, dir: d, center: o.center });
   }
 
+  // ---------- watermarks, on every guide's frames ----------
+  // Visible: the mark on the tape case (above) and a small, quiet "rideauzebra.ca" in the top right corner.
+  // Invisible: an ID in the tenths of the first 64 path coordinates (each moved by at most 0.1 px), which survives a
+  // copied drawing or a saved SVG (watermark.mjs reads it back); "rideauzebra.ca" at 1.5% opacity across the frame,
+  // which survives a screenshot (raise the contrast to see it); a copyright note in the drawing's metadata.
+  // RZParts.foreign (set by the theme's guard on a site that isn't the store) draws "rideauzebra.ca" over it all.
+  var WATERMARK_ID = 0x2026, WORD = ((0x525A << 16) | WATERMARK_ID) >>> 0, CODE_WORD = 'rz-guide-kit-4c1e7a';
+  var BITS = []; for (var r = 0; r < 2; r++) for (var bi = 31; bi >= 0; bi--) BITS.push((WORD >>> bi) & 1);
+  function markId(svg) {
+    var k = 0;
+    return svg.replace(/ d="([^"]*)"/g, function (m, d) {
+      if (k >= BITS.length) return m;
+      return ' d="' + d.replace(/-?\d+(?:\.\d+)?/g, function (num) {
+        if (k >= BITS.length) return num;
+        var tenths = Math.round(parseFloat(num) * 10);
+        if (Math.abs(tenths) % 2 !== BITS[k++]) tenths += 1;
+        return String(tenths / 10);
+      }) + '"';
+    });
+  }
+  function watermarkId(svg) {
+    var bits = [];
+    svg.replace(/ d="([^"]*)"/g, function (m, d) {
+      (d.match(/-?\d+(?:\.\d+)?/g) || []).forEach(function (num) { if (bits.length < 64) bits.push(Math.abs(Math.round(parseFloat(num) * 10)) % 2); });
+      return m;
+    });
+    if (bits.length < 64) return null;
+    var word = function (o) { var w = 0; for (var i = 0; i < 32; i++) w = (w * 2) + bits[o + i]; return w; };
+    var a = word(0), b = word(32);
+    return a === b && Math.floor(a / 65536) === 0x525A ? a % 65536 : null;
+  }
+  var FONT = Z.FONT;
+  function rows(text, opacity, size, attrs) {
+    var line = new Array(9).join(text + '   '), out = '<g ' + attrs + ' opacity="' + opacity + '" fill="#1c1917" font-family="' + FONT + '" font-size="' + size + '" font-weight="600" transform="rotate(-24 240 200)">';
+    for (var y = -160; y <= 560; y += size * 3.2) out += '<text x="-260" y="' + y.toFixed(0) + '">' + line + '</text>';
+    return out + '</g>';
+  }
+  function brand(svg) {
+    var out = markId(svg) +
+      '<metadata data-rz="' + CODE_WORD + '">© Rideau Zebra Inc. rideauzebra.ca. Guide drawings and code: all rights reserved.</metadata>' +
+      rows('rideauzebra.ca', 0.015, 14, 'data-rz-pattern') +
+      '<text data-rz-corner x="471" y="15" text-anchor="end" font-family="' + FONT + '" font-size="9" font-weight="500" letter-spacing=".04em" fill="#78716c" opacity=".5">rideauzebra.ca</text>';
+    if (root.RZParts && root.RZParts.foreign) out += rows('rideauzebra.ca', 0.35, 30, 'data-rz-foreign');
+    return out;
+  }
+  // Every guide registered in RZScenes, on the kit or not, is drawn through brand; rawFrame keeps the plain drawing.
+  function wrapScene(sc) {
+    if (!sc || typeof sc.frame !== 'function' || sc.rawFrame) return sc;
+    var raw = sc.frame;
+    sc.rawFrame = raw;
+    sc.frame = function (t, copy, units) { return brand(raw.call(sc, t, copy, units)); };
+    return sc;
+  }
+  var scenes = root.RZScenes || {};
+  Object.keys(scenes).forEach(function (k) { wrapScene(scenes[k]); });
+  if (typeof Proxy !== 'undefined' && !scenes.__rzBranded) {
+    Object.defineProperty(scenes, '__rzBranded', { value: true });
+    root.RZScenes = new Proxy(scenes, { set: function (o, k, v) { o[k] = wrapScene(v); return true; } });
+  }
+  function unbranded(sc, t, units, copy) { return (sc.rawFrame || sc.frame).call(sc, t, copy || {}, units); }
+
   root.RZParts = {
     OUT: OUT, fmt: fmt, textWidth: textWidth, add: add, cross: cross, frameOn: frameOn,
     mountBox: mountBox, blind: blind, blindGhost: blindGhost, tape: tape, line3d: line3d,
     value: value, tag: tag, bubble: bubble, callout: callout, depthCard: depthCard, VW: VW, VH: VH,
-    zone: zone, place: place, aimed: aimed, shallow: shallow, pencil: pencil, drill: drill, screwdriver: screwdriver, screw: screw,
+    zone: zone, place: place, aimed: aimed, shallow: shallow, brand: brand, watermarkId: watermarkId, unbranded: unbranded, WATERMARK_ID: WATERMARK_ID, CODE_WORD: CODE_WORD, pencil: pencil, drill: drill, screwdriver: screwdriver, screw: screw,
     mark: mark, dot: dot, hole: hole, bracket: bracket, bracketHoles: bracketHoles, bracketMarks: bracketMarks
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   The guide kit's beats: a guide is declared as steps of beats, never timed by hand.
 
@@ -2116,4 +2197,51 @@
   RZGuide.lengthOf = lengthOf;
   root.RZGuide = RZGuide;
   root.RZScenes = root.RZScenes || {};
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/*
+  © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved.
+
+  The theme's guard, joined to the end of assets/guide-kit.js by scripts/sync-guides.mjs (never in the gallery).
+  At home (the store, its Shopify previews, a local copy) it does nothing. Anywhere else, the guides have been
+  lifted, so:
+    - every frame draws "rideauzebra.ca" over it (RZParts.foreign, read by RZParts.brand);
+    - once per visit, one event goes to the store's own Google Analytics 4 property, "guide_elsewhere", carrying the
+      address of the page (its origin and path, never its query): GA4's reports then show where the guides run,
+      filtered by hostname. No cookie is set; the client id is random each time.
+*/
+(function (root) {
+  'use strict';
+  var HOME = ['rideauzebra.ca', 'www.rideauzebra.ca', 'rideau-zebra.myshopify.com', 'localhost', '127.0.0.1', '[::1]'];
+  var PREVIEW = /\.shopifypreview\.com$/;
+  var GA = 'G-KGG6TWJPM9', ENDPOINT = 'https://www.google-analytics.com/g/collect';
+
+  function allowed(host) {
+    host = String(host || '').toLowerCase();
+    return HOME.indexOf(host) >= 0 || PREVIEW.test(host);
+  }
+  function reportUrl(loc) {
+    var cid = Math.floor(Math.random() * 2147483647) + '.' + Math.floor(Date.now() / 1000);
+    var q = { v: '2', tid: GA, cid: cid, en: 'guide_elsewhere', dl: loc.origin + loc.pathname, 'ep.host': loc.hostname, _s: '1' };
+    return ENDPOINT + '?' + Object.keys(q).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(q[k]); }).join('&');
+  }
+  function report(loc) {
+    try {
+      var store = root.sessionStorage;
+      if (store && store.getItem('rz-guide-elsewhere')) return;
+      if (store) store.setItem('rz-guide-elsewhere', '1');
+    } catch (e) { /* storage blocked: still report, once per load */ }
+    try {
+      var url = reportUrl(loc);
+      if (root.navigator && root.navigator.sendBeacon) root.navigator.sendBeacon(url);
+      else if (root.fetch) root.fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true });
+    } catch (e) { /* never break the page */ }
+  }
+
+  root.RZGuard = { allowed: allowed, reportUrl: reportUrl };
+  var loc = root.location;
+  if (loc && !allowed(loc.hostname)) {
+    if (root.RZParts) root.RZParts.foreign = true;
+    report(loc);
+  }
 })(typeof window !== 'undefined' ? window : globalThis);

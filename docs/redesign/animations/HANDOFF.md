@@ -154,6 +154,24 @@ wall and the trim's face and puts each piece on its band's layer (2.5, 3.5, 5.5)
 Every drawing is a `viewBox="0 0 480 400"` SVG. Put `RZ3D.DEFS` (a hidden `<svg>` with the shadow and blur
 filters) on the page once; the drawings refer to its ids.
 
+## Watermarks
+
+Every guide's frames, on the kit or not, go through `RZParts.brand` (it wraps `RZScenes`):
+- **Visible:** the Rideau Zebra mark (the logo's square of zebra bands) on both round sides of the tape's case, and a
+  small, quiet "rideauzebra.ca" in the top right corner.
+- **Invisible:** an ID (0x2026) in the tenths of the first 64 path coordinates, each moved 0.1 px at most: it survives a
+  copied drawing or a saved SVG, and `node docs/redesign/animations/watermark.mjs <file>` reads it back.
+  "rideauzebra.ca" at 1.5% opacity across the frame: it survives a screenshot (pull the levels hard around the wall's
+  tone and it shows). A copyright note in each drawing's `<metadata>`, and on every guide file.
+- **In the code:** the code word `rz-guide-kit-4c1e7a`, findable with code search; the tape's 7th mark, 0.013 in longer
+  than its neighbours, on purpose.
+- **The theme's guard** (`guard.js`, joined to the end of `assets/guide-kit.js` by `sync-guides.mjs`, never in the
+  gallery): on any site other than rideauzebra.ca, www.rideauzebra.ca, rideau-zebra.myshopify.com, a
+  `*.shopifypreview.com` preview or a local copy, every frame is covered with "rideauzebra.ca", and once per visit
+  one event, `guide_elsewhere`, goes to the store's GA4 property (G-KGG6TWJPM9) with the page's origin and path (never
+  its query). In GA4, filter that event by hostname to see where the guides run. No cookie; a random client id.
+- `check.mjs` checks the hidden ID in every guide's frames.
+
 ## Putting them in the theme
 
 1. **Scripts.**

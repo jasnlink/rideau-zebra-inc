@@ -8,6 +8,7 @@
 // - the picture, every 200 ms: each moving part (tape, measured line, tool) drawn over every surface it is in front
 //   of and under the trim when behind its face; no tool on screen outside its own moments; no screw inside the
 //   wood; no close-up sitting on the tape it reads.
+// Every guide: its frames carry the watermark's hidden ID (RZParts.brand).
 // A guide not yet on the kit that puts a mark outside the drawing is noted, not failed (plan 10 ports it).
 import { kitContext, loadGuide, guideFile, read } from './kit.mjs';
 import { rectBoxes, inside, isTag, isLabel, overlap } from './marks.mjs';
@@ -106,6 +107,8 @@ for (const g of man.groups) for (const id of g.ids) {
       }
     }
   }
+  // every guide's frames carry the hidden ID (the watermark), in both units
+  for (const u of ['in', 'cm']) for (let t = 0; t <= total; t += 1000) if (P.watermarkId(sc.frame(t, cfg.copy || {}, u)) !== P.WATERMARK_ID) { fail('WATERMARK', id, u, t); break; }
   if (onKit) {
     for (let t = 0; t <= total; t += 200) { const pr = pictureProblems(sc, t); if (pr.length) { fail('PICTURE', id, t, pr.join('; ')); break; } }
     for (const m of sc.beats.filter((x) => x.kind === 'measure')) { const pr = closeUpOnTape(sc, m); if (pr) fail('PICTURE', id, pr); }

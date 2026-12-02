@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   A curtain on the ceiling: the drop. Three steps, from the person's side: the track goes on the ceiling, so they
   measure from the floor up to the ceiling and take a little off so the curtain clears the floor.

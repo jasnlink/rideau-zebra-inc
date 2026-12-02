@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Inside mount: the width. Four steps, seen from the person's side: a tape and a window, no blind yet.
   Every measurement gets the same unhurried beat: the tape goes out (1.5 s), a close-up of the tape shows the

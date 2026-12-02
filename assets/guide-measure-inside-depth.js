@@ -1,3 +1,4 @@
+/* © Rideau Zebra Inc. rideauzebra.ca. The guide drawings and their code: all rights reserved. */
 /*
   Inside mount: is the frame deep enough? Three steps, from the person's side: a tape and a window, no blind yet.
     1 Measure the depth: from the room, up under the top of the frame; the tape from the window to the front edge;
