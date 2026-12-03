@@ -60,7 +60,8 @@ test('expert entry has its words, and the old ways in are gone', () => {
     assert.equal(l.cart_windows.empty_have, undefined, f + ' cart_windows.empty_have');
     assert.equal(l.your_windows.have_sizes, undefined, f + ' your_windows.have_sizes');
   }
-  assert.equal(locale('en.default').measure.quick.title, 'Expert entry');
+  assert.equal(locale('en.default').measure.quick.title, 'Enter your measurements');
+  assert.equal(locale('fr').measure.quick.title, 'Entrer vos mesures');
 });
 
 test('nothing opens the old quick screen', () => {

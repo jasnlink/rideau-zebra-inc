@@ -2491,10 +2491,6 @@ html[data-units="in"] .u-cm {
   height: 1.25rem;
 }
 
-.h-52 {
-  height: 13rem;
-}
-
 .h-6 {
   height: 1.5rem;
 }
@@ -5729,27 +5725,21 @@ html[data-units="in"] .u-cm {
   animation: rzSpin 0.8s linear infinite;
 }
 
-/* A guide player still loading its drawing: a grey card the size of the player it becomes
-       (caption box, drawing at 576:478, step buttons), so the page does not grow when it arrives */
+/* A guide's picture still loading on a guide page: a grey card the size of the picture it becomes (the drawing
+       at 576:478, its Pause / Replay row, its border), so the page does not grow when it arrives */
 
-:where([data-mp-player], [data-cg-player], [data-ip-player]):empty {
+:where([data-mp-player], [data-ip-player]):empty {
   border-radius: 0.375rem;
   --tw-bg-opacity: 1;
   background-color: rgb(229 229 229 / var(--tw-bg-opacity));
-  padding-block: 7.5rem 2.75rem;
+  padding-bottom: calc(3.25rem + 2px);
   animation: rzSkeleton 1.4s ease-in-out infinite;
 }
 
-:where([data-mp-player], [data-cg-player], [data-ip-player]):empty::before {
+:where([data-mp-player], [data-ip-player]):empty::before {
   content: "";
   display: block;
   aspect-ratio: 576 / 478;
-}
-
-@media (min-width: 1024px) {
-  :where([data-mp-player], [data-cg-player], [data-ip-player]):empty {
-    padding-top: 6.5rem;
-  }
 }
 
 [data-mount-frame]:empty {
@@ -6925,6 +6915,10 @@ html[data-rz-drawer-open] shopify-chat {
     margin-top: 1rem;
   }
 
+  .lg\:mt-6 {
+    margin-top: 1.5rem;
+  }
+
   .lg\:block {
     display: block;
   }
@@ -7023,6 +7017,10 @@ html[data-rz-drawer-open] shopify-chat {
 
   .lg\:grid-cols-\[minmax\(0\2c 1\.2fr\)_minmax\(0\2c 1fr\)\] {
     grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  }
+
+  .lg\:grid-rows-\[auto_1fr\] {
+    grid-template-rows: auto 1fr;
   }
 
   .lg\:grid-rows-\[auto_auto_auto_1fr\] {

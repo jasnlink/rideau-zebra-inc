@@ -4,10 +4,12 @@
     "breadcrumb": "How to measure",
     "lede": "Stand at the window with a steel tape. Each step shows where to hold it and which number to keep. Measuring with us saves every number as you go, and each blind then shows its price for your window.",
     "measure": "Measure a window",
-    "expert_eyebrow": "For installers and designers",
-    "expert_title": "Expert entry",
-    "expert_text": "Every window on one form. Type what you measured and we add the overlap the guide would, or type each blind’s finished size. There’s no guide and nothing checks your numbers, so it’s for people who already measure for blinds.",
-    "expert_open": "Open expert entry",
+    "expert_title": "Enter your measurements",
+    "expert_text": "Every window on one form. Type what you measured and we add the overlap the guide would, or type each blind’s finished size. There’s no guide and nothing checks your numbers, so measure carefully before you start.",
+    "expert_open": "Enter my measurements",
+    "kind": "Measuring for",
+    "blind": "A blind",
+    "curtain": "A curtain",
     "covering": "What are you covering?",
     "window": "A window",
     "patio": "A patio door",
@@ -17,30 +19,86 @@
     "bottom": "At the bottom",
     "sill": "A sill",
     "no_sill": "No sill",
+    "track": "Track",
+    "wall": "On the wall",
+    "ceiling": "On the ceiling",
     "unit": "Measure in",
     "tools": "You’ll need a steel tape (a cloth one stretches), a pencil and paper.",
+    "tools_curtain": "You’ll need a steel tape (a cloth one stretches), a step stool, a pencil and paper.",
     "inside_title": "Inside mount",
     "inside_text": "The blind sits in the frame, for a clean, built-in look. It needs 2 ¾ in (70 mm) of depth at the top; premium blinds need 3 ½ in (90 mm).",
     "outside_title": "Outside mount",
     "outside_text": "The blind goes on the trim around the window, a little wider than it. It fits any frame.",
+    "wall_title": "Track on the wall",
+    "wall_text": "The track goes on the wall, just above the window and wider than its trim. The curtain hangs from it to just above the floor.",
+    "ceiling_title": "Track on the ceiling",
+    "ceiling_text": "The track goes on the ceiling, for the longest drop. The curtain falls from it to just above the floor.",
     "step": "Step {n}",
     "ready_title": "Ready to measure yours?",
     "ready_text": "We save each number as you go, so you can stop and finish later.",
     "sill_hint": "No sill? Switch “At the bottom” above: you’ll measure from the flat bottom of the frame.",
     "no_sill_hint": "Have a sill? Switch “At the bottom” above: you’ll measure from the sill.",
     "steps": {
-      "measure_inside_depth": { "title": "Is there room at the top?", "rule": "Measure from the window to the front edge of the frame, under the top. You need at least 2 ¾ in (70 mm). Less than that? Choose an outside mount." },
-      "measure_inside_width": { "title": "Measure the width three times", "rule": "Across the top, the middle and the bottom, inside the frame. Write all three down and order the narrowest, so the blind never rubs." },
-      "measure_inside_height": { "title": "Measure the height three times", "rule": "On the left, in the middle and on the right, from the sill to the top of the frame. Order the longest, so the blind covers the whole window." },
-      "measure_inside_height_no_sill": { "title": "Measure the height three times", "rule": "On the left, in the middle and on the right, from the flat bottom of the frame to the top. Order the longest, so the blind covers the whole window." },
-      "measure_outside_width": { "title": "Measure across the trim", "rule": "From one outer edge of the trim to the other. Add 2 in (5 cm) on each side, so the blind covers the trim and the light can’t get round the edges." },
-      "measure_outside_height": { "title": "Measure from the top of the trim", "rule": "From the top of the trim down to the top of the sill. Add 2 in (5 cm), so the blind rests on the sill when it’s all the way down." },
-      "measure_outside_height_no_sill": { "title": "Measure from the top of the trim", "rule": "From the top of the trim down to its bottom edge. Add 2 in (5 cm), so the blind covers the trim too." },
-      "measure_patio_inside_depth": { "title": "Is there room at the top?", "rule": "Measure the depth under the top of the frame, from the door’s frame to the front edge. A standard blind needs at least 2 ¾ in (7 cm) there, a premium zebra 3 ½ in (9 cm)." },
-      "measure_patio_inside_width": { "title": "Measure the width three times", "rule": "Across the top, the middle and the bottom, just above the floor, inside the door frame. Order the narrowest, so the blind never rubs." },
-      "measure_patio_inside_height": { "title": "Measure the height three times", "rule": "On the left, in the middle and on the right, from the floor to the top of the frame. Order the shortest, so the blind clears the floor everywhere." },
-      "measure_patio_outside_width": { "title": "Measure across the casing", "rule": "From one outer edge of the casing to the other. Add 2 in (5 cm) on each side, so the blind covers the casing and the light can’t get round the edges." },
-      "measure_patio_outside_height": { "title": "Measure from the top of the casing", "rule": "From the top of the casing down to the floor. Order that height: the blind stops at the floor." }
+      "measure_inside_depth": {
+        "title": "Is there room at the top?",
+        "rule": "Measure from the window to the front edge of the frame, under the top. You need at least 2 ¾ in (70 mm). Less than that? Choose an outside mount."
+      },
+      "measure_inside_width": {
+        "title": "Measure the width three times",
+        "rule": "Across the top, the middle and the bottom, inside the frame. Write all three down and order the narrowest, so the blind never rubs."
+      },
+      "measure_inside_height": {
+        "title": "Measure the height three times",
+        "rule": "On the left, in the middle and on the right, from the sill to the top of the frame. Order the longest, so the blind covers the whole window."
+      },
+      "measure_inside_height_no_sill": {
+        "title": "Measure the height three times",
+        "rule": "On the left, in the middle and on the right, from the flat bottom of the frame to the top. Order the longest, so the blind covers the whole window."
+      },
+      "measure_outside_width": {
+        "title": "Measure across the trim",
+        "rule": "From one outer edge of the trim to the other. Add 2 in (5 cm) on each side, so the blind covers the trim and the light can’t get round the edges."
+      },
+      "measure_outside_height": {
+        "title": "Measure from the top of the trim",
+        "rule": "From the top of the trim down to the top of the sill. Add 2 in (5 cm), so the blind rests on the sill when it’s all the way down."
+      },
+      "measure_outside_height_no_sill": {
+        "title": "Measure from the top of the trim",
+        "rule": "From the top of the trim down to its bottom edge. Add 2 in (5 cm), so the blind covers the trim too."
+      },
+      "measure_patio_inside_depth": {
+        "title": "Is there room at the top?",
+        "rule": "Measure the depth under the top of the frame, from the door’s frame to the front edge. A standard blind needs at least 2 ¾ in (7 cm) there, a premium zebra 3 ½ in (9 cm)."
+      },
+      "measure_patio_inside_width": {
+        "title": "Measure the width three times",
+        "rule": "Across the top, the middle and the bottom, just above the floor, inside the door frame. Order the narrowest, so the blind never rubs."
+      },
+      "measure_patio_inside_height": {
+        "title": "Measure the height three times",
+        "rule": "On the left, in the middle and on the right, from the floor to the top of the frame. Order the shortest, so the blind clears the floor everywhere."
+      },
+      "measure_patio_outside_width": {
+        "title": "Measure across the casing",
+        "rule": "From one outer edge of the casing to the other. Add 2 in (5 cm) on each side, so the blind covers the casing and the light can’t get round the edges."
+      },
+      "measure_patio_outside_height": {
+        "title": "Measure from the top of the casing",
+        "rule": "From the top of the casing down to the floor. Order that height: the blind stops at the floor."
+      },
+      "measure_curtain_width": {
+        "title": "Measure the track’s width",
+        "rule": "From one outer edge of the trim to the other. Add 8 in (20 cm) on each side, so the open curtain gathers beside the window and leaves all the glass clear."
+      },
+      "measure_curtain_drop": {
+        "title": "Measure from the track to the floor",
+        "rule": "Mark the wall 4 in (10 cm) above the top of the trim, where the track will go, then measure from the floor up to the mark. We take off ½ in (1 cm), so the curtain hangs clear."
+      },
+      "measure_curtain_drop_ceiling": {
+        "title": "Measure from the ceiling to the floor",
+        "rule": "The track goes on the ceiling. Measure from the floor up to the ceiling, beside the window. We take off ½ in (1 cm), so the curtain just clears the floor."
+      }
     }
   },
   "fr": {
@@ -48,10 +106,12 @@
     "breadcrumb": "Comment mesurer",
     "lede": "Placez-vous devant la fenêtre avec un ruban à mesurer en acier. Chaque étape montre où le tenir et quelle mesure retenir. Si vous mesurez avec nous, nous enregistrons chaque mesure en cours de route, et chaque store affiche ensuite son prix pour votre fenêtre.",
     "measure": "Mesurer une fenêtre",
-    "expert_eyebrow": "Pour les installateurs et les designers d’intérieur",
-    "expert_title": "Mode expert",
-    "expert_text": "Toutes vos fenêtres sur un seul formulaire. Entrez ce que vous avez mesuré et nous ajoutons le chevauchement, comme le ferait le guide, ou entrez les dimensions finales de chaque store. Il n’y a pas de guide et rien ne vérifie vos mesures\u00a0: c’est pour les personnes qui mesurent déjà pour des stores.",
-    "expert_open": "Ouvrir le mode expert",
+    "expert_title": "Entrer vos mesures",
+    "expert_text": "Toutes vos fenêtres sur un seul formulaire. Entrez ce que vous avez mesuré et nous ajoutons le chevauchement, comme le ferait le guide, ou entrez les dimensions finales de chaque store. Il n’y a pas de guide et rien ne vérifie vos mesures\u00a0: prenez-les avec soin avant de commencer.",
+    "expert_open": "Entrer mes mesures",
+    "kind": "Vous mesurez pour",
+    "blind": "Un store",
+    "curtain": "Un rideau",
     "covering": "Que voulez-vous couvrir?",
     "window": "Une fenêtre",
     "patio": "Une porte-patio",
@@ -61,30 +121,86 @@
     "bottom": "En bas",
     "sill": "Un rebord",
     "no_sill": "Pas de rebord",
+    "track": "Le rail",
+    "wall": "Au mur",
+    "ceiling": "Au plafond",
     "unit": "Mesurer en",
     "tools": "Il vous faut un ruban à mesurer en acier (un ruban en tissu s’étire), un crayon et du papier.",
+    "tools_curtain": "Il vous faut un ruban à mesurer en acier (un ruban en tissu s’étire), un escabeau, un crayon et du papier.",
     "inside_title": "Montage intérieur",
     "inside_text": "Le store se place dans le cadre, pour un fini net et intégré. Il demande 2\u00a0¾\u00a0po (70\u00a0mm) de profondeur en haut; les stores zébrés Premium demandent 3\u00a0½\u00a0po (90\u00a0mm).",
     "outside_title": "Montage extérieur",
     "outside_text": "Le store se pose sur le cadrage autour de la fenêtre, un peu plus large que lui. Il convient à tous les cadres.",
+    "wall_title": "Rail au mur",
+    "wall_text": "Le rail se fixe au mur, juste au-dessus de la fenêtre et plus large que le cadrage. Le rideau tombe du rail jusqu’au ras du sol.",
+    "ceiling_title": "Rail au plafond",
+    "ceiling_text": "Le rail se fixe au plafond, pour la plus grande hauteur. Le rideau tombe du plafond jusqu’au ras du sol.",
     "step": "Étape {n}",
     "ready_title": "À votre tour de mesurer?",
     "ready_text": "Nous enregistrons chaque mesure en cours de route; vous pouvez arrêter et finir plus tard.",
     "sill_hint": "Pas de rebord? Changez le choix «\u00a0En bas\u00a0» ci-dessus\u00a0: vous mesurerez à partir du bas plat du cadre.",
     "no_sill_hint": "Vous avez un rebord? Changez le choix «\u00a0En bas\u00a0» ci-dessus\u00a0: vous mesurerez à partir du rebord.",
     "steps": {
-      "measure_inside_depth": { "title": "Y a-t-il de la place en haut?", "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2\u00a0¾\u00a0po (70\u00a0mm). Moins que ça? Choisissez un montage extérieur." },
-      "measure_inside_width": { "title": "Mesurez la largeur trois fois", "rule": "En haut, au milieu et en bas, à l’intérieur du cadre. Notez les trois et commandez la plus étroite, pour que le store ne frotte jamais." },
-      "measure_inside_height": { "title": "Mesurez la hauteur trois fois", "rule": "À gauche, au milieu et à droite, du rebord jusqu’au haut du cadre. Commandez la plus longue, pour que le store couvre toute la fenêtre." },
-      "measure_inside_height_no_sill": { "title": "Mesurez la hauteur trois fois", "rule": "À gauche, au milieu et à droite, du bas plat du cadre jusqu’en haut. Commandez la plus longue, pour que le store couvre toute la fenêtre." },
-      "measure_outside_width": { "title": "Mesurez le cadrage d’un bord à l’autre", "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2\u00a0po (5\u00a0cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés." },
-      "measure_outside_height": { "title": "Mesurez depuis le haut du cadrage", "rule": "Du haut du cadrage jusqu’au haut du rebord. Ajoutez 2\u00a0po (5\u00a0cm), pour que le store repose sur le rebord une fois descendu." },
-      "measure_outside_height_no_sill": { "title": "Mesurez depuis le haut du cadrage", "rule": "Du haut du cadrage jusqu’à son bord inférieur. Ajoutez 2\u00a0po (5\u00a0cm), pour que le store couvre aussi le cadrage." },
-      "measure_patio_inside_depth": { "title": "Y a-t-il de la place en haut?", "rule": "Mesurez la profondeur sous le haut du cadre, du cadre de la porte jusqu’au bord avant. Un store standard demande au moins 2\u00a0¾\u00a0po (7\u00a0cm), un store zébré Premium 3\u00a0½\u00a0po (9\u00a0cm)." },
-      "measure_patio_inside_width": { "title": "Mesurez la largeur trois fois", "rule": "En haut, au milieu et en bas, juste au-dessus du plancher, à l’intérieur du cadre de porte. Commandez la plus étroite, pour que le store ne frotte jamais." },
-      "measure_patio_inside_height": { "title": "Mesurez la hauteur trois fois", "rule": "À gauche, au milieu et à droite, du plancher jusqu’au haut du cadre. Commandez la plus courte, pour que le store dégage le plancher partout." },
-      "measure_patio_outside_width": { "title": "Mesurez le cadrage d’un bord à l’autre", "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2\u00a0po (5\u00a0cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés." },
-      "measure_patio_outside_height": { "title": "Mesurez depuis le haut du cadrage", "rule": "Du haut du cadrage jusqu’au plancher. Commandez cette hauteur\u00a0: le store s’arrête au plancher." }
+      "measure_inside_depth": {
+        "title": "Y a-t-il de la place en haut?",
+        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2\u00a0¾\u00a0po (70\u00a0mm). Moins que ça? Choisissez un montage extérieur."
+      },
+      "measure_inside_width": {
+        "title": "Mesurez la largeur trois fois",
+        "rule": "En haut, au milieu et en bas, à l’intérieur du cadre. Notez les trois et commandez la plus étroite, pour que le store ne frotte jamais."
+      },
+      "measure_inside_height": {
+        "title": "Mesurez la hauteur trois fois",
+        "rule": "À gauche, au milieu et à droite, du rebord jusqu’au haut du cadre. Commandez la plus longue, pour que le store couvre toute la fenêtre."
+      },
+      "measure_inside_height_no_sill": {
+        "title": "Mesurez la hauteur trois fois",
+        "rule": "À gauche, au milieu et à droite, du bas plat du cadre jusqu’en haut. Commandez la plus longue, pour que le store couvre toute la fenêtre."
+      },
+      "measure_outside_width": {
+        "title": "Mesurez le cadrage d’un bord à l’autre",
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2\u00a0po (5\u00a0cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
+      },
+      "measure_outside_height": {
+        "title": "Mesurez depuis le haut du cadrage",
+        "rule": "Du haut du cadrage jusqu’au haut du rebord. Ajoutez 2\u00a0po (5\u00a0cm), pour que le store repose sur le rebord une fois descendu."
+      },
+      "measure_outside_height_no_sill": {
+        "title": "Mesurez depuis le haut du cadrage",
+        "rule": "Du haut du cadrage jusqu’à son bord inférieur. Ajoutez 2\u00a0po (5\u00a0cm), pour que le store couvre aussi le cadrage."
+      },
+      "measure_patio_inside_depth": {
+        "title": "Y a-t-il de la place en haut?",
+        "rule": "Mesurez la profondeur sous le haut du cadre, du cadre de la porte jusqu’au bord avant. Un store standard demande au moins 2\u00a0¾\u00a0po (7\u00a0cm), un store zébré Premium 3\u00a0½\u00a0po (9\u00a0cm)."
+      },
+      "measure_patio_inside_width": {
+        "title": "Mesurez la largeur trois fois",
+        "rule": "En haut, au milieu et en bas, juste au-dessus du plancher, à l’intérieur du cadre de porte. Commandez la plus étroite, pour que le store ne frotte jamais."
+      },
+      "measure_patio_inside_height": {
+        "title": "Mesurez la hauteur trois fois",
+        "rule": "À gauche, au milieu et à droite, du plancher jusqu’au haut du cadre. Commandez la plus courte, pour que le store dégage le plancher partout."
+      },
+      "measure_patio_outside_width": {
+        "title": "Mesurez le cadrage d’un bord à l’autre",
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2\u00a0po (5\u00a0cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
+      },
+      "measure_patio_outside_height": {
+        "title": "Mesurez depuis le haut du cadrage",
+        "rule": "Du haut du cadrage jusqu’au plancher. Commandez cette hauteur\u00a0: le store s’arrête au plancher."
+      },
+      "measure_curtain_width": {
+        "title": "Mesurez la largeur du rail",
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 8\u00a0po (20\u00a0cm) de chaque côté, pour que le rideau ouvert se regroupe à côté de la fenêtre et dégage toute la vitre."
+      },
+      "measure_curtain_drop": {
+        "title": "Mesurez du rail jusqu’au plancher",
+        "rule": "Faites un repère au mur 4\u00a0po (10\u00a0cm) au-dessus du haut du cadrage, là où ira le rail, puis mesurez du plancher jusqu’au repère. Nous retirons ½\u00a0po (1\u00a0cm), pour que le rideau tombe librement."
+      },
+      "measure_curtain_drop_ceiling": {
+        "title": "Mesurez du plafond jusqu’au plancher",
+        "rule": "Le rail se fixe au plafond. Mesurez du plancher jusqu’au plafond, à côté de la fenêtre. Nous retirons ½\u00a0po (1\u00a0cm), pour que le rideau s’arrête juste au-dessus du sol."
+      }
     }
   }
 }

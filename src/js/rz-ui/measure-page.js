@@ -1,9 +1,10 @@
-// How to measure (sections/rz-how-to-measure.liquid): one block per measuring step, each with its guide and its rule
-// in words. "What are you covering", "Mount" and "At the bottom" swap every block, with the drawer's guide table.
+// How to measure (sections/rz-how-to-measure.liquid): one block per measuring step, each with its rule in words, then
+// its guide as the measuring panel shows it (the picture, its steps beside it). "Measuring for" picks a blind or a
+// curtain; a blind's covering, mount and sill, or a curtain's track, swap every block, with the drawer's guide table.
 import { store } from './measure-drawer';
-import { guideFor, curtainGuides, fillValues } from '../rz/guides.js';
-import { loadGuides, guidesData } from './guide-loader.js';
-import { mountPlayer, showGuideFailed } from './guide-player.js';
+import { guideFor } from '../rz/guides.js';
+import { loadGuides } from './guide-loader.js';
+import { mountGuide } from './guide-steps.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -33,70 +34,82 @@ export function initMeasurePage() {
   const el = document.getElementById('rz-measure-page-strings');
   if (!root || !el) return;
   const T = JSON.parse(el.textContent);
-  const state = { covers: 'window', mount: 'inside', sill: 'sill' };
+  // A link to #curtain lands with "A curtain" chosen.
+  const state = { kind: location.hash === '#curtain' ? 'curtain' : 'blind', covers: 'window', mount: 'inside', sill: 'sill', track: 'wall' };
   const steps = root.querySelector('[data-mp-steps]');
-  let players = [];
+  let guides = [];
 
-  const frameIds = () => ({
-    inside: state.covers === 'patio' ? 'measure-patio-inside-height' : 'measure-inside-height',
-    outside: state.covers === 'patio' ? 'measure-patio-outside-width' : 'measure-outside-width',
-  });
+  const frameIds = () => (state.kind === 'curtain'
+    ? { wall: 'measure-curtain-drop', ceiling: 'measure-curtain-drop-ceiling' }
+    : {
+      inside: state.covers === 'patio' ? 'measure-patio-inside-height' : 'measure-inside-height',
+      outside: state.covers === 'patio' ? 'measure-patio-outside-width' : 'measure-outside-width',
+    });
+  const drawFrames = () => Object.entries(frameIds()).forEach(([k, id]) => drawLastFrame(root.querySelector(`[data-mount-frame="${k}"]`), id));
 
-  function render() {
+  function guideIds() {
+    if (state.kind === 'curtain') return ['measure-curtain-width', state.track === 'ceiling' ? 'measure-curtain-drop-ceiling' : 'measure-curtain-drop'];
     const patio = state.covers === 'patio';
-    const sillGroup = root.querySelector('[data-choice-group="sill"]');
-    if (sillGroup) sillGroup.hidden = patio; // a patio door goes to the floor
-    players.forEach((p) => p.destroy());
-    players = [];
-    const again = steps.childElementCount > 0; // a new choice: the new steps rise in
     const screens = state.mount === 'inside' ? ['depth', 'width', 'height'] : ['width', 'height'];
-    const ids = screens.map((screen) => guideFor({ covers: state.covers, mount: state.mount, sill: patio ? null : state.sill === 'sill', screen }));
-    steps.innerHTML = ids.map((id, i) => {
-      const w = T.steps[id.replace(/-/g, '_')] || {};
-      const isHeight = screens[i] === 'height' && !patio;
-      const hint = isHeight ? `<p class="mt-3 text-sm text-content-secondary">${esc(state.sill === 'sill' ? T.sill_hint : T.no_sill_hint)}</p>` : '';
-      return `<article class="${again ? 'rz-screen-in ' : ''}py-10 border-t border-content-tertiary grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-start">` +
-        `<div class="lg:order-2"><p class="text-xs font-semibold tracking-widest uppercase text-brand-600">${esc(T.step.replace('{n}', i + 1))}</p>` +
-        `<h2 class="mt-1 rz-h2">${esc(w.title)}</h2><p class="mt-3 text-content-secondary leading-relaxed">${esc(w.rule)}</p>${hint}</div>` +
-        `<div class="lg:order-1 max-w-xl" data-mp-player="${esc(id)}"></div></article>`;
-    }).join('');
-    const frames = frameIds();
-    loadGuides([...ids, frames.inside, frames.outside]).then(() => {
-      steps.querySelectorAll('[data-mp-player]').forEach((box) => {
-        players.push(mountPlayer(box, { id: box.dataset.mpPlayer, units: store.units(), start: 'in-view' }));
-      });
-      Object.entries(frames).forEach(([k, id]) => drawLastFrame(root.querySelector(`[data-mount-frame="${k}"]`), id));
-    }).catch(() => steps.querySelectorAll('[data-mp-player]').forEach(showGuideFailed));
+    return screens.map((screen) => guideFor({ covers: state.covers, mount: state.mount, sill: patio ? null : state.sill === 'sill', screen }));
   }
 
-  // A curtain on a track: its three guides, their steps in the chosen unit, each playing when it comes into view.
-  const curtain = root.querySelector('[data-curtain-guides]');
-  const curtainPlayers = [];
-  function curtainSteps() {
-    if (!curtain) return;
-    curtainGuides().forEach((id) => {
-      const words = guidesData().guides[id];
-      const list = curtain.querySelector(`[data-cg-steps="${id}"]`);
-      if (list && words) list.innerHTML = words.steps.map((s, k) => `<li class="flex gap-2"><span class="w-5 h-5 shrink-0 rounded-full border border-content-light text-xs flex items-center justify-center">${k + 1}</span><span>${esc(fillValues(s.label, words.values, store.units()))}</span></li>`).join('');
+  // What shows for a blind or for a curtain (choices, tiles, the tools line, entering measurements directly). The
+  // class too: a display class like flex would win over the hidden attribute.
+  function showKind() {
+    const curtain = state.kind === 'curtain';
+    root.querySelectorAll('[data-for-kind]').forEach((n) => {
+      const off = n.dataset.forKind !== state.kind;
+      n.hidden = off;
+      n.classList.toggle('hidden', off);
+    });
+    ['covers', 'mount', 'sill'].forEach((g) => {
+      const n = root.querySelector(`[data-choice-group="${g}"]`);
+      if (n) n.hidden = curtain || (g === 'sill' && state.covers === 'patio'); // a patio door goes to the floor
+    });
+    // The page's measure buttons start a curtain when a curtain is chosen; entering measurements is blinds only.
+    root.querySelectorAll('[data-measure-open]:not([data-start-at])').forEach((b) => {
+      if (curtain) b.setAttribute('data-kind', 'curtain'); else b.removeAttribute('data-kind');
     });
   }
-  if (curtain) {
-    curtainSteps();
-    loadGuides(curtainGuides()).then(() => {
-      curtainGuides().forEach((id) => {
-        const box = curtain.querySelector(`[data-cg-player="${id}"]`);
-        if (box) curtainPlayers.push(mountPlayer(box, { id, units: store.units(), start: 'in-view' }));
-      });
-    }).catch(() => curtain.querySelectorAll('[data-cg-player]').forEach(showGuideFailed));
+
+  function render() {
+    showKind();
+    guides.forEach((g) => g.destroy());
+    guides = [];
+    const again = steps.childElementCount > 0; // a new choice: the new steps rise in
+    const patio = state.covers === 'patio';
+    const ids = guideIds();
+    steps.innerHTML = ids.map((id, i) => {
+      const w = T.steps[id.replace(/-/g, '_')] || {};
+      const isHeight = state.kind === 'blind' && i === ids.length - 1 && !patio;
+      const hint = isHeight ? `<p class="mt-3 text-sm text-content-secondary">${esc(state.sill === 'sill' ? T.sill_hint : T.no_sill_hint)}</p>` : '';
+      // As in the measuring panel: the picture on the left across the rows, the words and the guide's steps on the
+      // right. Phones: the words, the picture, then the steps.
+      return `<article class="${again ? 'rz-screen-in ' : ''}py-10 border-t border-content-tertiary grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0 items-start">` +
+        `<div class="lg:col-start-2"><p class="text-xs font-semibold tracking-widest uppercase text-brand-600">${esc(T.step.replace('{n}', i + 1))}</p>` +
+        `<h2 class="mt-1 rz-h2">${esc(w.title)}</h2><p class="mt-3 text-content-secondary leading-relaxed">${esc(w.rule)}</p>${hint}</div>` +
+        `<div class="lg:col-start-1 lg:row-start-1 lg:row-span-2 w-full max-w-xl mx-auto lg:max-w-none" data-mp-player="${esc(id)}"></div>` +
+        '<div class="lg:col-start-2 lg:mt-6"><ol class="flex flex-col gap-1 -mx-1 lg:-mx-3" data-mp-list></ol><p class="sr-only" aria-live="polite" data-mp-now></p></div>' +
+        '</article>';
+    }).join('');
+    steps.querySelectorAll('article').forEach((art) => {
+      const box = art.querySelector('[data-mp-player]');
+      guides.push(mountGuide(box, art.querySelector('[data-mp-list]'), { id: box.dataset.mpPlayer, units: store.units(), start: 'in-view', now: art.querySelector('[data-mp-now]') }));
+    });
+    loadGuides(Object.values(frameIds())).then(drawFrames).catch(() => {});
   }
 
   bindChoices(root, state, render);
+  window.addEventListener('hashchange', () => {
+    if (location.hash !== '#curtain' || state.kind === 'curtain') return;
+    state.kind = 'curtain';
+    render();
+    root.querySelectorAll('[data-choice="kind"]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === 'curtain')));
+  });
   store.onChange(() => {
-    players.forEach((p) => p.setUnits(store.units()));
-    curtainPlayers.forEach((p) => p.setUnits(store.units()));
-    curtainSteps();
-    const frames = frameIds();
-    Object.entries(frames).forEach(([k, id]) => drawLastFrame(root.querySelector(`[data-mount-frame="${k}"]`), id));
+    guides.forEach((g) => g.setUnits(store.units()));
+    drawFrames();
   });
   render();
 }

@@ -158,7 +158,8 @@
             <div class="rz-h1">{{ 'templates.homepage.showcase_1.title' | t | newline_to_br }}</div>
             <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_1.description' | t }}</div>
             {%- if pages['how-to-measure'] != blank -%}
-                <p class="mt-4"><a class="rz-link font-semibold" href="{{ pages['how-to-measure'].url }}">{{ 'guides_links.how_to_measure' | t }} <span aria-hidden="true">→</span></a></p>
+                {%- comment -%} On a curtain's page, the guide opens with "A curtain" chosen. {%- endcomment -%}
+                <p class="mt-4"><a class="rz-link font-semibold" href="{{ pages['how-to-measure'].url }}{% if product.tags contains 'product-type:curtains' %}#curtain{% endif %}">{{ 'guides_links.how_to_measure' | t }} <span aria-hidden="true">→</span></a></p>
             {%- endif -%}
         </div>
     </div>

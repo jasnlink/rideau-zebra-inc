@@ -47,12 +47,6 @@
       "returns_answer": "Return or exchange it within 30 days for a full refund."
     }
   },
-  "curtain_measure": {
-    "title": "Measuring for a curtain",
-    "intro": "A curtain hangs from a track. Measure how wide the track should be, then the drop from the track to just above the floor, from a track on the wall or one on the ceiling.",
-    "or_ceiling": "Or, with a track on the ceiling",
-    "link": "How to measure for a curtain"
-  },
   "buy_bar": {
     "region": "Order this blind",
     "colors": "Color",
@@ -298,7 +292,7 @@
     "how_to_measure": "How to measure",
     "how_to_install": "How to install",
     "service_line": "Rather put them up yourself? Each step is in our guide.",
-    "expert_entry": "Expert entry for installers"
+    "expert_entry": "Enter your measurements"
   },
   "install_page": {
     "title": "How to install your blinds",
@@ -340,10 +334,12 @@
     "breadcrumb": "How to measure",
     "lede": "Stand at the window with a steel tape. Each step shows where to hold it and which number to keep. Measuring with us saves every number as you go, and each blind then shows its price for your window.",
     "measure": "Measure a window",
-    "expert_eyebrow": "For installers and designers",
-    "expert_title": "Expert entry",
-    "expert_text": "Every window on one form. Type what you measured and we add the overlap the guide would, or type each blind’s finished size. There’s no guide and nothing checks your numbers, so it’s for people who already measure for blinds.",
-    "expert_open": "Open expert entry",
+    "expert_title": "Enter your measurements",
+    "expert_text": "Every window on one form. Type what you measured and we add the overlap the guide would, or type each blind’s finished size. There’s no guide and nothing checks your numbers, so measure carefully before you start.",
+    "expert_open": "Enter my measurements",
+    "kind": "Measuring for",
+    "blind": "A blind",
+    "curtain": "A curtain",
     "covering": "What are you covering?",
     "window": "A window",
     "patio": "A patio door",
@@ -353,12 +349,20 @@
     "bottom": "At the bottom",
     "sill": "A sill",
     "no_sill": "No sill",
+    "track": "Track",
+    "wall": "On the wall",
+    "ceiling": "On the ceiling",
     "unit": "Measure in",
     "tools": "You’ll need a steel tape (a cloth one stretches), a pencil and paper.",
+    "tools_curtain": "You’ll need a steel tape (a cloth one stretches), a step stool, a pencil and paper.",
     "inside_title": "Inside mount",
     "inside_text": "The blind sits in the frame, for a clean, built-in look. It needs 2 ¾ in (70 mm) of depth at the top; premium blinds need 3 ½ in (90 mm).",
     "outside_title": "Outside mount",
     "outside_text": "The blind goes on the trim around the window, a little wider than it. It fits any frame.",
+    "wall_title": "Track on the wall",
+    "wall_text": "The track goes on the wall, just above the window and wider than its trim. The curtain hangs from it to just above the floor.",
+    "ceiling_title": "Track on the ceiling",
+    "ceiling_text": "The track goes on the ceiling, for the longest drop. The curtain falls from it to just above the floor.",
     "step": "Step {n}",
     "ready_title": "Ready to measure yours?",
     "ready_text": "We save each number as you go, so you can stop and finish later.",
@@ -412,6 +416,18 @@
       "measure_patio_outside_height": {
         "title": "Measure from the top of the casing",
         "rule": "From the top of the casing down to the floor. Order that height: the blind stops at the floor."
+      },
+      "measure_curtain_width": {
+        "title": "Measure the track’s width",
+        "rule": "From one outer edge of the trim to the other. Add 8 in (20 cm) on each side, so the open curtain gathers beside the window and leaves all the glass clear."
+      },
+      "measure_curtain_drop": {
+        "title": "Measure from the track to the floor",
+        "rule": "Mark the wall 4 in (10 cm) above the top of the trim, where the track will go, then measure from the floor up to the mark. We take off ½ in (1 cm), so the curtain hangs clear."
+      },
+      "measure_curtain_drop_ceiling": {
+        "title": "Measure from the ceiling to the floor",
+        "rule": "The track goes on the ceiling. Measure from the floor up to the ceiling, beside the window. We take off ½ in (1 cm), so the curtain just clears the floor."
       }
     }
   },
@@ -711,8 +727,8 @@
       "unit_locked_in": "Measured in inches",
       "unit_locked_cm": "Measured in centimetres",
       "same_window": "Already measured this window for a curtain?",
-      "expert_lead": "Installer or designer?",
-      "expert_link": "Expert entry"
+      "expert_lead": "Already measured?",
+      "expert_link": "Enter them all here"
     },
     "mount": {
       "title": "Inside or outside the frame?",
@@ -840,7 +856,7 @@
       "back_to_cart": "Back to your cart"
     },
     "quick": {
-      "title": "Expert entry",
+      "title": "Enter your measurements",
       "lede": "One block per window. Nothing here checks your numbers.",
       "room": "Room",
       "which": "Which one (optional)",
@@ -921,8 +937,8 @@
       "same_window": "Already measured this window for a blind?"
     },
     "gate": {
-      "title": "Expert entry",
-      "lede": "For installers, designers and anyone who already measures for blinds.",
+      "title": "Enter your measurements",
+      "lede": "For when you already have your numbers.",
       "no_guide_lead": "No guide.",
       "no_guide": "Every window goes on one form, in inches or centimetres.",
       "no_checks_lead": "No checks.",
@@ -930,8 +946,8 @@
       "cut_lead": "Your numbers, cut as given.",
       "cut": "Type what you measured and we add the overlap, or type each blind’s finished size.",
       "tick": "I measure for blinds and know the difference between an inside and an outside mount.",
-      "note": "This device will remember it: next time, Measure a window opens expert entry.",
-      "open": "Open expert entry"
+      "note": "This device will remember it: next time, Measure a window opens this form straight away.",
+      "open": "Enter my measurements"
     }
   },
   "guide_player": {
@@ -1831,7 +1847,7 @@
             "ceiling": "On the ceiling",
             "mark_to_floor": "from the mark to the floor",
             "ceiling_to_floor": "from the ceiling to the floor",
-            "expert_entry": "Expert entry",
+            "expert_entry": "Measurements entered directly",
             "from_trim_top": "from the top of the trim"
           },
           "reasons": {

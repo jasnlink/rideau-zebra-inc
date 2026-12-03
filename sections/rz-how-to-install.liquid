@@ -41,8 +41,12 @@
     </div>
 
     {%- for n in (1..2) -%}
-        <article class="mt-10 py-10 border-t border-content-tertiary grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-start">
-            <div class="lg:order-2">
+        {%- comment -%}
+            As in the measuring panel: the picture on the left across the rows, the words and the guide's steps on the
+            right (src/js/rz-ui/guide-steps.js fills the steps). Phones: the words, the picture, then the steps.
+        {%- endcomment -%}
+        <article class="mt-10 py-10 border-t border-content-tertiary grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-10 lg:gap-y-0 items-start">
+            <div class="lg:col-start-2">
                 {%- assign step_slot = '{n' | append: '}' -%}
                 <p class="text-xs font-semibold tracking-widest uppercase text-brand-600">{{ 'install_page.step' | t | replace: step_slot, n }}</p>
                 {%- if n == 1 -%}
@@ -53,10 +57,10 @@
                     <h2 class="mt-1 rz-h2">{{ 'install_page.clip_title' | t }}</h2>
                     <p class="mt-3 text-content-secondary leading-relaxed">{{ 'install_page.clip_text' | t }}</p>
                 {%- endif -%}
-                <ol class="mt-4 flex flex-col gap-1.5 text-sm" data-ip-steps="{{ n }}"></ol>
-                {%- if n == 2 -%}<p class="mt-4 text-sm text-content-secondary">{{ 'install_page.clip_tools' | t }}</p>{%- endif -%}
+                {%- if n == 2 -%}<p class="mt-3 text-sm text-content-secondary">{{ 'install_page.clip_tools' | t }}</p>{%- endif -%}
             </div>
-            <div class="lg:order-1 max-w-xl" data-ip-player="{{ n }}"></div>
+            <div class="lg:col-start-1 lg:row-start-1 lg:row-span-2 w-full max-w-xl mx-auto lg:max-w-none" data-ip-player="{{ n }}"></div>
+            <div class="lg:col-start-2 lg:mt-6"><ol class="flex flex-col gap-1 -mx-1 lg:-mx-3" data-ip-list="{{ n }}"></ol><p class="sr-only" aria-live="polite" data-ip-now="{{ n }}"></p></div>
         </article>
     {%- endfor -%}
 

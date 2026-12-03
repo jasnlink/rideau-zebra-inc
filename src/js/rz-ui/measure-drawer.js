@@ -1,9 +1,10 @@
 // The measuring drawer: one question per screen, each with its animated guide; every valid answer is saved at once.
-// Open it with openMeasuring({ windowId?, startAt?, from: 'product'|'cart'|'page', product? }).
+// Open it with openMeasuring({ windowId?, startAt?, from: 'product'|'cart'|'page', product?, kind? }); kind 'curtain'
+// starts a new curtain without a product (the measuring page with "A curtain" chosen).
 import { createStore } from '../rz/store.js';
 import { parseLength, formatLength, toInches } from '../rz/units.js';
 import { widthToMake, heightToMake, expertToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN, CURTAIN, CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
-import { guideFor, stepRows, stepAnnouncement, stepRowLook } from '../rz/guides.js';
+import { guideFor } from '../rz/guides.js';
 import { drawerWords } from '../rz/drawer-words.js';
 import { othersOfKind, curtainFrom, blindFrom, curtainCandidates, blindCandidates } from '../rz/same-window.js';
 import { screensFor, resumeAt, nextAfter, unitLocked, startScreen } from '../rz/flow.js';
@@ -16,6 +17,7 @@ import { fitFor } from '../rz/fit.js';
 import { syncCartUI, formatMoney } from '../lib';
 import { loadGuides, guidesData } from './guide-loader.js';
 import { mountPlayer } from './guide-player.js';
+import { drawStepList } from './guide-steps.js';
 import { columnFor, COLUMN_CLASS } from '../rz/drawer-layout.js';
 import { ICON_SPIN, busy } from './busy';
 
@@ -137,82 +139,11 @@ function guidedBody(sc) {
     `<div class="lg:col-start-2 lg:mt-2">${sc.body}<div class="hidden lg:block mt-8" data-next-col>${sc.foot || ''}</div></div>` +
     '</div>';
 }
-const ICON_TICK = ICON_CHECK.replace('w-4 h-4 shrink-0 mt-0.5', 'w-3.5 h-3.5');
-// The guide's steps beside its picture: done ticked, the current one with its line, the rest to come. A step's row
-// plays that step. The rows are drawn once per guide and only their look changes as it plays, so a row that has focus
-// keeps it; one hidden line says the current step to a screen reader.
+// The guide's steps beside its picture (shared with the guide pages: ./guide-steps.js).
 function drawSteps(id, unit, current) {
-  const list = els.body.querySelector('[data-steps-list]');
-  const words = guidesData().guides[id];
-  if (!list || !words) return;
-  const rows = stepRows(words.steps, words.values, unit, current);
-  const key = `${id}|${unit}`;
-  const rebuilt = list.dataset.key !== key;
-  if (rebuilt) {
-    const show = (guidesData().player || {}).show || 'Show step {n}: {label}';
-    list.innerHTML = rows.map((r) => '<li>' +
-      `<button type="button" class="w-full flex gap-3 text-left rz-focus" data-show-step="${r.n - 1}" aria-label="${esc(show.replace('{n}', r.n).replace('{label}', r.name))}"><span data-dot></span><span data-name>${esc(r.name)}</span></button>` +
-      '<p class="mt-0.5 pl-9 text-sm" data-line hidden></p></li>').join('');
-    list.dataset.key = key;
-    list.querySelectorAll('[data-show-step]').forEach((b) => b.addEventListener('click', () => player && player.show(+b.getAttribute('data-show-step'))));
-    // (its height is reserved below, once the rows have their padding)
-  }
-  rows.forEach((r, i) => {
-    const li = list.children[i], look = stepRowLook(r.state);
-    if (!li) return;
-    li.className = look.row;
-    const btn = li.querySelector('[data-show-step]');
-    if (look.current) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
-    const dot = li.querySelector('[data-dot]');
-    dot.className = look.dot;
-    dot.innerHTML = look.tick ? ICON_TICK : String(r.n);
-    li.querySelector('[data-name]').className = look.name;
-    const line = li.querySelector('[data-line]');
-    const showing = !line.hidden;
-    line.textContent = r.line || '';
-    line.hidden = !r.line;
-    if (r.line && !showing) { line.classList.remove('rz-fade-in'); void line.offsetWidth; line.classList.add('rz-fade-in'); }
+  drawStepList(els.body.querySelector('[data-steps-list]'), {
+    id, unit, current, now: els.body.querySelector('[data-steps-now]'), onShow: (i) => player && player.show(i),
   });
-  if (rebuilt) reserveSteps(list, words, unit);
-  const now = els.body.querySelector('[data-steps-now]');
-  if (now) now.textContent = stepAnnouncement(rows);
-}
-// Only the current step shows its line, and lines differ in length: the list keeps the height of its tallest
-// moment, so the fields and Next under it never move while the guide plays. Measured with each step current in
-// turn (its line shown, its name in the current weight), again whenever the list's width changes.
-let stepsObserver = null;
-function reserveSteps(list, words, unit) {
-  const measure = () => {
-    const items = [...list.children];
-    list.style.minHeight = '';
-    const saved = items.map((li) => {
-      const line = li.querySelector('[data-line]'), name = li.querySelector('[data-name]');
-      return { line, name, text: line.textContent, hidden: line.hidden, cls: name.className };
-    });
-    saved.forEach((s) => { s.line.hidden = true; s.name.className = stepRowLook('next').name; });
-    const base = list.getBoundingClientRect().height;
-    let most = 0;
-    saved.forEach((s, i) => {
-      s.line.textContent = stepRows(words.steps, words.values, unit, i)[i].line || '';
-      s.line.hidden = false;
-      s.name.className = stepRowLook('now').name;
-      most = Math.max(most, list.getBoundingClientRect().height - base);
-      s.line.hidden = true;
-      s.name.className = stepRowLook('next').name;
-    });
-    saved.forEach((s) => { s.line.textContent = s.text; s.line.hidden = s.hidden; s.name.className = s.cls; });
-    list.style.minHeight = `${Math.ceil(base + most)}px`;
-  };
-  measure();
-  if (stepsObserver) stepsObserver.disconnect();
-  if (typeof ResizeObserver !== 'function') return;
-  let width = list.getBoundingClientRect().width;
-  stepsObserver = new ResizeObserver(() => {
-    if (!list.isConnected) { stepsObserver.disconnect(); return; }
-    const w = list.getBoundingClientRect().width;
-    if (Math.abs(w - width) > 1) { width = w; measure(); }
-  });
-  stepsObserver.observe(list);
 }
 // The last frame of a guide (the blind in place), as a picture for a choice tile.
 function drawLastFrames() {
@@ -268,7 +199,7 @@ const SCREENS = {
         `<p class="mt-4 px-3 py-2.5 rounded-md bg-brand-50 text-sm">${esc(T.note)}</p>` +
         sameWindow +
         (store.available ? '' : `<p class="mt-3 text-sm text-content-secondary">${esc(strings().storage_off)}</p>`) +
-        // Expert entry's one door inside the guide: last on its opening screen, named for pros. Never for a curtain
+        // Expert entry's one door inside the guide ("Already measured? Enter them all here"), last on its opening screen. Never for a curtain
         // (expert entry is blinds only), nor for a window already started.
         (curtain || d.id ? '' : `<p class="mt-6 pt-4 border-t border-content-light text-sm text-content-secondary">${esc(T.expert_lead)} ` +
           `<button type="button" data-expert class="font-semibold text-content underline underline-offset-2 rz-focus">${esc(T.expert_link)} →</button></p>`),
@@ -593,19 +524,21 @@ export function go(screen) {
 
 export function current() { return state; }
 
-export function openMeasuring({ windowId, startAt, from = 'page', product = null } = {}) {
+export function openMeasuring({ windowId, startAt, from = 'page', product = null, kind = null } = {}) {
   if (!init()) return;
   shownScreen = null; // the first screen of each opening fades in
   const win = windowId ? store.get(windowId) : null;
+  const curtain = kind === 'curtain' || !!(product && product.rules && product.rules.kind === 'curtain');
   state = {
     from,
     product,
     existing: !!win,
-    // A new window measured from a curtain's page is a curtain (its track, its width, its drop).
-    draft: win ? JSON.parse(JSON.stringify(win)) : { covers: null, mount: product && product.rules && product.rules.kind === 'curtain' ? 'curtain' : null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
+    // A new window measured from a curtain's page (or for a curtain on the measuring page) is a curtain: its track,
+    // its width, its drop.
+    draft: win ? JSON.parse(JSON.stringify(win)) : { covers: null, mount: curtain ? 'curtain' : null, unit: store.units(), sill: null, readings: { width: [], height: [] }, source: 'guided' },
   };
   // Expert entry: its own windows are edited there; its doors open it (or its gate, the first time on a device).
-  const start = startScreen({ win, startAt, remembered: store.expert(), curtainProduct: !!(product && product.rules && product.rules.kind === 'curtain') });
+  const start = startScreen({ win, startAt, remembered: store.expert(), curtainProduct: curtain });
   state.screen = start.screen;
   state.quickEdit = start.edit ? win.id : null;
   render();
@@ -647,12 +580,12 @@ function init() {
 export function initMeasuring() {
   document.documentElement.setAttribute('data-units', store.units());
   window.RZMeasure = { open: openMeasuring };
-  // Any element can open it: <button data-measure-open data-window-id="…" data-start-at="…">
+  // Any element can open it: <button data-measure-open data-window-id="…" data-start-at="…" data-kind="curtain">
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-measure-open]');
     if (!t) return;
     e.preventDefault();
-    openMeasuring({ windowId: t.getAttribute('data-window-id') || undefined, startAt: t.getAttribute('data-start-at') || undefined, from: t.getAttribute('data-from') || 'page' });
+    openMeasuring({ windowId: t.getAttribute('data-window-id') || undefined, startAt: t.getAttribute('data-start-at') || undefined, from: t.getAttribute('data-from') || 'page', kind: t.getAttribute('data-kind') });
   });
 }
 
@@ -874,8 +807,8 @@ registerScreen('done', () => {
       : r.action === 'keep' || r.action === 'swap' ? `<p class="mt-4 text-sm text-center" role="status">${esc(fmt(r.action === 'keep' || r.same ? T.updated_same : T.updated_new, { size, price: formatMoney(r.priceCents, { full: true }) }))}</p>`
       : r.action === 'refuse' ? `<p class="mt-4 px-3 py-2.5 rounded-md border border-amber-300 bg-amber-50 text-sm" role="status">${esc(fmt(r.reason === 'too-narrow' ? T.refused_narrow : T.refused_wide, r))}</p>`
       : r.action === 'error' ? problem(T.update_failed) : '';
-  } else if (state.from === 'cart' && cartHooks && !added && d.mount === 'curtain') {
-    // The cart's choices are blinds: a curtain is chosen on the curtains' page.
+  } else if ((state.from === 'cart' && cartHooks || state.from === 'page') && !added && d.mount === 'curtain') {
+    // The cart's choices are blinds, and a guide page has none: a curtain is chosen on the curtains' page.
     const C = strings().curtain;
     body += `<div class="mt-5 pt-4 border-t border-content-light"><p class="text-sm text-content-secondary text-center">${esc(display(d.width, d.unit))} × ${esc(display(d.height, d.unit))}</p>` +
       `<p class="mt-3 font-medium">${esc(C.done_choose)}</p>` +
@@ -898,7 +831,7 @@ registerScreen('done', () => {
     bind() {
       const sc = els.foot.querySelector('[data-see-cart]');
       if (sc) sc.addEventListener('click', () => window.RZDrawer.open('cart-drawer'));
-      els.foot.querySelector('[data-another]').addEventListener('click', () => openMeasuring({ from: state.from, product: state.product }));
+      els.foot.querySelector('[data-another]').addEventListener('click', () => openMeasuring({ from: state.from, product: state.product, kind: state.from === 'page' && d.mount === 'curtain' ? 'curtain' : null }));
     },
   };
 });

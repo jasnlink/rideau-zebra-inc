@@ -34,7 +34,7 @@ export const ORDER_LABELS = {
       "ceiling": "On the ceiling",
       "mark_to_floor": "from the mark to the floor",
       "ceiling_to_floor": "from the ceiling to the floor",
-      "expert_entry": "Expert entry",
+      "expert_entry": "Measurements entered directly",
       "from_trim_top": "from the top of the trim"
     }
   },
@@ -71,8 +71,11 @@ export const ORDER_LABELS = {
       "ceiling": "Au plafond",
       "mark_to_floor": "du repère jusqu’au plancher",
       "ceiling_to_floor": "du plafond jusqu’au plancher",
-      "expert_entry": "Saisie experte",
+      "expert_entry": "Mesures entrées directement",
       "from_trim_top": "à partir du haut du cadrage"
     }
   }
 };
+
+// Words an order line was once written with, still read back for blinds already in a cart.
+export const FORMER_WORDS = { expert_entry: ['Expert entry', 'Saisie experte'] };

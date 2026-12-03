@@ -610,22 +610,17 @@
     .rz-spin {
         animation: rzSpin 0.8s linear infinite;
     }
-    /* A guide player still loading its drawing: a grey card the size of the player it becomes
-       (caption box, drawing at 576:478, step buttons), so the page does not grow when it arrives */
-    :where([data-mp-player], [data-cg-player], [data-ip-player]):empty {
+    /* A guide's picture still loading on a guide page: a grey card the size of the picture it becomes (the drawing
+       at 576:478, its Pause / Replay row, its border), so the page does not grow when it arrives */
+    :where([data-mp-player], [data-ip-player]):empty {
         @apply rounded-md bg-surface-200;
-        padding-block: 7.5rem 2.75rem;
+        padding-bottom: calc(3.25rem + 2px);
         animation: rzSkeleton 1.4s ease-in-out infinite;
     }
-    :where([data-mp-player], [data-cg-player], [data-ip-player]):empty::before {
+    :where([data-mp-player], [data-ip-player]):empty::before {
         content: "";
         display: block;
         aspect-ratio: 576 / 478;
-    }
-    @media (min-width: 1024px) {
-        :where([data-mp-player], [data-cg-player], [data-ip-player]):empty {
-            padding-top: 6.5rem;
-        }
     }
     [data-mount-frame]:empty {
         animation: rzSkeleton 1.4s ease-in-out infinite;

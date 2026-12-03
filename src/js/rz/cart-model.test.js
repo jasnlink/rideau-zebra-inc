@@ -322,3 +322,12 @@ test('state lines: each waiting state', () => {
   assert.equal(lines[3].step, 'height');
   assert.equal(lines[3].win, win);
 });
+
+test('a blind already in a cart under the old expert words is still read as entered directly', () => {
+  const base = { 'Mount Type': 'Outside', Width: '45 ½ in', Height: '62 in', Depth: 'N/A' };
+  const en = ORDER_LABELS.en.keys.entry, fr = ORDER_LABELS.fr.keys.entry;
+  assert.equal(rebuildWindow({ key: 'k', properties: { ...base, 'Room name': 'Den', [en]: 'Measurements entered directly' } }, ORDER_LABELS).entry, 'expert');
+  assert.equal(rebuildWindow({ key: 'k', properties: { ...base, 'Room name': 'Den', [en]: 'Expert entry' } }, ORDER_LABELS).entry, 'expert');
+  assert.equal(rebuildWindow({ key: 'k', properties: { ...base, 'Nom de la pièce': 'Salon', [fr]: 'Mesures entrées directement' } }, ORDER_LABELS).entry, 'expert');
+  assert.equal(rebuildWindow({ key: 'k', properties: { ...base, 'Nom de la pièce': 'Salon', [fr]: 'Saisie experte' } }, ORDER_LABELS).entry, 'expert');
+});

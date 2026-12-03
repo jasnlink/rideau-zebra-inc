@@ -214,9 +214,6 @@
                             </label> {% endcomment %}
 
                             {% if rz_windows %}{% render 'component.your-windows' %}{% endif %}
-                            {%- if rz_curtain and pages['how-to-measure'] != blank -%}
-                                <p class="mt-3"><a class="rz-link font-semibold" href="{{ pages['how-to-measure'].url }}#curtain">{{ 'curtain_measure.link' | t }} <span aria-hidden="true">→</span></a></p>
-                            {%- endif -%}
                         {% endif %}
                         {% if product.has_only_default_variant == false %}
                             <div class="mt-6 hidden">

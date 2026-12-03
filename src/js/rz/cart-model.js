@@ -9,6 +9,7 @@ import { displayName } from './naming.js';
 import { windowKey } from './same-window.js';
 import { stepLeft } from './flow.js';
 import { parseLength, toInches } from './units.js';
+import { FORMER_WORDS } from './order-keys.js';
 
 // The donation: by its properties, or by its title as the cart drawer finds it.
 export function isDonation(item) {
@@ -27,7 +28,8 @@ function prop(item, labelsByLocale, key) {
   return null;
 }
 function isWord(value, labelsByLocale, word) {
-  return Object.values(labelsByLocale || {}).some((L) => L.words && fold(L.words[word]) === fold(value));
+  return Object.values(labelsByLocale || {}).some((L) => L.words && fold(L.words[word]) === fold(value))
+    || (FORMER_WORDS[word] || []).some((w) => fold(w) === fold(value));
 }
 // "35 ¼ in, the narrowest" → { value: 35.25, unit: 'in' }; "88,6 cm" → 88.6 cm; "N/A" → null.
 function size(text) {

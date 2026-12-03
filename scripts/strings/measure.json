@@ -28,8 +28,8 @@
       "unit_locked_in": "Measured in inches",
       "unit_locked_cm": "Measured in centimetres",
       "same_window": "Already measured this window for a curtain?",
-      "expert_lead": "Installer or designer?",
-      "expert_link": "Expert entry"
+      "expert_lead": "Already measured?",
+      "expert_link": "Enter them all here"
     },
     "mount": {
       "title": "Inside or outside the frame?",
@@ -157,7 +157,7 @@
       "back_to_cart": "Back to your cart"
     },
     "quick": {
-      "title": "Expert entry",
+      "title": "Enter your measurements",
       "lede": "One block per window. Nothing here checks your numbers.",
       "room": "Room",
       "which": "Which one (optional)",
@@ -238,8 +238,8 @@
       "same_window": "Already measured this window for a blind?"
     },
     "gate": {
-      "title": "Expert entry",
-      "lede": "For installers, designers and anyone who already measures for blinds.",
+      "title": "Enter your measurements",
+      "lede": "For when you already have your numbers.",
       "no_guide_lead": "No guide.",
       "no_guide": "Every window goes on one form, in inches or centimetres.",
       "no_checks_lead": "No checks.",
@@ -247,8 +247,8 @@
       "cut_lead": "Your numbers, cut as given.",
       "cut": "Type what you measured and we add the overlap, or type each blind’s finished size.",
       "tick": "I measure for blinds and know the difference between an inside and an outside mount.",
-      "note": "This device will remember it: next time, Measure a window opens expert entry.",
-      "open": "Open expert entry"
+      "note": "This device will remember it: next time, Measure a window opens this form straight away.",
+      "open": "Enter my measurements"
     }
   },
   "fr": {
@@ -280,8 +280,8 @@
       "unit_locked_in": "Mesurée en pouces",
       "unit_locked_cm": "Mesurée en centimètres",
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?",
-      "expert_lead": "Installateur ou designer?",
-      "expert_link": "Mode expert"
+      "expert_lead": "Vous avez déjà vos mesures?",
+      "expert_link": "Entrez-les toutes ici"
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
@@ -409,7 +409,7 @@
       "back_to_cart": "Retour à votre panier"
     },
     "quick": {
-      "title": "Mode expert",
+      "title": "Entrer vos mesures",
       "lede": "Un bloc par fenêtre. Vos mesures ne sont pas vérifiées ici.",
       "room": "Pièce",
       "which": "Laquelle (facultatif)",
@@ -490,8 +490,8 @@
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un store?"
     },
     "gate": {
-      "title": "Mode expert",
-      "lede": "Pour les installateurs, les designers et toute personne qui prend déjà des mesures pour des stores.",
+      "title": "Entrer vos mesures",
+      "lede": "Pour quand vous avez déjà vos mesures.",
       "no_guide_lead": "Pas de guide.",
       "no_guide": "Toutes vos fenêtres sur un seul formulaire, en pouces ou en centimètres.",
       "no_checks_lead": "Aucune vérification.",
@@ -499,8 +499,8 @@
       "cut_lead": "Coupé à vos mesures, telles quelles.",
       "cut": "Entrez ce que vous avez mesuré et nous ajoutons le débord, ou entrez les dimensions finales de chaque store.",
       "tick": "Je prends des mesures pour des stores et je connais la différence entre un montage intérieur et un montage extérieur.",
-      "note": "Cet appareil s’en souviendra\u00a0: la prochaine fois, «\u00a0Mesurer une fenêtre\u00a0» ouvrira le mode expert.",
-      "open": "Ouvrir le mode expert"
+      "note": "Cet appareil s’en souviendra\u00a0: la prochaine fois, «\u00a0Mesurer une fenêtre\u00a0» ouvrira directement ce formulaire.",
+      "open": "Entrer mes mesures"
     }
   }
 }

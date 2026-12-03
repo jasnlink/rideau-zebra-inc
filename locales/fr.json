@@ -47,12 +47,6 @@
       "returns_answer": "Retournez-le ou échangez-le dans les 30 jours pour un remboursement complet."
     }
   },
-  "curtain_measure": {
-    "title": "Mesurer pour un rideau",
-    "intro": "Un rideau se suspend à un rail. Mesurez la largeur que doit avoir le rail, puis la hauteur du rail jusqu’au ras du sol, que le rail soit fixé au mur ou au plafond.",
-    "or_ceiling": "Ou avec un rail au plafond",
-    "link": "Comment mesurer pour un rideau"
-  },
   "buy_bar": {
     "region": "Commander ce store",
     "colors": "Couleur",
@@ -298,7 +292,7 @@
     "how_to_measure": "Comment mesurer",
     "how_to_install": "Comment installer",
     "service_line": "Vous préférez les installer vous-même? Chaque étape est dans notre guide.",
-    "expert_entry": "Mode expert pour installateurs"
+    "expert_entry": "Entrer vos mesures"
   },
   "install_page": {
     "title": "Comment installer vos stores",
@@ -340,10 +334,12 @@
     "breadcrumb": "Comment mesurer",
     "lede": "Placez-vous devant la fenêtre avec un ruban à mesurer en acier. Chaque étape montre où le tenir et quelle mesure retenir. Si vous mesurez avec nous, nous enregistrons chaque mesure en cours de route, et chaque store affiche ensuite son prix pour votre fenêtre.",
     "measure": "Mesurer une fenêtre",
-    "expert_eyebrow": "Pour les installateurs et les designers d’intérieur",
-    "expert_title": "Mode expert",
-    "expert_text": "Toutes vos fenêtres sur un seul formulaire. Entrez ce que vous avez mesuré et nous ajoutons le chevauchement, comme le ferait le guide, ou entrez les dimensions finales de chaque store. Il n’y a pas de guide et rien ne vérifie vos mesures\u00a0: c’est pour les personnes qui mesurent déjà pour des stores.",
-    "expert_open": "Ouvrir le mode expert",
+    "expert_title": "Entrer vos mesures",
+    "expert_text": "Toutes vos fenêtres sur un seul formulaire. Entrez ce que vous avez mesuré et nous ajoutons le chevauchement, comme le ferait le guide, ou entrez les dimensions finales de chaque store. Il n’y a pas de guide et rien ne vérifie vos mesures\u00a0: prenez-les avec soin avant de commencer.",
+    "expert_open": "Entrer mes mesures",
+    "kind": "Vous mesurez pour",
+    "blind": "Un store",
+    "curtain": "Un rideau",
     "covering": "Que voulez-vous couvrir?",
     "window": "Une fenêtre",
     "patio": "Une porte-patio",
@@ -353,12 +349,20 @@
     "bottom": "En bas",
     "sill": "Un rebord",
     "no_sill": "Pas de rebord",
+    "track": "Le rail",
+    "wall": "Au mur",
+    "ceiling": "Au plafond",
     "unit": "Mesurer en",
     "tools": "Il vous faut un ruban à mesurer en acier (un ruban en tissu s’étire), un crayon et du papier.",
+    "tools_curtain": "Il vous faut un ruban à mesurer en acier (un ruban en tissu s’étire), un escabeau, un crayon et du papier.",
     "inside_title": "Montage intérieur",
     "inside_text": "Le store se place dans le cadre, pour un fini net et intégré. Il demande 2\u00a0¾\u00a0po (70\u00a0mm) de profondeur en haut; les stores zébrés Premium demandent 3\u00a0½\u00a0po (90\u00a0mm).",
     "outside_title": "Montage extérieur",
     "outside_text": "Le store se pose sur le cadrage autour de la fenêtre, un peu plus large que lui. Il convient à tous les cadres.",
+    "wall_title": "Rail au mur",
+    "wall_text": "Le rail se fixe au mur, juste au-dessus de la fenêtre et plus large que le cadrage. Le rideau tombe du rail jusqu’au ras du sol.",
+    "ceiling_title": "Rail au plafond",
+    "ceiling_text": "Le rail se fixe au plafond, pour la plus grande hauteur. Le rideau tombe du plafond jusqu’au ras du sol.",
     "step": "Étape {n}",
     "ready_title": "À votre tour de mesurer?",
     "ready_text": "Nous enregistrons chaque mesure en cours de route; vous pouvez arrêter et finir plus tard.",
@@ -412,6 +416,18 @@
       "measure_patio_outside_height": {
         "title": "Mesurez depuis le haut du cadrage",
         "rule": "Du haut du cadrage jusqu’au plancher. Commandez cette hauteur\u00a0: le store s’arrête au plancher."
+      },
+      "measure_curtain_width": {
+        "title": "Mesurez la largeur du rail",
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 8\u00a0po (20\u00a0cm) de chaque côté, pour que le rideau ouvert se regroupe à côté de la fenêtre et dégage toute la vitre."
+      },
+      "measure_curtain_drop": {
+        "title": "Mesurez du rail jusqu’au plancher",
+        "rule": "Faites un repère au mur 4\u00a0po (10\u00a0cm) au-dessus du haut du cadrage, là où ira le rail, puis mesurez du plancher jusqu’au repère. Nous retirons ½\u00a0po (1\u00a0cm), pour que le rideau tombe librement."
+      },
+      "measure_curtain_drop_ceiling": {
+        "title": "Mesurez du plafond jusqu’au plancher",
+        "rule": "Le rail se fixe au plafond. Mesurez du plancher jusqu’au plafond, à côté de la fenêtre. Nous retirons ½\u00a0po (1\u00a0cm), pour que le rideau s’arrête juste au-dessus du sol."
       }
     }
   },
@@ -711,8 +727,8 @@
       "unit_locked_in": "Mesurée en pouces",
       "unit_locked_cm": "Mesurée en centimètres",
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?",
-      "expert_lead": "Installateur ou designer?",
-      "expert_link": "Mode expert"
+      "expert_lead": "Vous avez déjà vos mesures?",
+      "expert_link": "Entrez-les toutes ici"
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
@@ -840,7 +856,7 @@
       "back_to_cart": "Retour à votre panier"
     },
     "quick": {
-      "title": "Mode expert",
+      "title": "Entrer vos mesures",
       "lede": "Un bloc par fenêtre. Vos mesures ne sont pas vérifiées ici.",
       "room": "Pièce",
       "which": "Laquelle (facultatif)",
@@ -921,8 +937,8 @@
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un store?"
     },
     "gate": {
-      "title": "Mode expert",
-      "lede": "Pour les installateurs, les designers et toute personne qui prend déjà des mesures pour des stores.",
+      "title": "Entrer vos mesures",
+      "lede": "Pour quand vous avez déjà vos mesures.",
       "no_guide_lead": "Pas de guide.",
       "no_guide": "Toutes vos fenêtres sur un seul formulaire, en pouces ou en centimètres.",
       "no_checks_lead": "Aucune vérification.",
@@ -930,8 +946,8 @@
       "cut_lead": "Coupé à vos mesures, telles quelles.",
       "cut": "Entrez ce que vous avez mesuré et nous ajoutons le débord, ou entrez les dimensions finales de chaque store.",
       "tick": "Je prends des mesures pour des stores et je connais la différence entre un montage intérieur et un montage extérieur.",
-      "note": "Cet appareil s’en souviendra\u00a0: la prochaine fois, «\u00a0Mesurer une fenêtre\u00a0» ouvrira le mode expert.",
-      "open": "Ouvrir le mode expert"
+      "note": "Cet appareil s’en souviendra\u00a0: la prochaine fois, «\u00a0Mesurer une fenêtre\u00a0» ouvrira directement ce formulaire.",
+      "open": "Entrer mes mesures"
     }
   },
   "guide_player": {
@@ -1832,7 +1848,7 @@
             "ceiling": "Au plafond",
             "mark_to_floor": "du repère jusqu’au plancher",
             "ceiling_to_floor": "du plafond jusqu’au plancher",
-            "expert_entry": "Saisie experte",
+            "expert_entry": "Mesures entrées directement",
             "from_trim_top": "à partir du haut du cadrage"
           },
           "reasons": {

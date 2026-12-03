@@ -1,8 +1,8 @@
-{%- comment -%} Placeholders for | replace, assigned in a tag: a '}' inside {{ }} ends the output tag early. {%- endcomment -%}{%- assign tok_n = '{n}' -%}
 {%- comment -%}
   How to measure (/pages/how-to-measure, template page.measure). For reading ahead, sharing and search; measuring
-  itself happens in the drawer, which the buttons open. The three choices swap every step's guide and words, with the
-  drawer's guide table (src/js/rz-ui/measure-page.js).
+  itself happens in the drawer, which the buttons open. The choices (a blind or a curtain, then a blind's covering,
+  mount and sill, or a curtain's track) swap every step's guide and words, with the drawer's guide table
+  (src/js/rz-ui/measure-page.js). /pages/how-to-measure#curtain opens with "A curtain" chosen.
 {%- endcomment -%}
 <div class="rz-container rz-section-gap text-content" data-measure-page>
     <nav class="text-sm text-content-secondary" aria-label="Breadcrumb"><a href="{{ routes.root_url }}" class="hover:underline">{{ 'sections.header.home' | t }}</a> / <span>{{ 'measure_page.breadcrumb' | t }}</span></nav>
@@ -20,23 +20,33 @@
     </div>
 
     <div class="mt-8 rz-card px-4 sm:px-5 py-4 flex flex-wrap items-end gap-x-8 gap-y-4">
+        {%- assign l = 'measure_page.kind' | t -%}{%- assign a = 'measure_page.blind' | t -%}{%- assign b = 'measure_page.curtain' | t -%}
+        {% render 'rz-choice', name: 'kind', label: l, a: 'blind', a_label: a, b: 'curtain', b_label: b, pressed: 'a' %}
         {%- assign l = 'measure_page.covering' | t -%}{%- assign a = 'measure_page.window' | t -%}{%- assign b = 'measure_page.patio' | t -%}
         {% render 'rz-choice', name: 'covers', label: l, a: 'window', a_label: a, b: 'patio', b_label: b, pressed: 'a' %}
         {%- assign l = 'measure_page.mount' | t -%}{%- assign a = 'measure_page.inside' | t -%}{%- assign b = 'measure_page.outside' | t -%}
         {% render 'rz-choice', name: 'mount', label: l, a: 'inside', a_label: a, b: 'outside', b_label: b, pressed: 'a' %}
         {%- assign l = 'measure_page.bottom' | t -%}{%- assign a = 'measure_page.sill' | t -%}{%- assign b = 'measure_page.no_sill' | t -%}
         {% render 'rz-choice', name: 'sill', label: l, a: 'sill', a_label: a, b: 'no-sill', b_label: b, pressed: 'a' %}
+        {%- comment -%} A curtain has no mount or sill, only a track: shown instead of those three when "A curtain" is chosen. {%- endcomment -%}
+        <div data-for-kind="curtain" hidden>
+            {%- assign l = 'measure_page.track' | t -%}{%- assign a = 'measure_page.wall' | t -%}{%- assign b = 'measure_page.ceiling' | t -%}
+            {% render 'rz-choice', name: 'track', label: l, a: 'wall', a_label: a, b: 'ceiling', b_label: b, pressed: 'a' %}
+        </div>
         <div>
             <p class="text-sm font-semibold">{{ 'measure_page.unit' | t }}</p>
             <div class="mt-1.5">{%- assign l = 'measure_page.unit' | t -%}{% render 'rz-unit-switch', label: l %}</div>
         </div>
-        <p class="text-sm text-content-secondary lg:ml-auto max-w-xs pb-1.5">{{ 'measure_page.tools' | t }}</p>
+        <p class="text-sm text-content-secondary lg:ml-auto max-w-xs pb-1.5" data-for-kind="blind">{{ 'measure_page.tools' | t }}</p>
+        <p class="text-sm text-content-secondary lg:ml-auto max-w-xs pb-1.5" data-for-kind="curtain" hidden>{{ 'measure_page.tools_curtain' | t }}</p>
     </div>
 
+    {%- comment -%} The two ways to mount a blind, or to hang a curtain's track, each with its finished look. {%- endcomment -%}
+    {%- assign tile_keys = 'inside,outside,wall,ceiling' | split: ',' -%}
     <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-        {%- for m in (1..2) -%}
-            {%- if m == 1 -%}{%- assign key = 'inside' -%}{%- else -%}{%- assign key = 'outside' -%}{%- endif -%}
-            <div class="rounded-md border border-content-light bg-surface-white p-3 flex gap-4 items-center" data-mount-tile="{{ key }}">
+        {%- for key in tile_keys -%}
+            {%- if forloop.index > 2 -%}{%- assign kind = 'curtain' -%}{%- else -%}{%- assign kind = 'blind' -%}{%- endif -%}
+            <div class="rounded-md border border-content-light bg-surface-white p-3 flex gap-4 items-center{% if kind == 'curtain' %} hidden{% endif %}" data-mount-tile="{{ key }}" data-for-kind="{{ kind }}"{% if kind == 'curtain' %} hidden{% endif %}>
                 <span class="w-24 sm:w-28 aspect-[6/5] shrink-0 overflow-hidden rounded-md bg-surface-100" data-mount-frame="{{ key }}"></span>
                 <div class="min-w-0">
                     <p class="font-semibold">{{ 'measure_page.' | append: key | append: '_title' | t }}</p>
@@ -51,36 +61,18 @@
     <div class="mt-4 pt-10 border-t border-content-tertiary text-center">
         <h2 class="rz-h2">{{ 'measure_page.ready_title' | t }}</h2>
         <p class="mt-3 text-content-secondary">{{ 'measure_page.ready_text' | t }}</p>
-        <button type="button" data-measure-open data-from="page" class="mt-6 rz-btn-md rz-btn-primary">{{ 'measure_page.measure' | t }}</button>
+        <button type="button" data-measure-open data-from="page" class="mt-6 rz-btn-md rz-btn-primary inline-flex items-center gap-2">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path fill="currentColor" d="M2.3 15.3 15.3 2.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-13 13a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 0-1.4Zm2.1.7 3.6 3.6L19.6 8 16 4.4l-1.3 1.3 1.6 1.6-1.4 1.4-1.6-1.6-1.2 1.2 1.6 1.6-1.4 1.4-1.6-1.6-1.2 1.2 1.6 1.6-1.4 1.4-1.6-1.6L4.4 16Z"/></svg>
+            <span>{{ 'measure_page.measure' | t }}</span>
+        </button>
     </div>
 
     {%- comment -%}
-        A curtain on a track: its own three guides (the track's width; the drop from a track on the wall, or on the
-        ceiling). src/js/rz-ui/measure-page.js fills each step list in the chosen unit and plays the guides.
+        Entering measurements directly (expert entry in the code), for whoever has their numbers and doesn't need the
+        steps: what it leaves out, before anyone clicks. Blinds only, so hidden while "A curtain" is chosen.
     {%- endcomment -%}
-    <section id="curtain" class="mt-16 pt-10 border-t border-content-tertiary scroll-mt-32" aria-labelledby="curtain-title" data-curtain-guides>
-        <h2 id="curtain-title" class="rz-h2">{{ 'curtain_measure.title' | t }}</h2>
-        <p class="mt-3 max-w-2xl text-content-secondary leading-relaxed">{{ 'curtain_measure.intro' | t }}</p>
-        <p class="mt-2 text-sm text-content-secondary">{{ 'measure_page.tools' | t }}</p>
-        {%- assign curtain_ids = 'measure-curtain-width,measure-curtain-drop,measure-curtain-drop-ceiling' | split: ',' -%}
-        {%- for id in curtain_ids -%}
-            {%- assign key = id | replace: '-', '_' -%}
-            {%- assign title_key = 'guide_animations.' | append: key | append: '.title' -%}
-            <article class="mt-10 pt-10 border-t border-content-light grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-start">
-                <div class="lg:order-2">
-                    <p class="text-xs font-semibold tracking-widest uppercase text-brand-600">{%- if forloop.last -%}{{ 'curtain_measure.or_ceiling' | t }}{%- else -%}{{ 'measure_page.step' | t | replace: tok_n, forloop.index }}{%- endif -%}</p>
-                    <h3 class="mt-1 rz-h3">{{ title_key | t }}</h3>
-                    <ol class="mt-4 flex flex-col gap-1.5 text-sm" data-cg-steps="{{ id }}"></ol>
-                </div>
-                <div class="lg:order-1 max-w-xl" data-cg-player="{{ id }}"></div>
-            </article>
-        {%- endfor -%}
-    </section>
-
-    {%- comment -%} Expert entry, for whoever read the steps and doesn't need them: who it's for and what it leaves out, before anyone clicks. {%- endcomment -%}
-    <section id="expert" class="mt-16 pt-10 border-t border-content-tertiary scroll-mt-32" aria-labelledby="expert-title">
-        <p class="text-xs font-semibold tracking-widest uppercase text-brand-600">{{ 'measure_page.expert_eyebrow' | t }}</p>
-        <h2 id="expert-title" class="mt-1 rz-h2">{{ 'measure_page.expert_title' | t }}</h2>
+    <section id="expert" class="mt-16 pt-10 border-t border-content-tertiary scroll-mt-32" aria-labelledby="expert-title" data-for-kind="blind">
+        <h2 id="expert-title" class="rz-h2">{{ 'measure_page.expert_title' | t }}</h2>
         <p class="mt-3 max-w-2xl text-content-secondary leading-relaxed">{{ 'measure_page.expert_text' | t }}</p>
         <button type="button" data-measure-open data-from="page" data-start-at="expert" class="mt-6 rz-btn-md rz-btn-outline inline-flex items-center gap-2">
             <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM7 12h10v2H7v-2Zm0 4h10v2H7v-2Zm0-8h5v2H7V8Z"/></svg>
