@@ -2670,6 +2670,12 @@
   },
   "components": {
     "faq": {
+      "item": {
+        "delivery": {
+          "question": "Quel est le délai de livraison?",
+          "answer": "La plupart des commandes partent en quelques jours ouvrables, et nous vous envoyons le suivi par courriel. La livraison est gratuite partout au Canada, sauf vers certaines régions éloignées; les commandes vers les États-Unis sont expédiées aux tarifs de Postes Canada. La livraison locale dans notre véhicule électrique est gratuite, tout comme le ramassage à Montréal ou à Longueuil, sur rendez-vous."
+        }
+      },
       "title": "Questions fréquentes",
       "items": {
         "1": {
@@ -2708,5 +2714,24 @@
         }
       }
     }
+  },
+  "item": {
+    "region": "Commander cet article",
+    "quantity": "Quantité",
+    "less": "Un de moins",
+    "more": "Un de plus",
+    "add": "Ajouter au panier",
+    "add_qty": "Ajouter {n} au panier",
+    "sold_out": "Épuisé",
+    "unavailable": "Pas offert dans cette combinaison",
+    "promise": "Livraison gratuite partout au Canada · Ramassage gratuit à Montréal ou à Longueuil · Retours sous 30\u00a0jours",
+    "specs_title": "Détails",
+    "dimensions": "Dimensions",
+    "weight": "Poids",
+    "materials": "Matériaux",
+    "care": "Entretien",
+    "works_with_title": "Compatible avec",
+    "see_blinds": "Voir ces stores →",
+    "accessories_for_this": "Accessoires pour ce store\u00a0:"
   }
 }

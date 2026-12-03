@@ -2663,6 +2663,12 @@
   },
   "components": {
     "faq": {
+      "item": {
+        "delivery": {
+          "question": "How long does delivery take?",
+          "answer": "Most orders ship within a few business days, and we email you the tracking when they do. Shipping is free across Canada, except to some remote areas; orders to the U.S. ship at Canada Post rates. Local delivery in our electric vehicle is free, and so is pickup in Montreal or Longueuil, by appointment."
+        }
+      },
       "title": "Frequently Asked Questions",
       "items": {
         "1": {
@@ -2701,5 +2707,24 @@
         }
       }
     }
+  },
+  "item": {
+    "region": "Order this item",
+    "quantity": "Quantity",
+    "less": "One fewer",
+    "more": "One more",
+    "add": "Add to cart",
+    "add_qty": "Add {n} to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Not available in this combination",
+    "promise": "Free shipping across Canada · Free pickup in Montreal or Longueuil · 30-day returns",
+    "specs_title": "Details",
+    "dimensions": "Dimensions",
+    "weight": "Weight",
+    "materials": "Materials",
+    "care": "Care",
+    "works_with_title": "Works with",
+    "see_blinds": "See these blinds →",
+    "accessories_for_this": "Accessories for this blind:"
   }
 }
