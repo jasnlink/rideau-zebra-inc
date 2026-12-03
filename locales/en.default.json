@@ -164,7 +164,7 @@
     "seo": {
       "home": "Home",
       "title": "Zebra and blackout blinds made to measure | Rideau Zebra",
-      "description": "Zebra, blackout and premium blinds and curtains, made to measure. Most orders arrive within 3 weeks. Free shipping across Canada, free pickup in Montreal."
+      "description": "Zebra, blackout and premium blinds and curtains, made to measure. Most orders arrive within 3 weeks. Free shipping across Canada, free pickup in Montreal or Longueuil."
     },
     "menu_all": "See the whole catalog"
   },
@@ -492,7 +492,7 @@
       "delivery_answer": "Made to measure, and most orders arrive within 3 weeks. When your order comes in, we call or email you to confirm the details, and we email you when it’s on its way.",
       "delivery_1": "Free shipping across Canada",
       "delivery_2": "Free pickup in Montreal or Longueuil, by appointment: choose pickup at checkout and we’ll set a time",
-      "delivery_3": "Local delivery in our electric vehicle, from Laval to the South Shore",
+      "delivery_3": "Free local delivery in our electric vehicle, from Laval to the South Shore",
       "delivery_link": "Shipping policy",
       "warranty": "Warranty & returns",
       "warranty_closed": "2-year warranty and 30-day returns",
@@ -1837,8 +1837,8 @@
         },
         "have_us_install": "Have us install your blinds (+ {{ installPrice }} each)",
         "highlight_badges": {
-          "0": "Fixed-rate shipping to the rest of Canada and the U.S.",
-          "1": "Carbon-neutral local delivery"
+          "0": "Free shipping across Canada",
+          "1": "Free local delivery by electric vehicle"
         },
         "highlights": {
           "tab_title": "Highlights",
@@ -1872,8 +1872,8 @@
         "warranty_returns": {
           "tab_title": "Warranty & Returns",
           "warranty": {
-            "title": "Guaranteed quality with our two-year comprehensive warranty",
-            "0": "Our cordless zebra blinds are backed by a comprehensive warranty that guarantees top-quality products and outstanding service. We are committed to providing you with durable materials and excellent craftsmanship, and our two-year limited warranty covers any defects.",
+            "title": "A two-year warranty on every blind",
+            "0": "Our cordless zebra blinds are covered by a two-year limited warranty against any defect in materials or workmanship. We use durable materials and make each blind with care.",
             "1": "If you encounter any issues, please contact our customer service team, and we will be happy to assist you with repair or replacement to ensure your complete satisfaction."
           },
           "returns": {
@@ -1886,13 +1886,13 @@
           "tab_title": "Pickup & Delivery",
           "pickup": {
             "title": "Pickup",
-            "0": "Free local pickup in Montreal, by appointment only. Choose pickup at checkout and we’ll set up a time with you."
+            "0": "Free pickup in Montreal or Longueuil, by appointment. You can also see our blinds in person at either location, by appointment. Choose pickup at checkout and we’ll set up a time with you."
           },
           "delivery": {
             "title": "Delivery",
-            "0": "We provide carbon-neutral local delivery using our electric vehicle for all orders within our service area, contributing to a greener environment.",
+            "0": "Local delivery is free within our service area. We deliver in our own electric vehicle.",
             "1": "We deliver to Montreal, Longueuil, Brossard, Sainte-Julie, Saint-Bruno, Mercier, La Prairie, Carignan, Chambly, Sainte-Catherine, Saint-Constant, Boucherville, Laval, and many more. Contact us to know more.",
-            "2": "We ship to the rest of Canada and the U.S. at a fixed rate."
+            "2": "Shipping to the rest of Canada is free, except to some remote areas. Orders to the U.S. ship at Canada Post rates."
           }
         },
         "color_selector": {
@@ -2066,8 +2066,8 @@
             "description": "Each blind is crafted with attention to detail, using high-grade materials that not only last but also enhance the comfort and style of your spaces."
           },
           "warranty": {
-            "title": "Comprehensive 2-year warranty",
-            "description": "Confidence in our craftsmanship allows us to offer a comprehensive 2-year warranty. This warranty covers any defects in materials or workmanship, giving you peace of mind with your purchase."
+            "title": "2-year warranty",
+            "description": "We trust our craftsmanship, so every blind comes with a 2-year limited warranty. It covers any defect in materials or workmanship."
           },
           "custom_made": {
             "title": "100% Custom Made to Fit Your Windows",
@@ -2163,8 +2163,8 @@
       "showcase_8": {
         "title": "What sets us apart",
         "block_1": {
-          "title": "We ship Canada-wide and to the U.S.",
-          "description": "Our products ship at a fixed rate to the rest of Canada and the U.S."
+          "title": "Free shipping across Canada",
+          "description": "Shipping is free everywhere in Canada, except to some remote areas. U.S. orders ship at Canada Post rates."
         },
         "block_2": {
           "title": "Made to order",
@@ -2596,7 +2596,7 @@
           "text": "Returns and Exchanges: We have a hassle-free returns and exchanges policy, as outlined in our Return and Exchange Policy."
         },
         "item6": {
-          "text": "Warranty: All of our products come with a 1-year warranty from the date of delivery. If you receive a damaged or defective product, please contact us for a replacement."
+          "text": "Warranty: All of our products come with a 2-year warranty from the date of delivery. If you receive a damaged or defective product, please contact us for a replacement."
         },
         "item7": {
           "text": "Intellectual Property: The content of the rideauzebra.ca website is protected by copyright and trademark laws. You may not use any content from the website without our express written permission."
@@ -2613,18 +2613,18 @@
       }
     },
     "shipping_policy": {
-      "title": "Local Delivery and Pickup Policy",
-      "intro_html": "We are committed to providing our customers with the best shopping experience, including fast carbon-neutral local delivery and a $25 flat-rate delivery for other orders.",
+      "title": "Shipping, Delivery and Pickup Policy",
+      "intro_html": "Here is how you can get your order: free shipping across Canada, free local delivery in our electric vehicle, and free pickup by appointment in Montreal or Longueuil.",
       "list": {
-        "item1_html": "Carbon-Neutral Local Delivery: We offer carbon-neutral local delivery for orders in most areas.",
-        "item2_html": "Flat-Rate Delivery: A $25 flat-rate delivery fee applies to all delivery orders.",
-        "item3_html": "Delivery Time: We take pride in offering the best quality products. Every order is made to your measurements, and most orders arrive within 3 weeks. This allows us to offer the highest quality products at the most competitive prices.",
+        "item1_html": "Local Delivery: Local delivery is free within our service area. We deliver in our own electric vehicle, with zero emissions.",
+        "item2_html": "Shipping in Canada: Shipping is free everywhere in Canada, except to some remote areas. Orders to the U.S. ship at Canada Post rates.",
+        "item3_html": "Delivery Time: Every order is made to your measurements, and most orders arrive within 3 weeks.",
         "item4_html": "Order Confirmation: We will confirm your order and keep you updated via calls and emails. Your order status will be updated accordingly.",
         "item5_html": "Custom and Import Duties: Please note that import duties, taxes, and charges are included in the item price or delivery cost for Canadian customers. If shipping outside of Canada, these charges are the buyer’s responsibility.",
-        "item6_html": "Local Pickup: We offer free local pickup for our customers. If you prefer to pick up your order, please select the local pickup option during checkout.",
+        "item6_html": "Pickup and Showroom: Pickup is free in Montreal and Longueuil, by appointment. You can also see our blinds in person at either location, by appointment. To pick up your order, choose pickup at checkout and we’ll set up a time with you.",
         "item7_html": "Customer Service: If you have any questions or concerns about your order, please contact our customer service team at <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca<\/a>. We will be happy to assist you."
       },
-      "conclusion_html": "We hope you enjoy your shopping experience with rideauzebra.ca and we look forward to serving you again soon!"
+      "conclusion_html": "We hope you enjoy shopping at rideauzebra.ca, and we look forward to serving you again."
     },
     "return_exchange_policy": {
       "title": "Hassle-Free Return and Exchange Policy",

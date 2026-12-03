@@ -164,7 +164,7 @@
     "seo": {
       "home": "Accueil",
       "title": "Stores zébrés et occultants sur mesure | Rideau Zebra",
-      "description": "Stores zébrés, occultants et Premium, et rideaux, sur mesure. La plupart des commandes arrivent en 3 semaines ou moins. Livraison gratuite au Canada, ramassage gratuit à Montréal."
+      "description": "Stores zébrés, occultants et Premium, et rideaux, sur mesure. La plupart des commandes arrivent en 3 semaines ou moins. Livraison gratuite au Canada, ramassage gratuit à Montréal ou à Longueuil."
     },
     "menu_all": "Voir tout le catalogue"
   },
@@ -492,7 +492,7 @@
       "delivery_answer": "Fabriqué sur mesure, et la plupart des commandes arrivent en 3 semaines ou moins. Dès que nous recevons votre commande, nous vous appelons ou vous écrivons pour confirmer les détails, et nous vous écrivons quand elle est en route.",
       "delivery_1": "Livraison gratuite partout au Canada",
       "delivery_2": "Ramassage gratuit à Montréal ou à Longueuil, sur rendez-vous\u00a0: choisissez le ramassage au paiement et nous fixerons un moment",
-      "delivery_3": "Livraison locale dans notre véhicule électrique, de Laval à la Rive-Sud",
+      "delivery_3": "Livraison locale gratuite dans notre véhicule électrique, de Laval à la Rive-Sud",
       "delivery_link": "Politique d’expédition",
       "warranty": "Garantie et retours",
       "warranty_closed": "Garantie de 2 ans et retours dans les 30 jours",
@@ -1838,8 +1838,8 @@
         },
         "have_us_install": "Faites installer vos stores par nous (+ {{ installPrice }} chacun)",
         "highlight_badges": {
-          "0": "Expédition à taux fixe vers le reste du Canada et les É.-U.",
-          "1": "Livraison locale zéro émission"
+          "0": "Livraison gratuite partout au Canada",
+          "1": "Livraison locale gratuite en véhicule électrique"
         },
         "highlights": {
           "tab_title": "Points forts",
@@ -1873,8 +1873,8 @@
         "warranty_returns": {
           "tab_title": "Garantie et retours",
           "warranty": {
-            "title": "Une qualité assurée par notre garantie complète de 2 ans",
-            "0": "Nos stores zébrés sans cordon sont couverts par une garantie complète, gage de produits de qualité et d’un service attentionné. Nous nous engageons à vous fournir des matériaux durables et une fabrication soignée, et notre garantie limitée de deux ans couvre tout défaut.",
+            "title": "Une garantie de 2 ans sur chaque store",
+            "0": "Nos stores zébrés sans cordon sont couverts par une garantie limitée de 2 ans contre tout défaut de matériaux ou de fabrication. Nous choisissons des matériaux durables et fabriquons chaque store avec soin.",
             "1": "En cas de problème, communiquez avec notre service à la clientèle\u00a0: nous nous occuperons volontiers de la réparation ou du remplacement, pour votre entière satisfaction."
           },
           "returns": {
@@ -1887,13 +1887,13 @@
           "tab_title": "Ramassage et livraison",
           "pickup": {
             "title": "Ramassage",
-            "0": "Ramassage local gratuit à Montréal, sur rendez-vous seulement. Choisissez le ramassage au paiement et on fixe un moment avec vous."
+            "0": "Ramassage gratuit à Montréal ou à Longueuil, sur rendez-vous. Vous pouvez aussi voir nos stores en personne à l’un ou l’autre endroit, sur rendez-vous. Choisissez le ramassage au paiement et nous fixerons un moment avec vous."
           },
           "delivery": {
             "title": "Livraison",
-            "0": "Nous livrons toutes les commandes de notre zone de service avec notre véhicule électrique. Une livraison locale zéro émission, pour un environnement plus vert.",
+            "0": "La livraison locale est gratuite dans notre zone de service. Nous livrons avec notre propre véhicule électrique.",
             "1" : "Nous livrons à Montréal, Longueuil, Brossard, Sainte-Julie, Saint-Bruno, Mercier, La Prairie, Carignan, Chambly, Sainte-Catherine, Saint-Constant, Boucherville, Laval et bien d’autres. Contactez-nous pour en savoir plus.",
-            "2": "Nous expédions vers le reste du Canada et les É.-U. à taux fixe."
+            "2": "L’expédition vers le reste du Canada est gratuite, sauf vers certaines régions éloignées. Les commandes vers les États-Unis sont expédiées aux tarifs de Postes Canada."
           }
 
         },
@@ -1912,11 +1912,11 @@
       },
       "see_also": "À voir aussi\u00a0:",
       "cant_find_your_fit": "Vous ne trouvez pas votre taille?",
-      "looking_for_more_1": "Vous ne savez pas par où commencer\u00a0?",
+      "looking_for_more_1": "Vous ne savez pas par où commencer?",
       "looking_for_more_2": "On vous guide pour tout — couleurs, mesures, installation. Choisissez le moment qui vous convient.",
       "plan_a_meeting": "Réserver un appel gratuit de 15 min",
       "plan_a_meeting_sub": "Sans pression. Sans engagement.",
-      "prefer_text": "Vous préférez écrire\u00a0?",
+      "prefer_text": "Vous préférez écrire?",
       "place_a_custom_order": "Passer une commande sur mesure",
       "email_us": "Nous envoyer un courriel",
       "or": "ou",
@@ -2071,8 +2071,8 @@
             "description": "Chaque store est fabriqué avec soin à partir de matériaux de qualité, durables, qui ajoutent au confort et au style de vos pièces."
           },
           "warranty": {
-            "title": "Garantie complète de 2 ans",
-            "description": "Parce que nous avons confiance en notre savoir-faire, nous offrons une garantie complète de 2 ans. Elle couvre tout défaut de matériaux ou de fabrication\u00a0: vous achetez l’esprit tranquille."
+            "title": "Garantie de 2 ans",
+            "description": "Nous avons confiance en notre savoir-faire\u00a0: chaque store est couvert par une garantie limitée de 2 ans contre tout défaut de matériaux ou de fabrication."
           },
           "custom_made": {
             "title": "Fabriqués sur mesure",
@@ -2168,8 +2168,8 @@
       "showcase_8": {
         "title": "Ce qui nous distingue",
         "block_1": {
-          "title": "Nous expédions partout au Canada et aux É.-U.",
-          "description": "Nos produits sont expédiés à taux fixe vers le reste du Canada et les É.-U."
+          "title": "Livraison gratuite partout au Canada",
+          "description": "La livraison est gratuite partout au Canada, sauf vers certaines régions éloignées. Les commandes vers les États-Unis sont expédiées aux tarifs de Postes Canada."
         },
         "block_2": {
           "title": "Faits sur mesure",
@@ -2469,7 +2469,7 @@
       "cancel": "Annuler",
       "create_account": "Créer un compte",
       "email": "Courriel",
-      "forgot_password": "Mot de passe oublié ?",
+      "forgot_password": "Mot de passe oublié?",
       "guest_continue": "Continuer",
       "guest_title": "Continuer sans compte",
       "password": "Mot de passe",
@@ -2585,50 +2585,50 @@
     },
     "terms_of_service": {
       "title": "Conditions d’utilisation",
-      "introduction": "En utilisant le site rideauzebra.ca et en passant une commande, vous vous engagez à respecter les conditions générales suivantes:",
+      "introduction": "En utilisant le site rideauzebra.ca et en passant une commande, vous vous engagez à respecter les conditions générales suivantes\u00a0:",
       "list": {
         "item1": {
-          "text": "Informations sur les produits: Nous nous efforçons de décrire nos produits aussi précisément que possible sur notre site Web. Cependant, nous ne garantissons pas que les descriptions soient exemptes d’erreurs."
+          "text": "Informations sur les produits\u00a0: Nous nous efforçons de décrire nos produits aussi précisément que possible sur notre site Web. Cependant, nous ne garantissons pas que les descriptions soient exemptes d’erreurs."
         },
         "item2": {
-          "text": "Traitement des commandes: Nous traiterons votre commande dans le délai indiqué sur le site Web. Nous nous réservons le droit d’annuler ou de refuser toute commande qui semble suspecte ou frauduleuse."
+          "text": "Traitement des commandes\u00a0: Nous traiterons votre commande dans le délai indiqué sur le site Web. Nous nous réservons le droit d’annuler ou de refuser toute commande qui semble suspecte ou frauduleuse."
         },
         "item3": {
-          "text": "Paiement: Nous acceptons les modes de paiement indiqués sur le site Web. Nous ne vous facturerons pas tant que nous n’aurons pas expédié votre commande."
+          "text": "Paiement\u00a0: Nous acceptons les modes de paiement indiqués sur le site Web. Nous ne vous facturerons pas tant que nous n’aurons pas expédié votre commande."
         },
         "item4": {
-          "text": "Expédition et livraison: Nous expédierons votre commande à l’adresse indiquée dans votre commande. Les frais d’expédition seront calculés et affichés lors du paiement. Nous ne sommes pas responsables des retards d’expédition ou de livraison causés par le transporteur."
+          "text": "Expédition et livraison\u00a0: Nous expédierons votre commande à l’adresse indiquée dans votre commande. Les frais d’expédition seront calculés et affichés lors du paiement. Nous ne sommes pas responsables des retards d’expédition ou de livraison causés par le transporteur."
         },
         "item5": {
-          "text": "Retours et échanges: Nous offrons les retours et les échanges sans tracas, comme le précise notre Politique de retour et d’échange."
+          "text": "Retours et échanges\u00a0: Nous offrons les retours et les échanges sans tracas, comme le précise notre Politique de retour et d’échange."
         },
         "item6": {
-          "text": "Garantie: Tous nos produits sont garantis 1 an à compter de la date de livraison. Si vous recevez un produit endommagé ou défectueux, veuillez communiquer avec nous pour le faire remplacer."
+          "text": "Garantie\u00a0: Tous nos produits sont garantis 2 ans à compter de la date de livraison. Si vous recevez un produit endommagé ou défectueux, veuillez communiquer avec nous pour le faire remplacer."
         },
         "item7": {
-          "text": "Propriété intellectuelle: Le contenu du site rideauzebra.ca est protégé par les lois sur le droit d’auteur et les marques de commerce. Vous ne pouvez pas utiliser de contenu du site sans notre autorisation écrite expresse."
+          "text": "Propriété intellectuelle\u00a0: Le contenu du site rideauzebra.ca est protégé par les lois sur le droit d’auteur et les marques de commerce. Vous ne pouvez pas utiliser de contenu du site sans notre autorisation écrite expresse."
         },
         "item8": {
-          "text": "Limitation de responsabilité: Nous ne pourrons être tenus responsables des dommages découlant de l’utilisation de notre site Web ou de nos produits."
+          "text": "Limitation de responsabilité\u00a0: Nous ne pourrons être tenus responsables des dommages découlant de l’utilisation de notre site Web ou de nos produits."
         },
         "item9": {
-          "text": "Loi applicable: Ces conditions générales seront régies par les lois du Canada."
+          "text": "Loi applicable\u00a0: Ces conditions générales seront régies par les lois du Canada."
         },
         "item10": {
-          "text": "Modifications des conditions d’utilisation: Nous nous réservons le droit de modifier ces conditions générales à tout moment."
+          "text": "Modifications des conditions d’utilisation\u00a0: Nous nous réservons le droit de modifier ces conditions générales à tout moment."
         }
       }
     },
     "shipping_policy": {
-      "title": "Politique de livraison locale et de ramassage",
-      "intro_html": "Nous nous engageons à offrir à notre clientèle la meilleure expérience de magasinage possible, notamment une livraison locale rapide et neutre en carbone et une livraison à tarif fixe de 25\u00a0$ pour les commandes de livraison.",
+      "title": "Politique d’expédition, de livraison et de ramassage",
+      "intro_html": "Voici comment recevoir votre commande\u00a0: livraison gratuite partout au Canada, livraison locale gratuite dans notre véhicule électrique et ramassage gratuit sur rendez-vous à Montréal ou à Longueuil.",
       "list": {
-        "item1_html": "Livraison locale zéro émission\u00a0: Nous offrons une livraison locale neutre en carbone pour les commandes dans la plupart des régions.",
-        "item2_html": "Livraison à tarif fixe\u00a0: Des frais de livraison fixes de 25\u00a0$ s’appliquent à toutes les commandes livrées.",
-        "item3_html": "Délai de livraison\u00a0: Nous sommes fiers d’offrir des produits de la meilleure qualité. Chaque commande est fabriquée à vos mesures, et la plupart des commandes arrivent dans un délai de 3 semaines. Cela nous permet d’offrir des produits de la plus haute qualité aux prix les plus compétitifs.",
+        "item1_html": "Livraison locale\u00a0: La livraison locale est gratuite dans notre zone de service. Nous livrons avec notre propre véhicule électrique, sans émissions.",
+        "item2_html": "Expédition au Canada\u00a0: L’expédition est gratuite partout au Canada, sauf vers certaines régions éloignées. Les commandes vers les États-Unis sont expédiées aux tarifs de Postes Canada.",
+        "item3_html": "Délai de livraison\u00a0: Chaque commande est fabriquée à vos mesures, et la plupart des commandes arrivent en 3 semaines ou moins.",
         "item4_html": "Confirmation de commande\u00a0: Nous confirmerons votre commande et vous tiendrons au courant par téléphone et par courriel. L’état de votre commande sera mis à jour en conséquence.",
         "item5_html": "Droits de douane et d’importation\u00a0: Veuillez noter que les droits de douane, les taxes et les frais sont inclus dans le prix de l’article ou le coût de la livraison pour la clientèle canadienne. Pour une expédition hors du Canada, ces frais sont à votre charge.",
-        "item6_html": "Ramassage local\u00a0: Nous offrons le ramassage local gratuit. Si vous préférez venir chercher votre commande, veuillez sélectionner l’option de ramassage local au moment du paiement.",
+        "item6_html": "Ramassage et salle d’exposition\u00a0: Le ramassage est gratuit à Montréal et à Longueuil, sur rendez-vous. Vous pouvez aussi voir nos stores en personne à l’un ou l’autre endroit, sur rendez-vous. Pour ramasser votre commande, choisissez le ramassage au paiement et nous fixerons un moment avec vous.",
         "item7_html": "Service à la clientèle\u00a0: Si vous avez des questions ou des préoccupations concernant votre commande, veuillez contacter notre équipe du service à la clientèle à l’adresse <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca<\/a>. Nous serons heureux de vous aider."
       },
       "conclusion_html": "Nous espérons que vous apprécierez votre expérience de magasinage sur rideauzebra.ca et nous aurons plaisir à vous servir de nouveau."
@@ -2663,37 +2663,37 @@
       "title": "Questions fréquentes",
       "items": {
         "1": {
-          "question": "Quel est le délai de livraison\u00a0?",
+          "question": "Quel est le délai de livraison?",
           "answer": "La plupart des commandes arrivent en 3 semaines ou moins. Dès que nous recevons votre commande, nous vous appelons ou vous écrivons pour confirmer les détails, puis nous fabriquons vos stores à vos mesures. Nous vous écrivons quand ils sont prêts ou en route, avec le numéro de suivi lorsqu’ils sont expédiés. La livraison est gratuite partout au Canada, et le ramassage est gratuit à Montréal ou à Longueuil, sur rendez-vous."
         },
         "2": {
-          "question": "Quelle est votre politique de retour\u00a0?",
+          "question": "Quelle est votre politique de retour?",
           "answer": "Nous offrons une politique de retour et d’échange de 30 jours. Les articles doivent être neufs et inutilisés, avec toutes leurs étiquettes et leur emballage d’origine. L’expédition du retour est gratuite, et les remboursements sont traités dans un délai de 7 à 10 jours ouvrables."
         },
         "3": {
-          "question": "Quelle garantie offrez-vous\u00a0?",
+          "question": "Quelle garantie offrez-vous?",
           "answer": "Nos produits sont couverts par une garantie limitée de deux ans contre tout défaut de matériaux ou de fabrication. Contactez-nous directement en cas de problème — nous garantissons chaque article que nous vendons."
         },
         "4": {
-          "question": "Comment puis-je vous contacter\u00a0?",
+          "question": "Comment puis-je vous contacter?",
           "answer": "Écrivez-nous à contact@rideauzebra.ca ou appelez-nous au (450) 912-9327. Vous pouvez aussi réserver une consultation gratuite sur notre site. Nous répondons dans un délai d’un jour ouvrable."
         }
       },
       "blinds": {
         "1": {
-          "question": "Comment mesurer mes fenêtres\u00a0?",
+          "question": "Comment mesurer mes fenêtres?",
           "answer": "Utilisez un ruban à mesurer en acier. Mesurez la largeur trois fois, en haut, au milieu et en bas, et commandez la plus étroite; mesurez la hauteur trois fois et commandez la plus longue. La porte-patio fait exception\u00a0: commandez la hauteur la plus courte, pour que le store dégage le plancher."
         },
         "2": {
-          "question": "Puis-je installer les stores moi-même\u00a0?",
+          "question": "Puis-je installer les stores moi-même?",
           "answer": "Oui. L’installation se fait en deux étapes simples\u00a0: poser les supports, puis enclencher le store. Il vous faut une perceuse, un tournevis, un ruban à mesurer et un crayon; les supports, les vis et les chevilles sont dans la boîte. Vous préférez ne pas le faire? Nous l’installons pour 60 $ par store à Montréal, sur la Rive-Nord et sur la Rive-Sud."
         },
         "3": {
-          "question": "Vos stores sont-ils sécuritaires pour les enfants et les animaux\u00a0?",
+          "question": "Vos stores sont-ils sécuritaires pour les enfants et les animaux?",
           "answer": "Oui. Nos stores sont sans cordon\u00a0: aucun cordon ne pend, ce qui les rend sécuritaires dans une maison avec des enfants et des animaux."
         },
         "4": {
-          "question": "Offrez-vous des stores motorisés\u00a0?",
+          "question": "Offrez-vous des stores motorisés?",
           "answer": "Oui. Nous offrons des stores zébrés motorisés avec télécommande. Ils sont idéaux pour les fenêtres difficiles d’accès et les maisons intelligentes."
         }
       }

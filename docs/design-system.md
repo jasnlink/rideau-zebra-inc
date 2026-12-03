@@ -74,7 +74,7 @@ supplies English words, English pages use the family name plus a plain purpose l
 
 - Local delivery and installation: Montreal, Laval, Longueuil and the North and South Shores.
 - Fixed-rate shipping to the rest of Canada and the US.
-- Pickup: 1915 rue Poupart, Montréal QC H2K 3H1, by appointment.
+- Pickup: 1915 rue Poupart, Montréal QC H2K 3H1, by appointment. Longueuil too (address not yet on the site).
 - The owner's plan mentions a Longueuil showroom, which conflicts with the pickup address (section 12).
 
 **Proof we may use**
@@ -87,12 +87,20 @@ supplies English words, English pages use the family name plus a plain purpose l
 | Orbis Canada donation | Real and opt-in. "Every order supports Orbis" is not accurate. |
 | Lead time 1–2 weeks, free pickup by appointment, $60 installation per blind | From the FAQ and products. The product description still says $50. |
 
+**Confirmed by the owner (2026-12-03):**
+
+- **Shipping:** free across Canada, except some remote areas. U.S. orders ship at Canada Post rates. Never "fixed rate"
+  or "$25".
+- **Pickup and showroom:** free, by appointment, in Montréal and in Longueuil. Shopify only has the Montréal location,
+  so checkout offers Montréal alone until Longueuil is added.
+- **Local delivery:** free within the service area, in the store's own electric vehicle. Say "electric vehicle" /
+  "véhicule électrique" or "zero emissions" / "sans émissions"; never "carbon-neutral" or "neutre en carbone".
+- **Warranty:** 2 years, limited, against defects in materials or workmanship. Not "comprehensive" / "complète".
+- **Returns:** 30 days for a refund. Whether return shipping is free is not confirmed; don't add "free" where it isn't
+  already.
+
 **Do not use until the owner confirms:**
 
-- **Warranty:** 1 year in the Terms, 2 years elsewhere.
-- **Returns:** free 30-day returns on made-to-measure goods.
-- **Delivery:** $25, or free.
-- **Delivery emissions:** "carbon-neutral" in English, "zéro émission" in French.
 - **Lifespan:** "10+ years".
 - **Sourcing:** "local suppliers".
 - **Support:** "respond within one business day".
@@ -819,10 +827,7 @@ Two intended changes:
    the 2-column tablet product grid and locale-aware FR prices.
 2. **English need words** for Lumière, Obscurité, Sobriété and Raffinement, or English pages use family names only.
 3. **Claims:**
-   - warranty: 1 or 2 years
-   - returns on made-to-measure goods
-   - delivery: $25 or free
-   - "carbon-neutral" / "zéro émission"
+   - free return shipping
    - "10+ years"
    - "local suppliers"
    - "one business day"
