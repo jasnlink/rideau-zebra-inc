@@ -35,6 +35,14 @@
   "sources": [],
   "notes_for_owner": [
     "The French title uses a straight apostrophe (L'art, l'intimité); the curly ’ is the house style. « Naviguer dans l’opacité » is a calque of “navigating”; something like « L’art de la lumière et de l’intimité : bien choisir l’opacité des stores » would read more naturally. Not changed.",
-    "The day/night privacy section states the general optics (the brighter side is the one seen through a sheer band) without an outside source; it makes no number or product claim."
+    "The day/night privacy section states the general optics (the brighter side is the one seen through a sheer band) without an outside source; it makes no number or product claim.",
+    "The five opacity swatches from the old article are back, in a row under the first heading."
+  ],
+  "images": [
+    "white-sheer",
+    "white-semi-sheer",
+    "grey-light-filtering",
+    "grey-room-darkening",
+    "blackout"
   ]
 }

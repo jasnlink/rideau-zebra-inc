@@ -26,7 +26,13 @@
   "notes_for_owner": [
     "The English title says “Enhances” (handle: “elevates”) and the French « rehausse »; salesy by the voice guide. Suggest “Custom Zebra Blinds for FM 103.3’s Studios” / « Des stores zébrés sur mesure pour les studios de FM 103.3 » — not changed; keep the handle either way.",
     "The old article linked https://www.fm1033.ca/; it returned HTTP 403 to our fetch, so it is not linked. Add it back if you confirm it is the station’s site, and link the station’s own feature if you have its address.",
-    "The old body had four photos of the studios; the brief allows no images in the body, so they are gone. Consider one as the article’s featured image.",
-    "The “What the station said” section paraphrases the old article (the team featured the work and credited the adjustable light). No quotes, no date. Check it still matches what the station published."
+    "The “What the station said” section paraphrases the old article (the team featured the work and credited the adjustable light). No quotes, no date. Check it still matches what the station published.",
+    "Your four photos are back: the studio (three) and a kitchen window (IMG_9529), which sits beside the line about the same blinds for homes. If the kitchen photo isn't one of your installs, say so and it comes out."
+  ],
+  "images": [
+    "PXL_20230901_222326029",
+    "PXL_20230901_230651747",
+    "PXL_20230901_230716246",
+    "IMG_9529"
   ]
 }

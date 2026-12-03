@@ -372,6 +372,38 @@
     .rz-article img {
         @apply rounded-md mx-auto h-auto;
     }
+    /* Photos in an article: full reading width, a quiet caption; two side by side (.rz-gallery), a tall one kept
+       narrow (.rz-narrow), or a row of fabric swatches with their names (.rz-swatches). */
+    .rz-article figure {
+        @apply mt-8 mb-8;
+    }
+    .rz-article figure img {
+        @apply w-full bg-surface-200;
+    }
+    .rz-article figcaption {
+        @apply mt-2 text-sm font-normal text-content-secondary;
+    }
+    .rz-article figure.rz-gallery {
+        @apply grid grid-cols-1 sm:grid-cols-2 gap-3;
+    }
+    .rz-article figure.rz-gallery figcaption {
+        @apply sm:col-span-2 mt-0;
+    }
+    .rz-article figure.rz-narrow {
+        @apply max-w-sm mx-auto;
+    }
+    .rz-article figure.rz-swatches ul {
+        @apply list-none pl-0 grid grid-cols-3 sm:grid-cols-5 gap-3;
+    }
+    .rz-article figure.rz-swatches li {
+        @apply mt-0 text-sm text-center;
+    }
+    .rz-article figure.rz-swatches img {
+        @apply aspect-square object-cover;
+    }
+    .rz-article figure.rz-swatches li span {
+        @apply block mt-1;
+    }
     .rz-article blockquote {
         @apply border-l-2 border-brand-500 pl-4 italic;
     }
