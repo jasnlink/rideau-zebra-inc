@@ -323,6 +323,34 @@
                             {% render 'rz-specs-card', product: product, operation: product_operation %}
                         </div>
                         {% render 'rz-about-rows', operation: product_operation %}
+                        {%- comment -%}
+                          Accessories that work with this blind: items in the manual collection blind-accessories whose
+                          rz_v2.works_with names one of this blind's collections (Liquid can't follow references backwards).
+                          Up to 3; none, no line.
+                        {%- endcomment -%}
+                        {%- assign acc_shown = 0 -%}
+                        {%- capture acc_links -%}
+                            {%- if collections['blind-accessories'] != blank -%}
+                                {%- for acc in collections['blind-accessories'].products limit: 50 -%}
+                                    {%- if acc_shown >= 3 -%}{%- break -%}{%- endif -%}
+                                    {%- assign acc_fits = false -%}
+                                    {%- for wc in acc.metafields.rz_v2.works_with.value -%}
+                                        {%- for pc in product.collections -%}
+                                            {%- if pc.id == wc.id -%}{%- assign acc_fits = true -%}{%- break -%}{%- endif -%}
+                                        {%- endfor -%}
+                                        {%- if acc_fits -%}{%- break -%}{%- endif -%}
+                                    {%- endfor -%}
+                                    {%- if acc_fits -%}
+                                        {%- if acc_shown > 0 -%}, {% endif -%}
+                                        <a class="rz-link font-semibold" href="{{ acc.url }}">{{ acc.title }} <span aria-hidden="true">→</span></a>
+                                        {%- assign acc_shown = acc_shown | plus: 1 -%}
+                                    {%- endif -%}
+                                {%- endfor -%}
+                            {%- endif -%}
+                        {%- endcapture -%}
+                        {%- if acc_shown > 0 -%}
+                            <p class="mt-6 text-content-secondary">{{ 'item.accessories_for_this' | t }} {{ acc_links }}</p>
+                        {%- endif -%}
                     </section>
                 {% endif %}
                 {% comment %} {% if product.metafields.custom.alternate_product != blank %}
