@@ -242,7 +242,7 @@ article and nothing in it agrees with the name, whose gender and number vary: "L
 
 **Data, not copy:** the cart line labels and values (`products.product.cordless_zebra_blinds.order.keys` and `.words`,
 copied in `src/js/rz/order-keys.js`) are read back from existing carts and orders. They change only with that file,
-its tests, and the old wording kept as an alias. So "Type de montage" and "Intérieur / Extérieur" stay there for now.
+its tests, and the old wording kept as an alias. "Type de montage" and "Intérieur / Extérieur" already match the copy.
 
 **Customer quotes stay as written,** typos included.
 
@@ -257,7 +257,7 @@ its tests, and the old wording kept as an alias. So "Type de montage" and "Inté
 | Solid, no bands | solid blackout shades | toiles unies occultantes | "roller blinds", "stores opaques" |
 | Band types | sheer / opaque bands | bandes transparentes / opaques | — |
 | Premium line | premium zebra blinds | stores zébrés Premium | "Basic" / "Basique" (unused tier) |
-| Mount | inside mount / outside mount | pose intérieure / pose extérieure | "montage" (France-flavoured, decided 2026-12-03) |
+| Mount | inside mount / outside mount | montage intérieur / montage extérieur (masculine: "un montage intérieur", "Intérieur" on a toggle) | "pose" (France usage; the owner confirmed Québec says "montage", 2026-12-03) |
 | Measures | width, height, depth | largeur, hauteur, profondeur | "longueur" for height; "Size" for width |
 | Room label | room name | nom de la pièce | "nom de la salle", "nom de chambre" |
 | Made to measure | made to measure | sur mesure | "made-to-order", "custom-made", "tailored" |
@@ -1110,7 +1110,7 @@ Partner logos stay as two layouts on purpose: the home logo bar and the product 
   today, so shoppers don't see it yet.
 - "Opération … télécommandée" is now "Contrôle à distance MagicRemote", and the EasyGlide line is now "Fonctionnement
   EasyGlide sans cordon, à une main".
-- "Mount" stays "montage" until "pose" is approved.
+- "Mount" is "montage" (the owner confirmed it, 2026-12-03).
 
 **Fixes (section 5)**
 

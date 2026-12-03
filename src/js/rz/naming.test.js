@@ -60,3 +60,20 @@ test('a card is named by its room, or by its place until it has one', () => {
   assert.equal(cardName({ room: 'Salon', which: 'Gauche' }, 0, 'Fenêtre {n}'), 'Salon, gauche');
   assert.equal(cardName({ room: '', which: 'Gauche' }, 1, 'Fenêtre {n}'), 'Fenêtre 2');
 });
+
+// "Voir tous les stores pour le salon": each room with a collection has its own line, so French gets its article.
+test('a window\'s room leads to its collection, and each one has its own see-all line', async () => {
+  const { roomKey, ROOM_COLLECTION } = await import('./naming.js');
+  const { readFileSync } = await import('node:fs');
+  const loc = (f) => JSON.parse(readFileSync(new URL(`../../../locales/${f}.json`, import.meta.url), 'utf8')).measure;
+  const fr = loc('fr'), en = loc('en.default');
+  assert.equal(roomKey({ covers: 'patio', room: 'Salon' }, fr.name.rooms), 'patio');
+  assert.equal(roomKey({ room: 'salon ' }, fr.name.rooms), 'living');
+  assert.equal(roomKey({ room: 'Bedroom' }, en.name.rooms), 'bedroom');
+  assert.equal(roomKey({ room: 'Cuisine' }, fr.name.rooms), null);
+  assert.equal(roomKey({ room: 'Grenier' }, fr.name.rooms), null);
+  for (const k of [...Object.keys(ROOM_COLLECTION), 'patio']) {
+    assert.ok(en.done.see_all_rooms[k], 'en ' + k);
+    assert.match(fr.done.see_all_rooms[k], /pour (le|la|les) /, 'fr ' + k);
+  }
+});

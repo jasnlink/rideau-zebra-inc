@@ -438,7 +438,7 @@ const SCREENS = {
 export function registerScreen(name, fn) { SCREENS[name] = fn; }
 
 // The cart (cart-windows.js) tells the drawer about a window's blind: { entryFor(id), syncBlind(id), removeBlind(id),
-// chooseHtml(id), roomLink(win) }. Without it the drawer only measures.
+// chooseHtml(id), roomLink(win) -> { url, key } }. Without it the drawer only measures.
 let cartHooks = null;
 export function setCartHooks(h) { cartHooks = h; }
 
@@ -822,7 +822,7 @@ registerScreen('done', () => {
     const link = cartHooks.roomLink(d);
     body += `<div class="mt-5 pt-4 border-t border-content-light"><p class="text-sm text-content-secondary text-center">${esc(display(d.width, d.unit))} × ${esc(display(d.height, d.unit))}</p>` +
       `<p class="mt-3 font-medium">${esc(T.choose)}</p><div class="mt-2" data-choose>${cartHooks.chooseHtml(d.id)}</div>` +
-      `<p class="mt-3"><a class="rz-link font-semibold" href="${esc(link.url)}">${esc(link.room ? fmt(T.see_all, { room: link.room }) : T.see_all_any)} →</a></p></div>`;
+      `<p class="mt-3"><a class="rz-link font-semibold" href="${esc(link.url)}">${esc((link.key && T.see_all_rooms && T.see_all_rooms[link.key]) || T.see_all_any)} →</a></p></div>`;
   }
   if (labels && labels.install_url && d.mount !== 'curtain' && !(state.from === 'cart' && !entry)) {
     const mountWord = strings().head[d.mount] || d.mount;

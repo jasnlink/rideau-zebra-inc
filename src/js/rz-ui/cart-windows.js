@@ -6,7 +6,7 @@ import { groupCart, orphanInstalls, blindMismatch, keepBlindSize, checkoutCount,
 import { readCatalog, loadLadders, loadLadder } from '../rz/catalog.js';
 import { resizePlan } from '../rz/resize.js';
 import { lineProperties } from '../rz/properties.js';
-import { ROOM_PICKS } from '../rz/naming.js';
+import { ROOM_COLLECTION, roomKey } from '../rz/naming.js';
 import { ORDER_LABELS } from '../rz/order-keys.js';
 import { visibleProperties } from '../rz/properties.js';
 import { displayName } from '../rz/naming.js';
@@ -366,16 +366,12 @@ async function removeBlind(id) {
   await removeKeys(cart.items.filter((i) => i.properties && i.properties._window === id).map((i) => i.key), { quiet: true });
 }
 
-// "See all living room blinds": the room's collection when there is one.
-const ROOM_COLLECTION = { living: 'living-room-blinds', bedroom: 'bedroom-blinds', office: 'home-office-blinds' };
+// "See all living room blinds": the room's collection when there is one, and its key for the link's words.
 function roomLink(win) {
   const M = (() => { const el = document.getElementById('rz-measure-strings'); return el ? JSON.parse(el.textContent) : null; })();
-  const fold = (x) => String(x || '').trim().toLowerCase();
-  if (win.covers === 'patio') return { url: routeRoot() + 'collections/patio-door-blinds', room: M ? fold(M.name.which['patio-door']) : 'patio door' };
-  const key = M && ROOM_PICKS.find((k) => fold(M.name.rooms[k]) === fold(win.room));
-  return key && ROOM_COLLECTION[key]
-    ? { url: routeRoot() + 'collections/' + ROOM_COLLECTION[key], room: fold(win.room) }
-    : { url: routeRoot() + 'collections/all', room: null };
+  const key = roomKey(win, M && M.name.rooms);
+  const handle = key === 'patio' ? 'patio-door-blinds' : key ? ROOM_COLLECTION[key] : 'all';
+  return { url: routeRoot() + 'collections/' + handle, key };
 }
 
 function onClick(e) {

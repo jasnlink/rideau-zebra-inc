@@ -1,5 +1,5 @@
 {
-  "title": "Pose intérieure\u00a0: y a-t-il assez de place en haut?",
+  "title": "Montage intérieur\u00a0: y a-t-il assez de place en haut?",
   "steps": [
     {
       "label": "Mesurez la profondeur",
@@ -10,8 +10,8 @@
       "text": "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
     },
     {
-      "label": "Commandez en pose intérieure",
-      "text": "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, une pose extérieure."
+      "label": "Commandez en montage intérieur",
+      "text": "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
     }
   ],
   "values": {

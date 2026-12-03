@@ -11,7 +11,7 @@ import { displayName } from '../rz/naming.js';
 import { stepLeft, toOutside } from '../rz/flow.js';
 import { toInches } from '../rz/units.js';
 import { formatMoney, updateCharityDonationAmounts } from '../lib';
-import { mainLabel, wordsFor } from '../rz/buy-bar.js';
+import { mainLabel, wordsFor, coverageLine } from '../rz/buy-bar.js';
 import { CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -150,7 +150,7 @@ function render() {
         leaving.map((r) => `<p class="mt-1 text-sm">${esc(fmt(T.leaves, { name: name(r.w), price: formatMoney(r.blind.final_line_price) }))}</p>`).join('') + '</div>'
       : '';
     root.innerHTML = `<div class="font-medium text-lg">${esc(step())}${esc(list.length === 1 ? T.heading_one : T.heading_many)}</div>` +
-      `<p class="mt-1 text-sm text-content-secondary">${esc(inCart ? fmt(T.coverage, { n: inCart, total: list.length }) : T.tick)}</p>` +
+      `<p class="mt-1 text-sm text-content-secondary">${esc(inCart ? coverageLine(T, inCart, list.length) : T.tick)}</p>` +
       offline + `<ul class="mt-3 flex flex-col gap-2">${list.map(row).join('')}</ul>` +
       `<button type="button" class="mt-3 inline-flex items-center gap-2 text-sm font-medium rz-focus" data-yw-measure>${PLUS}<span>${esc(T.another)}</span></button>` +
       summary + quiet;

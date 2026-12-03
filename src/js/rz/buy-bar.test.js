@@ -155,3 +155,18 @@ test('one size: its price, not "From"', () => {
   assert.equal(v.price, '$185.00');
   assert.equal(v.priceShort, '$185');
 });
+
+// "1 of 3 windows has", never "have"; one window of one is just "your window".
+test('the coverage line agrees with how many windows have a blind, in both languages', async () => {
+  const { coverageLine, wordsFor } = await import('./buy-bar.js');
+  const fr = JSON.parse(readFileSync(new URL('../../../locales/fr.json', import.meta.url), 'utf8')).your_windows;
+  const en = L.your_windows;
+  assert.equal(coverageLine(en, 1, 3), '1 of 3 windows has a blind in your cart.');
+  assert.equal(coverageLine(en, 2, 3), '2 of 3 windows have a blind in your cart.');
+  assert.equal(coverageLine(en, 1, 1), 'Your window has a blind in your cart.');
+  assert.equal(coverageLine(fr, 1, 3), '1 de vos 3 fenêtres a un store dans votre panier.');
+  assert.equal(coverageLine(fr, 2, 3), '2 de vos 3 fenêtres ont un store dans votre panier.');
+  assert.equal(coverageLine(fr, 1, 1), 'Votre fenêtre a un store dans votre panier.');
+  assert.equal(coverageLine(wordsFor(fr, 'curtain'), 1, 2), '1 de vos 2 fenêtres a un rideau dans votre panier.');
+  assert.equal(coverageLine(wordsFor(en, 'curtain'), 1, 1), 'Your window has a curtain in your cart.');
+});

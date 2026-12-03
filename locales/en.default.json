@@ -604,6 +604,8 @@
     "heading_many": "Your windows",
     "tick": "Tick each window this blind is for.",
     "coverage": "{n} of {total} windows have a blind in your cart.",
+    "coverage_one": "{n} of {total} windows has a blind in your cart.",
+    "coverage_only": "Your window has a blind in your cart.",
     "empty_title": "Let’s measure your window",
     "empty_text": "About 5 minutes with a tape measure. We’ll show you each step, and save as you go.",
     "measure": "Measure a window",
@@ -652,6 +654,8 @@
     "curtain": {
       "tick": "Tick each window this curtain is for.",
       "coverage": "{n} of {total} windows have a curtain in your cart.",
+      "coverage_one": "{n} of {total} windows has a curtain in your cart.",
+      "coverage_only": "Your window has a curtain in your cart.",
       "empty_title": "Let’s measure for your curtain",
       "empty_text": "About 5 minutes with a tape measure. We’ll show you each step, work out the track and the length, and save as you go.",
       "measure": "Measure for a curtain",
@@ -825,7 +829,12 @@
       "refused_wide": "{blind} is made up to {max} in wide, so its blind in your cart keeps its old size.",
       "update_failed": "We couldn’t update its blind in your cart. Try Change sizes again, or call (450) 912-9327.",
       "choose": "Choose its blind",
-      "see_all": "See all {room} blinds",
+      "see_all_rooms": {
+        "living": "See all living room blinds",
+        "bedroom": "See all bedroom blinds",
+        "office": "See all office blinds",
+        "patio": "See all patio door blinds"
+      },
       "see_all_any": "See all blinds",
       "back_to_cart": "Back to your cart"
     },

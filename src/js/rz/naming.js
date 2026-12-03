@@ -1,6 +1,15 @@
 // Naming a window: a room, then "which one", offered for every window (optional for a room's only window).
 
 export const ROOM_PICKS = ['living', 'bedroom', 'kitchen', 'office', 'bathroom', 'dining'];
+
+// The rooms with a collection of their own ("See all living room blinds"); a patio door has one too.
+export const ROOM_COLLECTION = { living: 'living-room-blinds', bedroom: 'bedroom-blinds', office: 'home-office-blinds' };
+export function roomKey(win, rooms) {
+  if (win.covers === 'patio') return 'patio';
+  const fold = (x) => String(x || '').trim().toLowerCase();
+  const key = rooms && ROOM_PICKS.find((k) => fold(rooms[k]) === fold(win.room));
+  return key && ROOM_COLLECTION[key] ? key : null;
+}
 // Most common first: a pair, then a third, then windows that don't match.
 export const WHICH_PICKS = ['left', 'right', 'centre', 'big', 'small', 'by-door'];
 

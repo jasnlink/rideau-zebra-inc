@@ -9,8 +9,8 @@
       "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
     ],
     [
-      "Commandez en pose intérieure",
-      "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, une pose extérieure."
+      "Commandez en montage intérieur",
+      "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
     ]
   ],
   "measure_inside_width": [
@@ -78,7 +78,7 @@
   "measure_outside_width": [
     [
       "Mesurez le cadrage",
-      "En pose extérieure, le store se fixe sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
+      "En montage extérieur, le store se fixe sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
     ],
     [
       "Ajoutez {extra} de chaque côté",
@@ -127,8 +127,8 @@
       "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
     ],
     [
-      "Commandez en pose intérieure",
-      "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, une pose extérieure."
+      "Commandez en montage intérieur",
+      "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
     ]
   ],
   "measure_patio_inside_width": [
@@ -170,7 +170,7 @@
   "measure_patio_outside_width": [
     [
       "Mesurez le cadrage",
-      "En pose extérieure, le store se fixe sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
+      "En montage extérieur, le store se fixe sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
     ],
     [
       "Ajoutez {extra} de chaque côté",

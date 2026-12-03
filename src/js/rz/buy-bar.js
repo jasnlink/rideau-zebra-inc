@@ -23,6 +23,11 @@ function totals(s, T, money) {
 }
 
 // A curtain's page says curtain where a blind's says blind: T.curtain's words over the others (steps merged).
+// "1 of 3 windows has a blind in your cart": the line agrees with the count, and one window of one is "your window".
+export function coverageLine(T, n, total) {
+  return fill(total === 1 && n === 1 ? T.coverage_only : n === 1 ? T.coverage_one : T.coverage, { n, total });
+}
+
 export function wordsFor(T, kind) {
   if (kind !== 'curtain' || !T.curtain) return T;
   return { ...T, ...T.curtain, steps: { ...(T.steps || {}), ...(T.curtain.steps || {}) } };

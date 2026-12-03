@@ -79,13 +79,13 @@
       "title_all": "Comparez nos stores",
       "title_group": "Les {name} côte à côte",
       "title_pick": "Comparez les {name}",
-      "intro": "Chaque collection côte à côte\u00a0: la lumière qu’elle donne, comment elle s’ouvre, ses couleurs et ce qu’une pose intérieure demande.",
+      "intro": "Chaque collection côte à côte\u00a0: la lumière qu’elle donne, comment elle s’ouvre, ses couleurs et ce qu’un montage intérieur demande.",
       "collection": "Collection",
       "light": "Lumière",
       "opens": "Ouverture",
       "colors": "Couleurs",
-      "depth": "Pose intérieure",
-      "depth_short": "Pose intérieure",
+      "depth": "Montage intérieur",
+      "depth_short": "Montage intérieur",
       "from": "À partir de",
       "see": "Voir",
       "from_price": "À partir de {price}",
@@ -154,12 +154,12 @@
       "guide": "Guide",
       "article": "Article",
       "measure_title": "Comment mesurer vos fenêtres",
-      "measure_line": "Chaque étape animée, pose intérieure ou extérieure, en pouces ou en cm.",
+      "measure_line": "Chaque étape animée, montage intérieur ou extérieur, en pouces ou en cm.",
       "install_title": "Comment installer vos stores",
       "install_line": "Deux étapes rapides\u00a0: posez les supports, puis clipsez le store.",
       "line_living": "Ce qui convient à un salon, de la lumière à l’intimité.",
       "line_move": "Vous emménagez? Ce qu’il faut mesurer, commander et installer, dans l’ordre.",
-      "line_basics": "Les types, les poses et ce qu’il faut choisir pour chaque pièce."
+      "line_basics": "Les types, les montages et ce qu’il faut choisir pour chaque pièce."
     },
     "seo": {
       "home": "Accueil",
@@ -303,10 +303,10 @@
   "install_page": {
     "title": "Comment installer vos stores",
     "breadcrumb": "Comment installer",
-    "lede": "Deux petites étapes\u00a0: poser les supports, puis enclencher le store. Votre type de pose figure sur votre confirmation de commande, sous chaque store.",
-    "mount": "Votre type de pose",
-    "inside": "Intérieure",
-    "outside": "Extérieure",
+    "lede": "Deux petites étapes\u00a0: poser les supports, puis enclencher le store. Votre type de montage figure sur votre confirmation de commande, sous chaque store.",
+    "mount": "Votre type de montage",
+    "inside": "Intérieur",
+    "outside": "Extérieur",
     "unit": "Mesurer en",
     "box_title": "Dans la boîte",
     "box_1": "Le store, fabriqué sur mesure",
@@ -347,17 +347,17 @@
     "covering": "Que voulez-vous couvrir?",
     "window": "Une fenêtre",
     "patio": "Une porte-patio",
-    "mount": "Pose",
-    "inside": "Intérieure",
-    "outside": "Extérieure",
+    "mount": "Montage",
+    "inside": "Intérieur",
+    "outside": "Extérieur",
     "bottom": "En bas",
     "sill": "Un rebord",
     "no_sill": "Pas de rebord",
     "unit": "Mesurer en",
     "tools": "Il vous faut un ruban à mesurer en acier (un ruban en tissu s’étire), un crayon et du papier.",
-    "inside_title": "Pose intérieure",
+    "inside_title": "Montage intérieur",
     "inside_text": "Le store se place dans le cadre, pour un fini net et intégré. Il demande 2 ¾ po (70 mm) de profondeur en haut; les stores zébrés Premium demandent 3 ½ po (90 mm).",
-    "outside_title": "Pose extérieure",
+    "outside_title": "Montage extérieur",
     "outside_text": "Le store se pose sur le cadrage autour de la fenêtre, un peu plus large que lui. Il convient à tous les cadres.",
     "step": "Étape {n}",
     "ready_title": "À votre tour de mesurer?",
@@ -367,7 +367,7 @@
     "steps": {
       "measure_inside_depth": {
         "title": "Y a-t-il de la place en haut?",
-        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm). Moins que ça? Choisissez une pose extérieure."
+        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
       },
       "measure_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -449,14 +449,14 @@
       "standard_high_cm": "61 mm de haut",
       "standard_deep_in": "61 mm · 2,3 à 2,6 po (59 à 67 mm) de profondeur",
       "standard_deep_cm": "2,4 po · 59 à 67 mm (2,3 à 2,6 po) de profondeur",
-      "standard_needs_in_html": "Une pose intérieure demande <b>2 ¾ po (70 mm)</b> entre la fenêtre et l’avant du cadre.",
-      "standard_needs_cm_html": "Une pose intérieure demande <b>70 mm (2 ¾ po)</b> entre la fenêtre et l’avant du cadre.",
+      "standard_needs_in_html": "Un montage intérieur demande <b>2 ¾ po (70 mm)</b> entre la fenêtre et l’avant du cadre.",
+      "standard_needs_cm_html": "Un montage intérieur demande <b>70 mm (2 ¾ po)</b> entre la fenêtre et l’avant du cadre.",
       "premium_high_in": "2,8 po de haut",
       "premium_high_cm": "72 mm de haut",
       "premium_deep_in": "72 mm · 3 à 3,4 po (75,5 à 87 mm) de profondeur",
       "premium_deep_cm": "2,8 po · 75,5 à 87 mm (3 à 3,4 po) de profondeur",
-      "premium_needs_in_html": "Une pose intérieure demande <b>3 ½ po (90 mm)</b> entre la fenêtre et l’avant du cadre.",
-      "premium_needs_cm_html": "Une pose intérieure demande <b>90 mm (3 ½ po)</b> entre la fenêtre et l’avant du cadre.",
+      "premium_needs_in_html": "Un montage intérieur demande <b>3 ½ po (90 mm)</b> entre la fenêtre et l’avant du cadre.",
+      "premium_needs_cm_html": "Un montage intérieur demande <b>90 mm (3 ½ po)</b> entre la fenêtre et l’avant du cadre.",
       "operation": "Fonctionnement",
       "operation_cordless": "Sans cordon\u00a0: poussez le rail du bas vers le haut ou tirez-le vers le bas, d’une seule main. Sans danger pour les enfants et les animaux.",
       "operation_motorized": "Motorisé\u00a0: montez-le ou descendez-le avec la MagicRemote, et arrêtez-le à n’importe quelle hauteur. Aucun cordon, sans danger pour les enfants et les animaux.",
@@ -517,8 +517,8 @@
     "room_count_one": "1 fenêtre",
     "room_count": "{n} fenêtres",
     "new_window": "Nouvelle fenêtre",
-    "inside": "pose intérieure",
-    "outside": "pose extérieure",
+    "inside": "montage intérieur",
+    "outside": "montage extérieur",
     "patio": "porte-patio",
     "installation": "+ Installation, {price}",
     "measurements": "Vos mesures",
@@ -533,12 +533,12 @@
     "unfit_depth": "{kind} demande un cadre de {need} mm de profondeur; celui-ci fait {mm} mm.",
     "unfit_narrow": "{kind} est fabriqué à partir de {min} po de large.",
     "unfit_wide": "{kind} est fabriqué jusqu’à {max} po de large.",
-    "nothing_fits": "{name}\u00a0: le cadre fait {mm} mm de profondeur. Chaque store demande au moins {need} mm pour une pose intérieure.",
-    "fix_outside": "Mesurer {name} pour une pose extérieure",
+    "nothing_fits": "{name}\u00a0: le cadre fait {mm} mm de profondeur. Chaque store demande au moins {need} mm pour un montage intérieur.",
+    "fix_outside": "Mesurer {name} pour un montage extérieur",
     "next_step": "Prochaine étape\u00a0: {step}",
     "steps": {
       "ready": "préparation",
-      "mount": "pose",
+      "mount": "montage",
       "depth": "profondeur",
       "width": "largeur",
       "height": "hauteur",
@@ -604,6 +604,8 @@
     "heading_many": "Vos fenêtres",
     "tick": "Cochez chaque fenêtre qui recevra ce store.",
     "coverage": "{n} de vos {total} fenêtres ont un store dans votre panier.",
+    "coverage_one": "{n} de vos {total} fenêtres a un store dans votre panier.",
+    "coverage_only": "Votre fenêtre a un store dans votre panier.",
     "empty_title": "Mesurons votre fenêtre",
     "empty_text": "Environ 5 minutes avec un ruban à mesurer. Nous vous montrons chaque étape, et gardons tout au fur et à mesure.",
     "measure": "Mesurer une fenêtre",
@@ -613,7 +615,7 @@
     "next_step": "Prochaine étape\u00a0: {step}",
     "steps": {
       "ready": "préparation",
-      "mount": "pose",
+      "mount": "montage",
       "depth": "profondeur",
       "width": "largeur",
       "height": "hauteur",
@@ -622,10 +624,10 @@
       "sizes": "mesures"
     },
     "patio": "porte-patio",
-    "inside": "pose intérieure",
-    "outside": "pose extérieure",
-    "fit_depth": "{name}\u00a0: le cadre fait {mm} mm de profondeur. Ce store demande {need} mm pour une pose intérieure.",
-    "fix_depth": "Mesurer {name} pour une pose extérieure",
+    "inside": "montage intérieur",
+    "outside": "montage extérieur",
+    "fit_depth": "{name}\u00a0: le cadre fait {mm} mm de profondeur. Ce store demande {need} mm pour un montage intérieur.",
+    "fix_depth": "Mesurer {name} pour un montage extérieur",
     "fit_narrow": "{name}\u00a0: la fenêtre est trop étroite. Ce store est fabriqué à partir de {min} po de large.",
     "fit_wide": "{name}\u00a0: la fenêtre est trop large. Ce store est fabriqué jusqu’à {max} po de large. Appelez-nous au (450) 912-9327.",
     "in_cart": "Dans votre panier",
@@ -652,6 +654,8 @@
     "curtain": {
       "tick": "Cochez chaque fenêtre qui recevra ce rideau.",
       "coverage": "{n} de vos {total} fenêtres ont un rideau dans votre panier.",
+      "coverage_one": "{n} de vos {total} fenêtres a un rideau dans votre panier.",
+      "coverage_only": "Votre fenêtre a un rideau dans votre panier.",
       "empty_title": "Mesurons pour votre rideau",
       "empty_text": "Environ 5 minutes avec un ruban à mesurer. Nous vous montrons chaque étape, calculons la largeur du rail et la hauteur du rideau, et gardons tout au fur et à mesure.",
       "measure": "Mesurer pour un rideau",
@@ -684,8 +688,8 @@
       "close": "Fermer",
       "new_window": "Nouvelle fenêtre",
       "new_patio": "Nouvelle porte-patio",
-      "inside": "pose intérieure",
-      "outside": "pose extérieure",
+      "inside": "montage intérieur",
+      "outside": "montage extérieur",
       "unit_in": "po",
       "unit_cm": "cm",
       "decimal": ",",
@@ -702,7 +706,7 @@
       "tool_paper": "Du papier pour noter chaque mesure.",
       "units": "Mesurer en",
       "note": "Placez-vous devant la fenêtre\u00a0: chaque étape vous montre où tenir le ruban. Vos réponses sont enregistrées au fur et à mesure; vous pouvez vous arrêter et terminer plus tard, sur n’importe quelle page.",
-      "next": "Commencer\u00a0: pose intérieure ou extérieure",
+      "next": "Choisir le type de montage",
       "unit_locked_in": "Mesurée en pouces",
       "unit_locked_cm": "Mesurée en centimètres",
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?",
@@ -711,22 +715,22 @@
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
-      "inside": "Pose intérieure",
+      "inside": "Montage intérieur",
       "inside_desc": "Dans le cadre, pour un fini net et intégré",
-      "outside": "Pose extérieure",
+      "outside": "Montage extérieur",
       "outside_desc": "Sur le cadrage, un peu plus large",
       "unsure_title": "Vous hésitez?",
-      "unsure": "Choisissez la pose intérieure\u00a0: l’étape suivante vous dira s’il y a assez de place en haut de votre cadre. Sinon, elle vous ramènera ici.",
+      "unsure": "Choisissez le montage intérieur\u00a0: l’étape suivante vous dira s’il y a assez de place en haut de votre cadre. Sinon, elle vous ramènera ici.",
       "next_depth": "Suivant\u00a0: la place en haut",
       "next_width": "Suivant\u00a0: la largeur"
     },
     "depth": {
       "title": "Y a-t-il assez de place en haut?",
-      "title_patio": "Y a-t-il assez de place pour une pose intérieure?",
+      "title_patio": "Y a-t-il assez de place pour un montage intérieur?",
       "field": "Profondeur en haut du cadre",
-      "fits": "{mm} mm\u00a0: la pose intérieure est possible.",
-      "short": "{mm} mm, c’est moins que les 2 ¾ po (70 mm) qu’il faut pour une pose intérieure.",
-      "use_outside": "Choisir la pose extérieure",
+      "fits": "{mm} mm\u00a0: le montage intérieur est possible.",
+      "short": "{mm} mm, c’est moins que les 2 ¾ po (70 mm) qu’il faut pour un montage intérieur.",
+      "use_outside": "Choisir le montage extérieur",
       "premium": "Les stores Premium demandent 3 ½ po (90 mm).",
       "next": "Suivant\u00a0: la largeur"
     },
@@ -813,10 +817,10 @@
     },
     "done": {
       "in_cart": "{name} est dans votre panier",
-      "saved": "{name} est mesurée",
+      "saved": "{name}\u00a0: mesures prises",
       "see_cart": "Voir votre panier",
       "another": "Mesurer une autre fenêtre",
-      "install_link": "Voir comment se fait la {mount}",
+      "install_link": "Voir comment se fait le {mount}",
       "close": "Fermer",
       "updating": "Mise à jour de son store dans votre panier…",
       "updated_same": "Son store est aussi mis à jour dans votre panier\u00a0: {size}. Toujours {price}.",
@@ -825,7 +829,12 @@
       "refused_wide": "Le modèle {blind} se fabrique jusqu’à {max} po de large; son store dans votre panier garde donc ses anciennes mesures.",
       "update_failed": "Nous n’avons pas pu mettre à jour son store dans votre panier. Réessayez avec «\u00a0Modifier les mesures\u00a0», ou appelez le (450) 912-9327.",
       "choose": "Choisissez son store",
-      "see_all": "Voir tous les stores pour {room}",
+      "see_all_rooms": {
+        "living": "Voir tous les stores pour le salon",
+        "bedroom": "Voir tous les stores pour la chambre",
+        "office": "Voir tous les stores pour le bureau",
+        "patio": "Voir tous les stores pour les portes-patios"
+      },
       "see_all_any": "Voir tous les stores",
       "back_to_cart": "Retour à votre panier"
     },
@@ -838,18 +847,18 @@
       "covers": "Pour",
       "window": "Fenêtre",
       "patio": "Porte-patio",
-      "inside": "Pose intérieure",
-      "outside": "Pose extérieure",
+      "inside": "Montage intérieur",
+      "outside": "Montage extérieur",
       "width": "Largeur à fabriquer",
       "height": "Hauteur à fabriquer",
       "depth": "Profondeur",
-      "no_depth": "Pas de profondeur en pose extérieure",
-      "note": "Les mesures sont celles du store\u00a0: en pose extérieure, la largeur comprend déjà le débord.",
+      "no_depth": "Pas de profondeur en montage extérieur",
+      "note": "Les mesures sont celles du store\u00a0: en montage extérieur, la largeur comprend déjà le débord.",
       "add": "Ajouter une autre fenêtre",
       "guided": "Mesurer plutôt avec les étapes guidées",
       "save": "Enregistrer {n} fenêtres",
       "save_one": "Enregistrer 1 fenêtre",
-      "missing_depth": "Ajoutez la profondeur du cadre pour une pose intérieure, ou passez à la pose extérieure.",
+      "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez au montage extérieur.",
       "need_which": "Vous avez déjà une fenêtre dans la pièce «\u00a0{room}\u00a0». Répondez à «\u00a0Laquelle\u00a0» pour que chacune ait son propre nom.",
       "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à «\u00a0Laquelle\u00a0».",
       "typing": "Vous entrez",
@@ -919,7 +928,7 @@
       "no_checks": "Les trois mesures du guide, la vérification de la profondeur et ses avertissements ne s’appliquent pas ici.",
       "cut_lead": "Coupé à vos mesures, telles quelles.",
       "cut": "Entrez ce que vous avez mesuré et nous ajoutons le débord, ou entrez les dimensions finales de chaque store.",
-      "tick": "Je prends des mesures pour des stores et je connais la différence entre une pose intérieure et une pose extérieure.",
+      "tick": "Je prends des mesures pour des stores et je connais la différence entre un montage intérieur et un montage extérieur.",
       "note": "Cet appareil s’en souviendra\u00a0: la prochaine fois, «\u00a0Mesurer une fenêtre\u00a0» ouvrira le mode expert.",
       "open": "Ouvrir le mode expert"
     }
@@ -934,7 +943,7 @@
   },
   "guide_animations": {
     "measure_inside_depth": {
-      "title": "Pose intérieure : y a-t-il assez de place en haut?",
+      "title": "Montage intérieur : y a-t-il assez de place en haut?",
       "steps": {
         "1": {
           "label": "Mesurez la profondeur",
@@ -945,8 +954,8 @@
           "text": "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
         },
         "3": {
-          "label": "Commandez en pose intérieure",
-          "text": "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, une pose extérieure."
+          "label": "Commandez en montage intérieur",
+          "text": "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
         }
       },
       "values": {
@@ -972,7 +981,7 @@
       }
     },
     "measure_inside_width": {
-      "title": "Pose intérieure : la largeur",
+      "title": "Montage intérieur : la largeur",
       "steps": {
         "1": {
           "label": "Mesurez en haut",
@@ -1010,7 +1019,7 @@
       }
     },
     "measure_inside_height": {
-      "title": "Pose intérieure : la hauteur",
+      "title": "Montage intérieur : la hauteur",
       "steps": {
         "1": {
           "label": "Mesurez à gauche",
@@ -1052,7 +1061,7 @@
       }
     },
     "measure_inside_height_no_sill": {
-      "title": "Pose intérieure : la hauteur, sans rebord",
+      "title": "Montage intérieur : la hauteur, sans rebord",
       "steps": {
         "1": {
           "label": "Mesurez à gauche",
@@ -1094,11 +1103,11 @@
       }
     },
     "measure_outside_width": {
-      "title": "Pose extérieure : la largeur",
+      "title": "Montage extérieur : la largeur",
       "steps": {
         "1": {
           "label": "Mesurez le cadrage",
-          "text": "En pose extérieure, le store se fixe sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
+          "text": "En montage extérieur, le store se fixe sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
         },
         "2": {
           "label": "Ajoutez {extra} de chaque côté",
@@ -1126,7 +1135,7 @@
       "copy": {}
     },
     "measure_outside_height": {
-      "title": "Pose extérieure : la hauteur",
+      "title": "Montage extérieur : la hauteur",
       "steps": {
         "1": {
           "label": "Mesurez jusqu’au rebord",
@@ -1158,7 +1167,7 @@
       "copy": {}
     },
     "measure_outside_height_no_sill": {
-      "title": "Pose extérieure : la hauteur, sans rebord",
+      "title": "Montage extérieur : la hauteur, sans rebord",
       "steps": {
         "1": {
           "label": "Mesurez jusqu’au bas du cadrage",
@@ -1190,7 +1199,7 @@
       "copy": {}
     },
     "measure_patio_inside_depth": {
-      "title": "Porte-patio, pose intérieure : y a-t-il de la place en haut?",
+      "title": "Porte-patio, montage intérieur : y a-t-il de la place en haut?",
       "steps": {
         "1": {
           "label": "Mesurez la profondeur",
@@ -1201,8 +1210,8 @@
           "text": "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
         },
         "3": {
-          "label": "Commandez en pose intérieure",
-          "text": "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, une pose extérieure."
+          "label": "Commandez en montage intérieur",
+          "text": "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
         }
       },
       "values": {
@@ -1228,7 +1237,7 @@
       }
     },
     "measure_patio_inside_width": {
-      "title": "Porte-patio, pose intérieure : la largeur",
+      "title": "Porte-patio, montage intérieur : la largeur",
       "steps": {
         "1": {
           "label": "Mesurez en haut",
@@ -1266,7 +1275,7 @@
       }
     },
     "measure_patio_inside_height": {
-      "title": "Porte-patio, pose intérieure : la hauteur",
+      "title": "Porte-patio, montage intérieur : la hauteur",
       "steps": {
         "1": {
           "label": "Mesurez à gauche",
@@ -1304,11 +1313,11 @@
       }
     },
     "measure_patio_outside_width": {
-      "title": "Porte-patio, pose extérieure : la largeur",
+      "title": "Porte-patio, montage extérieur : la largeur",
       "steps": {
         "1": {
           "label": "Mesurez le cadrage",
-          "text": "En pose extérieure, le store se fixe sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
+          "text": "En montage extérieur, le store se fixe sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
         },
         "2": {
           "label": "Ajoutez {extra} de chaque côté",
@@ -1336,7 +1345,7 @@
       "copy": {}
     },
     "measure_patio_outside_height": {
-      "title": "Porte-patio, pose extérieure : la hauteur",
+      "title": "Porte-patio, montage extérieur : la hauteur",
       "steps": {
         "1": {
           "label": "Mesurez jusqu’en haut du cadrage",
@@ -1544,7 +1553,7 @@
       }
     },
     "install_outside": {
-      "title": "Installation : pose extérieure",
+      "title": "Installation : montage extérieur",
       "steps": {
         "1": {
           "label": "Marquez les supports, à {in} de chaque bout du cadrage",
@@ -1597,7 +1606,7 @@
       }
     },
     "install_clip_in_outside": {
-      "title": "Installation : enclencher le store (pose extérieure)",
+      "title": "Installation : enclencher le store (montage extérieur)",
       "steps": {
         "1": {
           "label": "Levez le store jusqu’aux supports",
