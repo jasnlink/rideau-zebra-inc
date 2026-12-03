@@ -14,7 +14,7 @@
     if request.locale.iso_code == 'fr'
       assign weight_text = weight_text | replace: '.', ','
     endif
-    assign weight_text = weight_text | append: ' ' | append: w.unit
+    assign weight_text = weight_text | append: '&nbsp;' | append: w.unit
   endif
   assign any = false
   if f.dimensions != blank or weight_text != blank or f.materials != blank or f.care != blank
