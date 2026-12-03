@@ -1,0 +1,236 @@
+{
+  "measure_inside_depth": [
+    [
+      "Measure the depth",
+      "Under the top of the frame, hold the tape’s end against the window and read it at the frame’s front edge."
+    ],
+    [
+      "Check it against the blinds",
+      "Zebra, motorized and blackout blinds need {min} at the top of the frame; premium zebra blinds need {premium}."
+    ],
+    [
+      "Order an inside mount",
+      "Your blind hangs inside the frame. With less than {premium}, choose a standard blind; with less than {min}, an outside mount."
+    ]
+  ],
+  "measure_inside_width": [
+    [
+      "Measure across the top",
+      "Inside the frame, near the top, run the tape from one side to the other."
+    ],
+    [
+      "Measure across the middle",
+      "The same way as the top: from one side of the frame to the other, halfway down."
+    ],
+    [
+      "Measure across the bottom",
+      "The same way again, near the bottom. Frames are rarely perfectly square, so the three often differ a little."
+    ],
+    [
+      "Order the narrowest",
+      "Your blind is made to the narrowest of the three, so it fits inside the frame without rubbing."
+    ]
+  ],
+  "measure_inside_height": [
+    [
+      "Measure on the left",
+      "Inside the frame on the left, rest the tape on the sill and run it up to the top of the frame."
+    ],
+    [
+      "Measure in the middle",
+      "The same way as on the left: from the sill up to the top of the frame."
+    ],
+    [
+      "Measure on the right",
+      "The same way again. Windows are rarely perfectly square, so the three can differ a little."
+    ],
+    [
+      "Order the longest",
+      "Order the longest of the three, so the blind covers the whole window."
+    ],
+    [
+      "Your blind at that height",
+      "It comes all the way down to the sill, rolls all the way up, and stops anywhere in between."
+    ]
+  ],
+  "measure_inside_height_no_sill": [
+    [
+      "Measure on the left",
+      "Inside the frame on the left, rest the tape on the flat bottom of the frame and run it up to the top."
+    ],
+    [
+      "Measure in the middle",
+      "The same way as on the left: from the bottom of the frame up to its top."
+    ],
+    [
+      "Measure on the right",
+      "The same way again. Windows are rarely perfectly square, so the three can differ a little."
+    ],
+    [
+      "Order the longest",
+      "Order the longest of the three, so the blind covers the whole window."
+    ],
+    [
+      "Your blind at that height",
+      "It comes all the way down to the bottom of the frame, rolls all the way up, and stops anywhere in between."
+    ]
+  ],
+  "measure_outside_width": [
+    [
+      "Measure across the trim",
+      "For an outside mount the blind goes on the trim around the window. Measure from one outer edge of the trim to the other."
+    ],
+    [
+      "Add {extra} each side",
+      "So the blind covers the trim and the light can’t get round the edges."
+    ],
+    [
+      "Order the total width",
+      "The trim plus {extra} on each side: the blind goes on the trim, a little wider than it."
+    ]
+  ],
+  "measure_outside_height": [
+    [
+      "Measure down to the sill",
+      "Hook the tape on the top of the trim, beside the window, and pull it down to the top of the sill."
+    ],
+    [
+      "Add {extra} to rest on the sill",
+      "All the way down, the bottom of the blind rests on the sill instead of stopping short of it."
+    ],
+    [
+      "Order the total height",
+      "Your measurement plus {extra}. It rests on the sill, and rolls up and down in front of the trim."
+    ]
+  ],
+  "measure_outside_height_no_sill": [
+    [
+      "Measure down the trim",
+      "Hook the tape on the top of the trim, beside the window, and read it at the trim’s bottom edge."
+    ],
+    [
+      "Add {extra} to cover the trim",
+      "So the blind comes past the bottom of the trim and covers it."
+    ],
+    [
+      "Order the total height",
+      "Your measurement plus {extra}: all the way down, it comes {extra} past the bottom of the trim."
+    ]
+  ],
+  "measure_patio_inside_depth": [
+    [
+      "Measure the depth",
+      "Under the top of the door frame, hold the tape’s end against the frame and read it at the front edge."
+    ],
+    [
+      "Check it against the blinds",
+      "Zebra, motorized and blackout blinds need {min} at the top of the frame; premium zebra blinds need {premium}."
+    ],
+    [
+      "Order an inside mount",
+      "Your blind hangs inside the frame, in front of the door. With less than {premium}, choose a standard blind; with less than {min}, an outside mount."
+    ]
+  ],
+  "measure_patio_inside_width": [
+    [
+      "Measure across the top",
+      "Inside the door frame, near the top, run the tape from one side to the other."
+    ],
+    [
+      "Measure across the middle",
+      "The same way as the top: from one side of the frame to the other, halfway down."
+    ],
+    [
+      "Measure across the bottom",
+      "The same way again, just above the floor. Door frames are rarely perfectly square, so the three often differ a little."
+    ],
+    [
+      "Order the narrowest",
+      "Your blind is made to the narrowest of the three, so it fits inside the frame without rubbing."
+    ]
+  ],
+  "measure_patio_inside_height": [
+    [
+      "Measure on the left",
+      "Inside the door frame on the left, rest the tape on the floor and run it up to the top of the frame."
+    ],
+    [
+      "Measure in the middle",
+      "The same way as on the left: from the floor up to the top of the frame."
+    ],
+    [
+      "Measure on the right",
+      "The same way again. Door frames are rarely perfectly square, so the three can differ a little."
+    ],
+    [
+      "Order the shortest",
+      "Order the shortest, so the blind clears the floor everywhere. It rolls all the way up and stops anywhere in between."
+    ]
+  ],
+  "measure_patio_outside_width": [
+    [
+      "Measure across the casing",
+      "For an outside mount the blind goes on the casing above the door. Measure from one outer edge of the casing to the other."
+    ],
+    [
+      "Add {extra} each side",
+      "So the blind covers the casing and the light can’t get round the edges."
+    ],
+    [
+      "Order the total width",
+      "The casing plus {extra} on each side: the blind goes on the casing, a little wider than it."
+    ]
+  ],
+  "measure_patio_outside_height": [
+    [
+      "Measure up the casing",
+      "Stand the end of the tape on the floor beside the door and pull it up the casing to its top."
+    ],
+    [
+      "Order that height",
+      "Nothing is added: the blind goes on the casing, and all the way down it reaches the floor."
+    ]
+  ],
+  "measure_curtain_width": [
+    [
+      "Measure across the trim",
+      "A curtain hangs from a track on the wall, above and past the window. Measure from one outer edge of the trim to the other."
+    ],
+    [
+      "Add {extra} each side",
+      "So the open curtain gathers beside the window and leaves all the glass clear."
+    ],
+    [
+      "Order the total width",
+      "The trim plus {extra} on each side. The curtain closes across the whole window and opens clear of it."
+    ]
+  ],
+  "measure_curtain_drop": [
+    [
+      "Mark the track {above} above the trim",
+      "Measure up from the top of the window’s trim and make a small pencil mark."
+    ],
+    [
+      "Measure up to the mark",
+      "Rest the tape on the floor beside the window and run it straight up to the mark."
+    ],
+    [
+      "Take off {gap}",
+      "So the curtain clears the floor. It hangs straight from the track."
+    ]
+  ],
+  "measure_curtain_drop_ceiling": [
+    [
+      "Measure up to the ceiling",
+      "Rest the tape on the floor beside the window and run it straight up to the ceiling."
+    ],
+    [
+      "Take off {gap}",
+      "So the curtain just clears the floor."
+    ],
+    [
+      "Your curtain from the ceiling",
+      "The track goes on the ceiling, and the curtain falls from it to just above the floor."
+    ]
+  ]
+}

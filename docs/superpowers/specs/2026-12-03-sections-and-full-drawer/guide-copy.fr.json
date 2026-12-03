@@ -1,0 +1,236 @@
+{
+  "measure_inside_depth": [
+    [
+      "Mesurez la profondeur",
+      "Sous le haut du cadre, appuyez le bout du ruban contre la fenêtre et lisez la mesure au bord avant du cadre."
+    ],
+    [
+      "Comparez avec les stores",
+      "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
+    ],
+    [
+      "Commandez un montage intérieur",
+      "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
+    ]
+  ],
+  "measure_inside_width": [
+    [
+      "Mesurez en haut",
+      "Dans le cadre, près du haut, déroulez le ruban d’un côté à l’autre."
+    ],
+    [
+      "Mesurez au milieu",
+      "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
+    ],
+    [
+      "Mesurez en bas",
+      "De la même façon, près du bas. Les cadres sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
+    ],
+    [
+      "Commandez la plus étroite",
+      "Votre store est fait à la plus étroite des trois, il entre donc dans le cadre sans frotter."
+    ]
+  ],
+  "measure_inside_height": [
+    [
+      "Mesurez à gauche",
+      "Dans le cadre, à gauche, posez le bout du ruban sur le rebord et montez-le jusqu’en haut du cadre."
+    ],
+    [
+      "Mesurez au milieu",
+      "Comme à gauche : du rebord jusqu’en haut du cadre."
+    ],
+    [
+      "Mesurez à droite",
+      "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+    ],
+    [
+      "Commandez la plus longue",
+      "Commandez la plus longue des trois, pour que le store couvre toute la fenêtre."
+    ],
+    [
+      "Votre store à cette hauteur",
+      "Il descend jusqu’au rebord, remonte complètement et s’arrête où vous voulez entre les deux."
+    ]
+  ],
+  "measure_inside_height_no_sill": [
+    [
+      "Mesurez à gauche",
+      "Dans le cadre, à gauche, posez le bout du ruban sur le fond plat du cadre et montez-le jusqu’en haut."
+    ],
+    [
+      "Mesurez au milieu",
+      "Comme à gauche : du bas du cadre jusqu’en haut."
+    ],
+    [
+      "Mesurez à droite",
+      "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+    ],
+    [
+      "Commandez la plus longue",
+      "Commandez la plus longue des trois, pour que le store couvre toute la fenêtre."
+    ],
+    [
+      "Votre store à cette hauteur",
+      "Il descend jusqu’au bas du cadre, remonte complètement et s’arrête où vous voulez entre les deux."
+    ]
+  ],
+  "measure_outside_width": [
+    [
+      "Mesurez le cadrage",
+      "En montage extérieur, le store se pose sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
+    ],
+    [
+      "Ajoutez {extra} de chaque côté",
+      "Pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
+    ],
+    [
+      "Commandez la largeur totale",
+      "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
+    ]
+  ],
+  "measure_outside_height": [
+    [
+      "Mesurez jusqu’au rebord",
+      "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et tirez-le jusqu’au haut du rebord."
+    ],
+    [
+      "Ajoutez {extra} pour reposer sur le rebord",
+      "Une fois descendu, le bas du store repose sur le rebord au lieu de s’arrêter juste avant."
+    ],
+    [
+      "Commandez la hauteur totale",
+      "Votre mesure plus {extra}. Il repose sur le rebord, et monte et descend devant le cadrage."
+    ]
+  ],
+  "measure_outside_height_no_sill": [
+    [
+      "Mesurez jusqu’au bas du cadrage",
+      "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et lisez la mesure au bord du bas du cadrage."
+    ],
+    [
+      "Ajoutez {extra} pour couvrir le cadrage",
+      "Pour que le store dépasse le bas du cadrage et le couvre."
+    ],
+    [
+      "Commandez la hauteur totale",
+      "Votre mesure plus {extra} : une fois descendu, il dépasse le bas du cadrage de {extra}."
+    ]
+  ],
+  "measure_patio_inside_depth": [
+    [
+      "Mesurez la profondeur",
+      "Sous le haut du cadre de la porte, appuyez le bout du ruban contre le cadre et lisez la mesure au bord avant."
+    ],
+    [
+      "Comparez avec les stores",
+      "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
+    ],
+    [
+      "Commandez un montage intérieur",
+      "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
+    ]
+  ],
+  "measure_patio_inside_width": [
+    [
+      "Mesurez en haut",
+      "Dans le cadre de la porte, près du haut, déroulez le ruban d’un côté à l’autre."
+    ],
+    [
+      "Mesurez au milieu",
+      "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
+    ],
+    [
+      "Mesurez en bas",
+      "De la même façon, juste au-dessus du plancher. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
+    ],
+    [
+      "Commandez la plus étroite",
+      "Votre store est fait à la plus étroite des trois, il entre donc dans le cadre sans frotter."
+    ]
+  ],
+  "measure_patio_inside_height": [
+    [
+      "Mesurez à gauche",
+      "Dans le cadre de la porte, à gauche, posez le bout du ruban sur le plancher et montez-le jusqu’en haut du cadre."
+    ],
+    [
+      "Mesurez au milieu",
+      "Comme à gauche : du plancher jusqu’en haut du cadre."
+    ],
+    [
+      "Mesurez à droite",
+      "De la même façon. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+    ],
+    [
+      "Commandez la plus courte",
+      "Commandez la plus courte, pour que le store dégage le plancher partout. Il remonte complètement et s’arrête où vous voulez entre les deux."
+    ]
+  ],
+  "measure_patio_outside_width": [
+    [
+      "Mesurez le cadrage",
+      "En montage extérieur, le store se pose sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
+    ],
+    [
+      "Ajoutez {extra} de chaque côté",
+      "Pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
+    ],
+    [
+      "Commandez la largeur totale",
+      "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
+    ]
+  ],
+  "measure_patio_outside_height": [
+    [
+      "Mesurez jusqu’en haut du cadrage",
+      "Appuyez le bout du ruban sur le plancher, à côté de la porte, et tirez-le le long du cadrage jusqu’en haut."
+    ],
+    [
+      "Commandez cette hauteur",
+      "Rien à ajouter : le store se pose sur le cadrage et, une fois descendu, il touche le plancher."
+    ]
+  ],
+  "measure_curtain_width": [
+    [
+      "Mesurez le cadrage",
+      "Un rideau se suspend à un rail fixé au mur, au-dessus de la fenêtre et plus large qu’elle. Mesurez d’un bord extérieur du cadrage à l’autre."
+    ],
+    [
+      "Ajoutez {extra} de chaque côté",
+      "Pour que le rideau ouvert se regroupe à côté de la fenêtre et laisse toute la vitre dégagée."
+    ],
+    [
+      "Commandez la largeur totale",
+      "Le cadrage plus {extra} de chaque côté. Le rideau se ferme sur toute la fenêtre et s’ouvre sans la cacher."
+    ]
+  ],
+  "measure_curtain_drop": [
+    [
+      "Marquez le rail {above} au-dessus du cadrage",
+      "Mesurez à partir du haut du cadrage de la fenêtre et faites une petite marque au crayon."
+    ],
+    [
+      "Mesurez jusqu’à la marque",
+      "Posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’à la marque."
+    ],
+    [
+      "Retirez {gap}",
+      "Pour que le rideau ne touche pas le sol. Il tombe droit depuis le rail."
+    ]
+  ],
+  "measure_curtain_drop_ceiling": [
+    [
+      "Mesurez jusqu’au plafond",
+      "Posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’au plafond."
+    ],
+    [
+      "Retirez {gap}",
+      "Pour que le rideau s’arrête juste au-dessus du sol."
+    ],
+    [
+      "Votre rideau au plafond",
+      "Le rail se fixe au plafond, et le rideau tombe jusqu’au ras du sol."
+    ]
+  ]
+}
