@@ -1,0 +1,139 @@
+{%- comment -%}
+  The item page: accessories and home goods, bought without measuring (pick, choose a quantity, add to cart).
+  Assigned per product in the admin (theme template "item"); preview any product with ?view=item.
+  Built from the blind page's parts (templates/product.v2.liquid): the gallery, the add button, Orbis, the trust row,
+  the store reviews and the phone buy bar. Filled from optional rz_v2.* product metafields; an empty one leaves no trace.
+  Nothing about blinds or measuring, and no star rating: the store's reviews are of the store, not of this item.
+  Spec: docs/superpowers/specs/2026-12-03-item-product-template-design.md
+{%- endcomment -%}
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": {{ product.title | json }},
+        "url": {{ request.origin | append: product.url | json }},
+        "image": [
+            {{ product.featured_image | image_url: width: 800 | prepend: "https:" | json }}
+        ],
+        "description": {{ product.description | strip_html | json }},
+        {% if product.selected_or_first_available_variant.sku != blank -%}
+            "sku": {{ product.selected_or_first_available_variant.sku | json }},
+        {%- endif %}
+        "brand": {
+            "@type": "Brand",
+            "name": {{ product.vendor | json }}
+        },
+        "offers": [
+            {%- for variant in product.variants -%}
+            {
+                "@type" : "Offer",
+                {%- if variant.sku != blank -%}
+                "sku": {{ variant.sku | json }},
+                {%- endif -%}
+                {%- if variant.barcode.size == 12 -%}
+                "gtin12": {{ variant.barcode | json }},
+                {%- endif -%}
+                {%- if variant.barcode.size == 13 -%}
+                "gtin13": {{ variant.barcode | json }},
+                {%- endif -%}
+                {%- if variant.barcode.size == 14 -%}
+                "gtin14": {{ variant.barcode | json }},
+                {%- endif -%}
+                "availability" : "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+                "price" : {{ variant.price | divided_by: 100.00 | json }},
+                "priceCurrency" : {{ cart.currency.iso_code | json }},
+                "url" : {{ request.origin | append: variant.url | json }}
+            }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+        ]
+    }
+</script>
+{%- liquid
+  assign variant = product.selected_or_first_available_variant
+  assign highlights = product.metafields.rz_v2.highlights.value
+-%}
+<div class="rz-container pt-6 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-8 xl:gap-12">
+        <div class="col-span-7">
+            {% render 'rz-product-gallery', product: product %}
+        </div>
+        <div class="col-span-5 text-content relative min-w-0">
+            <div class="sticky rz-sticky-top">
+                <form data-rz-product-forms="form">
+                    <div class="py-4 lg:py-6 mx-auto">
+                        <h1 class="rz-h1 mt-4">{{ product.title }}</h1>
+                        <p class="mt-5 text-2xl font-light"><span data-product-display-price data-product-display-price-cents="{{ variant.price }}">{% render 'price', cents: variant.price %}</span></p>
+                        {%- if highlights != blank -%}
+                            <ul class="mt-4 flex flex-col gap-2 text-sm list-none">
+                                {%- for h in highlights limit: 4 -%}
+                                    <li class="flex items-start gap-2"><svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 mt-0.5 text-brand-500" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg><span class="min-w-0">{{ h | escape }}</span></li>
+                                {%- endfor -%}
+                            </ul>
+                        {%- endif -%}
+                        {%- if product.has_only_default_variant == false -%}
+                            {%- comment -%} One row of pills per option; src/js/rz-ui/item-page.js picks the variant and marks sold-out and missing combinations. {%- endcomment -%}
+                            <div class="mt-6 flex flex-col gap-4">
+                                {%- for option in product.options_with_values -%}
+                                    <fieldset data-item-option="{{ forloop.index0 }}" class="min-w-0">
+                                        <legend class="text-sm font-medium mb-2">{{ option.name | escape }}</legend>
+                                        <div class="flex flex-wrap gap-2">
+                                            {%- for value in option.values -%}
+                                                <button type="button" data-item-value="{{ value | escape }}" aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}" class="inline-flex items-center min-h-9 px-3 rounded-full text-sm border border-content-tertiary bg-surface-white aria-pressed:border-brand-500 aria-pressed:bg-brand-50 aria-pressed:font-semibold data-[state=sold_out]:line-through data-[state=sold_out]:text-content-secondary data-[state=missing]:border-dashed data-[state=missing]:text-content-tertiary">{{ value | escape }}</button>
+                                            {%- endfor -%}
+                                        </div>
+                                    </fieldset>
+                                {%- endfor -%}
+                            </div>
+                            <script type="application/json" id="rz-item-variants">[
+                                {%- for v in product.variants -%}
+                                    {"id":{{ v.id }},"options":{{ v.options | json }},"available":{{ v.available | json }},"price":{{ v.price }}}{% unless forloop.last %},{% endunless %}
+                                {%- endfor -%}
+                            ]</script>
+                        {%- endif -%}
+                        <div class="mt-6 flex items-center justify-between gap-4" data-item-qty>
+                            <span class="font-medium" aria-hidden="true">{{ 'item.quantity' | t }}</span>
+                            <div class="inline-flex items-center rounded-full border border-content-tertiary bg-surface-white">
+                                <button type="button" data-item-less aria-label="{{ 'item.less' | t }}" class="w-11 h-11 inline-flex items-center justify-center rounded-full disabled:text-content-tertiary">{% render 'icon-minus', class: 'w-3.5 h-3.5' %}</button>
+                                <input type="number" min="1" max="10" step="1" value="1" inputmode="numeric" data-item-qty-input aria-label="{{ 'item.quantity' | t }}" class="w-12 h-11 text-center bg-transparent border-0 tabular-nums font-semibold [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none">
+                                <button type="button" data-item-more aria-label="{{ 'item.more' | t }}" class="w-11 h-11 inline-flex items-center justify-center rounded-full disabled:text-content-tertiary">{% render 'icon-plus', class: 'w-3.5 h-3.5' %}</button>
+                            </div>
+                        </div>
+                        {%- assign button_text = 'item.add' | t -%}
+                        <div class="mt-4 w-full" data-overlay-listen>
+                            {% render 'product.component.add-cart-button',
+                                button_text: button_text,
+                                quantity: true
+                            %}
+                        </div>
+                        <p data-item-status role="status" class="mt-2 text-sm text-center empty:hidden"></p>
+                        <p class="mt-3 text-sm text-content-secondary text-center text-balance">{{ 'item.promise' | t }}</p>
+                        <div class="mt-4">
+                            {% render 'component.charity-donation', context: 'product' %}
+                        </div>
+                        <div class="mt-3 inline-flex w-full justify-center gap-y-2 gap-x-2 flex-wrap">
+                            {% for type in shop.enabled_payment_types -%}
+                                {{ type | payment_type_svg_tag: class: 'h-8 w-auto' }}
+                            {% endfor %}
+                        </div>
+                        <div class="mt-2 flex justify-center items-center">
+                            <div class="w-fit rz-btn-trust flex items-center gap-x-2">{% render 'icon-secure', class: 'h-4 w-auto fill-content' %} <span>{{ 'sections.footer.ssl_encrypted' | t }}</span></div>
+                        </div>
+                        {% render 'rz-item-strings' %}
+                    </div>
+                </form>
+                {%- if product.description != blank -%}
+                    <section class="pt-8 pb-10 rz-divider">
+                        <div class="rz-prose">{{ product.description }}</div>
+                    </section>
+                {%- endif -%}
+                {% render 'rz-item-specs', product: product %}
+                {% render 'rz-item-works-with', product: product %}
+            </div>
+        </div>
+    </div>
+</div>
+{%- comment -%} Phones: the buy bar at the bottom, in its plain "add to cart" mode (the desktop one hangs from the header) {%- endcomment -%}
+{% render 'rz-buy-bar', part: 'bottom', product: product %}
+{% render 'product.section.info' %}
+{% render 'component.reviews' %}
+{% render 'component.faq', item: true %}

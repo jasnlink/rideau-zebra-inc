@@ -1,0 +1,40 @@
+{%- comment -%}
+  "Works with" on an item (templates/product.item.liquid): one card per blind collection in rz_v2.works_with
+  (list.collection_reference). Only published collections reach Liquid; empty ones are skipped too. None left, nothing
+  renders.
+  Params: product
+  Usage: {% render 'rz-item-works-with', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign shown = 0
+  if product.metafields.rz_v2.works_with != blank
+    for c in product.metafields.rz_v2.works_with.value
+      if c.products_count > 0
+        assign shown = shown | plus: 1
+      endif
+    endfor
+  endif
+-%}
+{%- if shown > 0 -%}
+<section class="pt-8 pb-10 rz-divider" aria-labelledby="item-works-with">
+    <h2 id="item-works-with" class="rz-h2">{{ 'item.works_with_title' | t }}</h2>
+    <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 list-none">
+        {%- for c in product.metafields.rz_v2.works_with.value -%}
+            {%- if c.products_count > 0 -%}
+                {%- assign img = c.featured_image | default: c.products.first.featured_image -%}
+                <li class="min-w-0">
+                    <a href="{{ c.url }}" class="rz-card flex items-center gap-4 p-3 h-full hover:bg-surface-100 transition-colors">
+                        {%- if img != blank -%}
+                            <img src="{{ img | image_url: width: 160 }}" width="80" height="80" alt="" loading="lazy" class="w-20 h-20 rounded-md object-cover shrink-0">
+                        {%- endif -%}
+                        <span class="min-w-0 flex flex-col gap-1">
+                            <span class="font-semibold leading-snug">{{ c.title }}</span>
+                            <span class="text-sm rz-link">{{ 'item.see_blinds' | t }}</span>
+                        </span>
+                    </a>
+                </li>
+            {%- endif -%}
+        {%- endfor -%}
+    </ul>
+</section>
+{%- endif -%}

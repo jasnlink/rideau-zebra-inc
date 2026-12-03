@@ -3591,6 +3591,11 @@ html[data-units="in"] .u-cm {
   border-style: none;
 }
 
+.divide-content-light > :not([hidden]) ~ :not([hidden]) {
+  --tw-divide-opacity: 1;
+  border-color: rgb(231 229 227 / var(--tw-divide-opacity));
+}
+
 .place-self-auto {
   place-self: auto;
 }
@@ -3929,6 +3934,10 @@ html[data-units="in"] .u-cm {
 
 .border {
   border-width: 1px;
+}
+
+.border-0 {
+  border-width: 0px;
 }
 
 .border-2 {
@@ -5751,6 +5760,12 @@ html[data-rz-drawer-open] shopify-chat {
   a-z-a--z0-9: \\-\\. $;
 }
 
+.\[appearance\:textfield\] {
+  -webkit-appearance: textfield;
+     -moz-appearance: textfield;
+          appearance: textfield;
+}
+
 .\[hash\:base64\] {
   hash: base64;
 }
@@ -6043,6 +6058,11 @@ html[data-rz-drawer-open] shopify-chat {
   color: rgb(214 211 209 / var(--tw-text-opacity));
 }
 
+.disabled\:text-content-tertiary:disabled {
+  --tw-text-opacity: 1;
+  color: rgb(168 162 158 / var(--tw-text-opacity));
+}
+
 .group[open] .group-open\:rotate-45 {
   --tw-rotate: 45deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
@@ -6109,6 +6129,16 @@ html[data-rz-drawer-open] shopify-chat {
 }
 
 .aria-expanded\:bg-brand-50[aria-expanded="true"] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(238 242 255 / var(--tw-bg-opacity));
+}
+
+.aria-pressed\:border-brand-500[aria-pressed="true"] {
+  --tw-border-opacity: 1;
+  border-color: rgb(99 102 241 / var(--tw-border-opacity));
+}
+
+.aria-pressed\:bg-brand-50[aria-pressed="true"] {
   --tw-bg-opacity: 1;
   background-color: rgb(238 242 255 / var(--tw-bg-opacity));
 }
@@ -6245,6 +6275,20 @@ html[data-rz-drawer-open] shopify-chat {
   --tw-ring-color: rgb(99 102 241 / var(--tw-ring-opacity));
 }
 
+.data-\[state\=missing\]\:border-dashed[data-state=missing] {
+  border-style: dashed;
+}
+
+.data-\[state\=missing\]\:text-content-tertiary[data-state=missing] {
+  --tw-text-opacity: 1;
+  color: rgb(168 162 158 / var(--tw-text-opacity));
+}
+
+.data-\[state\=sold_out\]\:text-content-secondary[data-state=sold out] {
+  --tw-text-opacity: 1;
+  color: rgb(68 64 60 / var(--tw-text-opacity));
+}
+
 .data-\[tone\=bad\]\:text-red-700[data-tone=bad] {
   --tw-text-opacity: 1;
   color: rgb(185 28 28 / var(--tw-text-opacity));
@@ -6253,6 +6297,10 @@ html[data-rz-drawer-open] shopify-chat {
 .data-\[tone\=good\]\:text-green-700[data-tone=good] {
   --tw-text-opacity: 1;
   color: rgb(21 128 61 / var(--tw-text-opacity));
+}
+
+.data-\[state\=sold_out\]\:line-through[data-state=sold out] {
+  text-decoration-line: line-through;
 }
 
 @media (max-width: 379px) {
@@ -6348,6 +6396,10 @@ html[data-rz-drawer-open] shopify-chat {
 
   .sm\:grid-cols-4 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sm\:grid-cols-\[10rem_minmax\(0\2c 1fr\)\] {
+    grid-template-columns: 10rem minmax(0,1fr);
   }
 
   .sm\:grid-cols-\[148px_minmax\(0\2c 1fr\)\] {
@@ -6995,6 +7047,16 @@ html[data-rz-drawer-open] shopify-chat {
 
 .\[\&\:\:-webkit-details-marker\]\:hidden::-webkit-details-marker {
   display: none;
+}
+
+.\[\&\:\:-webkit-inner-spin-button\]\:appearance-none::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+          appearance: none;
+}
+
+.\[\&\:\:-webkit-outer-spin-button\]\:appearance-none::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+          appearance: none;
 }
 
 @media (max-width: 379px) {
