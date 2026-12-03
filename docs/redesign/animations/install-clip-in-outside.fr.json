@@ -1,17 +1,17 @@
 {
-  "title": "Installation : enclencher le store (montage extérieur)",
+  "title": "Installation\u00a0: enclencher le store (pose extérieure)",
   "steps": [
     {
-      "label": "Montez le store aux supports",
-      "text": "Tenez le store sous les supports sur le cadrage, son devant légèrement incliné vers le bas, et montez-le jusqu’à eux."
+      "label": "Levez le store jusqu’aux supports",
+      "text": "Tenez le store sous les supports sur le cadrage, son devant légèrement incliné vers le bas, et soulevez-le jusqu’à eux."
     },
     {
       "label": "Accrochez l’arrière, puis enclenchez l’avant",
-      "text": "Chaque support a un crochet à l’arrière, côté cadrage, et une pince à ressort à l’avant. Glissez le rebord à l’arrière du haut du store sur les crochets, puis poussez l’avant vers le haut jusqu’à ce que les pinces s’enclenchent dessus."
+      "text": "Chaque support a un crochet à l’arrière, côté cadrage, et une pince à ressort à l’avant. Glissez la languette à l’arrière du haut du store sur les crochets, puis poussez l’avant vers le haut jusqu’à ce que les pinces s’enclenchent dessus."
     },
     {
-      "label": "Tirez-le pour vérifier",
-      "text": "Descendez complètement le store et laissez-le remonter. S’il glisse bien, c’est terminé."
+      "label": "Descendez-le pour vérifier",
+      "text": "Descendez complètement le store et laissez-le remonter. S’il monte et descend bien, c’est terminé."
     }
   ],
   "values": {},

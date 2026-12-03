@@ -1,10 +1,10 @@
 {
   "about_curtain": {
     "title": "À propos de ce rideau",
-    "have_us_install": "Faites installer vos rideaux par nous (+ {{ installPrice }} chacun)",
+    "have_us_install": "Nous confier l’installation de vos rideaux (+ {{ installPrice }} chacun)",
     "highlights": {
       "silky": "Un tissu soyeux qui capte la lumière",
-      "bright": "Blanc éclatant : il reflète la lumière du jour et agrandit la pièce",
+      "bright": "Blanc éclatant\u00a0: il reflète la lumière du jour et agrandit la pièce",
       "track": "Livré avec son rail",
       "cut": "Coupé à la largeur et à la hauteur de votre fenêtre"
     },
@@ -14,8 +14,8 @@
       "track": "Rail",
       "track_cm": "Jusqu’à 2 m",
       "track_in": "Jusqu’à 78 po",
-      "track_sub_cm": "Coupé pour votre fenêtre, 20 cm de plus que le cadrage de chaque côté",
-      "track_sub_in": "Coupé pour votre fenêtre, 8 po de plus que le cadrage de chaque côté",
+      "track_sub_cm": "Coupé pour votre fenêtre, 20 cm au-delà du cadrage de chaque côté",
+      "track_sub_in": "Coupé pour votre fenêtre, 8 po au-delà du cadrage de chaque côté",
       "drop": "Hauteur",
       "drop_cm": "Jusqu’à 304 cm",
       "drop_in": "Jusqu’à 119 ⅝ po",
@@ -28,7 +28,7 @@
       "colors": "Couleur"
     },
     "rows": {
-      "box": "Ce qui est dans la boîte",
+      "box": "Contenu de la boîte",
       "box_closed": "Le rideau et son rail",
       "box_answer": "Tout ce qu’il faut pour l’accrocher est dans la boîte.",
       "box_1": "Le rideau, coupé à la largeur et à la hauteur de votre fenêtre",
@@ -37,8 +37,8 @@
       "install_closed": "Posez-le vous-même, ou nous l’installons pour 60 $",
       "install_answer": "Le rail se pose d’abord, puis le rideau s’y accroche.",
       "rather_title": "Vous préférez qu’on s’en occupe?",
-      "rather_text": "Notre installateur le pose pour vous : 60 $ par fenêtre, à Montréal et sur les Rives-Nord et Sud.",
-      "rather_button": "Faites-le installer par nous",
+      "rather_text": "Notre installateur le pose pour vous\u00a0: 60 $ par fenêtre, à Montréal, sur la Rive-Nord et sur la Rive-Sud.",
+      "rather_button": "Faire installer ce rideau",
       "opted_title": "Nous installerons vos rideaux",
       "opted_text": "L’installation (60 $) s’ajoute à votre panier avec chaque rideau. Vous la verrez à la dernière étape de la prise de mesures.",
       "opted_undo": "Je les poserai moi-même",
@@ -49,8 +49,8 @@
   },
   "curtain_measure": {
     "title": "Mesurer pour un rideau",
-    "intro": "Un rideau se suspend à un rail. Mesurez la largeur du rail, puis la hauteur du rail jusqu’au ras du sol, avec un rail au mur ou au plafond.",
-    "or_ceiling": "Ou, avec un rail au plafond",
+    "intro": "Un rideau se suspend à un rail. Mesurez la largeur que doit avoir le rail, puis la hauteur du rail jusqu’au ras du sol, que le rail soit fixé au mur ou au plafond.",
+    "or_ceiling": "Ou avec un rail au plafond",
     "link": "Comment mesurer pour un rideau"
   },
   "buy_bar": {
@@ -59,16 +59,16 @@
     "more": "{n} autres couleurs",
     "all": "Couleurs · {n}",
     "close": "Fermer",
-    "reassure": "Livraison gratuite au Canada · Retours sous 30 jours",
+    "reassure": "Livraison gratuite au Canada · Retours dans les 30 jours",
     "simple_added": "Ajouté à votre panier.",
-    "simple_failed": "Impossible d’ajouter cet article au panier. Réessayez, ou appelez au (450) 912-9327."
+    "simple_failed": "Nous n’avons pas pu ajouter cet article à votre panier. Réessayez ou appelez-nous au (450) 912-9327."
   },
   "buy": {
     "promises": {
-      "measure": "Sur mesure, la plupart des commandes en moins de 3 semaines",
+      "measure": "Sur mesure, la plupart des commandes en 3 semaines ou moins",
       "shipping": "Livraison gratuite partout au Canada",
-      "pickup": "Cueillette gratuite à Montréal ou à Longueuil",
-      "returns": "Retours sous 30 jours, garantie de 2 ans"
+      "pickup": "Ramassage gratuit à Montréal ou à Longueuil",
+      "returns": "Retours dans les 30 jours, garantie de 2 ans"
     },
     "promises_label": "Avec chaque store",
     "step_color": "1.",
@@ -77,9 +77,9 @@
   "catalogue_after": {
     "compare": {
       "title_all": "Comparez nos stores",
-      "title_group": "Les {name} comparés",
+      "title_group": "Les {name} côte à côte",
       "title_pick": "Comparez les {name}",
-      "intro": "Chaque collection côte à côte : la lumière qu’elle donne, comment elle s’ouvre, ses couleurs et ce qu’une pose intérieure demande.",
+      "intro": "Chaque collection côte à côte\u00a0: la lumière qu’elle donne, comment elle s’ouvre, ses couleurs et ce qu’une pose intérieure demande.",
       "collection": "Collection",
       "light": "Lumière",
       "opens": "Ouverture",
@@ -109,7 +109,7 @@
           "depth": "70 mm (2 ¾ po)"
         },
         "roller-shades-blackout": {
-          "light": "Assombrit la pièce, un seul tissu plein",
+          "light": "Assombrit la pièce, un seul tissu uni",
           "opens": "Sans cordon, à la main",
           "depth": "70 mm (2 ¾ po)"
         },
@@ -134,19 +134,19 @@
     },
     "steps": {
       "title": "Comment commander",
-      "pill": "La plupart des commandes arrivent en moins de 3 semaines",
+      "pill": "La plupart des commandes arrivent en 3 semaines ou moins",
       "s1_title": "Choisissez votre store et sa couleur",
       "s1_text": "Adoucissez la lumière du jour ou assombrissez la pièce, puis choisissez la couleur qui lui va.",
-      "s2_title": "Mesurez et voyez votre prix",
+      "s2_title": "Mesurez et obtenez votre prix",
       "s2_text": "Notre guide montre où tenir le ruban, et votre prix se met à jour au fil des étapes. Comptez environ 5 minutes.",
-      "cta_all": "Choisissez vos stores",
+      "cta_all": "Choisir vos stores",
       "cta_group": "Voir les {name}",
       "cta_pick": "Voir les {n} {name}"
     },
     "faq": {
-      "title": "Questions sur {name}",
-      "all_name": "nos stores",
-      "more": "Une autre question ? Appelez ou textez au"
+      "title": "Questions sur les {name}",
+      "all_name": "stores",
+      "more": "Une autre question? Appelez ou textez au"
     },
     "guides": {
       "title": "Guides pour choisir et installer",
@@ -156,15 +156,15 @@
       "measure_title": "Comment mesurer vos fenêtres",
       "measure_line": "Chaque étape animée, pose intérieure ou extérieure, en pouces ou en cm.",
       "install_title": "Comment installer vos stores",
-      "install_line": "Deux petits travaux : posez les supports, puis clipsez le store.",
+      "install_line": "Deux étapes rapides\u00a0: posez les supports, puis clipsez le store.",
       "line_living": "Ce qui convient à un salon, de la lumière à l’intimité.",
-      "line_move": "Vous emménagez ? Quoi mesurer, commander et installer, dans l’ordre.",
-      "line_basics": "Les types, les poses et quoi choisir pour chaque pièce."
+      "line_move": "Vous emménagez? Ce qu’il faut mesurer, commander et installer, dans l’ordre.",
+      "line_basics": "Les types, les poses et ce qu’il faut choisir pour chaque pièce."
     },
     "seo": {
       "home": "Accueil",
-      "title": "Stores zébrés et opaques sur mesure | Rideau Zebra",
-      "description": "Stores zébrés, opaques et haut de gamme et rideaux, sur mesure. La plupart des commandes arrivent en moins de 3 semaines. Livraison gratuite au Canada."
+      "title": "Stores zébrés et occultants sur mesure | Rideau Zebra",
+      "description": "Stores zébrés, occultants et Premium, et rideaux, sur mesure. La plupart des commandes arrivent en 3 semaines ou moins. Livraison gratuite au Canada, ramassage gratuit à Montréal."
     },
     "menu_all": "Voir tout le catalogue"
   },
@@ -175,14 +175,14 @@
     "more_title": "Autres collections",
     "more_text": "Tous nos autres stores, toiles et rideaux.",
     "promise": {
-      "measure": "Sur mesure, la plupart en moins de 3 semaines",
+      "measure": "Sur mesure, la plupart des commandes en 3 semaines ou moins",
       "shipping": "Livraison gratuite partout au Canada",
-      "pickup": "Cueillette gratuite à Montréal ou Longueuil"
+      "pickup": "Ramassage gratuit à Montréal ou à Longueuil"
     },
     "promise_short": {
       "measure": "Sur mesure",
       "shipping": "Livraison gratuite",
-      "pickup": "Cueillette gratuite"
+      "pickup": "Ramassage gratuit"
     },
     "pick_sub_room": "{n} stores pour {room}.",
     "pick_sub_need": "{hint}. {n} produits.",
@@ -194,11 +194,11 @@
     "show_everything": "Tout afficher",
     "show_everything_hint": "Toutes les collections, toutes les couleurs",
     "all": "Tout",
-    "all_label": "Tous les stores : retour au catalogue",
+    "all_label": "Tous les stores\u00a0: retour au catalogue",
     "result_room": "{n} pour {room}",
-    "result_need": "{n} pour « {need} »",
-    "none_title": "Rien ne correspond à tout cela",
-    "none_text": "Retirez un choix pour en voir plus, ou textez une photo de la pièce au (450) 912-9327 et nous vous en suggérerons un.",
+    "result_need": "{n} pour «\u00a0{need}\u00a0»",
+    "none_title": "Rien ne correspond à tous ces choix",
+    "none_text": "Retirez un choix pour en voir plus, ou envoyez une photo de la pièce par texto au (450) 912-9327 et nous vous en suggérerons un.",
     "browse": "Parcourir",
     "browse_title": "Parcourir le catalogue",
     "you_are_in": "Vous êtes dans {name}.",
@@ -212,14 +212,14 @@
     "other": "Autres produits",
     "groups": {
       "zebra-blinds-light-filtering": {
-        "name": "Stores zébrés",
+        "name": "Stores zébrés standards",
         "short": "Zébrés",
-        "line": "Des bandes voilées et opaques qui adoucissent la lumière du jour."
+        "line": "Des bandes transparentes et opaques qui adoucissent la lumière du jour."
       },
       "zebra-blinds-motorized": {
         "name": "Stores zébrés motorisés",
         "short": "Motorisés",
-        "line": "Les mêmes quatre couleurs, relevées avec une télécommande."
+        "line": "Les quatre mêmes couleurs, avec une télécommande."
       },
       "zebra-blinds-blackout": {
         "name": "Stores zébrés occultants",
@@ -227,19 +227,19 @@
         "line": "Des bandes qui assombrissent la pièce, pour les chambres."
       },
       "roller-shades-blackout": {
-        "name": "Toiles occultantes unies",
+        "name": "Toiles unies occultantes",
         "short": "Toiles occultantes",
         "line": "Un seul tissu uni, sans bandes."
       },
       "zebra-blinds-premium": {
-        "name": "Stores zébrés haut de gamme",
-        "short": "Haut de gamme",
+        "name": "Stores zébrés Premium",
+        "short": "Premium",
         "line": "Pour les salons et les bureaux."
       },
       "curtains": {
         "name": "Rideaux",
         "short": "Rideaux",
-        "line": "Un rideau voilé sur son propre rail, pour une pièce douce et aérée."
+        "line": "Un rideau voilé sur son propre rail, pour une ambiance douce et aérée."
       },
       "outdoor": {
         "name": "Extérieur",
@@ -289,7 +289,7 @@
       "budget": {
         "label": "Moins de 150 $",
         "short": "Moins de 150 $",
-        "hint": "Des stores à partir de moins de 150 $"
+        "hint": "Des stores offerts à moins de 150 $"
       }
     }
   },
@@ -298,76 +298,76 @@
     "how_to_measure": "Comment mesurer",
     "how_to_install": "Comment installer",
     "service_line": "Vous préférez les installer vous-même? Chaque étape est dans notre guide.",
-    "expert_entry": "Saisie experte pour installateurs"
+    "expert_entry": "Mode expert pour installateurs"
   },
   "install_page": {
     "title": "Comment installer vos stores",
     "breadcrumb": "Comment installer",
-    "lede": "Deux courtes tâches : poser les supports, puis clipser le store. Votre type de montage figure sur votre confirmation de commande, sous chaque store.",
-    "mount": "Votre montage",
-    "inside": "Intérieur",
-    "outside": "Extérieur",
+    "lede": "Deux petites étapes\u00a0: poser les supports, puis enclencher le store. Votre type de pose figure sur votre confirmation de commande, sous chaque store.",
+    "mount": "Votre type de pose",
+    "inside": "Intérieure",
+    "outside": "Extérieure",
     "unit": "Mesurer en",
     "box_title": "Dans la boîte",
     "box_1": "Le store, fabriqué sur mesure",
-    "box_2": "3 supports, 6 vis et 6 chevilles (un store plus étroit : 2 supports, 4 vis, 4 chevilles)",
-    "box_3": "Stores motorisés : la MagicRemote aussi",
+    "box_2": "3 supports, 6 vis et 6 chevilles (un store plus étroit\u00a0: 2 supports, 4 vis, 4 chevilles)",
+    "box_3": "Stores motorisés\u00a0: la MagicRemote aussi",
     "need_title": "Il vous faut",
     "need_inside_1_in": "Une perceuse avec une mèche de ⅛ po; 3/16 po si le haut du cadre est en gypse",
     "need_inside_1_cm": "Une perceuse avec une mèche de 3 mm; 5 mm si le haut du cadre est en gypse",
-    "need_outside_1_in": "Une perceuse avec une mèche de ⅛ po : les supports se vissent directement dans le cadrage, sans chevilles",
-    "need_outside_1_cm": "Une perceuse avec une mèche de 3 mm : les supports se vissent directement dans le cadrage, sans chevilles",
+    "need_outside_1_in": "Une perceuse avec une mèche de ⅛ po\u00a0: les supports se vissent directement dans le cadrage, sans chevilles",
+    "need_outside_1_cm": "Une perceuse avec une mèche de 3 mm\u00a0: les supports se vissent directement dans le cadrage, sans chevilles",
     "need_2": "Un crayon et un ruban à mesurer",
     "need_3": "Un peu de ruban de peintre",
     "need_4": "Un tournevis",
     "step": "Étape {n}",
     "brackets_title": "Posez les supports",
-    "brackets_inside_in": "Mesurez 1 ½ à 2 po à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 32 po environ l’une de l’autre, marquez à travers chaque support, percez de petits trous et vissez les supports.",
-    "brackets_inside_cm": "Mesurez 4 à 5 cm à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 80 cm environ l’une de l’autre, marquez à travers chaque support, percez de petits trous et vissez les supports.",
-    "brackets_outside_in": "Faites un repère à 1 po de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 32 po l’un de l’autre; marquez à travers chaque support, percez de petits trous et vissez les supports sur le cadrage.",
-    "brackets_outside_cm": "Faites un repère à 2,5 cm de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 80 cm l’un de l’autre; marquez à travers chaque support, percez de petits trous et vissez les supports sur le cadrage.",
-    "clip_title": "Clipsez le store",
-    "clip_text": "Accrochez l’arrière du haut du store aux supports, poussez l’avant vers le haut jusqu’à ce que chaque clip s’enclenche, puis descendez le store et laissez-le remonter.",
-    "clip_tools": "Aucun outil : seulement le store.",
-    "help_title": "S’il ne roule pas bien",
-    "help_text": "Vérifiez que chaque clip s’est enclenché sur l’avant du store et que les supports sont de niveau. Toujours coincé? Appelez-nous au (450) 912-9327.",
+    "brackets_inside_in": "Mesurez 1 ½ à 2 po à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 32 po environ l’une de l’autre, marquez les trous de vis de chaque support, percez de petits trous et vissez les supports.",
+    "brackets_inside_cm": "Mesurez 4 à 5 cm à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 80 cm environ l’une de l’autre, marquez les trous de vis de chaque support, percez de petits trous et vissez les supports.",
+    "brackets_outside_in": "Faites un repère à 1 po de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 32 po l’un de l’autre; marquez les trous de vis de chaque support, percez de petits trous et vissez les supports sur le cadrage.",
+    "brackets_outside_cm": "Faites un repère à 2,5 cm de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 80 cm l’un de l’autre; marquez les trous de vis de chaque support, percez de petits trous et vissez les supports sur le cadrage.",
+    "clip_title": "Enclenchez le store",
+    "clip_text": "Accrochez l’arrière du haut du store aux supports, poussez l’avant vers le haut jusqu’à ce que chaque pince s’enclenche, puis descendez le store et laissez-le remonter.",
+    "clip_tools": "Aucun outil\u00a0: seulement le store.",
+    "help_title": "S’il ne s’enroule pas bien",
+    "help_text": "Vérifiez que chaque pince s’est enclenchée sur l’avant du store et que les supports sont de niveau. Le problème persiste? Appelez-nous au (450) 912-9327.",
     "rather_title": "Vous préférez ne pas percer?",
-    "rather_text": "Nous installons vos stores pour 60 $ chacun à Montréal et sur les Rives-Nord et Sud. Ajoutez-la à chaque store dans votre panier.",
+    "rather_text": "Nous installons vos stores pour 60 $ chacun à Montréal, sur la Rive-Nord et sur la Rive-Sud. Ajoutez l’installation à chaque store dans votre panier.",
     "rather_link": "Ouvrir votre panier"
   },
   "measure_page": {
     "title": "Comment mesurer vos fenêtres",
     "breadcrumb": "Comment mesurer",
-    "lede": "Placez-vous à la fenêtre avec un ruban à mesurer en acier. Chaque étape montre où le tenir et quel chiffre garder. En mesurant avec nous, chaque chiffre est gardé au fur et à mesure, et chaque store affiche ensuite son prix pour votre fenêtre.",
+    "lede": "Placez-vous devant la fenêtre avec un ruban à mesurer en acier. Chaque étape montre où le tenir et quelle mesure retenir. Si vous mesurez avec nous, nous enregistrons chaque mesure en cours de route, et chaque store affiche ensuite son prix pour votre fenêtre.",
     "measure": "Mesurer une fenêtre",
-    "expert_eyebrow": "Pour installateurs et designers",
-    "expert_title": "Saisie experte",
-    "expert_text": "Toutes vos fenêtres sur un seul formulaire. Entrez ce que vous avez mesuré et nous ajoutons le chevauchement comme le guide, ou entrez la taille finie de chaque store. Il n’y a pas de guide et rien ne vérifie vos mesures : c’est pour les gens qui mesurent déjà pour des stores.",
-    "expert_open": "Ouvrir la saisie experte",
+    "expert_eyebrow": "Pour les installateurs et les designers d’intérieur",
+    "expert_title": "Mode expert",
+    "expert_text": "Toutes vos fenêtres sur un seul formulaire. Entrez ce que vous avez mesuré et nous ajoutons le chevauchement, comme le ferait le guide, ou entrez les dimensions finales de chaque store. Il n’y a pas de guide et rien ne vérifie vos mesures\u00a0: c’est pour les personnes qui mesurent déjà pour des stores.",
+    "expert_open": "Ouvrir le mode expert",
     "covering": "Que voulez-vous couvrir?",
     "window": "Une fenêtre",
     "patio": "Une porte-patio",
-    "mount": "Montage",
-    "inside": "Intérieur",
-    "outside": "Extérieur",
+    "mount": "Pose",
+    "inside": "Intérieure",
+    "outside": "Extérieure",
     "bottom": "En bas",
     "sill": "Un rebord",
     "no_sill": "Pas de rebord",
     "unit": "Mesurer en",
     "tools": "Il vous faut un ruban à mesurer en acier (un ruban en tissu s’étire), un crayon et du papier.",
-    "inside_title": "Montage intérieur",
-    "inside_text": "Le store se place dans le cadre, pour un look net et intégré. Il demande 2 ¾ po (70 mm) de profondeur en haut; les stores haut de gamme demandent 3 ½ po (90 mm).",
-    "outside_title": "Montage extérieur",
+    "inside_title": "Pose intérieure",
+    "inside_text": "Le store se place dans le cadre, pour un fini net et intégré. Il demande 2 ¾ po (70 mm) de profondeur en haut; les stores zébrés Premium demandent 3 ½ po (90 mm).",
+    "outside_title": "Pose extérieure",
     "outside_text": "Le store se pose sur le cadrage autour de la fenêtre, un peu plus large que lui. Il convient à tous les cadres.",
     "step": "Étape {n}",
-    "ready_title": "Prêt à mesurer les vôtres?",
-    "ready_text": "Nous gardons chaque chiffre au fur et à mesure; vous pouvez arrêter et finir plus tard.",
-    "sill_hint": "Pas de rebord? Changez « En bas » plus haut : vous mesurerez à partir du bas plat du cadre.",
-    "no_sill_hint": "Vous avez un rebord? Changez « En bas » plus haut : vous mesurerez à partir du rebord.",
+    "ready_title": "À votre tour de mesurer?",
+    "ready_text": "Nous enregistrons chaque mesure en cours de route; vous pouvez arrêter et finir plus tard.",
+    "sill_hint": "Pas de rebord? Changez le choix «\u00a0En bas\u00a0» ci-dessus\u00a0: vous mesurerez à partir du bas plat du cadre.",
+    "no_sill_hint": "Vous avez un rebord? Changez le choix «\u00a0En bas\u00a0» ci-dessus\u00a0: vous mesurerez à partir du rebord.",
     "steps": {
       "measure_inside_depth": {
         "title": "Y a-t-il de la place en haut?",
-        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
+        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm). Moins que ça? Choisissez une pose extérieure."
       },
       "measure_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -391,11 +391,11 @@
       },
       "measure_outside_height_no_sill": {
         "title": "Mesurez depuis le haut du cadrage",
-        "rule": "Du haut du cadrage jusqu’à son bord du bas. Ajoutez 2 po (5 cm), pour que le store couvre aussi le cadrage."
+        "rule": "Du haut du cadrage jusqu’à son bord inférieur. Ajoutez 2 po (5 cm), pour que le store couvre aussi le cadrage."
       },
       "measure_patio_inside_depth": {
         "title": "Y a-t-il de la place en haut?",
-        "rule": "Mesurez la profondeur sous le haut du cadre, du cadre de la porte jusqu’au bord avant. Un store standard demande au moins 2 ¾ po (7 cm), un zébré premium 3 ½ po (9 cm)."
+        "rule": "Mesurez la profondeur sous le haut du cadre, du cadre de la porte jusqu’au bord avant. Un store standard demande au moins 2 ¾ po (7 cm), un store zébré Premium 3 ½ po (9 cm)."
       },
       "measure_patio_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -411,23 +411,23 @@
       },
       "measure_patio_outside_height": {
         "title": "Mesurez depuis le haut du cadrage",
-        "rule": "Du haut du cadrage jusqu’au plancher. Commandez cette hauteur : le store s’arrête au plancher."
+        "rule": "Du haut du cadrage jusqu’au plancher. Commandez cette hauteur\u00a0: le store s’arrête au plancher."
       }
     }
   },
   "about": {
     "title": "À propos de ce store",
     "highlights": {
-      "safe": "Sans danger pour les enfants et les animaux : aucun cordon",
+      "safe": "Sans danger pour les enfants et les animaux\u00a0: aucun cordon",
       "weave": "Tissage de polyester de qualité supérieure",
-      "cordless": "Sans cordon, EasyGlide d’une seule main",
+      "cordless": "Sans cordon, EasyGlide s’utilise d’une seule main",
       "remote": "Télécommande MagicRemote",
-      "style": "Le style et la fonction dans un seul store"
+      "style": "À la fois beau et pratique"
     },
     "specs": {
       "title": "Caractéristiques",
-      "standard": "Stores standard",
-      "premium": "Stores haut de gamme",
+      "standard": "Stores standards",
+      "premium": "Stores Premium",
       "unit": "Mesurer en",
       "width": "Largeur",
       "height": "Hauteur",
@@ -449,17 +449,17 @@
       "standard_high_cm": "61 mm de haut",
       "standard_deep_in": "61 mm · 2,3 à 2,6 po (59 à 67 mm) de profondeur",
       "standard_deep_cm": "2,4 po · 59 à 67 mm (2,3 à 2,6 po) de profondeur",
-      "standard_needs_in_html": "Un montage intérieur demande <b>2 ¾ po (70 mm)</b> entre la fenêtre et l’avant du cadre.",
-      "standard_needs_cm_html": "Un montage intérieur demande <b>70 mm (2 ¾ po)</b> entre la fenêtre et l’avant du cadre.",
+      "standard_needs_in_html": "Une pose intérieure demande <b>2 ¾ po (70 mm)</b> entre la fenêtre et l’avant du cadre.",
+      "standard_needs_cm_html": "Une pose intérieure demande <b>70 mm (2 ¾ po)</b> entre la fenêtre et l’avant du cadre.",
       "premium_high_in": "2,8 po de haut",
       "premium_high_cm": "72 mm de haut",
       "premium_deep_in": "72 mm · 3 à 3,4 po (75,5 à 87 mm) de profondeur",
       "premium_deep_cm": "2,8 po · 75,5 à 87 mm (3 à 3,4 po) de profondeur",
-      "premium_needs_in_html": "Un montage intérieur demande <b>3 ½ po (90 mm)</b> entre la fenêtre et l’avant du cadre.",
-      "premium_needs_cm_html": "Un montage intérieur demande <b>90 mm (3 ½ po)</b> entre la fenêtre et l’avant du cadre.",
+      "premium_needs_in_html": "Une pose intérieure demande <b>3 ½ po (90 mm)</b> entre la fenêtre et l’avant du cadre.",
+      "premium_needs_cm_html": "Une pose intérieure demande <b>90 mm (3 ½ po)</b> entre la fenêtre et l’avant du cadre.",
       "operation": "Fonctionnement",
-      "operation_cordless": "Sans cordon : poussez le rail du bas vers le haut ou tirez-le vers le bas, d’une seule main. Sans danger pour les enfants et les animaux.",
-      "operation_motorized": "Motorisé : montez-le ou descendez-le avec la MagicRemote, et arrêtez-le à n’importe quelle hauteur. Aucun cordon, sans danger pour les enfants et les animaux.",
+      "operation_cordless": "Sans cordon\u00a0: poussez le rail du bas vers le haut ou tirez-le vers le bas, d’une seule main. Sans danger pour les enfants et les animaux.",
+      "operation_motorized": "Motorisé\u00a0: montez-le ou descendez-le avec la MagicRemote, et arrêtez-le à n’importe quelle hauteur. Aucun cordon, sans danger pour les enfants et les animaux.",
       "colors": "Couleurs",
       "colors_count": "{n} en ligne, d’autres sur demande",
       "label_width": "Un store fabriqué à n’importe quelle largeur de 20 ½ à 90 pouces",
@@ -467,45 +467,45 @@
       "label_cassette": "La cassette vue de côté sous le haut du cadre, avec sa hauteur et sa profondeur"
     },
     "rows": {
-      "box": "Ce qui est dans la boîte",
+      "box": "Contenu de la boîte",
       "box_closed": "Le store, les supports, les vis et les chevilles",
       "box_answer": "Toute la quincaillerie pour l’installer est dans la boîte.",
       "box_1": "Le store, fabriqué sur mesure",
       "box_2": "3 supports, 6 vis et 6 chevilles; un store plus étroit en a 2, 4 et 4",
-      "box_3": "Stores motorisés : la MagicRemote aussi",
+      "box_3": "Stores motorisés\u00a0: la MagicRemote aussi",
       "install": "Installation",
       "install_closed": "Facile à installer vous-même, ou nous l’installons pour 60 $",
       "install_answer": "Trois courtes étapes avec quelques outils de base.",
-      "install_step_1": "Marquer et percer",
-      "install_step_2": "Visser les supports",
-      "install_step_3": "Clipser le store",
+      "install_step_1": "Marquez et percez",
+      "install_step_2": "Vissez les supports",
+      "install_step_3": "Clipsez le store",
       "install_tools": "Il vous faut une perceuse, un tournevis, un ruban à mesurer et un crayon",
-      "install_guide": "Voyez chaque étape dans notre guide",
+      "install_guide": "Voir chaque étape dans notre guide",
       "rather_title": "Vous préférez qu’on s’en occupe?",
-      "rather_text": "Notre installateur le pose pour vous : 60 $ par store, à Montréal et sur les Rives-Nord et Sud.",
-      "rather_button": "Faites-le installer",
+      "rather_text": "Notre installateur le pose pour vous\u00a0: 60 $ par store, à Montréal, sur la Rive-Nord et sur la Rive-Sud.",
+      "rather_button": "Faire installer ce store",
       "opted_title": "Nous installerons vos stores",
       "opted_text": "L’installation (60 $) s’ajoute à votre panier avec chaque store que vous ajoutez. Vous la verrez à la dernière étape de mesure.",
       "opted_undo": "Je les installerai moi-même",
-      "delivery": "Livraison et cueillette",
-      "delivery_closed": "La plupart des commandes arrivent en moins de 3 semaines; livraison ou cueillette gratuite",
-      "delivery_answer": "Fabriqué sur mesure, et la plupart des commandes arrivent en moins de 3 semaines. Dès que votre commande arrive, nous vous appelons ou vous écrivons pour confirmer les détails, et nous vous écrivons quand elle est en route.",
+      "delivery": "Livraison et ramassage",
+      "delivery_closed": "La plupart des commandes arrivent en 3 semaines ou moins; livraison ou ramassage gratuit",
+      "delivery_answer": "Fabriqué sur mesure, et la plupart des commandes arrivent en 3 semaines ou moins. Dès que nous recevons votre commande, nous vous appelons ou vous écrivons pour confirmer les détails, et nous vous écrivons quand elle est en route.",
       "delivery_1": "Livraison gratuite partout au Canada",
-      "delivery_2": "Cueillette gratuite à Montréal ou à Longueuil, sur rendez-vous : choisissez la cueillette au paiement et nous fixerons un moment",
+      "delivery_2": "Ramassage gratuit à Montréal ou à Longueuil, sur rendez-vous\u00a0: choisissez le ramassage au paiement et nous fixerons un moment",
       "delivery_3": "Livraison locale dans notre véhicule électrique, de Laval à la Rive-Sud",
       "delivery_link": "Politique d’expédition",
       "warranty": "Garantie et retours",
-      "warranty_closed": "Garantie de 2 ans et retours de 30 jours",
+      "warranty_closed": "Garantie de 2 ans et retours dans les 30 jours",
       "warranty_answer": "Couvert pendant deux ans, avec 30 jours pour changer d’idée.",
-      "warranty_1": "Tout défaut de matériaux ou de fabrication : nous le réparons ou le remplaçons",
+      "warranty_1": "Tout défaut de matériaux ou de fabrication\u00a0: nous le réparons ou le remplaçons",
       "warranty_2": "Retournez-le ou échangez-le dans les 30 jours pour un remboursement complet",
       "warranty_link": "Politique de remboursement",
       "care": "Matériaux et entretien",
       "care_closed": "Aluminium et polyester; époussetez ou essuyez",
       "care_answer": "Léger, solide et facile à garder propre.",
-      "care_1": "Cassette : aluminium, peint pour s’agencer au tissu",
-      "care_2": "Tissu : 100 % polyester, doux et résistant aux taches, pour un bon contrôle de la lumière et de l’intimité",
-      "care_3": "Entretien : époussetez avec un plumeau ou essuyez avec un linge doux et humide; pas de nettoyants forts ou abrasifs",
+      "care_1": "Cassette\u00a0: aluminium, peint pour s’agencer au tissu",
+      "care_2": "Tissu\u00a0: 100 % polyester, doux et résistant aux taches, pour bien doser la lumière et préserver l’intimité",
+      "care_3": "Entretien\u00a0: époussetez avec un plumeau ou essuyez avec un linge doux et humide; pas de nettoyants forts ou abrasifs",
       "help": "Des questions sur les mesures, l’installation ou la livraison? Appelez-nous au (450) 912-9327."
     }
   },
@@ -517,8 +517,8 @@
     "room_count_one": "1 fenêtre",
     "room_count": "{n} fenêtres",
     "new_window": "Nouvelle fenêtre",
-    "inside": "intérieur",
-    "outside": "extérieur",
+    "inside": "pose intérieure",
+    "outside": "pose extérieure",
     "patio": "porte-patio",
     "installation": "+ Installation, {price}",
     "measurements": "Vos mesures",
@@ -533,12 +533,12 @@
     "unfit_depth": "{kind} demande un cadre de {need} mm de profondeur; celui-ci fait {mm} mm.",
     "unfit_narrow": "{kind} est fabriqué à partir de {min} po de large.",
     "unfit_wide": "{kind} est fabriqué jusqu’à {max} po de large.",
-    "nothing_fits": "{name} : le cadre fait {mm} mm de profondeur. Chaque store demande au moins {need} mm pour un montage intérieur.",
-    "fix_outside": "Mesurer {name} pour un montage extérieur",
-    "next_step": "Prochaine étape : {step}",
+    "nothing_fits": "{name}\u00a0: le cadre fait {mm} mm de profondeur. Chaque store demande au moins {need} mm pour une pose intérieure.",
+    "fix_outside": "Mesurer {name} pour une pose extérieure",
+    "next_step": "Prochaine étape\u00a0: {step}",
     "steps": {
       "ready": "préparation",
-      "mount": "montage",
+      "mount": "pose",
       "depth": "profondeur",
       "width": "largeur",
       "height": "hauteur",
@@ -548,42 +548,42 @@
     },
     "continue": "Continuer à mesurer",
     "another": "Mesurer une autre fenêtre",
-    "not_in_order_one": "{names} n’est pas dans cette commande. Ses mesures restent gardées pour plus tard.",
-    "not_in_order": "{names} ne sont pas dans cette commande. Leurs mesures restent gardées pour plus tard.",
+    "not_in_order_one": "{names} n’est pas dans cette commande. On garde ses mesures pour plus tard.",
+    "not_in_order": "{names} ne sont pas dans cette commande. On garde leurs mesures pour plus tard.",
     "and": "et",
-    "checkout": "Passer la commande, {n} stores, {total}",
-    "checkout_one": "Passer la commande, 1 store, {total}",
+    "checkout": "Passer au paiement, {n} stores, {total}",
+    "checkout_one": "Passer au paiement, 1 store, {total}",
     "empty_title": "Commencez par une fenêtre",
     "empty_text": "Mesurez une fois et chaque store affiche son prix pour votre fenêtre. Cela prend environ 5 minutes, et nous vous montrons chaque étape.",
     "empty_measure": "Mesurer une fenêtre",
     "empty_shop": "Voir tous les stores",
     "loading": "Recherche des stores qui conviennent…",
-    "not_in_order_many": "{n} de vos {total} fenêtres ne sont pas dans cette commande. Leurs mesures restent gardées pour plus tard.",
+    "not_in_order_many": "{n} de vos {total} fenêtres ne sont pas dans cette commande. On garde leurs mesures pour plus tard.",
     "card_for": "pour {name}",
     "mismatch": "Son store est toujours de {line}; vous avez mesuré {win}.",
     "mismatch_unfinished": "Son store est toujours de {line}; les mesures de {name} ne sont pas terminées.",
     "mismatch_narrow": "Ce store est fabriqué à partir de {min} po de large.",
     "mismatch_wide": "Ce store est fabriqué jusqu’à {max} po de large.",
     "keep": "Garder {size}",
-    "update": "Mettre son store à {size}",
+    "update": "Ajuster son store à {size}",
     "curtain": {
       "track_wall": "rail au mur",
       "track_ceiling": "rail au plafond",
       "remove": "Retirer le rideau",
       "remove_of": "Retirer le rideau de {name}",
       "mismatch": "Son rideau est toujours de {line}; vous avez mesuré {win}.",
-      "mismatch_unfinished": "Son rideau est toujours de {line}; {name} n’est pas fini d’être mesurée.",
-      "update": "Mettre son rideau à {size}",
+      "mismatch_unfinished": "Son rideau est toujours de {line}; les mesures de {name} ne sont pas terminées.",
+      "update": "Ajuster son rideau à {size}",
       "narrow": "Ce rideau est fabriqué à partir de {min} po de large.",
       "wide": "Ce rideau est fabriqué jusqu’à {max} po de large.",
       "waiting": "Mesurée pour un rideau.",
       "see": "Voir les rideaux",
-      "heading": "Dans cette commande : {n} de vos {windows} fenêtres mesurées",
-      "heading_one_window": "Dans cette commande : {n} sur 1 fenêtre mesurée",
-      "checkout": "Passer la commande, {n} articles, {total}",
-      "checkout_one": "Passer la commande, 1 article, {total}"
+      "heading": "Dans cette commande\u00a0: {n} de vos {windows} fenêtres mesurées",
+      "heading_one_window": "Dans cette commande\u00a0: {n} sur 1 fenêtre mesurée",
+      "checkout": "Passer au paiement, {n} articles, {total}",
+      "checkout_one": "Passer au paiement, 1 article, {total}"
     },
-    "also": "Aussi dans cette commande",
+    "also": "Également dans cette commande",
     "state": {
       "blind_in": "Store dans votre commande",
       "curtain_in": "Rideau dans votre commande",
@@ -597,12 +597,12 @@
     "zebra_standard_motorized": "Store zébré motorisé",
     "zebra_standard_blackout": "Store zébré occultant",
     "opaque_standard": "Toile unie occultante",
-    "zebra_premium": "Store zébré haut de gamme"
+    "zebra_premium": "Store zébré Premium"
   },
   "your_windows": {
     "heading_one": "Votre fenêtre",
     "heading_many": "Vos fenêtres",
-    "tick": "Cochez chaque fenêtre pour laquelle est ce store.",
+    "tick": "Cochez chaque fenêtre qui recevra ce store.",
     "coverage": "{n} de vos {total} fenêtres ont un store dans votre panier.",
     "empty_title": "Mesurons votre fenêtre",
     "empty_text": "Environ 5 minutes avec un ruban à mesurer. Nous vous montrons chaque étape, et gardons tout au fur et à mesure.",
@@ -610,10 +610,10 @@
     "another": "Mesurer une autre fenêtre",
     "edit": "Modifier {name}",
     "continue": "Continuer à mesurer",
-    "next_step": "Prochaine étape : {step}",
+    "next_step": "Prochaine étape\u00a0: {step}",
     "steps": {
       "ready": "préparation",
-      "mount": "montage",
+      "mount": "pose",
       "depth": "profondeur",
       "width": "largeur",
       "height": "hauteur",
@@ -622,50 +622,50 @@
       "sizes": "mesures"
     },
     "patio": "porte-patio",
-    "inside": "intérieur",
-    "outside": "extérieur",
-    "fit_depth": "{name} : le cadre fait {mm} mm de profondeur. Ce store demande {need} mm pour un montage intérieur.",
-    "fix_depth": "Mesurer {name} pour un montage extérieur",
-    "fit_narrow": "Ce store est fabriqué à partir de {min} po de large; {name} est plus étroite.",
-    "fit_wide": "Ce store est fabriqué jusqu’à {max} po de large; {name} est plus large. Appelez le (450) 912-9327.",
+    "inside": "pose intérieure",
+    "outside": "pose extérieure",
+    "fit_depth": "{name}\u00a0: le cadre fait {mm} mm de profondeur. Ce store demande {need} mm pour une pose intérieure.",
+    "fix_depth": "Mesurer {name} pour une pose extérieure",
+    "fit_narrow": "{name}\u00a0: la fenêtre est trop étroite. Ce store est fabriqué à partir de {min} po de large.",
+    "fit_wide": "{name}\u00a0: la fenêtre est trop large. Ce store est fabriqué jusqu’à {max} po de large. Appelez-nous au (450) 912-9327.",
     "in_cart": "Dans votre panier",
     "picked": "Choisi pour cette fenêtre",
     "replaces": "Remplace le store de votre panier",
     "summary": "Votre commande",
-    "leaves": "{name} : le store qui est dans votre panier ({price}) en sort quand vous ajoutez ceux-ci.",
+    "leaves": "{name}\u00a0: le store qui est dans votre panier ({price}) sera retiré quand vous ajouterez ceux-ci.",
     "add_one": "Ajouter 1 store au panier",
     "add_many": "Ajouter {n} stores au panier",
     "missing": "Mesurez d’abord votre fenêtre. Cela prend environ 5 minutes.",
-    "pick_one": "Cochez la fenêtre pour laquelle est ce store.",
-    "added": "{n} stores ajoutés : {names}.",
-    "added_one": "1 store ajouté : {names}.",
+    "pick_one": "Cochez la fenêtre qui recevra ce store.",
+    "added": "{n} stores ajoutés\u00a0: {names}.",
+    "added_one": "1 store ajouté\u00a0: {names}.",
     "install_remembered": "Coché parce que vous nous avez demandé d’installer vos stores.",
     "storage_off": "Vos fenêtres ne seront pas gardées dans ce navigateur.",
     "from": "À partir de {price}",
     "short_one": "Ajouter 1 store",
     "short_many": "Ajouter {n} stores",
-    "order_line": "{name} : {price}",
+    "order_line": "{name}\u00a0: {price}",
     "order_total": "{n} stores, {total}",
     "order_total_one": "1 store, {total}",
     "add_failed": "Nous n’avons pas pu ajouter ces stores à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
     "still": "Son store dans votre panier est toujours de {size}.",
     "curtain": {
-      "tick": "Cochez chaque fenêtre pour laquelle est ce rideau.",
+      "tick": "Cochez chaque fenêtre qui recevra ce rideau.",
       "coverage": "{n} de vos {total} fenêtres ont un rideau dans votre panier.",
       "empty_title": "Mesurons pour votre rideau",
-      "empty_text": "Environ 5 minutes avec un ruban à mesurer. Nous vous montrons chaque étape, calculons le rail et la hauteur, et gardons tout au fur et à mesure.",
+      "empty_text": "Environ 5 minutes avec un ruban à mesurer. Nous vous montrons chaque étape, calculons la largeur du rail et la hauteur du rideau, et gardons tout au fur et à mesure.",
       "measure": "Mesurer pour un rideau",
       "fit_narrow": "Ce rideau est fabriqué à partir de {min} po de large; le rail de {name} est plus étroit.",
       "fit_wide": "Ce rideau est fabriqué jusqu’à {max} po de large; le rail de {name} est plus large. Appelez le (450) 912-9327.",
-      "fit_long": "{name} : la hauteur dépasse notre plus long rideau, {max}. Appelez le (450) 912-9327.",
+      "fit_long": "{name}\u00a0: la hauteur dépasse notre plus long rideau, {max}. Appelez le (450) 912-9327.",
       "not_online": "Ce rideau ne peut pas encore être commandé en ligne. Appelez ou textez le (450) 912-9327 et nous le ferons à vos mesures.",
       "replaces": "Remplace le rideau de votre panier",
-      "leaves": "{name} : le rideau qui est dans votre panier ({price}) en sort quand vous ajoutez ceux-ci.",
+      "leaves": "{name}\u00a0: le rideau qui est dans votre panier ({price}) sera retiré quand vous ajouterez ceux-ci.",
       "add_one": "Ajouter 1 rideau au panier",
       "add_many": "Ajouter {n} rideaux au panier",
-      "pick_one": "Cochez la fenêtre pour laquelle est ce rideau.",
-      "added": "{n} rideaux ajoutés : {names}.",
-      "added_one": "1 rideau ajouté : {names}.",
+      "pick_one": "Cochez la fenêtre qui recevra ce rideau.",
+      "added": "{n} rideaux ajoutés\u00a0: {names}.",
+      "added_one": "1 rideau ajouté\u00a0: {names}.",
       "short_one": "Ajouter 1 rideau",
       "short_many": "Ajouter {n} rideaux",
       "order_total": "{n} rideaux, {total}",
@@ -684,8 +684,8 @@
       "close": "Fermer",
       "new_window": "Nouvelle fenêtre",
       "new_patio": "Nouvelle porte-patio",
-      "inside": "intérieur",
-      "outside": "extérieur",
+      "inside": "pose intérieure",
+      "outside": "pose extérieure",
       "unit_in": "po",
       "unit_cm": "cm",
       "decimal": ",",
@@ -701,34 +701,34 @@
       "tool_pencil": "Un crayon.",
       "tool_paper": "Du papier pour noter chaque mesure.",
       "units": "Mesurer en",
-      "note": "Placez-vous devant la fenêtre : chaque étape vous montre où tenir le ruban. Vos réponses sont gardées au fur et à mesure; vous pouvez arrêter et finir plus tard, sur n’importe quelle page.",
-      "next": "Commencer : intérieur ou extérieur",
+      "note": "Placez-vous devant la fenêtre\u00a0: chaque étape vous montre où tenir le ruban. Vos réponses sont enregistrées au fur et à mesure; vous pouvez vous arrêter et terminer plus tard, sur n’importe quelle page.",
+      "next": "Commencer\u00a0: pose intérieure ou extérieure",
       "unit_locked_in": "Mesurée en pouces",
       "unit_locked_cm": "Mesurée en centimètres",
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un rideau?",
       "expert_lead": "Installateur ou designer?",
-      "expert_link": "Saisie experte"
+      "expert_link": "Mode expert"
     },
     "mount": {
       "title": "Dans le cadre ou par-dessus?",
-      "inside": "Intérieur",
-      "inside_desc": "Dans le cadre, pour un look net et intégré",
-      "outside": "Extérieur",
+      "inside": "Pose intérieure",
+      "inside_desc": "Dans le cadre, pour un fini net et intégré",
+      "outside": "Pose extérieure",
       "outside_desc": "Sur le cadrage, un peu plus large",
       "unsure_title": "Vous hésitez?",
-      "unsure": "Choisissez intérieur : l’étape suivante vous dira s’il y a assez de place en haut de votre cadre. Sinon, elle vous ramène ici.",
-      "next_depth": "Suivant : la place en haut",
-      "next_width": "Suivant : la largeur"
+      "unsure": "Choisissez la pose intérieure\u00a0: l’étape suivante vous dira s’il y a assez de place en haut de votre cadre. Sinon, elle vous ramènera ici.",
+      "next_depth": "Suivant\u00a0: la place en haut",
+      "next_width": "Suivant\u00a0: la largeur"
     },
     "depth": {
       "title": "Y a-t-il assez de place en haut?",
-      "title_patio": "Y a-t-il assez de place pour un montage intérieur?",
+      "title_patio": "Y a-t-il assez de place pour une pose intérieure?",
       "field": "Profondeur en haut du cadre",
-      "fits": "{mm} mm : un montage intérieur convient.",
-      "short": "{mm} mm, c’est moins que les 2 ¾ po (70 mm) qu’il faut pour un montage intérieur.",
-      "use_outside": "Choisir un montage extérieur",
+      "fits": "{mm} mm\u00a0: la pose intérieure est possible.",
+      "short": "{mm} mm, c’est moins que les 2 ¾ po (70 mm) qu’il faut pour une pose intérieure.",
+      "use_outside": "Choisir la pose extérieure",
       "premium": "Les stores Premium demandent 3 ½ po (90 mm).",
-      "next": "Suivant : la largeur"
+      "next": "Suivant\u00a0: la largeur"
     },
     "width": {
       "title": "Quelle est la largeur de la fenêtre?",
@@ -741,14 +741,14 @@
       "across_trim": "D’un bord à l’autre du cadrage",
       "across_casing": "D’un bord à l’autre du cadrage",
       "result_narrowest": "Nous le ferons de {w} de large, la plus étroite des trois.",
-      "result_overlap": "Nous le ferons de {w} de large : {x} de plus que le cadrage de chaque côté.",
-      "next": "Suivant : la hauteur"
+      "result_overlap": "Nous le ferons de {w} de large\u00a0: {x} de plus que le cadrage de chaque côté.",
+      "next": "Suivant\u00a0: la hauteur"
     },
     "height": {
       "title": "Quelle est la hauteur de la fenêtre?",
       "title_door": "Quelle est la hauteur de la porte?",
-      "title_outside": "Quelle hauteur doit-il avoir?",
-      "sill_label": "En bas, votre fenêtre a",
+      "title_outside": "Quelle hauteur doit avoir le store?",
+      "sill_label": "En bas de la fenêtre",
       "sill": "Un rebord",
       "no_sill": "Pas de rebord",
       "left": "À gauche",
@@ -757,12 +757,12 @@
       "to_sill": "Du haut du cadrage jusqu’au rebord",
       "to_trim_bottom": "Du haut du cadrage jusqu’à son bord du bas",
       "to_floor": "Du haut du cadrage jusqu’au plancher",
-      "result_longest": "Nous le ferons de {h} de haut, la plus longue des trois.",
-      "result_shortest": "Nous le ferons de {h} de haut, la plus courte des trois, pour dégager le plancher.",
-      "result_past_trim": "Nous le ferons de {h} de haut : {x} sous le cadrage, pour le couvrir.",
-      "result_on_sill": "Nous le ferons de {h} de haut : {x} de plus, pour qu’il repose sur le rebord.",
+      "result_longest": "Nous le ferons de {h} de haut, la plus grande des trois.",
+      "result_shortest": "Nous le ferons de {h} de haut, la plus petite des trois, pour dégager le plancher.",
+      "result_past_trim": "Nous le ferons de {h} de haut\u00a0: {x} sous le cadrage, pour le couvrir.",
+      "result_on_sill": "Nous le ferons de {h} de haut\u00a0: {x} de plus, pour qu’il repose sur le rebord.",
       "result_measured": "Nous le ferons de {h} de haut.",
-      "next": "Suivant : le nommer"
+      "next": "Suivant\u00a0: le nommer"
     },
     "limits": {
       "width_large": "Le store le plus large que nous faisons mesure 90 po (228,6 cm). Pour une fenêtre plus large, appelez le (450) 912-9327.",
@@ -771,17 +771,17 @@
       "height_small": "Le store le moins haut que nous faisons mesure 20 ½ po (52 cm). Pour une fenêtre plus petite, appelez le (450) 912-9327.",
       "not_a_size": "Entrez une mesure, comme 35 ou 35 1/8."
     },
-    "storage_off": "Vos fenêtres ne seront pas gardées dans ce navigateur.",
+    "storage_off": "Vos fenêtres ne seront pas enregistrées dans ce navigateur.",
     "name": {
       "title": "Quelle fenêtre est-ce?",
       "room": "Pièce",
       "other": "Autre…",
       "which_room": "Quelle pièce?",
-      "which_in": "Laquelle dans la pièce « {room} »?",
-      "taken": "Vous avez déjà : {list}.",
+      "which_in": "Laquelle dans la pièce «\u00a0{room}\u00a0»?",
+      "taken": "Vous avez déjà\u00a0: {list}.",
       "which_one": "Laquelle?",
       "called": "Elle s’appelle {name}.",
-      "which_optional": "Laquelle dans la pièce « {room} »? Choisissez-en une si la pièce a plus d’une fenêtre.",
+      "which_optional": "Laquelle dans la pièce «\u00a0{room}\u00a0»? Choisissez-en une si la pièce a plus d’une fenêtre.",
       "taken_name": "Vous avez déjà une fenêtre appelée {name}. Choisissez-en une autre.",
       "rooms": {
         "living": "Salon",
@@ -800,15 +800,15 @@
         "small": "Petite fenêtre",
         "patio-door": "Porte-patio"
       },
-      "install": "Faites-le installer (+ 60 $)",
+      "install": "Installation par notre équipe (+ 60 $)",
       "install_area": "Montréal, Rive-Nord et Rive-Sud",
       "install_remembered": "Coché parce que vous nous avez demandé d’installer vos stores.",
       "add": "Ajouter ce store au panier, {price}",
       "save": "Enregistrer {name}",
       "forget": "Oublier {name}",
-      "forget_confirm": "Oublier {name}? Son store quitte aussi votre panier.",
+      "forget_confirm": "Oublier {name}? Son store sera aussi retiré de votre panier.",
       "forget_yes": "Oublier {name} et son store",
-      "keep": "Le garder",
+      "keep": "Garder cette fenêtre",
       "add_failed": "Nous n’avons pas pu ajouter ce store à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327."
     },
     "done": {
@@ -816,51 +816,51 @@
       "saved": "{name} est mesurée",
       "see_cart": "Voir votre panier",
       "another": "Mesurer une autre fenêtre",
-      "install_link": "Voir comment s’installe un montage {mount}",
+      "install_link": "Voir comment se fait la {mount}",
       "close": "Fermer",
       "updating": "Mise à jour de son store dans votre panier…",
-      "updated_same": "Son store dans votre panier est mis à jour aussi : {size}. Toujours {price}.",
-      "updated_new": "Son store dans votre panier est mis à jour aussi : {size}. Maintenant {price}.",
-      "refused_narrow": "{blind} est fabriqué à partir de {min} po de large; son store dans votre panier garde donc ses anciennes mesures.",
-      "refused_wide": "{blind} est fabriqué jusqu’à {max} po de large; son store dans votre panier garde donc ses anciennes mesures.",
-      "update_failed": "Nous n’avons pas pu mettre à jour son store dans votre panier. Réessayez Modifier les mesures, ou appelez le (450) 912-9327.",
+      "updated_same": "Son store est aussi mis à jour dans votre panier\u00a0: {size}. Toujours {price}.",
+      "updated_new": "Son store est aussi mis à jour dans votre panier\u00a0: {size}. Maintenant {price}.",
+      "refused_narrow": "Le modèle {blind} se fabrique à partir de {min} po de large; son store dans votre panier garde donc ses anciennes mesures.",
+      "refused_wide": "Le modèle {blind} se fabrique jusqu’à {max} po de large; son store dans votre panier garde donc ses anciennes mesures.",
+      "update_failed": "Nous n’avons pas pu mettre à jour son store dans votre panier. Réessayez avec «\u00a0Modifier les mesures\u00a0», ou appelez le (450) 912-9327.",
       "choose": "Choisissez son store",
       "see_all": "Voir tous les stores pour {room}",
       "see_all_any": "Voir tous les stores",
       "back_to_cart": "Retour à votre panier"
     },
     "quick": {
-      "title": "Saisie experte",
-      "lede": "Un bloc par fenêtre. Rien ici ne vérifie vos mesures.",
+      "title": "Mode expert",
+      "lede": "Un bloc par fenêtre. Vos mesures ne sont pas vérifiées ici.",
       "room": "Pièce",
       "which": "Laquelle (facultatif)",
       "only_one": "La seule",
       "covers": "Pour",
       "window": "Fenêtre",
       "patio": "Porte-patio",
-      "inside": "Intérieur",
-      "outside": "Extérieur",
+      "inside": "Pose intérieure",
+      "outside": "Pose extérieure",
       "width": "Largeur à fabriquer",
       "height": "Hauteur à fabriquer",
       "depth": "Profondeur",
-      "no_depth": "Pas de profondeur à l’extérieur",
-      "note": "Les mesures sont celles du store : une largeur extérieure comprend déjà le débord.",
+      "no_depth": "Pas de profondeur en pose extérieure",
+      "note": "Les mesures sont celles du store\u00a0: en pose extérieure, la largeur comprend déjà le débord.",
       "add": "Ajouter une autre fenêtre",
       "guided": "Mesurer plutôt avec les étapes guidées",
       "save": "Enregistrer {n} fenêtres",
       "save_one": "Enregistrer 1 fenêtre",
-      "missing_depth": "Ajoutez la profondeur du cadre pour un montage intérieur, ou passez à l’extérieur.",
-      "need_which": "Vous avez déjà une fenêtre dans la pièce {room}. Choisissez « Laquelle » pour que chacune ait son nom.",
-      "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à « Laquelle ».",
+      "missing_depth": "Ajoutez la profondeur du cadre pour une pose intérieure, ou passez à la pose extérieure.",
+      "need_which": "Vous avez déjà une fenêtre dans la pièce «\u00a0{room}\u00a0». Répondez à «\u00a0Laquelle\u00a0» pour que chacune ait son propre nom.",
+      "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à «\u00a0Laquelle\u00a0».",
       "typing": "Vous entrez",
       "typing_measured": "Ce que vous avez mesuré",
-      "typing_size": "La taille du store",
-      "note_measured": "Entrez ce que votre ruban indique. Nous calculons la taille de chaque store comme le guide.",
-      "answer": "Nous le fabriquerons à {w} × {h}.",
+      "typing_size": "Les dimensions du store",
+      "note_measured": "Entrez ce que votre ruban indique. Nous calculons les dimensions de chaque store comme le fait le guide.",
+      "answer": "Nous le ferons de {w} × {h}.",
       "save_this": "Enregistrer cette fenêtre",
       "w_inside": "Largeur la plus étroite",
-      "h_inside": "Hauteur la plus longue",
-      "h_inside_patio": "Hauteur la plus courte",
+      "h_inside": "Hauteur la plus grande",
+      "h_inside_patio": "Hauteur la plus petite",
       "w_outside": "D’un bord à l’autre du cadrage",
       "w_outside_patio": "D’un bord à l’autre du cadrage",
       "h_outside": "Hauteur à partir du haut du cadrage",
@@ -872,56 +872,56 @@
     "curtain": {
       "ready_title": "Mesurons pour votre rideau",
       "tool_stool": "Un escabeau, pour atteindre le haut de la fenêtre.",
-      "ready_next": "Commencer : où va le rail",
+      "ready_next": "Commencer\u00a0: où va le rail",
       "track_title": "Où va le rail?",
       "wall": "Au mur",
       "wall_desc": "Juste au-dessus de la fenêtre, plus large que le cadrage",
       "ceiling": "Au plafond",
       "ceiling_desc": "Pour la plus grande hauteur, du plafond au plancher",
-      "track_next": "Suivant : la largeur",
-      "result_track": "Votre rail mesurera {w} : {x} de plus que le cadrage de chaque côté, pour que le rideau ouvert dégage la vitre.",
+      "track_next": "Suivant\u00a0: la largeur",
+      "result_track": "Votre rail mesurera {w}\u00a0: {x} de plus que le cadrage de chaque côté, pour que le rideau ouvert dégage la vitre.",
       "mark": "Faites un repère au mur {above} au-dessus du haut du cadrage, là où ira le rail.",
       "title_wall": "Quelle est la hauteur du rideau?",
       "field_wall": "Du repère jusqu’au plancher",
       "title_ceiling": "Quelle est la hauteur du plafond?",
       "field_ceiling": "Du plafond jusqu’au plancher",
-      "result_drop": "Nous le ferons de {h} : {x} au-dessus du plancher, pour qu’il tombe sans toucher.",
+      "result_drop": "Nous le ferons de {h} de haut\u00a0: {x} au-dessus du plancher, pour qu’il tombe librement.",
       "drop_large": "C’est plus long que notre plus long rideau, {max}. Vérifiez la mesure, ou appelez le (450) 912-9327.",
-      "drop_small": "Notre plus court rideau mesure {min}. Pour un rideau plus court, appelez le (450) 912-9327.",
+      "drop_small": "Notre rideau le plus court mesure {min}. Pour un rideau plus court, appelez le (450) 912-9327.",
       "not_online": "Ce rideau ne peut pas encore être commandé en ligne. Appelez ou textez le (450) 912-9327 et nous le ferons à vos mesures.",
-      "fit_wide": "Notre plus large rail mesure {max} po. Pour une fenêtre plus large, appelez le (450) 912-9327.",
-      "fit_narrow": "Notre plus étroit rail mesure {min} po. Pour une fenêtre plus petite, appelez le (450) 912-9327.",
+      "fit_wide": "Notre rail le plus large mesure {max} po. Pour une fenêtre plus large, appelez le (450) 912-9327.",
+      "fit_narrow": "Notre rail le plus étroit mesure {min} po. Pour une fenêtre plus petite, appelez le (450) 912-9327.",
       "add": "Ajouter ce rideau au panier, {price}",
-      "done_choose": "Choisir son rideau",
+      "done_choose": "Choisissez son rideau",
       "done_see": "Voir les rideaux",
       "name": {
         "add_failed": "Nous n’avons pas pu ajouter ce rideau à votre panier; votre panier est resté tel quel. Réessayez, ou appelez-nous au (450) 912-9327.",
-        "forget_confirm": "Oublier {name}? Son rideau quitte aussi votre panier.",
+        "forget_confirm": "Oublier {name}? Son rideau sera aussi retiré de votre panier.",
         "forget_yes": "Oublier {name} et son rideau",
         "install_remembered": "Coché parce que vous nous avez demandé d’installer vos rideaux."
       },
       "done": {
         "updating": "Mise à jour de son rideau dans votre panier…",
-        "updated_same": "Son rideau dans votre panier est mis à jour aussi : {size}. Toujours {price}.",
-        "updated_new": "Son rideau dans votre panier est mis à jour aussi : {size}. Maintenant {price}.",
-        "refused_narrow": "{blind} est fabriqué à partir de {min} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
-        "refused_wide": "{blind} est fabriqué jusqu’à {max} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
-        "update_failed": "Nous n’avons pas pu mettre à jour son rideau dans votre panier. Réessayez Modifier les mesures, ou appelez le (450) 912-9327."
+        "updated_same": "Son rideau est aussi mis à jour dans votre panier\u00a0: {size}. Toujours {price}.",
+        "updated_new": "Son rideau est aussi mis à jour dans votre panier\u00a0: {size}. Maintenant {price}.",
+        "refused_narrow": "Le modèle {blind} se fabrique à partir de {min} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
+        "refused_wide": "Le modèle {blind} se fabrique jusqu’à {max} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
+        "update_failed": "Nous n’avons pas pu mettre à jour son rideau dans votre panier. Réessayez avec «\u00a0Modifier les mesures\u00a0», ou appelez le (450) 912-9327."
       },
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un store?"
     },
     "gate": {
-      "title": "Saisie experte",
-      "lede": "Pour les installateurs, les designers et quiconque mesure déjà pour des stores.",
+      "title": "Mode expert",
+      "lede": "Pour les installateurs, les designers et toute personne qui prend déjà des mesures pour des stores.",
       "no_guide_lead": "Pas de guide.",
-      "no_guide": "Toutes les fenêtres vont sur un seul formulaire, en pouces ou en centimètres.",
+      "no_guide": "Toutes vos fenêtres sur un seul formulaire, en pouces ou en centimètres.",
       "no_checks_lead": "Aucune vérification.",
       "no_checks": "Les trois mesures du guide, la vérification de la profondeur et ses avertissements ne s’appliquent pas ici.",
-      "cut_lead": "Vos mesures, coupées telles quelles.",
-      "cut": "Entrez ce que vous avez mesuré et nous ajoutons le chevauchement, ou entrez la taille finie de chaque store.",
-      "tick": "Je mesure pour des stores et je connais la différence entre une pose intérieure et une pose extérieure.",
-      "note": "Cet appareil s’en souviendra : la prochaine fois, Mesurer une fenêtre ouvre la saisie experte.",
-      "open": "Ouvrir la saisie experte"
+      "cut_lead": "Coupé à vos mesures, telles quelles.",
+      "cut": "Entrez ce que vous avez mesuré et nous ajoutons le débord, ou entrez les dimensions finales de chaque store.",
+      "tick": "Je prends des mesures pour des stores et je connais la différence entre une pose intérieure et une pose extérieure.",
+      "note": "Cet appareil s’en souviendra\u00a0: la prochaine fois, «\u00a0Mesurer une fenêtre\u00a0» ouvrira le mode expert.",
+      "open": "Ouvrir le mode expert"
     }
   },
   "guide_player": {
@@ -930,11 +930,11 @@
     "resume": "Reprendre",
     "next": "Étape suivante",
     "replay": "Revoir toutes les étapes",
-    "show": "Voir l’étape {n} : {label}"
+    "show": "Voir l’étape {n} : {label}"
   },
   "guide_animations": {
     "measure_inside_depth": {
-      "title": "Montage intérieur : y a-t-il assez de place en haut?",
+      "title": "Pose intérieure : y a-t-il assez de place en haut?",
       "steps": {
         "1": {
           "label": "Mesurez la profondeur",
@@ -945,8 +945,8 @@
           "text": "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
         },
         "3": {
-          "label": "Commandez un montage intérieur",
-          "text": "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
+          "label": "Commandez en pose intérieure",
+          "text": "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, une pose extérieure."
         }
       },
       "values": {
@@ -965,14 +965,14 @@
       },
       "copy": {
         "yourFrame": "Votre cadre",
-        "standard": "Stores standard",
-        "premium": "Zébré premium",
-        "fits": "Entre",
+        "standard": "Stores standards",
+        "premium": "Zébré Premium",
+        "fits": "Convient",
         "needsMore": "Il manque {x}"
       }
     },
     "measure_inside_width": {
-      "title": "Montage intérieur : la largeur",
+      "title": "Pose intérieure : la largeur",
       "steps": {
         "1": {
           "label": "Mesurez en haut",
@@ -980,11 +980,11 @@
         },
         "2": {
           "label": "Mesurez au milieu",
-          "text": "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
+          "text": "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
         },
         "3": {
           "label": "Mesurez en bas",
-          "text": "De la même façon, près du bas. Les cadres sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
+          "text": "De la même façon, près du bas. Les cadres sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
         },
         "4": {
           "label": "Commandez la plus étroite",
@@ -1010,7 +1010,7 @@
       }
     },
     "measure_inside_height": {
-      "title": "Montage intérieur : la hauteur",
+      "title": "Pose intérieure : la hauteur",
       "steps": {
         "1": {
           "label": "Mesurez à gauche",
@@ -1018,11 +1018,11 @@
         },
         "2": {
           "label": "Mesurez au milieu",
-          "text": "Comme à gauche : du rebord jusqu’en haut du cadre."
+          "text": "Comme à gauche : du rebord jusqu’en haut du cadre."
         },
         "3": {
           "label": "Mesurez à droite",
-          "text": "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+          "text": "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
         },
         "4": {
           "label": "Commandez la plus longue",
@@ -1052,7 +1052,7 @@
       }
     },
     "measure_inside_height_no_sill": {
-      "title": "Montage intérieur : la hauteur, sans rebord",
+      "title": "Pose intérieure : la hauteur, sans rebord",
       "steps": {
         "1": {
           "label": "Mesurez à gauche",
@@ -1060,11 +1060,11 @@
         },
         "2": {
           "label": "Mesurez au milieu",
-          "text": "Comme à gauche : du bas du cadre jusqu’en haut."
+          "text": "Comme à gauche : du bas du cadre jusqu’en haut."
         },
         "3": {
           "label": "Mesurez à droite",
-          "text": "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+          "text": "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
         },
         "4": {
           "label": "Commandez la plus longue",
@@ -1094,11 +1094,11 @@
       }
     },
     "measure_outside_width": {
-      "title": "Montage extérieur : la largeur",
+      "title": "Pose extérieure : la largeur",
       "steps": {
         "1": {
           "label": "Mesurez le cadrage",
-          "text": "En montage extérieur, le store se pose sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
+          "text": "En pose extérieure, le store se fixe sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
         },
         "2": {
           "label": "Ajoutez {extra} de chaque côté",
@@ -1106,7 +1106,7 @@
         },
         "3": {
           "label": "Commandez la largeur totale",
-          "text": "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
+          "text": "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
         }
       },
       "values": {
@@ -1126,7 +1126,7 @@
       "copy": {}
     },
     "measure_outside_height": {
-      "title": "Montage extérieur : la hauteur",
+      "title": "Pose extérieure : la hauteur",
       "steps": {
         "1": {
           "label": "Mesurez jusqu’au rebord",
@@ -1158,7 +1158,7 @@
       "copy": {}
     },
     "measure_outside_height_no_sill": {
-      "title": "Montage extérieur : la hauteur, sans rebord",
+      "title": "Pose extérieure : la hauteur, sans rebord",
       "steps": {
         "1": {
           "label": "Mesurez jusqu’au bas du cadrage",
@@ -1170,7 +1170,7 @@
         },
         "3": {
           "label": "Commandez la hauteur totale",
-          "text": "Votre mesure plus {extra} : une fois descendu, il dépasse le bas du cadrage de {extra}."
+          "text": "Votre mesure plus {extra} : une fois descendu, il dépasse le bas du cadrage de {extra}."
         }
       },
       "values": {
@@ -1190,7 +1190,7 @@
       "copy": {}
     },
     "measure_patio_inside_depth": {
-      "title": "Porte-patio, montage intérieur : y a-t-il de la place en haut?",
+      "title": "Porte-patio, pose intérieure : y a-t-il de la place en haut?",
       "steps": {
         "1": {
           "label": "Mesurez la profondeur",
@@ -1201,8 +1201,8 @@
           "text": "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
         },
         "3": {
-          "label": "Commandez un montage intérieur",
-          "text": "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
+          "label": "Commandez en pose intérieure",
+          "text": "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, une pose extérieure."
         }
       },
       "values": {
@@ -1221,14 +1221,14 @@
       },
       "copy": {
         "yourFrame": "Votre cadre",
-        "standard": "Stores standard",
-        "premium": "Zébré premium",
-        "fits": "Entre",
+        "standard": "Stores standards",
+        "premium": "Zébré Premium",
+        "fits": "Convient",
         "needsMore": "Il manque {x}"
       }
     },
     "measure_patio_inside_width": {
-      "title": "Porte-patio, montage intérieur : la largeur",
+      "title": "Porte-patio, pose intérieure : la largeur",
       "steps": {
         "1": {
           "label": "Mesurez en haut",
@@ -1236,11 +1236,11 @@
         },
         "2": {
           "label": "Mesurez au milieu",
-          "text": "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
+          "text": "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
         },
         "3": {
           "label": "Mesurez en bas",
-          "text": "De la même façon, juste au-dessus du plancher. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
+          "text": "De la même façon, juste au-dessus du plancher. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
         },
         "4": {
           "label": "Commandez la plus étroite",
@@ -1266,7 +1266,7 @@
       }
     },
     "measure_patio_inside_height": {
-      "title": "Porte-patio, montage intérieur : la hauteur",
+      "title": "Porte-patio, pose intérieure : la hauteur",
       "steps": {
         "1": {
           "label": "Mesurez à gauche",
@@ -1274,11 +1274,11 @@
         },
         "2": {
           "label": "Mesurez au milieu",
-          "text": "Comme à gauche : du plancher jusqu’en haut du cadre."
+          "text": "Comme à gauche : du plancher jusqu’en haut du cadre."
         },
         "3": {
           "label": "Mesurez à droite",
-          "text": "De la même façon. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+          "text": "De la même façon. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
         },
         "4": {
           "label": "Commandez la plus courte",
@@ -1304,11 +1304,11 @@
       }
     },
     "measure_patio_outside_width": {
-      "title": "Porte-patio, montage extérieur : la largeur",
+      "title": "Porte-patio, pose extérieure : la largeur",
       "steps": {
         "1": {
           "label": "Mesurez le cadrage",
-          "text": "En montage extérieur, le store se pose sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
+          "text": "En pose extérieure, le store se fixe sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
         },
         "2": {
           "label": "Ajoutez {extra} de chaque côté",
@@ -1316,7 +1316,7 @@
         },
         "3": {
           "label": "Commandez la largeur totale",
-          "text": "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
+          "text": "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
         }
       },
       "values": {
@@ -1336,7 +1336,7 @@
       "copy": {}
     },
     "measure_patio_outside_height": {
-      "title": "Porte-patio, montage extérieur : la hauteur",
+      "title": "Porte-patio, pose extérieure : la hauteur",
       "steps": {
         "1": {
           "label": "Mesurez jusqu’en haut du cadrage",
@@ -1344,7 +1344,7 @@
         },
         "2": {
           "label": "Commandez cette hauteur",
-          "text": "Rien à ajouter : le store se pose sur le cadrage et, une fois descendu, il touche le plancher."
+          "text": "Rien à ajouter : le store se pose sur le cadrage et, une fois descendu, il touche le plancher."
         }
       },
       "values": {
@@ -1356,7 +1356,7 @@
       "copy": {}
     },
     "measure_curtain_width": {
-      "title": "Un rideau : la largeur du rail",
+      "title": "Un rideau : la largeur du rail",
       "steps": {
         "1": {
           "label": "Mesurez le cadrage",
@@ -1388,10 +1388,10 @@
       "copy": {}
     },
     "measure_curtain_drop": {
-      "title": "Un rideau : la hauteur jusqu’au sol",
+      "title": "Un rideau : la hauteur jusqu’au sol",
       "steps": {
         "1": {
-          "label": "Marquez le rail {above} au-dessus du cadrage",
+          "label": "Marquez l’emplacement du rail {above} au-dessus du cadrage",
           "text": "Mesurez à partir du haut du cadrage de la fenêtre et faites une petite marque au crayon."
         },
         "2": {
@@ -1424,7 +1424,7 @@
       "copy": {}
     },
     "measure_curtain_drop_ceiling": {
-      "title": "Un rideau au plafond : la hauteur",
+      "title": "Un rideau au plafond : la hauteur",
       "steps": {
         "1": {
           "label": "Mesurez jusqu’au plafond",
@@ -1456,27 +1456,27 @@
       "copy": {}
     },
     "install_brackets": {
-      "title": "Installation : les supports",
+      "title": "Installation : les supports",
       "steps": {
         "1": {
           "label": "Mesurez depuis le côté",
-          "text": "Sous le haut du cadre de la fenêtre, accrochez le ruban au côté et mesurez {edge} vers l’intérieur. Ici, {reading}. Tracez là une ligne au crayon d’avant en arrière du cadre, avec un court trait en travers plus large qu’un support, pour la voir encore une fois le support posé dessus."
+          "text": "Sous le haut du cadre de la fenêtre, accrochez le ruban sur le côté et mesurez {edge} vers l’intérieur. Ici, {reading}. À cet endroit, tracez au crayon une ligne d’avant en arrière du cadre, avec un court trait en travers, plus large qu’un support : vous la verrez encore une fois le support posé dessus."
         },
         "2": {
           "label": "Marquez l’autre bout",
-          "text": "Faites de même de l’autre côté : accrochez le ruban à ce côté et mesurez {edge} vers l’intérieur. Ici, encore {reading}. Tracez les mêmes lignes au crayon."
+          "text": "Faites de même de l’autre côté : accrochez le ruban sur ce côté et mesurez {edge} vers l’intérieur. Ici, encore {reading}. Tracez les mêmes lignes au crayon."
         },
         "3": {
           "label": "Trouvez le milieu",
-          "text": "Si vos deux marques sont à plus d’environ {gap} l’une de l’autre, il faut aussi un support au milieu (ici, on en est proche : ajoutez-en un). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite : ici {span}. Divisez par deux, ici {half}, et marquez le milieu là où le ruban indique ce nombre. Votre fenêtre et votre store donnent leurs propres nombres."
+          "text": "Si vos deux marques sont à plus d’environ {gap} l’une de l’autre, il faut aussi un support au milieu (ici, on en est proche : ajoutez-en un). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite : ici {span}. Divisez par deux, ici {half}, et marquez le milieu là où le ruban indique cette mesure. Les mesures de votre fenêtre et de votre store seront différentes."
         },
         "4": {
-          "label": "Marquez à travers chaque support",
-          "text": "Tenez un support contre le cadre, centré sur la première marque, et glissez-le vers l’avant jusqu’à ce que son devant soit aligné sur le bord avant du cadre : cela fixe sa profondeur, et votre store sera au ras du devant du cadre. Marquez le cadre au crayon à travers ses deux trous de vis. Retirez-le et faites de même à chacune des autres marques : deux points à chacune."
+          "label": "Marquez les trous de chaque support",
+          "text": "Tenez un support contre le cadre, centré sur la première marque, et glissez-le vers l’avant jusqu’à ce que son devant soit aligné sur le bord avant du cadre : cela fixe sa profondeur, et votre store sera au ras du devant du cadre. Marquez le cadre au crayon à travers ses deux trous de vis. Retirez-le et faites de même à chacune des autres marques : deux points à chacune."
         },
         "5": {
           "label": "Percez de petits trous",
-          "text": "À chaque point de crayon, percez un petit trou bien droit vers le haut dans le cadre avec une mèche de {bit}. Ils aident les vis à entrer droit. Tenez une vis contre la mèche et enroulez un peu de ruban de peintre autour de la mèche au niveau de la tête de la vis : percez chaque trou jusqu’à ce que le ruban touche le cadre. Si le haut de votre cadre est en gypse plutôt qu’en bois, percez avec une mèche de {anchorBit} et insérez d’abord une des chevilles de la boîte."
+          "text": "À chaque point de crayon, percez un petit trou bien droit vers le haut dans le cadre avec une mèche de {bit}. Ces trous aident les vis à entrer droit. Tenez une vis contre la mèche et enroulez un peu de ruban de peintre autour de la mèche au niveau de la tête de la vis : percez chaque trou jusqu’à ce que le ruban touche le cadre. Si le haut de votre cadre est en gypse plutôt qu’en bois, percez avec une mèche de {anchorBit} et insérez d’abord une des chevilles de la boîte."
         },
         "6": {
           "label": "Vissez les supports",
@@ -1485,8 +1485,8 @@
       },
       "values": {
         "edge": {
-          "in": "1 ½ to 2 po",
-          "cm": "4 to 5 cm"
+          "in": "1 ½ à 2 po",
+          "cm": "4 à 5 cm"
         },
         "reading": {
           "in": "1 ¾ po",
@@ -1520,19 +1520,19 @@
       }
     },
     "install_clip_in": {
-      "title": "Installation : enclencher le store",
+      "title": "Installation : enclencher le store",
       "steps": {
         "1": {
-          "label": "Montez le store aux supports",
-          "text": "Tenez le store sous les supports, son devant légèrement incliné vers le bas, et montez-le jusqu’à eux."
+          "label": "Levez le store jusqu’aux supports",
+          "text": "Tenez le store sous les supports, son devant légèrement incliné vers le bas, et soulevez-le jusqu’à eux."
         },
         "2": {
           "label": "Accrochez l’arrière, puis enclenchez l’avant",
-          "text": "Chaque support a un crochet à l’arrière et une pince à ressort à l’avant. Glissez le rebord à l’arrière du haut du store sur les crochets, puis poussez l’avant vers le haut jusqu’à ce que les pinces s’enclenchent dessus."
+          "text": "Chaque support a un crochet à l’arrière et une pince à ressort à l’avant. Glissez la languette à l’arrière du haut du store sur les crochets, puis poussez l’avant vers le haut jusqu’à ce que les pinces s’enclenchent dessus."
         },
         "3": {
-          "label": "Tirez-le pour vérifier",
-          "text": "Descendez complètement le store et laissez-le remonter. S’il glisse bien, c’est terminé."
+          "label": "Descendez-le pour vérifier",
+          "text": "Descendez complètement le store et laissez-le remonter. S’il monte et descend bien, c’est terminé."
         }
       },
       "values": {},
@@ -1544,23 +1544,23 @@
       }
     },
     "install_outside": {
-      "title": "Installation : montage extérieur",
+      "title": "Installation : pose extérieure",
       "steps": {
         "1": {
           "label": "Marquez les supports, à {in} de chaque bout du cadrage",
-          "text": "Près du haut du cadrage, accrochez le ruban sur un bord extérieur du cadrage et mesurez {in} vers l’intérieur. À cet endroit, tracez une petite ligne vers le bas depuis le haut du cadrage : un support va dessus. Faites de même à l’autre bout."
+          "text": "Près du haut du cadrage, accrochez le ruban sur un bord extérieur du cadrage et mesurez {in} vers l’intérieur. À cet endroit, tracez une petite ligne vers le bas depuis le haut du cadrage : un support va dessus. Faites de même à l’autre bout."
         },
         "2": {
-          "label": "Une marque au milieu au-delà de {gap}",
-          "text": "Si vos deux marques sont à plus de {gap} l’une de l’autre, le store a aussi besoin d’un support au milieu (c’est le cas ici). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite : ici {span}. Divisez par deux, ici {half}, et marquez le milieu à cet endroit. Votre fenêtre donne ses propres nombres."
+          "label": "Une marque au milieu au-delà de {gap} d’écart",
+          "text": "Si vos deux marques sont à plus de {gap} l’une de l’autre, le store a aussi besoin d’un support au milieu (c’est le cas ici). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite : ici {span}. Divisez par deux, ici {half}, et marquez le milieu à cet endroit. Les mesures de votre fenêtre seront différentes."
         },
         "3": {
           "label": "Tenez chaque support, marquez ses trous de vis",
-          "text": "Tenez un support à plat sur le cadrage, centré sur la première marque, son haut au ras du haut du cadrage. Marquez le cadrage à travers ses deux trous de vis. Retirez-le et faites de même à chaque marque : deux points à chacune."
+          "text": "Tenez un support à plat sur le cadrage, centré sur la première marque, son haut au ras du haut du cadrage. Marquez le cadrage à travers ses deux trous de vis. Retirez-le et faites de même à chaque marque : deux points à chacune."
         },
         "4": {
           "label": "Percez un avant-trou de {bit} à chaque point",
-          "text": "Tenez une vis contre la mèche, sa pointe au niveau du bout de la mèche, et enroulez un peu de ruban de peintre autour de la mèche à sa tête. À chaque point de crayon, percez un petit trou de {bit} bien droit dans le cadrage jusqu’à ce que le ruban touche le cadrage. Pas de chevilles : les vis tiennent dans le bois."
+          "text": "Tenez une vis contre la mèche, sa pointe au niveau du bout de la mèche, et enroulez un peu de ruban de peintre autour de la mèche au niveau de la tête de la vis. À chaque point de crayon, percez un petit trou de {bit} bien droit dans le cadrage jusqu’à ce que le ruban touche le cadrage. Pas de chevilles : les vis tiennent dans le bois."
         },
         "5": {
           "label": "Vissez les supports",
@@ -1597,19 +1597,19 @@
       }
     },
     "install_clip_in_outside": {
-      "title": "Installation : enclencher le store (montage extérieur)",
+      "title": "Installation : enclencher le store (pose extérieure)",
       "steps": {
         "1": {
-          "label": "Montez le store aux supports",
-          "text": "Tenez le store sous les supports sur le cadrage, son devant légèrement incliné vers le bas, et montez-le jusqu’à eux."
+          "label": "Levez le store jusqu’aux supports",
+          "text": "Tenez le store sous les supports sur le cadrage, son devant légèrement incliné vers le bas, et soulevez-le jusqu’à eux."
         },
         "2": {
           "label": "Accrochez l’arrière, puis enclenchez l’avant",
-          "text": "Chaque support a un crochet à l’arrière, côté cadrage, et une pince à ressort à l’avant. Glissez le rebord à l’arrière du haut du store sur les crochets, puis poussez l’avant vers le haut jusqu’à ce que les pinces s’enclenchent dessus."
+          "text": "Chaque support a un crochet à l’arrière, côté cadrage, et une pince à ressort à l’avant. Glissez la languette à l’arrière du haut du store sur les crochets, puis poussez l’avant vers le haut jusqu’à ce que les pinces s’enclenchent dessus."
         },
         "3": {
-          "label": "Tirez-le pour vérifier",
-          "text": "Descendez complètement le store et laissez-le remonter. S’il glisse bien, c’est terminé."
+          "label": "Descendez-le pour vérifier",
+          "text": "Descendez complètement le store et laissez-le remonter. S’il monte et descend bien, c’est terminé."
         }
       },
       "values": {},
@@ -1623,14 +1623,14 @@
   },
   "collections": {
     "page": {
-      "title": "Stores zébrés & habillages de fenêtres sur mesure",
+      "title": "Stores zébrés et habillages de fenêtre sur mesure",
       "subtitle": "Fabriqués sur mesure. Livrés chez vous."
     },
     "all-products": {
-      "see_motorized": "Voir nos options motorisées",
-      "see_non_motorized": "Voir nos options non-motorisées",
+      "see_motorized": "Voir nos modèles motorisés",
+      "see_non_motorized": "Voir nos modèles non motorisés",
       "motorized_title": "Stores zébrés motorisés",
-      "motorized_description": "Découvrez notre sélection de stores zébrés motorisés pour un contrôle de la lumière sans effort."
+      "motorized_description": "Nos stores zébrés motorisés se règlent avec une télécommande."
     },
     "groups": {
       "product_type": {
@@ -1644,7 +1644,7 @@
         },
         "opaque-blinds": {
           "title": "Toiles unies occultantes",
-          "description": "Occultation complète de la lumière. Idéal pour les chambres et salles de cinéma."
+          "description": "Occultation complète de la lumière. Idéal pour les chambres et les salles de cinéma maison."
         }
       },
       "tier": {
@@ -1675,21 +1675,21 @@
     "meta": {
       "index": {
         "title": "",
-        "description": "Trouvez des stores zébrés de qualité supérieure à Montréal chez Rideau Zebra. Notre gamme de stores sans cordon combine élégance et fonctionnalité, idéale pour tout espace. Embellissez votre maison avec nos designs élégants et notre qualité exceptionnelle."
+        "description": "Découvrez les stores zébrés sur mesure de Rideau Zebra, à Montréal. Des stores sans cordon élégants et pratiques, pour toutes les pièces de la maison."
       },
       "all-products": {
         "title": "Stores zébrés sans cordon à Montréal | Rideau Zebra",
-        "description": "Explorez les stores zébrés sans cordon de Rideau Zebra, où le design rencontre la facilité d’utilisation. Notre collection offre des solutions élégantes pour chaque intérieur, redéfinissant la beauté et le confort de vos espaces."
+        "description": "Découvrez les stores zébrés sans cordon de Rideau Zebra, à Montréal. Faits sur mesure et simples à utiliser, ils s’agencent à chaque intérieur."
       }
     },
     "password_page": {
       "login_form_heading": "Accéder à la boutique à l’aide d’un mot de passe\u00a0:",
-      "login_password_button": "Saisir avec un mot de passe",
+      "login_password_button": "Entrer avec le mot de passe",
       "login_form_password_label": "Mot de passe",
       "login_form_password_placeholder": "Votre mot de passe",
-      "login_form_error": "Mot de passe incorrect !",
-      "login_form_submit": "Saisir",
-      "admin_link_html": "La boutique vous appartient-elle ? <a href=\"\/admin\" class=\"link underlined-link\">Se connecter ici<\/a>",
+      "login_form_error": "Mot de passe incorrect.",
+      "login_form_submit": "Entrer",
+      "admin_link_html": "Vous êtes propriétaire de la boutique? <a href=\"/admin\" class=\"link underlined-link\">Se connecter ici</a>",
       "powered_by_shopify_html": "Cette boutique sera propulsée par {{ shopify }}"
     },
     "social": {
@@ -1710,7 +1710,7 @@
         "tiktok": "TikTok"
       }
     },
-    "continue_shopping": "Continuer les achats",
+    "continue_shopping": "Continuer à magasiner",
     "pagination": {
       "label": "Pagination",
       "page": "Page {{ number }}",
@@ -1743,7 +1743,7 @@
     "button_label": "S’inscrire"
   },
   "accessibility": {
-    "skip_to_text": "Ignorer et passer au contenu",
+    "skip_to_text": "Passer au contenu",
     "close": "Fermer",
     "unit_price_separator": "par",
     "vendor": "Distributeur :",
@@ -1754,8 +1754,8 @@
       "external": "Ouvre un site web externe."
     },
     "loading": "Chargement en cours...",
-    "skip_to_product_info": "Passer aux informations produits",
-    "total_reviews": "total des critiques",
+    "skip_to_product_info": "Passer aux informations sur le produit",
+    "total_reviews": "avis au total",
     "star_reviews_info": "{{ rating_value }} sur {{ rating_max }} étoiles",
     "collapsible_content_title": "Contenu réductible",
     "complementary_products": "Produits complémentaires"
@@ -1777,12 +1777,12 @@
       "post": "Publier le commentaire",
       "back_to_blog": "Retour au blogue",
       "share": "Partager cet article",
-      "success": "Votre commentaire a bien été publié ! Merci !",
-      "success_moderated": "Votre commentaire a bien été publié. Nous le publierons sous peu, conformément au processus de modération de notre blogue."
+      "success": "Votre commentaire a bien été publié. Merci.",
+      "success_moderated": "Votre commentaire a bien été envoyé. Il sera publié sous peu, après modération."
     }
   },
   "onboarding": {
-    "product_title": "Titre du produit",
+    "product_title": "Exemple de titre de produit",
     "collection_title": "Le nom de votre collection"
   },
   "products": {
@@ -1828,7 +1828,7 @@
             "narrowest": "la plus étroite",
             "longest": "la plus longue",
             "shortest": "la plus courte, pour dégager le plancher",
-            "overlap": "{x} de plus que le cadrage de chaque côté",
+            "overlap": "{x} au-delà du cadrage, de chaque côté",
             "past_trim": "{x} sous le cadrage",
             "on_sill": "{x} de plus, pour reposer sur le rebord",
             "track": "le cadrage plus {x} de chaque côté pour le rail",
@@ -1836,7 +1836,7 @@
             "below_trim_top": "{x} de plus"
           }
         },
-        "have_us_install": "Faites installer vos stores (+ {{ installPrice }} chacun)",
+        "have_us_install": "Faites installer vos stores par nous (+ {{ installPrice }} chacun)",
         "highlight_badges": {
           "0": "Expédition à taux fixe vers le reste du Canada et les É.-U.",
           "1": "Livraison locale zéro émission"
@@ -1845,42 +1845,42 @@
           "tab_title": "Points forts",
           "motorized": {
             "0": "Sécuritaire pour les enfants et les animaux de compagnie",
-            "1": "Tissage de polyester de qualité supérieure",
+            "1": "Tissage de polyester de qualité",
             "2": "Tissu résistant aux taches",
-            "3": "Contrôle à distance MagicRemote",
-            "4": "La combinaison parfaite de style et de fonctionnalité"
+            "3": "Télécommande MagicRemote",
+            "4": "Le style et le côté pratique, réunis"
           },
           "non_motorized": {
             "0": "Sécuritaire pour les enfants et les animaux de compagnie",
-            "1": "Tissage de polyester de qualité supérieure",
+            "1": "Tissage de polyester de qualité",
             "2": "Tissu résistant aux taches",
             "3": "Fonctionnement EasyGlide sans cordon, à une main",
-            "4": "La combinaison parfaite de style et de fonctionnalité"
+            "4": "Le style et le côté pratique, réunis"
           }
         },
         "materials_care": {
-          "tab_title": "Matériaux & entretien",
+          "tab_title": "Matériaux et entretien",
           "materials": {
             "title": "Matériaux",
-            "0_html": "<span class=\"font-bold\">Cadre\u00a0:<\/span> Nos stores zébrés sans cordon sont fabriqués avec un cadre en aluminium de haute qualité à la fois léger et durable, facilitant l’installation et garantissant une performance durable. De plus, le cadre est facile à nettoyer pour un entretien sans tracas.",
-            "1_html": "<span class=\"font-bold\">Tissu\u00a0:<\/span> Le tissu est fabriqué à partir d’un polyester de qualité supérieure à la fois doux au toucher et durable, offrant une excellente maîtrise de la lumière et de l’intimité. De plus, le tissu est facile à nettoyer pour un entretien sans tracas."
+            "0_html": "<span class=\"font-bold\">Cadre\u00a0:</span> Nos stores zébrés sans cordon ont un cadre en aluminium de qualité, léger et solide\u00a0: il s’installe facilement et dure longtemps. Il se nettoie aussi facilement, sans tracas.",
+            "1_html": "<span class=\"font-bold\">Tissu\u00a0:</span> Le tissu est en polyester de qualité, doux au toucher et résistant. Il vous permet de bien doser la lumière et de préserver votre intimité. Il se nettoie aussi facilement, sans tracas."
           },
           "care": {
             "title": "Instructions d’entretien",
-            "0": "Utilisez simplement un plumeau ou un chiffon doux et humide pour enlever toute poussière ou saleté qui pourrait s’accumuler sur la surface des stores. Évitez d’utiliser des produits chimiques agressifs ou des nettoyants abrasifs."
+            "0": "Passez simplement un plumeau ou un chiffon doux et humide pour enlever la poussière ou la saleté à la surface des stores. Évitez les produits chimiques agressifs et les nettoyants abrasifs."
           }
         },
         "warranty_returns": {
           "tab_title": "Garantie et retours",
           "warranty": {
-            "title": "Qualité garantie avec notre garantie complète de 2 ans",
-            "0": "Nos stores zébrés sans cordon sont soutenus par une garantie complète qui garantit des produits de qualité supérieure et un service exceptionnel. Nous nous engageons à vous fournir des matériaux durables et un excellent savoir-faire, et notre garantie limitée de deux ans couvre tous les défauts.",
-            "1": "Si vous rencontrez des problèmes, veuillez contacter notre équipe du service clientèle, et nous serons ravis de vous aider avec la réparation ou le remplacement pour assurer votre entière satisfaction."
+            "title": "Une qualité assurée par notre garantie complète de 2 ans",
+            "0": "Nos stores zébrés sans cordon sont couverts par une garantie complète, gage de produits de qualité et d’un service attentionné. Nous nous engageons à vous fournir des matériaux durables et une fabrication soignée, et notre garantie limitée de deux ans couvre tout défaut.",
+            "1": "En cas de problème, communiquez avec notre service à la clientèle\u00a0: nous nous occuperons volontiers de la réparation ou du remplacement, pour votre entière satisfaction."
           },
           "returns": {
-            "title": "Retours sans tracas",
-            "0": "Nous soutenons la qualité de nos produits et offrons une politique de retour et d’échange sans tracas de 30 jours.",
-            "1": "Si vous n’êtes pas entièrement satisfait de votre achat, retournez-le simplement dans les 30 jours pour un remboursement complet ou un échange."
+            "title": "Retours gratuits",
+            "0": "Nous garantissons la qualité de nos produits et offrons une politique de retour et d’échange de 30 jours, sans tracas.",
+            "1": "Si votre achat ne vous satisfait pas entièrement, retournez-le simplement dans les 30 jours pour un remboursement complet ou un échange."
           }
         },
         "pickup_delivery": {
@@ -1891,8 +1891,8 @@
           },
           "delivery": {
             "title": "Livraison",
-            "0": "Nous offrons une livraison locale zéro émission en utilisant notre véhicule électrique pour toutes les commandes dans notre zone de service, contribuant ainsi à un environnement plus vert.",
-            "1" : "Nous livrons à Montréal, Longueuil, Brossard, Sainte-Julie, Saint-Bruno, Mercier, La Prairie, Carignan, Chambly, Sainte-Catherine, Saint-Constant, Boucherville, Laval, et bien d’autres. Contactez-nous pour en savoir plus.",
+            "0": "Nous livrons toutes les commandes de notre zone de service avec notre véhicule électrique. Une livraison locale zéro émission, pour un environnement plus vert.",
+            "1" : "Nous livrons à Montréal, Longueuil, Brossard, Sainte-Julie, Saint-Bruno, Mercier, La Prairie, Carignan, Chambly, Sainte-Catherine, Saint-Constant, Boucherville, Laval et bien d’autres. Contactez-nous pour en savoir plus.",
             "2": "Nous expédions vers le reste du Canada et les É.-U. à taux fixe."
           }
 
@@ -1908,17 +1908,17 @@
         }
       },
       "components": {
-        "wide_hero": "Rehaussez le look et la fonctionnalité de votre maison."
+        "wide_hero": "Rehaussez le style et le côté pratique de votre maison."
       },
       "see_also": "À voir aussi\u00a0:",
       "cant_find_your_fit": "Vous ne trouvez pas votre taille?",
       "looking_for_more_1": "Vous ne savez pas par où commencer\u00a0?",
       "looking_for_more_2": "On vous guide pour tout — couleurs, mesures, installation. Choisissez le moment qui vous convient.",
-      "plan_a_meeting": "Réservez un appel gratuit de 15 min",
+      "plan_a_meeting": "Réserver un appel gratuit de 15 min",
       "plan_a_meeting_sub": "Sans pression. Sans engagement.",
       "prefer_text": "Vous préférez écrire\u00a0?",
-      "place_a_custom_order": "Placez une commande sur mesure",
-      "email_us": "Envoyez-nous un courriel",
+      "place_a_custom_order": "Passer une commande sur mesure",
+      "email_us": "Nous envoyer un courriel",
       "or": "ou",
       "give_us_a_call": "appelez-nous.",
       "add_to_cart": "Ajouter au panier",
@@ -1926,7 +1926,7 @@
       "try_again": "Réessayer",
       "charity_donation": {
         "title": "Soutenir Orbis Canada",
-        "description": "Orbis Canada contribue à créer un accès aux soins oculaires et à redonner la vue dans le monde entier — parce que quand les gens peuvent voir, ils peuvent s’épanouir. Choisissez un montant de don à ajouter à votre commande. 100\u00a0% de votre don sera remis à Orbis Canada. Les dons de 20\u00a0$ ou plus donnent droit à un reçu fiscal.",
+        "description": "Orbis Canada aide à rendre les soins oculaires accessibles et à redonner la vue dans le monde entier — parce que quand les gens peuvent voir, ils peuvent s’épanouir. Choisissez un montant de don à ajouter à votre commande. 100 % de votre don sera remis à Orbis Canada. Les dons de 20 $ ou plus donnent droit à un reçu fiscal.",
         "description_cart": "Choisissez un montant de don à ajouter à votre commande. 100\u00a0% est remis aux programmes de soins oculaires d’Orbis Canada.",
         "of_order": "de votre commande",
         "custom": "Autre",
@@ -1941,15 +1941,15 @@
         "cart_description": "Merci de soutenir les soins oculaires dans le monde.",
         "cart_line_dynamic": "{{ type }} à Orbis Canada. Merci.",
         "remove": "Retirer",
-        "consent_label": "Je consens à ce que Rideau Zebra partage mes coordonnées avec Orbis Canada afin qu’ils puissent émettre un reçu fiscal pour mon don (dons de 20\u00a0$ et plus).",
-        "consent_label_cart": "Je consens à partager mes infos pour un reçu fiscal (20\u00a0$+)",
+        "consent_label": "Je consens à ce que Rideau Zebra partage mes coordonnées avec Orbis Canada pour qu’elle puisse émettre un reçu fiscal pour mon don (dons de 20 $ et plus).",
+        "consent_label_cart": "Je consens à partager mes coordonnées pour un reçu fiscal (dès 20 $)",
         "consent_label_short": "Consentement pour reçu fiscal",
         "info_icon_label": "Plus d’infos",
         "consent_given": "Consentement pour reçu fiscal accordé",
         "consent_not_given": "Aucun consentement pour reçu fiscal",
         "info_icon_aria": "Voir quelles informations sont partagées avec Orbis Canada",
         "info_popover_title": "Vos informations",
-        "info_popover_body": "En cochant cette case, les coordonnées suivantes de votre commande sont transmises à Orbis Canada afin qu’ils puissent émettre votre reçu fiscal\u00a0:",
+        "info_popover_body": "Si vous cochez cette case, nous transmettons à Orbis Canada les coordonnées suivantes de votre commande, pour qu’elle puisse émettre votre reçu fiscal\u00a0:",
         "info_popover_field_first_name": "Prénom",
         "info_popover_field_last_name": "Nom",
         "info_popover_field_email": "Courriel",
@@ -1960,7 +1960,7 @@
       },
       "description": "Description",
       "on_sale": "En solde",
-      "product_variants": "Variantes de produits",
+      "product_variants": "Variantes du produit",
       "in_stock": "En stock",
       "free_shipping": "Livraison gratuite",
       "out_of_stock": "Rupture de stock",
@@ -1983,8 +1983,8 @@
       "unavailable": "Non disponible",
       "vendor": "Distributeur",
       "video_exit_message": "{{ title }} ouvre la vidéo en plein écran dans la même fenêtre.",
-      "xr_button": "Afficher dans son espace",
-      "xr_button_label": "Affichage dans votre espace, charge l’article dans une fenêtre de réalité augmentée",
+      "xr_button": "Voir dans votre espace",
+      "xr_button_label": "Voir dans votre espace\u00a0: charge l’article dans une fenêtre de réalité augmentée",
       "pickup_availability": {
         "view_store_info": "Afficher les informations de la boutique",
         "check_other_stores": "Vérifier la disponibilité dans d’autres boutiques",
@@ -1997,7 +1997,7 @@
       },
       "media": {
         "open_media": "Ouvrir le média {{ index }} dans une fenêtre modale",
-        "play_model": "Lire la visionneuse 3D",
+        "play_model": "Ouvrir la visionneuse 3D",
         "play_video": "Lire la vidéo",
         "gallery_viewer": "Visionneuse de la galerie",
         "load_image": "Charger l’image {{ index }} dans la galerie",
@@ -2007,18 +2007,18 @@
       },
       "view_full_details": "Afficher tous les détails",
       "include_taxes": "Taxes incluses.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Frais d’expédition<\/a> calculés à l’étape de paiement.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Frais d’expédition</a> calculés au paiement.",
       "choose_options": "Choisir des options",
       "choose_product_options": "Choisir des options pour {{ product_name }}"
     },
     "reviews": {
-      "title": "Ce que nos clients disent",
-      "subtitle": "Avis vérifiés Google",
+      "title": "Ce que disent nos clients",
+      "subtitle": "Avis Google vérifiés",
       "source": "Avis Google",
       "review_count": "{{ count }} avis"
     },
     "modal": {
-      "label": "Galerie de supports multimédias"
+      "label": "Galerie multimédia"
     },
     "facets": {
       "apply": "Appliquer",
@@ -2060,31 +2060,31 @@
         "what_sets_us_apart": {
           "main": {
             "title": "Ce qui nous distingue",
-            "description": "Rideau Zebra est reconnu pour son excellence dans la conception de stores et rideaux sur mesure de haute qualité. Notre engagement est de fournir des solutions d’ombrage personnalisées et élégantes, conçues spécifiquement pour répondre aux besoins et au style de chaque client."
+            "description": "Rideau Zebra fabrique des stores et des rideaux sur mesure de qualité. Chaque commande est faite selon vos mesures, vos besoins et vos goûts."
           },
           "made_to_last": {
             "title": "Conçus pour durer plus de 10 ans",
-            "description": "Fabriqués à partir de matériaux robustes et construits avec précision, nous vous promettons plus d’une décennie de performance et d’esthétique sans faille."
+            "description": "Faits de matériaux robustes et assemblés avec précision, nos stores vous offrent plus de 10 ans de bon fonctionnement et de belle apparence."
           },
           "quality": {
             "title": "Qualité supérieure",
-            "description": "Chaque store est fabriqué avec attention aux détails, utilisant des matériaux de haute qualité qui durent et améliorent également le confort et le style de vos espaces."
+            "description": "Chaque store est fabriqué avec soin à partir de matériaux de qualité, durables, qui ajoutent au confort et au style de vos pièces."
           },
           "warranty": {
             "title": "Garantie complète de 2 ans",
-            "description": "Confiance dans notre savoir-faire nous permet d’offrir une garantie complète de 2 ans. Cette garantie couvre tout défaut de matériaux ou de fabrication, vous offrant la tranquillité d’esprit pour votre achat."
+            "description": "Parce que nous avons confiance en notre savoir-faire, nous offrons une garantie complète de 2 ans. Elle couvre tout défaut de matériaux ou de fabrication\u00a0: vous achetez l’esprit tranquille."
           },
           "custom_made": {
             "title": "Fabriqués sur mesure",
-            "description": "Chaque store est adapté aux mesures précises, assurant un ajustement parfait pour vos espaces de fenêtres uniques, améliorant à la fois la fonctionnalité et le style."
+            "description": "Chaque store est fabriqué selon vos mesures exactes pour bien s’ajuster à votre fenêtre, quelle que soit sa taille. Il est aussi pratique que beau."
           },
           "support": {
-            "title": "Support local authentique",
-            "description": "Notre équipe de support local dédiée est toujours disponible pour aider. Des demandes de produits à l’assistance après-achat, nous vous assurons un service personnalisé et réactif à chaque étape."
+            "title": "Une vraie équipe locale",
+            "description": "Notre équipe locale est là pour vous aider. Une question sur un produit ou un suivi après l’achat\u00a0: on vous répond vite et personnellement, à chaque étape."
           },
           "delivery": {
-            "title": "Livraison rapide et sécurisée",
-            "description": "Les stores Rideau Zebra sont fabriqués et livrés rapidement et en toute sécurité, directement à votre porte. Notre logistique efficace assure que vos stores arrivent en parfait état et prêts à être installés."
+            "title": "Livraison rapide et soignée",
+            "description": "Vos stores Rideau Zebra sont fabriqués et livrés rapidement et avec soin, directement chez vous. Ils arrivent intacts et prêts à installer."
           }
         }
       }
@@ -2102,11 +2102,11 @@
         "step_label": "Étape {{ step }}",
         "step_1": {
           "title": "Choisissez votre couleur",
-          "description": "Sélectionnez parmi notre gamme de couleurs et de tissus."
+          "description": "Choisissez parmi nos couleurs et nos tissus."
         },
         "step_2": {
           "title": "Mesurez et commandez",
-          "description": "Mesurez votre fenêtre, entrez la taille et passez votre commande."
+          "description": "Mesurez votre fenêtre, inscrivez les mesures et passez votre commande."
         },
         "step_3": {
           "title": "On s’occupe du reste",
@@ -2114,74 +2114,74 @@
         }
       },
       "partners": {
-        "title": "Nous sommes mentionnés par"
+        "title": "Ils parlent de nous"
       },
       "featured_project": {
         "overline": "Projet en vedette",
         "title": "Stores zébrés pour le studio FM 103.3",
-        "description": "Nous avons équipé les studios de FM 103.3 avec des stores zébrés sur mesure — améliorant l’acoustique et offrant un look moderne et épuré.",
+        "description": "Nous avons équipé les studios de FM 103.3 de stores zébrés sur mesure. Ils améliorent l’acoustique et donnent aux lieux une allure moderne et épurée.",
         "cta": "Voir le projet"
       },
       "showcase": {
-        "title": "Rehaussez votre espace avec un look contemporain.",
-        "button": "Découvrez notre sélection maintenant"
+        "title": "Rehaussez votre espace avec une allure contemporaine.",
+        "button": "Découvrir notre sélection"
       },
       "showcase_1": {
         "title": "Vos mesures,\nnotre expertise",
-        "description": "Nous comprenons que vos fenêtres ont toutes des formes et des tailles différentes. C’est pourquoi nous proposons des stores zébrés faits sur mesure pour répondre à vos spécifications exactes."
+        "description": "Vos fenêtres n’ont pas toutes la même forme ni la même taille. C’est pourquoi nos stores zébrés sont faits sur mesure, selon vos mesures exactes."
       },
       "showcase_2": {
-        "title": "Usage sans effort",
+        "title": "Facile à utiliser",
         "description": "Ajustez facilement les bandes alternées pour laisser entrer la bonne quantité de lumière."
       },
       "showcase_3": {
         "title": "Simple à nettoyer",
-        "description": "Nos bandes alternées permettent de dépoussiérer et d’essuyer facilement. Il suffit d’un léger essuyage ou d’un dépoussiérage pour que vos stores retrouvent l’aspect du neuf."
+        "description": "Nos bandes alternées se dépoussièrent et s’essuient facilement. Un coup de linge ou de plumeau, et vos stores ont l’air neufs."
       },
       "showcase_4": {
-        "title": "Découvrez une harmonie parfaite entre style et fonctionnalité avec nos stores zébrés",
-        "button": "Découvrez notre sélection maintenant"
+        "title": "Le juste équilibre entre style et côté pratique, avec nos stores zébrés",
+        "button": "Découvrir notre sélection"
       },
       "showcase_5": {
         "block_1": {
           "title": "Cadre en aluminium solide et élégant",
-          "description": "Le matériau robuste offre non seulement un aspect élégant et moderne, mais constitue également une base solide pour que les stores fonctionnent parfaitement."
+          "description": "Robuste, l’aluminium a une allure moderne et épurée, et il donne aux stores une base solide pour bien fonctionner."
         },
         "block_2": {
           "title": "Polyester tissé de grande qualité",
-          "description": "Notre tissu en polyester de qualité supérieure est non seulement durable, mais il résiste également aux taches et est facile à nettoyer."
+          "description": "Notre tissu de polyester est durable, résiste aux taches et se nettoie facilement."
         },
         "block_3": {
           "title": "Design sans cordon",
-          "description": "Sans cordon, nos stores sont non seulement plus sécuritaires pour les enfants et les animaux de compagnie, mais aussi plus agréables à utiliser."
+          "description": "Sans cordon, nos stores sont plus sécuritaires pour les enfants et les animaux, et plus simples à utiliser."
         }
       },
       "showcase_6": {
-        "title": "Laissez la lumière éclairer votre espace",
-        "description": "Nos stores zébrés vous permettent d’ajuster facilement les rayures alternées, ce qui vous donne un contrôle total sur la quantité de lumière entrant dans votre espace."
+        "title": "Laissez entrer plus de lumière dans chaque pièce",
+        "description": "Avec nos stores zébrés, vous ajustez facilement les bandes alternées et vous choisissez la quantité de lumière qui entre dans la pièce."
       },
       "showcase_7": {
-        "title": "Ou gardez la à l’extérieur.",
+        "title": "Ou gardez-la à l’extérieur.",
         "description": "Créez une ambiance plus intime d’un simple geste du poignet.",
         "sub": "Votre choix."
       },
       "showcase_8": {
         "title": "Ce qui nous distingue",
         "block_1": {
-          "title": "Nous livrons partout au Canada et aux É.-U.",
+          "title": "Nous expédions partout au Canada et aux É.-U.",
           "description": "Nos produits sont expédiés à taux fixe vers le reste du Canada et les É.-U."
         },
         "block_2": {
-          "title": "Commande sur mesure",
-          "description": "Nos stores zébrés sont adaptés à vos spécifications exactes et garantissent un alignement parfait sur vos fenêtres."
+          "title": "Faits sur mesure",
+          "description": "Nos stores zébrés sont faits selon vos mesures exactes, pour bien s’ajuster à vos fenêtres."
         },
         "block_3": {
-          "title": "Livraison locale au Grand Montréal",
-          "description": "Nous travaillons avec des fournisseurs locaux pour nous assurer que nos stores zébrés sont de première qualité. Nous livrons localement à l’aide de notre véhicule électrique afin de réduire notre impact sur l’environnement et de protéger notre planète."
+          "title": "Livraison locale dans le Grand Montréal",
+          "description": "Nous travaillons avec des fournisseurs locaux pour que nos stores zébrés soient de première qualité. Nous livrons avec notre véhicule électrique pour réduire notre empreinte carbone et protéger la planète."
         },
         "block_4": {
           "title": "Appelez-nous à tout moment",
-          "description": "Nous sommes toujours là pour vous aider, que vous ayez besoin d’aide pour passer une commande, que vous ayez des questions sur votre achat ou que vous ayez besoin d’un retour."
+          "description": "Nous sommes là pour vous aider\u00a0: pour passer une commande, pour une question sur votre achat ou pour faire un retour."
         },
         "call_to_action_block": {
           "title": "Découvrez notre sélection maintenant"
@@ -2191,7 +2191,7 @@
         "title": "Transformez n’importe quel espace en un lieu élégant et moderne."
       },
       "showcase_10": {
-        "title": "Témoignages de nos clients satisfaits",
+        "title": "Ce que notre clientèle en dit",
         "review_block_1": {
           "message": "Nous avons installer nos stores ce matin est tout est parfait.\n\nMerci pour le très bon service.\n\nAux plaisirs de référer votre entreprise à nos amis.",
           "name": "Johanne et Paul",
@@ -2214,10 +2214,10 @@
       "showcase_12": {
         "title": "Nos articles sur les stores zébrés",
         "read_button": "Lire",
-        "see_blog_button": "Voir le reste"
+        "see_blog_button": "Voir tous les articles"
       },
       "showcase_13": {
-        "title": "Nous sommes passionnés de transformer chaque espace en un milieu de vie plus élégant et plus confortable.",
+        "title": "Notre passion\u00a0: rendre chaque pièce plus belle et plus confortable à vivre.",
         "button": "Lire notre mission",
         "sub": "Rideau Zebra Inc."
       }
@@ -2244,13 +2244,13 @@
       "your_cart": "Votre panier sécurisé",
       "empty_message": {
         "title": "Votre panier est actuellement vide",
-        "description": "Laissez-nous vous aider à trouver des produits incroyables pour le remplir.",
-        "button": "Magasinez maintenant"
+        "description": "On peut vous aider à trouver ce qu’il vous faut.",
+        "button": "Magasiner"
       }
     },
     "contact": {
-      "title": "Contact",
-      "content": "Nous accordons de l’importance à vos commentaires et nous nous engageons à fournir un excellent service à la clientèle. Nous sommes là pour vous aider avec toutes les questions ou préoccupations que vous pourriez avoir.",
+      "title": "Nous joindre",
+      "content": "Vos commentaires comptent pour nous, et nous tenons à bien vous servir. Pour toute question ou préoccupation, nous sommes là pour vous aider.",
       "email_label": "Courriel\u00a0:",
       "email_address": "contact@rideauzebra.ca",
       "phone_label": "Téléphone\u00a0:",
@@ -2280,7 +2280,7 @@
         },
         "submit_button": "Envoyer",
         "post_success": "Merci de nous avoir contactés. Nous vous répondrons dès que possible.",
-        "error_heading": "Veuillez ajuster ce qui suit\u00a0:"
+        "error_heading": "Veuillez corriger ce qui suit\u00a0:"
       }
     },
     "404": {
@@ -2293,22 +2293,22 @@
       "overline": "Nos partenaires",
       "title": "Nous soutenons Orbis Canada",
       "learn_more": "En savoir plus sur Orbis Canada",
-      "description_paragraph_1": "Orbis Canada est un organisme à but non lucratif mondial qui travaille avec ses partenaires locaux pour former des prestataires de soins oculaires, renforcer les établissements de santé, éliminer les obstacles à l\u2019accès et soutenir des soins oculaires qui sauvent la vue et changent des vies dans les communautés où ils sont souvent hors de portée.",
-      "description_paragraph_2": "1,1 milliard de personnes dans le monde vivent avec une perte de vision, mais 90\u00a0% des cas sont en fait traitables ou évitables. Chaque commande que vous passez chez Rideau Zebra soutient la mission d’Orbis Canada de créer un monde où chacun, partout, peut accéder aux soins oculaires dont il a besoin pour s’épanouir.",
+      "description_paragraph_1": "Orbis Canada est un organisme international à but non lucratif. Avec ses partenaires locaux, il forme des professionnels des soins oculaires, renforce les établissements de santé, s’attaque aux obstacles à l’accès et soutient des soins qui sauvent la vue et changent des vies, là où ces soins sont souvent hors de portée.",
+      "description_paragraph_2": "Dans le monde, 1,1 milliard de personnes vivent avec une perte de vision, alors que 90 % des cas peuvent être traités ou évités. Chaque commande passée chez Rideau Zebra soutient la mission d’Orbis Canada\u00a0: un monde où tout le monde, partout, a accès aux soins des yeux nécessaires pour s’épanouir.",
       "image_alt": "Des enfants qui sourient après avoir reçu des soins oculaires soutenus par Orbis Canada",
       "stat_1_value": "2,2\u00a0M+",
       "stat_1_label": "dépistages et examens de la vue en 2024",
       "stat_2_value": "38\u00a0000+",
-      "stat_2_label": "formations pour professionnels de la santé",
+      "stat_2_label": "formations de professionnels des soins oculaires",
       "stat_3_value": "72\u00a0000+",
       "stat_3_label": "paires de lunettes prescrites dans le monde"
     },
     "header": {
-      "top_bar_1_html": "Profitez de 5\u00a0% de réduction sur votre première commande avec le code\u00a0: <strong>ZEBRA5<\/strong>",
+      "top_bar_1_html": "Profitez de 5 % de rabais sur votre première commande avec le code\u00a0: <strong>ZEBRA5</strong>",
       "top_bar_2_html": "Appelez-nous <a href=\"tel:+14509129327\" class=\"underline\">(450) 912-9327<\/a>",
       "home": "Accueil",
       "catalog": "Catalogue",
-      "contact": "Contact",
+      "contact": "Nous joindre",
       "custom_order": "Commande sur mesure",
       "translate": "en",
       "menu": "Menu",
@@ -2319,7 +2319,7 @@
     "cart": {
       "title": "Votre panier",
       "caption": "Articles du panier",
-      "remove_title": "Supprimer {{ title }}",
+      "remove_title": "Retirer {{ title }}",
       "subtotal": "Sous-total",
       "taxes_delivery": "Taxes et livraison",
       "calculated_checkout": "Calculés au paiement",
@@ -2327,17 +2327,17 @@
       "quantity": "Quantité",
       "update_cart": "Mettre à jour le panier",
       "remove": "Retirer",
-      "continue_shopping": "Continuer vos achats",
+      "continue_shopping": "Continuer à magasiner",
       "new_subtotal": "Nouveau sous-total",
       "note": "Instructions spéciales concernant la commande",
-      "checkout": "Procéder au paiement",
+      "checkout": "Passer au paiement",
       "empty": "Votre panier est vide",
       "cart_error": "Une erreur est survenue lors de l’actualisation de votre panier. Veuillez réessayer.",
       "cart_quantity_error_html": "Vous ne pouvez pas ajouter plus de {{ quantity }} de ce produit à votre panier.",
-      "taxes_and_shipping_policy_at_checkout_html": "Taxes et <a href=\"{{ link }}\">frais d’expédition<\/a> calculés lors du paiement",
-      "taxes_included_but_shipping_at_checkout": "Taxes incluses et frais d’expédition calculés lors du paiement",
-      "taxes_included_and_shipping_policy_html": "Taxes incluses. <a href=\"{{ link }}\">Frais d’expédition<\/a> calculés à l’étape de paiement.",
-      "taxes_and_shipping_at_checkout": "Taxes et frais d’expédition calculés lors du paiement",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes et <a href=\"{{ link }}\">frais d’expédition</a> calculés au paiement",
+      "taxes_included_but_shipping_at_checkout": "Taxes incluses et frais d’expédition calculés au paiement",
+      "taxes_included_and_shipping_policy_html": "Taxes incluses. <a href=\"{{ link }}\">Frais d’expédition</a> calculés au paiement.",
+      "taxes_and_shipping_at_checkout": "Taxes et frais d’expédition calculés au paiement",
       "headings": {
         "product": "Produit",
         "price": "Prix",
@@ -2347,43 +2347,43 @@
       },
       "update": "Mettre à jour",
       "login": {
-        "title": "Vous possédez un compte ?",
+        "title": "Vous avez un compte?",
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Connectez-vous<\/a> pour payer plus vite."
       }
     },
     "footer": {
       "shop_with_confidence": "Achetez en toute confiance",
       "mission": {
-        "paragraph_1": "Nous sommes passionnés de transformer chaque espace en un milieu de vie plus élégant et plus confortable.",
-        "paragraph_2": "Nous visons l’excellence dans tous les aspects de notre entreprise, de la qualité de nos produits au niveau de service que nous fournissons."
+        "paragraph_1": "Notre passion\u00a0: rendre chaque pièce plus belle et plus confortable à vivre.",
+        "paragraph_2": "Nous visons l’excellence en tout, de la qualité de nos produits au service que nous offrons."
       },
       "links_1": {
         "title": "À propos",
         "about_us": "Notre histoire",
-        "contact_us": "Nous contacter"
+        "contact_us": "Nous joindre"
       },
       "links_2": {
         "title": "Entreprise",
         "shipping_delivery": "Ramassage et livraison",
         "returns_exchanges": "Retours et échanges",
         "privacy_policy": "Politique de confidentialité",
-        "terms_of_service": "Conditions de service"
+        "terms_of_service": "Conditions d’utilisation"
       },
       "email_subscription": {
         "title": "Ne manquez rien",
-        "description": "Soyez le premier à connaître nos nouvelles collections et nos offres exclusives en vous inscrivant à notre liste de diffusion.",
+        "description": "Abonnez-vous à notre infolettre pour découvrir avant tout le monde nos nouvelles collections et nos offres exclusives.",
         "enter_your_email": "Entrez votre courriel",
         "subscribe": "S’abonner"
       },
-      "solution_by_html": "Une solution par <a href=\"https:\/\/msmtech.ca\">MSM Technologies<\/a>.",
+      "solution_by_html": "Site Web conçu par <a href=\"https://msmtech.ca\">MSM Technologies</a>.",
       "powered_by_html": "<a target=\"_blank\" rel=\"nofollow\" href=\"https://www.shopify.com?utm_campaign=poweredby&amp;utm_medium=shopify&amp;utm_source=onlinestore\">Propulsé par Shopify<\/a>",
       "powered_by_shpf": "Propulsé par Shopify",
       "copyright": "&copy; Tous droits réservés",
-      "ssl_encrypted": "PAIEMENTS SÉCURISÉS | PROPULSÉ PAR SHOPIFY",
-      "site_secure": "Site sécuritaire",
+      "ssl_encrypted": "Paiements sécurisés | Propulsé par Shopify",
+      "site_secure": "Site sécurisé",
       "verify_security": "Vérifier la sécurité",
       "protected_checkout": "Paiement protégé",
-      "encryption_detail": "Cryptage SSL 256 bits"
+      "encryption_detail": "Chiffrement SSL 256 bits"
     },
     "featured_blog": {
       "view_all": "Tout afficher",
@@ -2400,7 +2400,7 @@
     "collection_template": {
       "title": "Collection",
       "empty": "Aucun produit trouvé",
-      "use_fewer_filters_html": "Utiliser moins de filtres ou <a class=\"{{ class }}\" href=\"{{ link }}\">tout supprimer<\/a>"
+      "use_fewer_filters_html": "Utilisez moins de filtres ou <a class=\"{{ class }}\" href=\"{{ link }}\">tout supprimer</a>"
     },
     "video": {
       "load_video": "Charger la vidéo : {{ description }}"
@@ -2461,7 +2461,7 @@
       "cancel": "Annuler",
       "edit": "Modifier",
       "delete": "Supprimer",
-      "delete_confirm": "Êtes-vous certain(e) de vouloir supprimer cette adresse ?"
+      "delete_confirm": "Voulez-vous vraiment supprimer cette adresse?"
     },
     "log_in": "Connexion",
     "log_out": "Déconnexion",
@@ -2471,7 +2471,7 @@
       "email": "Courriel",
       "forgot_password": "Mot de passe oublié ?",
       "guest_continue": "Continuer",
-      "guest_title": "Continuer en tant qu’invité(e)",
+      "guest_title": "Continuer sans compte",
       "password": "Mot de passe",
       "title": "Connexion",
       "sign_in": "Connexion",
@@ -2482,13 +2482,13 @@
       "order_number": "Commande",
       "order_number_link": "Numéro de commande {{ number }}",
       "date": "Date",
-      "payment_status": "Statut des paiements",
-      "fulfillment_status": "Statut des commandes",
+      "payment_status": "État du paiement",
+      "fulfillment_status": "État du traitement",
       "total": "Total",
       "none": "Vous n’avez encore passé aucune commande."
     },
     "recover_password": {
-      "title": "Réinitialiser son mot de passe",
+      "title": "Réinitialiser votre mot de passe",
       "subtext": "Nous vous ferons parvenir un courriel pour réinitialiser votre mot de passe",
       "success": "Nous vous avons envoyé un courriel contenant un lien pour mettre à jour votre mot de passe."
     },
@@ -2513,10 +2513,10 @@
       "cancelled_html": "Commande annulée le {{ date }}",
       "cancelled_reason": "Motif : {{ reason }}",
       "billing_address": "Adresse de facturation",
-      "payment_status": "Statut de paiement",
+      "payment_status": "État du paiement",
       "shipping_address": "Adresse d’expédition",
-      "fulfillment_status": "Statut des commandes",
-      "discount": "Réduction",
+      "fulfillment_status": "État du traitement",
+      "discount": "Rabais",
       "shipping": "Expédition",
       "tax": "Taxes",
       "product": "Produit",
@@ -2535,81 +2535,81 @@
   },
   "gift_cards": {
     "issued": {
-      "title": "Voici votre carte-cadeau {{ shop }} d’une valeur de {{ value }}\u00a0!",
+      "title": "Voici votre carte-cadeau {{ shop }} d’une valeur de {{ value }}.",
       "subtext": "Votre carte-cadeau",
       "gift_card_code": "Code de la carte-cadeau",
-      "shop_link": "Continuer les achats",
-      "remaining_html": "Reste {{ balance }}",
+      "shop_link": "Continuer à magasiner",
+      "remaining_html": "Solde\u00a0: {{ balance }}",
       "add_to_apple_wallet": "Ajouter à Apple Wallet",
       "qr_image_alt": "Code QR : scannez-le pour utiliser votre carte-cadeau",
       "copy_code": "Copier le code",
-      "expired": "Expiré",
+      "expired": "Expirée",
       "copy_code_success": "Le code a bien été copié",
       "print_gift_card": "Imprimer"
     }
   },
   "pages": {
     "privacy_policy": {
-      "title": "Politique de Confidentialité",
+      "title": "Politique de confidentialité",
       "content": {
-        "introduction": "Nous prenons votre vie privée au sérieux. Cette politique de confidentialité décrit les types d’informations personnelles que nous collectons, comment elles sont utilisées et protégées, et avec qui elles peuvent être partagées.",
+        "intro": "Nous prenons votre vie privée au sérieux. Cette politique de confidentialité décrit les types de renseignements personnels que nous collectons, comment ils sont utilisés et protégés, et avec qui ils peuvent être partagés.",
         "information_collection_and_use": {
-          "heading": "Collecte et utilisation des informations\u00a0:",
-          "item1": "Nous collectons des informations personnelles telles que votre nom, adresse, adresse courriel et informations de paiement lorsque vous passez une commande sur notre site Web.",
-          "item2": "Nous utilisons ces informations pour traiter votre commande, fournir un service client et vous envoyer des mises à jour sur votre commande et notre entreprise.",
-          "item3": "Nous collectons également des informations sur votre comportement de navigation et d’achat sur notre site Web dans le but d’analyser l’utilisation du site et d’améliorer nos services. Cela inclut l’utilisation de Google Analytics, Google Signals et Shopify Analytics.",
-          "item4": "Nous ne partagerons jamais vos informations avec des tiers à des fins de marketing."
+          "heading": "Collecte et utilisation des renseignements\u00a0:",
+          "item1": "Nous collectons des renseignements personnels comme votre nom, votre adresse, votre adresse courriel et vos renseignements de paiement lorsque vous passez une commande sur notre site Web.",
+          "item2": "Nous utilisons ces renseignements pour traiter votre commande, offrir un service à la clientèle et vous donner des nouvelles de votre commande et de notre entreprise.",
+          "item3": "Nous collectons également des renseignements sur votre navigation et vos achats sur notre site Web afin d’analyser l’utilisation du site et d’améliorer nos services. Cela comprend l’utilisation de Google Analytics, Google Signals et Shopify Analytics.",
+          "item4": "Nous ne partagerons jamais vos renseignements avec des tiers à des fins de marketing."
         },
         "cookies_and_tracking_technologies": {
-          "heading": "Cookies et technologies de suivi\u00a0:",
-          "item1": "Nous utilisons des cookies et d’autres technologies de suivi pour améliorer votre expérience de navigation et personnaliser notre site Web pour vous.",
-          "item2": "Vous pouvez choisir de désactiver les cookies dans les paramètres de votre navigateur, mais cela peut affecter votre capacité à utiliser certaines fonctionnalités de notre site Web."
+          "heading": "Témoins et technologies de suivi\u00a0:",
+          "item1": "Nous utilisons des témoins (cookies) et d’autres technologies de suivi pour améliorer votre expérience de navigation et personnaliser notre site Web pour vous.",
+          "item2": "Vous pouvez choisir de désactiver les témoins dans les paramètres de votre navigateur, mais vous pourriez alors ne plus pouvoir utiliser certaines fonctions de notre site Web."
         },
         "security": {
           "heading": "Sécurité\u00a0:",
-          "item1": "Nous prenons des mesures de sécurité appropriées pour protéger contre l’accès non autorisé, la modification, la divulgation ou la destruction de vos informations personnelles.",
-          "item2": "Cependant, aucune méthode de transmission sur Internet ou méthode de stockage électronique n’est sécurisée à 100\u00a0%."
+          "item1": "Nous prenons des mesures de sécurité appropriées pour protéger vos renseignements personnels contre l’accès non autorisé, la modification, la divulgation ou la destruction.",
+          "item2": "Cependant, aucune méthode de transmission par Internet ni de stockage électronique n’est sûre à 100\u00a0%."
         },
         "changes_to_policy": {
           "heading": "Modifications de cette politique\u00a0:",
           "item1": "Nous pouvons mettre à jour cette politique de confidentialité de temps en temps.",
           "item2": "Nous vous informerons de tout changement en publiant la nouvelle politique de confidentialité sur cette page.",
-          "item3": "Il vous est conseillé de consulter périodiquement cette politique de confidentialité pour connaître les changements."
+          "item3": "Nous vous invitons à consulter régulièrement cette politique de confidentialité pour prendre connaissance des changements."
         },
         "contact_us": {
           "heading": "Contactez-nous\u00a0:",
-          "text": "Si vous avez des questions concernant cette politique de confidentialité, veuillez nous contacter à",
+          "text": "Si vous avez des questions sur cette politique de confidentialité, écrivez-nous à l’adresse",
           "email": "contact@rideauzebra.ca"
         }
       }
     },
     "terms_of_service": {
       "title": "Conditions d’utilisation",
-      "introduction": "En utilisant le site rideauzebra.ca et en passant une commande, vous acceptez d’être lié par les conditions générales suivantes:",
+      "introduction": "En utilisant le site rideauzebra.ca et en passant une commande, vous vous engagez à respecter les conditions générales suivantes:",
       "list": {
         "item1": {
-          "text": "Informations sur les produits: Nous faisons tout notre possible pour assurer que nos produits sont décrits aussi précisément que possible sur notre site web. Cependant, nous ne garantissons pas que les descriptions sont exemptes d’erreurs."
+          "text": "Informations sur les produits: Nous nous efforçons de décrire nos produits aussi précisément que possible sur notre site Web. Cependant, nous ne garantissons pas que les descriptions soient exemptes d’erreurs."
         },
         "item2": {
-          "text": "Traitement des commandes: Nous traiterons votre commande dans le délai indiqué sur le site web. Nous nous réservons le droit d’annuler ou de refuser toute commande qui semble suspecte ou frauduleuse."
+          "text": "Traitement des commandes: Nous traiterons votre commande dans le délai indiqué sur le site Web. Nous nous réservons le droit d’annuler ou de refuser toute commande qui semble suspecte ou frauduleuse."
         },
         "item3": {
-          "text": "Paiement: Nous acceptons les modes de paiement indiqués sur le site web. Nous ne vous facturerons pas tant que nous n’avons pas expédié votre commande."
+          "text": "Paiement: Nous acceptons les modes de paiement indiqués sur le site Web. Nous ne vous facturerons pas tant que nous n’aurons pas expédié votre commande."
         },
         "item4": {
           "text": "Expédition et livraison: Nous expédierons votre commande à l’adresse indiquée dans votre commande. Les frais d’expédition seront calculés et affichés lors du paiement. Nous ne sommes pas responsables des retards d’expédition ou de livraison causés par le transporteur."
         },
         "item5": {
-          "text": "Retours et échanges: Nous avons une politique de retours et d’échanges sans tracas, telle que décrite dans notre Politique de retour et d’échange."
+          "text": "Retours et échanges: Nous offrons les retours et les échanges sans tracas, comme le précise notre Politique de retour et d’échange."
         },
         "item6": {
-          "text": "Garantie: Tous nos produits sont garantis 1 an à compter de la date de livraison. Si vous recevez un produit endommagé ou défectueux, veuillez nous contacter pour un remplacement."
+          "text": "Garantie: Tous nos produits sont garantis 1 an à compter de la date de livraison. Si vous recevez un produit endommagé ou défectueux, veuillez communiquer avec nous pour le faire remplacer."
         },
         "item7": {
           "text": "Propriété intellectuelle: Le contenu du site rideauzebra.ca est protégé par les lois sur le droit d’auteur et les marques de commerce. Vous ne pouvez pas utiliser de contenu du site sans notre autorisation écrite expresse."
         },
         "item8": {
-          "text": "Limitation de responsabilité: Nous ne serons pas responsables des dommages résultant de l’utilisation de notre site web ou de nos produits."
+          "text": "Limitation de responsabilité: Nous ne pourrons être tenus responsables des dommages découlant de l’utilisation de notre site Web ou de nos produits."
         },
         "item9": {
           "text": "Loi applicable: Ces conditions générales seront régies par les lois du Canada."
@@ -2620,28 +2620,28 @@
       }
     },
     "shipping_policy": {
-      "title": "Politique de livraison et de ramassage local",
-      "intro_html": "Nous nous engageons à offrir à nos clients la meilleure expérience d’achat possible, notamment une livraison locale rapide et neutre en carbone et une livraison à tarif fixe de 25\u00a0$ pour les commandes de livraison.",
+      "title": "Politique de livraison locale et de ramassage",
+      "intro_html": "Nous nous engageons à offrir à notre clientèle la meilleure expérience de magasinage possible, notamment une livraison locale rapide et neutre en carbone et une livraison à tarif fixe de 25\u00a0$ pour les commandes de livraison.",
       "list": {
         "item1_html": "Livraison locale zéro émission\u00a0: Nous offrons une livraison locale neutre en carbone pour les commandes dans la plupart des régions.",
-        "item2_html": "Livraison à tarif fixe\u00a0: Un frais de livraison fixe de 25\u00a0$ s’applique à toutes les commandes de livraison.",
-        "item3_html": "Délai de livraison\u00a0: Nous sommes fiers de proposer des produits de la meilleure qualité. Chaque commande est fabriquée à vos mesures, et la plupart des commandes arrivent en moins de 3 semaines. Cela nous permet de proposer des produits de la plus haute qualité aux prix les plus compétitifs.",
-        "item4_html": "Confirmation de commande\u00a0: Nous confirmerons votre commande et vous tiendrons informé par téléphone et par courriel. Le statut de votre commande sera mis à jour en conséquence.",
-        "item5_html": "Droits de douane et d’importation\u00a0: Veuillez noter que les droits de douane, les taxes et les frais sont inclus dans le prix de l’article ou le coût de la livraison pour les clients canadiens. Si l’expédition a lieu hors du Canada, ces frais sont à la charge de l’acheteur.",
-        "item6_html": "Ramassage local\u00a0: Nous offrons un ramassage local gratuit pour nos clients. Si vous préférez venir chercher votre commande, veuillez sélectionner l’option de ramassage local lors de la validation de la commande.",
+        "item2_html": "Livraison à tarif fixe\u00a0: Des frais de livraison fixes de 25\u00a0$ s’appliquent à toutes les commandes livrées.",
+        "item3_html": "Délai de livraison\u00a0: Nous sommes fiers d’offrir des produits de la meilleure qualité. Chaque commande est fabriquée à vos mesures, et la plupart des commandes arrivent dans un délai de 3 semaines. Cela nous permet d’offrir des produits de la plus haute qualité aux prix les plus compétitifs.",
+        "item4_html": "Confirmation de commande\u00a0: Nous confirmerons votre commande et vous tiendrons au courant par téléphone et par courriel. L’état de votre commande sera mis à jour en conséquence.",
+        "item5_html": "Droits de douane et d’importation\u00a0: Veuillez noter que les droits de douane, les taxes et les frais sont inclus dans le prix de l’article ou le coût de la livraison pour la clientèle canadienne. Pour une expédition hors du Canada, ces frais sont à votre charge.",
+        "item6_html": "Ramassage local\u00a0: Nous offrons le ramassage local gratuit. Si vous préférez venir chercher votre commande, veuillez sélectionner l’option de ramassage local au moment du paiement.",
         "item7_html": "Service à la clientèle\u00a0: Si vous avez des questions ou des préoccupations concernant votre commande, veuillez contacter notre équipe du service à la clientèle à l’adresse <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca<\/a>. Nous serons heureux de vous aider."
       },
-      "conclusion_html": "Nous espérons que vous apprécierez votre expérience d’achat sur rideauzebra.ca et nous sommes impatients de vous servir à nouveau bientôt\u00a0!"
+      "conclusion_html": "Nous espérons que vous apprécierez votre expérience de magasinage sur rideauzebra.ca et nous aurons plaisir à vous servir de nouveau."
     },
     "return_exchange_policy": {
       "title": "Politique de retour et d’échange sans tracas",
-      "intro": "La satisfaction du client est notre priorité absolue. Si vous n’êtes pas entièrement satisfait de votre achat, nous sommes heureux de vous proposer un retour ou un échange sans tracas.",
+      "intro": "La satisfaction de notre clientèle est notre priorité absolue. Si votre achat ne vous satisfait pas entièrement, nous vous proposons avec plaisir un retour ou un échange sans tracas.",
       "return_policy": {
         "title": "Politique de retour\u00a0:",
         "list": {
           "item1": "Vous avez 30 jours à compter de la date de livraison pour retourner votre achat et obtenir un remboursement.",
-          "item2": "L’article doit être neuf et inutilisé, avec toutes les étiquettes et emballages d’origine.",
-          "item3": "Les frais d’expédition associés au retour sont gratuits.",
+          "item2": "L’article doit être à l’état neuf, jamais utilisé, avec toutes ses étiquettes et son emballage d’origine.",
+          "item3": "L’expédition liée au retour est gratuite.",
           "item4": "Les remboursements seront traités dans un délai de 7 à 10 jours ouvrables après réception de l’article retourné."
         }
       },
@@ -2649,13 +2649,13 @@
         "title": "Politique d’échange\u00a0:",
         "list": {
           "item1": "Vous avez 30 jours à compter de la date de livraison pour échanger votre achat contre un autre article.",
-          "item2": "L’article doit être neuf et inutilisé, avec toutes les étiquettes et emballages d’origine.",
-          "item3": "Les frais d’expédition associés à l’échange sont gratuits.",
+          "item2": "L’article doit être à l’état neuf, jamais utilisé, avec toutes ses étiquettes et son emballage d’origine.",
+          "item3": "L’expédition liée à l’échange est gratuite.",
           "item4": "Les échanges seront traités dans un délai de 7 à 10 jours ouvrables après réception de l’article retourné."
         }
       },
-      "contact_html": "Pour initier un retour ou un échange, veuillez contacter notre équipe du service à la clientèle à <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca<\/a>. Ils vous fourniront les instructions à suivre.",
-      "thanks": "Merci d’avoir choisi rideauzebra.ca\u00a0!"
+      "contact_html": "Pour demander un retour ou un échange, veuillez communiquer avec notre équipe du service à la clientèle à l’adresse <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca</a>. Elle vous indiquera la marche à suivre.",
+      "thanks": "Merci d’avoir choisi rideauzebra.ca."
     }
   },
   "components": {
@@ -2664,11 +2664,11 @@
       "items": {
         "1": {
           "question": "Quel est le délai de livraison\u00a0?",
-          "answer": "La plupart des commandes arrivent en moins de 3 semaines. Dès que votre commande arrive, nous vous appelons ou vous écrivons pour confirmer les détails, puis nous fabriquons vos stores à vos mesures. Nous vous écrivons quand ils sont prêts ou en route, avec le suivi lorsqu’ils sont expédiés. La livraison est gratuite partout au Canada, et la cueillette est gratuite à Montréal ou à Longueuil, sur rendez-vous."
+          "answer": "La plupart des commandes arrivent en 3 semaines ou moins. Dès que nous recevons votre commande, nous vous appelons ou vous écrivons pour confirmer les détails, puis nous fabriquons vos stores à vos mesures. Nous vous écrivons quand ils sont prêts ou en route, avec le numéro de suivi lorsqu’ils sont expédiés. La livraison est gratuite partout au Canada, et le ramassage est gratuit à Montréal ou à Longueuil, sur rendez-vous."
         },
         "2": {
           "question": "Quelle est votre politique de retour\u00a0?",
-          "answer": "Nous offrons une politique de retour et d’échange de 30 jours. Les articles doivent être neufs et inutilisés avec toutes les étiquettes et l’emballage d’origine. Les frais de retour sont gratuits et les remboursements sont traités en 7 à 10 jours ouvrables."
+          "answer": "Nous offrons une politique de retour et d’échange de 30 jours. Les articles doivent être neufs et inutilisés, avec toutes leurs étiquettes et leur emballage d’origine. L’expédition du retour est gratuite, et les remboursements sont traités dans un délai de 7 à 10 jours ouvrables."
         },
         "3": {
           "question": "Quelle garantie offrez-vous\u00a0?",
@@ -2676,25 +2676,25 @@
         },
         "4": {
           "question": "Comment puis-je vous contacter\u00a0?",
-          "answer": "Écrivez-nous à contact@rideauzebra.ca ou appelez au (450) 912-9327. Vous pouvez aussi réserver une consultation gratuite via notre site. Nous répondons en un jour ouvrable."
+          "answer": "Écrivez-nous à contact@rideauzebra.ca ou appelez-nous au (450) 912-9327. Vous pouvez aussi réserver une consultation gratuite sur notre site. Nous répondons dans un délai d’un jour ouvrable."
         }
       },
       "blinds": {
         "1": {
           "question": "Comment mesurer mes fenêtres\u00a0?",
-          "answer": "Utilisez un ruban à mesurer en acier. Mesurez la largeur trois fois, en haut, au milieu et en bas, et commandez la plus étroite; mesurez la hauteur trois fois et commandez la plus longue. La porte-patio fait exception : commandez la hauteur la plus courte, pour que le store dégage le plancher."
+          "answer": "Utilisez un ruban à mesurer en acier. Mesurez la largeur trois fois, en haut, au milieu et en bas, et commandez la plus étroite; mesurez la hauteur trois fois et commandez la plus longue. La porte-patio fait exception\u00a0: commandez la hauteur la plus courte, pour que le store dégage le plancher."
         },
         "2": {
           "question": "Puis-je installer les stores moi-même\u00a0?",
-          "answer": "Oui. Ce sont deux courtes tâches : poser les supports, puis clipser le store. Il vous faut une perceuse, un tournevis, un ruban à mesurer et un crayon; les supports, les vis et les chevilles sont dans la boîte. Vous préférez ne pas le faire? Nous l’installons pour 60 $ par store à Montréal et sur les Rives-Nord et Sud."
+          "answer": "Oui. L’installation se fait en deux étapes simples\u00a0: poser les supports, puis enclencher le store. Il vous faut une perceuse, un tournevis, un ruban à mesurer et un crayon; les supports, les vis et les chevilles sont dans la boîte. Vous préférez ne pas le faire? Nous l’installons pour 60 $ par store à Montréal, sur la Rive-Nord et sur la Rive-Sud."
         },
         "3": {
           "question": "Vos stores sont-ils sécuritaires pour les enfants et les animaux\u00a0?",
-          "answer": "Oui. Notre design sans cordon élimine les cordons pendants, ce qui les rend sécuritaires pour les foyers avec enfants et animaux."
+          "answer": "Oui. Nos stores sont sans cordon\u00a0: aucun cordon ne pend, ce qui les rend sécuritaires dans une maison avec des enfants et des animaux."
         },
         "4": {
           "question": "Offrez-vous des stores motorisés\u00a0?",
-          "answer": "Oui. Nous offrons des stores zébrés motorisés avec télécommande. Ils sont idéaux pour les fenêtres difficiles d’accès et les configurations de maison intelligente."
+          "answer": "Oui. Nous offrons des stores zébrés motorisés avec télécommande. Ils sont idéaux pour les fenêtres difficiles d’accès et les maisons intelligentes."
         }
       }
     }

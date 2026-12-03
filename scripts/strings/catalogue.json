@@ -62,8 +62,8 @@
   "back": "Catalogue",
   "more_title": "Autres collections",
   "more_text": "Tous nos autres stores, toiles et rideaux.",
-  "promise": { "measure": "Sur mesure, la plupart en moins de 3 semaines", "shipping": "Livraison gratuite partout au Canada", "pickup": "Cueillette gratuite à Montréal ou Longueuil" },
-  "promise_short": { "measure": "Sur mesure", "shipping": "Livraison gratuite", "pickup": "Cueillette gratuite" },
+  "promise": { "measure": "Sur mesure, la plupart des commandes en 3 semaines ou moins", "shipping": "Livraison gratuite partout au Canada", "pickup": "Ramassage gratuit à Montréal ou à Longueuil" },
+  "promise_short": { "measure": "Sur mesure", "shipping": "Livraison gratuite", "pickup": "Ramassage gratuit" },
   "pick_sub_room": "{n} stores pour {room}.",
   "pick_sub_need": "{hint}. {n} produits.",
   "find_title": "Trouvez vos stores",
@@ -74,11 +74,11 @@
   "show_everything": "Tout afficher",
   "show_everything_hint": "Toutes les collections, toutes les couleurs",
   "all": "Tout",
-  "all_label": "Tous les stores : retour au catalogue",
+  "all_label": "Tous les stores\u00a0: retour au catalogue",
   "result_room": "{n} pour {room}",
-  "result_need": "{n} pour « {need} »",
-  "none_title": "Rien ne correspond à tout cela",
-  "none_text": "Retirez un choix pour en voir plus, ou textez une photo de la pièce au (450) 912-9327 et nous vous en suggérerons un.",
+  "result_need": "{n} pour «\u00a0{need}\u00a0»",
+  "none_title": "Rien ne correspond à tous ces choix",
+  "none_text": "Retirez un choix pour en voir plus, ou envoyez une photo de la pièce par texto au (450) 912-9327 et nous vous en suggérerons un.",
   "browse": "Parcourir",
   "browse_title": "Parcourir le catalogue",
   "you_are_in": "Vous êtes dans {name}.",
@@ -91,12 +91,12 @@
   "product_one": "1 produit",
   "other": "Autres produits",
   "groups": {
-   "zebra-blinds-light-filtering": { "name": "Stores zébrés", "short": "Zébrés", "line": "Des bandes voilées et opaques qui adoucissent la lumière du jour." },
-   "zebra-blinds-motorized": { "name": "Stores zébrés motorisés", "short": "Motorisés", "line": "Les mêmes quatre couleurs, relevées avec une télécommande." },
+   "zebra-blinds-light-filtering": { "name": "Stores zébrés standards", "short": "Zébrés", "line": "Des bandes transparentes et opaques qui adoucissent la lumière du jour." },
+   "zebra-blinds-motorized": { "name": "Stores zébrés motorisés", "short": "Motorisés", "line": "Les quatre mêmes couleurs, avec une télécommande." },
    "zebra-blinds-blackout": { "name": "Stores zébrés occultants", "short": "Zébrés occultants", "line": "Des bandes qui assombrissent la pièce, pour les chambres." },
-   "roller-shades-blackout": { "name": "Toiles occultantes unies", "short": "Toiles occultantes", "line": "Un seul tissu uni, sans bandes." },
-   "zebra-blinds-premium": { "name": "Stores zébrés haut de gamme", "short": "Haut de gamme", "line": "Pour les salons et les bureaux." },
-   "curtains": { "name": "Rideaux", "short": "Rideaux", "line": "Un rideau voilé sur son propre rail, pour une pièce douce et aérée." },
+   "roller-shades-blackout": { "name": "Toiles unies occultantes", "short": "Toiles occultantes", "line": "Un seul tissu uni, sans bandes." },
+   "zebra-blinds-premium": { "name": "Stores zébrés Premium", "short": "Premium", "line": "Pour les salons et les bureaux." },
+   "curtains": { "name": "Rideaux", "short": "Rideaux", "line": "Un rideau voilé sur son propre rail, pour une ambiance douce et aérée." },
    "outdoor": { "name": "Extérieur", "short": "Extérieur", "line": "Pour le patio et le camping." }
   },
   "rooms": {
@@ -110,7 +110,7 @@
    "privacy": { "label": "Lumière et intimité", "short": "Lumière", "hint": "Des bandes zébrées qu’on décale pour laisser entrer la lumière" },
    "reach": { "label": "Fenêtres difficiles d’accès", "short": "Difficiles d’accès", "hint": "Motorisés, relevés avec une télécommande" },
    "bright": { "label": "Une pièce claire et aérée", "short": "Clair, aéré", "hint": "Des blancs lumineux et le rideau voilé" },
-   "budget": { "label": "Moins de 150 $", "short": "Moins de 150 $", "hint": "Des stores à partir de moins de 150 $" }
+   "budget": { "label": "Moins de 150 $", "short": "Moins de 150 $", "hint": "Des stores offerts à moins de 150 $" }
   }
  }
 }

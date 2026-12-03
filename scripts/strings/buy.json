@@ -12,10 +12,10 @@
   },
   "fr": {
     "promises": {
-      "measure": "Sur mesure, la plupart des commandes en moins de 3 semaines",
+      "measure": "Sur mesure, la plupart des commandes en 3 semaines ou moins",
       "shipping": "Livraison gratuite partout au Canada",
-      "pickup": "Cueillette gratuite à Montréal ou à Longueuil",
-      "returns": "Retours sous 30 jours, garantie de 2 ans"
+      "pickup": "Ramassage gratuit à Montréal ou à Longueuil",
+      "returns": "Retours dans les 30 jours, garantie de 2 ans"
     },
     "promises_label": "Avec chaque store",
     "step_color": "1.",

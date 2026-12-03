@@ -17,14 +17,14 @@
     comment
       Shop format gives "1,234.56": swap the separators to "1 234,56" (narrow no-break space).
     endcomment
-    assign out = cents | money_without_currency | replace: ',', '§' | replace: '.', ',' | replace: '§', ' '
+    assign out = cents | money_without_currency | replace: ',', '§' | replace: '.', ',' | replace: '§', ' '
     if short
       assign last3 = out | slice: -3, 3
       if last3 == ',00'
         assign out = out | remove_last: ',00'
       endif
     endif
-    echo out | append: ' $'
+    echo out | append: ' $'
   elsif short
     echo cents | money_without_trailing_zeros
   else

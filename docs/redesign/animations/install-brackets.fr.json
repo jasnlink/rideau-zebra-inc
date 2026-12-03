@@ -1,25 +1,25 @@
 {
-  "title": "Installation : les supports",
+  "title": "Installation\u00a0: les supports",
   "steps": [
     {
       "label": "Mesurez depuis le côté",
-      "text": "Sous le haut du cadre de la fenêtre, accrochez le ruban au côté et mesurez {edge} vers l’intérieur. Ici, {reading}. Tracez là une ligne au crayon d’avant en arrière du cadre, avec un court trait en travers plus large qu’un support, pour la voir encore une fois le support posé dessus."
+      "text": "Sous le haut du cadre de la fenêtre, accrochez le ruban sur le côté et mesurez {edge} vers l’intérieur. Ici, {reading}. À cet endroit, tracez au crayon une ligne d’avant en arrière du cadre, avec un court trait en travers, plus large qu’un support\u00a0: vous la verrez encore une fois le support posé dessus."
     },
     {
       "label": "Marquez l’autre bout",
-      "text": "Faites de même de l’autre côté : accrochez le ruban à ce côté et mesurez {edge} vers l’intérieur. Ici, encore {reading}. Tracez les mêmes lignes au crayon."
+      "text": "Faites de même de l’autre côté\u00a0: accrochez le ruban sur ce côté et mesurez {edge} vers l’intérieur. Ici, encore {reading}. Tracez les mêmes lignes au crayon."
     },
     {
       "label": "Trouvez le milieu",
-      "text": "Si vos deux marques sont à plus d’environ {gap} l’une de l’autre, il faut aussi un support au milieu (ici, on en est proche : ajoutez-en un). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite : ici {span}. Divisez par deux, ici {half}, et marquez le milieu là où le ruban indique ce nombre. Votre fenêtre et votre store donnent leurs propres nombres."
+      "text": "Si vos deux marques sont à plus d’environ {gap} l’une de l’autre, il faut aussi un support au milieu (ici, on en est proche\u00a0: ajoutez-en un). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite\u00a0: ici {span}. Divisez par deux, ici {half}, et marquez le milieu là où le ruban indique cette mesure. Les mesures de votre fenêtre et de votre store seront différentes."
     },
     {
-      "label": "Marquez à travers chaque support",
-      "text": "Tenez un support contre le cadre, centré sur la première marque, et glissez-le vers l’avant jusqu’à ce que son devant soit aligné sur le bord avant du cadre : cela fixe sa profondeur, et votre store sera au ras du devant du cadre. Marquez le cadre au crayon à travers ses deux trous de vis. Retirez-le et faites de même à chacune des autres marques : deux points à chacune."
+      "label": "Marquez les trous de chaque support",
+      "text": "Tenez un support contre le cadre, centré sur la première marque, et glissez-le vers l’avant jusqu’à ce que son devant soit aligné sur le bord avant du cadre\u00a0: cela fixe sa profondeur, et votre store sera au ras du devant du cadre. Marquez le cadre au crayon à travers ses deux trous de vis. Retirez-le et faites de même à chacune des autres marques\u00a0: deux points à chacune."
     },
     {
       "label": "Percez de petits trous",
-      "text": "À chaque point de crayon, percez un petit trou bien droit vers le haut dans le cadre avec une mèche de {bit}. Ils aident les vis à entrer droit. Tenez une vis contre la mèche et enroulez un peu de ruban de peintre autour de la mèche au niveau de la tête de la vis : percez chaque trou jusqu’à ce que le ruban touche le cadre. Si le haut de votre cadre est en gypse plutôt qu’en bois, percez avec une mèche de {anchorBit} et insérez d’abord une des chevilles de la boîte."
+      "text": "À chaque point de crayon, percez un petit trou bien droit vers le haut dans le cadre avec une mèche de {bit}. Ces trous aident les vis à entrer droit. Tenez une vis contre la mèche et enroulez un peu de ruban de peintre autour de la mèche au niveau de la tête de la vis\u00a0: percez chaque trou jusqu’à ce que le ruban touche le cadre. Si le haut de votre cadre est en gypse plutôt qu’en bois, percez avec une mèche de {anchorBit} et insérez d’abord une des chevilles de la boîte."
     },
     {
       "label": "Vissez les supports",
@@ -28,8 +28,8 @@
   ],
   "values": {
     "edge": {
-      "in": "1 ½ to 2 po",
-      "cm": "4 to 5 cm"
+      "in": "1 ½ à 2 po",
+      "cm": "4 à 5 cm"
     },
     "reading": {
       "in": "1 ¾ po",

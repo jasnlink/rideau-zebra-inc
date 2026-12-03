@@ -1,9 +1,9 @@
 {
-  "title": "Montage extérieur : la largeur",
+  "title": "Pose extérieure\u00a0: la largeur",
   "steps": [
     {
       "label": "Mesurez le cadrage",
-      "text": "En montage extérieur, le store se pose sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
+      "text": "En pose extérieure, le store se fixe sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
     },
     {
       "label": "Ajoutez {extra} de chaque côté",
@@ -11,7 +11,7 @@
     },
     {
       "label": "Commandez la largeur totale",
-      "text": "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
+      "text": "Le cadrage plus {extra} de chaque côté\u00a0: le store se pose sur le cadrage, un peu plus large que lui."
     }
   ],
   "values": {

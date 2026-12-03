@@ -1,8 +1,8 @@
 {
-  "title": "Un rideau : la hauteur jusqu’au sol",
+  "title": "Un rideau\u00a0: la hauteur jusqu’au sol",
   "steps": [
     {
-      "label": "Marquez le rail {above} au-dessus du cadrage",
+      "label": "Marquez l’emplacement du rail {above} au-dessus du cadrage",
       "text": "Mesurez à partir du haut du cadrage de la fenêtre et faites une petite marque au crayon."
     },
     {

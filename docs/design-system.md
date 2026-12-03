@@ -136,8 +136,107 @@ The store has two voices.
 - "Looking for a window treatment… Look no further."
 - "traitement de fenêtre" and other calques from English.
 
-**French is written for Québec, not translated.** Use "magasiner", "courriel", "blogue", "sécuritaire". Section 5 lists
+**French is written for Québec, not translated.** Use "magasiner", "courriel", "blogue"; "sécuritaire" only for physical safety ("un store sans cordon est
+plus sécuritaire"), "sécurisé" for a website or a payment ("paiement sécurisé"). Section 5 lists
 the known machine-translation errors to fix.
+
+### French for Québec (reviewed 2026-12-03)
+
+**Register: standard Québec French, said warmly.** The French a good Radio-Canada host or a well-run Québec shop
+writes: correct by the OQLF, natural to a Montrealer, never stiff. Two things to stay away from:
+
+- **Too rough:** joual and spoken shortcuts ("pis", "pantoute", "ben", "y'a", "c'est-tu", "faque", "j'sais pas").
+  Keep the "ne" of a negation. The store is plain-spoken, not slangy.
+- **Not from here:** France French and English calques. A Québec reader notices both at once.
+
+| Write | Not | Why |
+|---|---|---|
+| fin de semaine | week-end | Québec usage |
+| courriel, adresse courriel | e-mail, mail, mél | OQLF |
+| magasiner, magasinage | faire du shopping, shopping | Québec usage |
+| cellulaire, texto (message texte) | portable, mobile (for the phone), SMS | Québec usage |
+| infolettre | newsletter | OQLF |
+| rabais, code de rabais | réduction, remise, code de réduction | Québec retail |
+| stationnement | parking | OQLF |
+| clavardage | chat | OQLF |
+| se rendre compte | réaliser (to realize) | calque |
+| occasion | opportunité (a chance) | calque |
+| soutenir, prendre en charge | supporter (to support) | calque |
+| pourvu que, dans la mesure où | en autant que | calque |
+| jusqu'à maintenant | à date | calque |
+| fixer, planifier (un rendez-vous) | céduler, booker | anglicism |
+| annuler, vérifier | canceller, checker | anglicism |
+| responsable de | en charge de | calque |
+| certainement | définitivement (definitely) | calque |
+| appeler, téléphoner | rejoindre (to reach by phone) | calque |
+| sans frais | gratuit, for a phone line | Québec usage |
+| service à la clientèle | service client, service clientèle | Québec usage |
+| passer une commande | placer une commande | calque |
+| télécommande | contrôle à distance | calque |
+| enclencher (the blind into its brackets) | clipser | France usage |
+| état (of an order) | statut | calque |
+| demander, lancer (un retour) | initier | calque |
+| chiffrement | cryptage | OQLF |
+| allure, style | look, design (as a noun for looks) | anglicism |
+| renseignements personnels | informations personnelles | Québec legal usage |
+| témoins (cookies) | cookies alone | OQLF |
+| site Web | site web | OQLF |
+| non seulement… mais aussi, used sparingly | a string of "non seulement… mais également" | calque of "not only… but also" |
+| ce qu'il faut mesurer | quoi mesurer | spoken |
+
+**Who speaks:** "vous" to the reader, always. "On" for the store in friendly lines ("On s'occupe du reste"); "nous"
+where the sentence is formal (policies, warranty) or "on" would be ambiguous. Never "tu".
+
+**Instructions and buttons:**
+
+- **Buttons, links and menu items take the infinitive:** "Ajouter au panier", "Mesurer une fenêtre", "Enregistrer
+  cette fenêtre". Never the imperative on a button ("Ajoutez au panier").
+- **Instructions in running text take the "vous" imperative:** "Mesurez en haut, au milieu et en bas."
+- **Step names in the guides** are imperative too ("Commandez la largeur totale"): they are instructions.
+
+**Write for everyone:** prefer wording with no gender to mark ("votre commande", "les personnes qui", "notre équipe")
+over doublets like "client(e)s" or "client·e·s".
+
+**Typography (OQLF):**
+
+- A non-breaking space before the colon and inside « » ("Prochaine étape : la hauteur", « sans cordon »).
+- **No space before `?`, `!` and `;`.** This replaces the older rule in section 4: in Québec the OQLF allows no space
+  there, and a wrapped "?" alone on a line is worse than none.
+- A non-breaking space between a number and its unit or sign: "90 cm", "2 ½ po", "145,00 $", "100 %".
+- Decimal comma ("2,75 po"); thousands with a space ("1 200 $").
+- Times: "9 h", "9 h 30", "de 9 h à 17 h". Days and months in lower case ("lundi", "le 3 décembre").
+- Curly apostrophe ’ everywhere.
+- Sentence case for every French title, including the centred titles English keeps in Title Case.
+- Ranges: "2 à 3 po", never "2-3 po".
+- No "&" in French copy ("Matériaux et entretien"), and no comma before the last "et" of a list.
+- A button named inside a sentence goes in « » ("Réessayez avec « Modifier les mesures »").
+
+**Set phrases, one wording each:**
+
+- Contact: "Nous joindre" (page, header and footer).
+- "Continuer à magasiner", "Passer au paiement", "Taxes et frais d'expédition calculés au paiement".
+- Delivery promise: "La plupart des commandes arrivent en 3 semaines ou moins" ("en moins de 3 semaines" excludes
+  3 weeks). Policies may say "dans un délai de 3 semaines".
+- Returns: "dans les 30 jours".
+- Expert entry is "Mode expert" everywhere a shopper reads it.
+- "Rive-Nord" and "Rive-Sud" are proper names: "sur la Rive-Nord et la Rive-Sud", never "les Rives-Nord et Sud".
+- Pickup is "ramassage", not "cueillette" (correct in Québec too, but the store uses one word).
+- "frais" is always plural, and a cost is never "gratuit": "l'expédition est gratuite", not "les frais sont gratuits".
+
+**Words for measuring:** a window is "grande" or "petite" in height (not "longue" or "courte"); a product has
+"dimensions" (not "taille"); the part of an outside-mount blind past the trim is the "débord" (not "chevauchement");
+the sill is the "rebord", and the blind's lip a "languette". Floors: the store says "plancher"; the curtain guides
+approved on 2026-12-03 say "sol" (open question).
+
+**Filled-in names:** when the page fills in a name (`{name}`, `{room}`, `{blind}`), the French string carries the
+article and nothing in it agrees with the name, whose gender and number vary: "Le modèle {blind} se fabrique…",
+"Questions sur les {name}". An adjective that would agree goes, or the sentence is turned around.
+
+**Data, not copy:** the cart line labels and values (`products.product.cordless_zebra_blinds.order.keys` and `.words`,
+copied in `src/js/rz/order-keys.js`) are read back from existing carts and orders. They change only with that file,
+its tests, and the old wording kept as an alias. So "Type de montage" and "Intérieur / Extérieur" stay there for now.
+
+**Customer quotes stay as written,** typos included.
 
 ## 3. Vocabulary
 
@@ -150,15 +249,18 @@ the known machine-translation errors to fix.
 | Solid, no bands | solid blackout shades | toiles unies occultantes | "roller blinds", "stores opaques" |
 | Band types | sheer / opaque bands | bandes transparentes / opaques | — |
 | Premium line | premium zebra blinds | stores zébrés Premium | "Basic" / "Basique" (unused tier) |
-| Mount | inside mount / outside mount | pose intérieure / pose extérieure (proposed; today "montage") | — |
+| Mount | inside mount / outside mount | pose intérieure / pose extérieure | "montage" (France-flavoured, decided 2026-12-03) |
 | Measures | width, height, depth | largeur, hauteur, profondeur | "longueur" for height; "Size" for width |
 | Room label | room name | nom de la pièce | "nom de la salle", "nom de chambre" |
 | Made to measure | made to measure | sur mesure | "made-to-order", "custom-made", "tailored" |
-| Pickup | pickup | ramassage | "collecte", "retrait" |
+| Pickup | pickup | ramassage | "collecte", "retrait", "cueillette" |
 | Local delivery / shipping | delivery / shipping | livraison / expédition | — |
 | Installation | installation (we install) | installation (nous installons) | "chq." |
 | Checkout | checkout | paiement | "caisse" (pick one: paiement) |
-| Email | email | courriel | "e-mail", "email" |
+| Email | email | courriel | "e-mail", "email", "mail" |
+| Discount | discount | rabais | "réduction", "remise" |
+| Weekend | weekend | fin de semaine | "week-end" |
+| Text message | text | texto | "SMS" |
 | Blog | blog | blogue | "blog" in FR |
 | Remote / lift system | MagicRemote, EasyGlide | same | confirm these are real product names |
 
@@ -227,7 +329,8 @@ In French only the first word is capitalised ("Gris bouleau argenté", "Blanc pu
 
 **Punctuation**
 
-- French takes a non-breaking space before `: ? ! ;`.
+- French: a non-breaking space before `:` and inside « »; no space before `? ! ;` (see "French for Québec" in
+  section 2).
 - Use curly apostrophes and quotes (’ “ ” « »).
 - Use a spaced em dash " — " in copy and a hyphen " - " only inside product titles.
 
@@ -1035,7 +1138,8 @@ Partner logos stay as two layouts on purpose: the home logo bar and the product 
 **Formatting (section 4), applied by script to every string value (never inside tags or Liquid)**
 
 - Curly apostrophes in both languages.
-- In French, a non-breaking space before `: ? ! ; »`, after `«`, and between a number and `%` or `$` ("20 $",
+- In French, a non-breaking space before `:` and `»`, after `«`, none before `? ! ;` (revised 2026-12-03), and one
+  between a number and `%` or `$` ("20 $",
   "100 %").
 
 **Centralized**

@@ -1,21 +1,21 @@
 {
-  "title": "Installation : montage extérieur",
+  "title": "Installation\u00a0: pose extérieure",
   "steps": [
     {
       "label": "Marquez les supports, à {in} de chaque bout du cadrage",
-      "text": "Près du haut du cadrage, accrochez le ruban sur un bord extérieur du cadrage et mesurez {in} vers l’intérieur. À cet endroit, tracez une petite ligne vers le bas depuis le haut du cadrage : un support va dessus. Faites de même à l’autre bout."
+      "text": "Près du haut du cadrage, accrochez le ruban sur un bord extérieur du cadrage et mesurez {in} vers l’intérieur. À cet endroit, tracez une petite ligne vers le bas depuis le haut du cadrage\u00a0: un support va dessus. Faites de même à l’autre bout."
     },
     {
-      "label": "Une marque au milieu au-delà de {gap}",
-      "text": "Si vos deux marques sont à plus de {gap} l’une de l’autre, le store a aussi besoin d’un support au milieu (c’est le cas ici). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite : ici {span}. Divisez par deux, ici {half}, et marquez le milieu à cet endroit. Votre fenêtre donne ses propres nombres."
+      "label": "Une marque au milieu au-delà de {gap} d’écart",
+      "text": "Si vos deux marques sont à plus de {gap} l’une de l’autre, le store a aussi besoin d’un support au milieu (c’est le cas ici). Tenez le bout du ruban sur la marque de gauche et lisez la mesure à celle de droite\u00a0: ici {span}. Divisez par deux, ici {half}, et marquez le milieu à cet endroit. Les mesures de votre fenêtre seront différentes."
     },
     {
       "label": "Tenez chaque support, marquez ses trous de vis",
-      "text": "Tenez un support à plat sur le cadrage, centré sur la première marque, son haut au ras du haut du cadrage. Marquez le cadrage à travers ses deux trous de vis. Retirez-le et faites de même à chaque marque : deux points à chacune."
+      "text": "Tenez un support à plat sur le cadrage, centré sur la première marque, son haut au ras du haut du cadrage. Marquez le cadrage à travers ses deux trous de vis. Retirez-le et faites de même à chaque marque\u00a0: deux points à chacune."
     },
     {
       "label": "Percez un avant-trou de {bit} à chaque point",
-      "text": "Tenez une vis contre la mèche, sa pointe au niveau du bout de la mèche, et enroulez un peu de ruban de peintre autour de la mèche à sa tête. À chaque point de crayon, percez un petit trou de {bit} bien droit dans le cadrage jusqu’à ce que le ruban touche le cadrage. Pas de chevilles : les vis tiennent dans le bois."
+      "text": "Tenez une vis contre la mèche, sa pointe au niveau du bout de la mèche, et enroulez un peu de ruban de peintre autour de la mèche au niveau de la tête de la vis. À chaque point de crayon, percez un petit trou de {bit} bien droit dans le cadrage jusqu’à ce que le ruban touche le cadrage. Pas de chevilles\u00a0: les vis tiennent dans le bois."
     },
     {
       "label": "Vissez les supports",

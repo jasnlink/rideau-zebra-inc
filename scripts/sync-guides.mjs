@@ -52,7 +52,7 @@ function setBlock(path, name, value) {
 }
 const PLAYER = {
   en: { step: 'Step {n} of {total}', pause: 'Pause', resume: 'Resume', next: 'Next step', replay: 'Replay all steps', show: 'Show step {n}: {label}' },
-  fr: { step: 'Étape {n} sur {total}', pause: 'Pause', resume: 'Reprendre', next: 'Étape suivante', replay: 'Revoir toutes les étapes', show: 'Voir l’étape {n} : {label}' },
+  fr: { step: 'Étape {n} sur {total}', pause: 'Pause', resume: 'Reprendre', next: 'Étape suivante', replay: 'Revoir toutes les étapes', show: 'Voir l’étape {n}\u00a0: {label}' },
 };
 setBlock(ROOT + 'locales/en.default.json', 'guide_animations', words('en'));
 setBlock(ROOT + 'locales/fr.json', 'guide_animations', words('fr'));

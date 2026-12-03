@@ -9,8 +9,8 @@
       "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
     ],
     [
-      "Commandez un montage intérieur",
-      "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
+      "Commandez en pose intérieure",
+      "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, une pose extérieure."
     ]
   ],
   "measure_inside_width": [
@@ -20,11 +20,11 @@
     ],
     [
       "Mesurez au milieu",
-      "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
+      "Comme en haut\u00a0: d’un côté du cadre à l’autre, à mi-hauteur."
     ],
     [
       "Mesurez en bas",
-      "De la même façon, près du bas. Les cadres sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
+      "De la même façon, près du bas. Les cadres sont rarement parfaitement d’équerre\u00a0: les trois mesures diffèrent souvent un peu."
     ],
     [
       "Commandez la plus étroite",
@@ -38,11 +38,11 @@
     ],
     [
       "Mesurez au milieu",
-      "Comme à gauche : du rebord jusqu’en haut du cadre."
+      "Comme à gauche\u00a0: du rebord jusqu’en haut du cadre."
     ],
     [
       "Mesurez à droite",
-      "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+      "De la même façon. Les fenêtres sont rarement parfaitement d’équerre\u00a0: les trois mesures peuvent différer un peu."
     ],
     [
       "Commandez la plus longue",
@@ -60,11 +60,11 @@
     ],
     [
       "Mesurez au milieu",
-      "Comme à gauche : du bas du cadre jusqu’en haut."
+      "Comme à gauche\u00a0: du bas du cadre jusqu’en haut."
     ],
     [
       "Mesurez à droite",
-      "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+      "De la même façon. Les fenêtres sont rarement parfaitement d’équerre\u00a0: les trois mesures peuvent différer un peu."
     ],
     [
       "Commandez la plus longue",
@@ -78,7 +78,7 @@
   "measure_outside_width": [
     [
       "Mesurez le cadrage",
-      "En montage extérieur, le store se pose sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
+      "En pose extérieure, le store se fixe sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
     ],
     [
       "Ajoutez {extra} de chaque côté",
@@ -86,7 +86,7 @@
     ],
     [
       "Commandez la largeur totale",
-      "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
+      "Le cadrage plus {extra} de chaque côté\u00a0: le store se pose sur le cadrage, un peu plus large que lui."
     ]
   ],
   "measure_outside_height": [
@@ -114,7 +114,7 @@
     ],
     [
       "Commandez la hauteur totale",
-      "Votre mesure plus {extra} : une fois descendu, il dépasse le bas du cadrage de {extra}."
+      "Votre mesure plus {extra}\u00a0: une fois descendu, il dépasse le bas du cadrage de {extra}."
     ]
   ],
   "measure_patio_inside_depth": [
@@ -127,8 +127,8 @@
       "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
     ],
     [
-      "Commandez un montage intérieur",
-      "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
+      "Commandez en pose intérieure",
+      "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, une pose extérieure."
     ]
   ],
   "measure_patio_inside_width": [
@@ -138,11 +138,11 @@
     ],
     [
       "Mesurez au milieu",
-      "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
+      "Comme en haut\u00a0: d’un côté du cadre à l’autre, à mi-hauteur."
     ],
     [
       "Mesurez en bas",
-      "De la même façon, juste au-dessus du plancher. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
+      "De la même façon, juste au-dessus du plancher. Les cadres de porte sont rarement parfaitement d’équerre\u00a0: les trois mesures diffèrent souvent un peu."
     ],
     [
       "Commandez la plus étroite",
@@ -156,11 +156,11 @@
     ],
     [
       "Mesurez au milieu",
-      "Comme à gauche : du plancher jusqu’en haut du cadre."
+      "Comme à gauche\u00a0: du plancher jusqu’en haut du cadre."
     ],
     [
       "Mesurez à droite",
-      "De la même façon. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+      "De la même façon. Les cadres de porte sont rarement parfaitement d’équerre\u00a0: les trois mesures peuvent différer un peu."
     ],
     [
       "Commandez la plus courte",
@@ -170,7 +170,7 @@
   "measure_patio_outside_width": [
     [
       "Mesurez le cadrage",
-      "En montage extérieur, le store se pose sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
+      "En pose extérieure, le store se fixe sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
     ],
     [
       "Ajoutez {extra} de chaque côté",
@@ -178,7 +178,7 @@
     ],
     [
       "Commandez la largeur totale",
-      "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
+      "Le cadrage plus {extra} de chaque côté\u00a0: le store se pose sur le cadrage, un peu plus large que lui."
     ]
   ],
   "measure_patio_outside_height": [
@@ -188,7 +188,7 @@
     ],
     [
       "Commandez cette hauteur",
-      "Rien à ajouter : le store se pose sur le cadrage et, une fois descendu, il touche le plancher."
+      "Rien à ajouter\u00a0: le store se pose sur le cadrage et, une fois descendu, il touche le plancher."
     ]
   ],
   "measure_curtain_width": [
@@ -207,7 +207,7 @@
   ],
   "measure_curtain_drop": [
     [
-      "Marquez le rail {above} au-dessus du cadrage",
+      "Marquez l’emplacement du rail {above} au-dessus du cadrage",
       "Mesurez à partir du haut du cadrage de la fenêtre et faites une petite marque au crayon."
     ],
     [

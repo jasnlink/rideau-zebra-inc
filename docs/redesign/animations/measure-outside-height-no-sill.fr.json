@@ -1,5 +1,5 @@
 {
-  "title": "Montage extérieur : la hauteur, sans rebord",
+  "title": "Pose extérieure\u00a0: la hauteur, sans rebord",
   "steps": [
     {
       "label": "Mesurez jusqu’au bas du cadrage",
@@ -11,7 +11,7 @@
     },
     {
       "label": "Commandez la hauteur totale",
-      "text": "Votre mesure plus {extra} : une fois descendu, il dépasse le bas du cadrage de {extra}."
+      "text": "Votre mesure plus {extra}\u00a0: une fois descendu, il dépasse le bas du cadrage de {extra}."
     }
   ],
   "values": {

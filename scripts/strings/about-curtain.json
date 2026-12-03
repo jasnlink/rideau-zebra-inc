@@ -49,10 +49,10 @@
   },
   "fr": {
     "title": "À propos de ce rideau",
-    "have_us_install": "Faites installer vos rideaux par nous (+ {{ installPrice }} chacun)",
+    "have_us_install": "Nous confier l’installation de vos rideaux (+ {{ installPrice }} chacun)",
     "highlights": {
       "silky": "Un tissu soyeux qui capte la lumière",
-      "bright": "Blanc éclatant : il reflète la lumière du jour et agrandit la pièce",
+      "bright": "Blanc éclatant\u00a0: il reflète la lumière du jour et agrandit la pièce",
       "track": "Livré avec son rail",
       "cut": "Coupé à la largeur et à la hauteur de votre fenêtre"
     },
@@ -62,8 +62,8 @@
       "track": "Rail",
       "track_cm": "Jusqu’à 2 m",
       "track_in": "Jusqu’à 78 po",
-      "track_sub_cm": "Coupé pour votre fenêtre, 20 cm de plus que le cadrage de chaque côté",
-      "track_sub_in": "Coupé pour votre fenêtre, 8 po de plus que le cadrage de chaque côté",
+      "track_sub_cm": "Coupé pour votre fenêtre, 20 cm au-delà du cadrage de chaque côté",
+      "track_sub_in": "Coupé pour votre fenêtre, 8 po au-delà du cadrage de chaque côté",
       "drop": "Hauteur",
       "drop_cm": "Jusqu’à 304 cm",
       "drop_in": "Jusqu’à 119 ⅝ po",
@@ -76,7 +76,7 @@
       "colors": "Couleur"
     },
     "rows": {
-      "box": "Ce qui est dans la boîte",
+      "box": "Contenu de la boîte",
       "box_closed": "Le rideau et son rail",
       "box_answer": "Tout ce qu’il faut pour l’accrocher est dans la boîte.",
       "box_1": "Le rideau, coupé à la largeur et à la hauteur de votre fenêtre",
@@ -85,8 +85,8 @@
       "install_closed": "Posez-le vous-même, ou nous l’installons pour 60 $",
       "install_answer": "Le rail se pose d’abord, puis le rideau s’y accroche.",
       "rather_title": "Vous préférez qu’on s’en occupe?",
-      "rather_text": "Notre installateur le pose pour vous : 60 $ par fenêtre, à Montréal et sur les Rives-Nord et Sud.",
-      "rather_button": "Faites-le installer par nous",
+      "rather_text": "Notre installateur le pose pour vous\u00a0: 60 $ par fenêtre, à Montréal, sur la Rive-Nord et sur la Rive-Sud.",
+      "rather_button": "Faire installer ce rideau",
       "opted_title": "Nous installerons vos rideaux",
       "opted_text": "L’installation (60 $) s’ajoute à votre panier avec chaque rideau. Vous la verrez à la dernière étape de la prise de mesures.",
       "opted_undo": "Je les poserai moi-même",
