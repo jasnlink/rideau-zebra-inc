@@ -1,7 +1,9 @@
 // The approved guide player (docs/redesign/animations/preview.template.html), as a module.
-// Caption above the drawing (aria-live, "Step n of N"), the drawing left clean, a numbered button per step
-// (its label is the step's name), Pause / Resume and "Replay all steps". It draws the last frame first and plays
-// once, either at once or when half of it is in view. With reduced motion, steps are still pictures.
+// Caption above the drawing (aria-live: "Step n of N", the step's name, its line), the drawing left clean, a numbered
+// button per step, Pause / Resume and "Replay all steps". It draws the last frame first and plays once, either at
+// once or when half of it is in view. With reduced motion, steps are still pictures.
+// steps: 'outside' draws only the picture and Pause / Replay: the page lists the steps itself, told by onStep(i)
+// which one is showing, and plays one with show(i).
 import { guidesData } from './guide-loader.js';
 import { fillValues } from '../rz/guides.js';
 
@@ -14,11 +16,11 @@ const DEFAULT_STRINGS = { step: 'Step {n} of {total}', pause: 'Pause', resume: '
 const setHidden = (el, on) => { el.hidden = on; el.classList.toggle('hidden', on); };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {} }) {
+export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {}, steps = 'inside', onStep = null }) {
   const S = { ...DEFAULT_STRINGS, ...(guidesData().player || {}), ...strings };
   const words = guidesData().guides[id];
   const scene = window.RZScenes && window.RZScenes[id];
-  if (!words || !scene) return { play() {}, stop() {}, setUnits() {}, destroy() {} };
+  if (!words || !scene) return { play() {}, stop() {}, setUnits() {}, destroy() {}, show() {} };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N = words.steps.length;
   const starts = [], ends = [];
@@ -26,26 +28,32 @@ export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {
   const TOTAL = ends[N - 1];
   let u = units;
 
-  root.innerHTML =
-    '<div class="rounded-lg border border-content/10 bg-surface-white overflow-hidden">' +
+  const outside = steps === 'outside';
+  const controls =
+    `<button type="button" class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-content-light ${outside ? 'bg-surface-white ' : ''}text-xs whitespace-nowrap" data-toggle></button>` +
+    `<button type="button" class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-content-light ${outside ? 'bg-surface-white ' : ''}text-xs whitespace-nowrap" data-replay>${ICON_REPLAY}<span>${esc(S.replay)}</span></button>`;
+  root.innerHTML = outside
+    ? '<div class="rounded-xl border border-content-light bg-surface-100 overflow-hidden">' +
+      `<svg viewBox="${scene.viewBox}" class="block w-full h-auto" role="img" aria-label="${esc(words.title)}"><g data-scene></g></svg>` +
+      `<div class="flex items-center justify-end gap-2 p-3">${controls}</div></div>`
+    : '<div class="rounded-lg border border-content/10 bg-surface-white overflow-hidden">' +
       '<div class="px-4 py-3 bg-surface-100 border-b border-content/10 min-h-[5.75rem]" aria-live="polite">' +
         '<span class="block text-xs font-semibold uppercase tracking-widest text-content-secondary" data-count></span>' +
-        '<p class="mt-1 text-sm font-normal leading-snug" data-caption></p>' +
+        '<span class="block mt-1 text-sm font-semibold leading-snug" data-name></span>' +
+        '<p class="mt-0.5 text-sm font-normal leading-snug" data-caption></p>' +
       '</div>' +
       `<svg viewBox="${scene.viewBox}" class="block w-full h-auto" role="img" aria-label="${esc(words.title)}"><g data-scene></g></svg>` +
       '<div class="flex items-center justify-between gap-1 px-2 pt-1.5 pb-2.5">' +
         '<div class="flex gap-1" data-steps>' +
           words.steps.map((s, i) => `<button type="button" class="w-6 h-6 rounded-full border border-content-light text-xs font-medium text-content-secondary aria-[current=step]:bg-content aria-[current=step]:border-content aria-[current=step]:text-content-inverse" aria-label="${esc(S.show.replace('{n}', i + 1).replace('{label}', fillValues(s.label, words.values, u)))}">${i + 1}</button>`).join('') +
         '</div>' +
-        '<div class="flex gap-1">' +
-          '<button type="button" class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-content-light text-xs whitespace-nowrap" data-toggle></button>' +
-          `<button type="button" class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-content-light text-xs whitespace-nowrap" data-replay>${ICON_REPLAY}<span>${esc(S.replay)}</span></button>` +
-        '</div>' +
+        `<div class="flex gap-1">${controls}</div>` +
       '</div>' +
     '</div>';
   const stage = root.querySelector('[data-scene]');
   const count = root.querySelector('[data-count]');
   const caption = root.querySelector('[data-caption]');
+  const name = root.querySelector('[data-name]');
   const toggle = root.querySelector('[data-toggle]');
   const replay = root.querySelector('[data-replay]');
   const buttons = [...root.querySelectorAll('[data-steps] button')];
@@ -59,8 +67,12 @@ export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {
     const i = stepAt(t);
     if (i !== shown || force) {
       shown = i;
-      count.textContent = S.step.replace('{n}', i + 1).replace('{total}', N);
-      caption.textContent = fillValues(words.steps[i].text, words.values, u);
+      if (count) {
+        count.textContent = S.step.replace('{n}', i + 1).replace('{total}', N);
+        name.textContent = fillValues(words.steps[i].label, words.values, u);
+        caption.textContent = fillValues(words.steps[i].text, words.values, u);
+      }
+      if (onStep) onStep(i);
       buttons.forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
     }
     const atEnd = t >= TOTAL;
@@ -107,6 +119,7 @@ export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {
     play,
     stop,
     setUnits(next) { u = next; render(true); },
+    show(i) { if (i >= 0 && i < N) run(starts[i], ends[i]); },
     destroy() { stop(); if (io) io.disconnect(); root.innerHTML = ''; },
   };
 }

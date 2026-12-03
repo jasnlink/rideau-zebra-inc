@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { guideFor, installGuides, fillValues } from './guides.js';
+import { guideFor, installGuides, fillValues, stepRows } from './guides.js';
 
 const g = (covers, mount, screen, sill = true) => guideFor({ covers, mount, sill, screen });
 
@@ -54,4 +54,22 @@ test('guideFor a curtain: the width, and the drop for its track', () => {
   assert.equal(c('depth', 'wall'), null);
   assert.equal(c('track', 'wall'), null);
   assert.equal(guideFor({ covers: 'patio', mount: 'curtain', track: 'wall', screen: 'width' }), 'measure-curtain-width');
+});
+
+const STEPS = [{ label: 'Measure across the trim', text: 'From one outer edge to the other.' },
+  { label: 'Add {extra} each side', text: 'So the blind covers the trim.' },
+  { label: 'Order the total width', text: 'The trim plus {extra} on each side.' }];
+const VALUES = { extra: { in: '2 in', cm: '5 cm' } };
+test('step rows: done, now with its line, next', () => {
+  assert.deepEqual(stepRows(STEPS, VALUES, 'in', 1), [
+    { n: 1, name: 'Measure across the trim', line: null, state: 'done' },
+    { n: 2, name: 'Add 2 in each side', line: 'So the blind covers the trim.', state: 'now' },
+    { n: 3, name: 'Order the total width', line: null, state: 'next' }]);
+});
+test('step rows follow the unit', () => {
+  assert.equal(stepRows(STEPS, VALUES, 'cm', 2)[2].line, 'The trim plus 5 cm on each side.');
+  assert.equal(stepRows(STEPS, VALUES, 'cm', 2)[1].name, 'Add 5 cm each side');
+});
+test('step rows at the end (reduced motion): the last is now, the rest done', () => {
+  assert.deepEqual(stepRows(STEPS, VALUES, 'in', 2).map((r) => r.state), ['done', 'done', 'now']);
 });

@@ -29,3 +29,13 @@ export function curtainGuides() {
 export function fillValues(text, values, units) {
   return text.replace(/\{(\w+)\}/g, (m, k) => (values && values[k] ? values[k][units] : m));
 }
+
+// The guide's steps as a list beside its picture: the ones played are done, the current one shows its line.
+export function stepRows(steps, values, unit, current) {
+  return steps.map((s, i) => ({
+    n: i + 1,
+    name: fillValues(s.label, values, unit),
+    line: i === current ? fillValues(s.text, values, unit) : null,
+    state: i < current ? 'done' : i === current ? 'now' : 'next',
+  }));
+}
