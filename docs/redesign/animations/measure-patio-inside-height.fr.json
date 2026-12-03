@@ -3,19 +3,19 @@
   "steps": [
     {
       "label": "Mesurez à gauche",
-      "text": "Dans le cadre de la porte, à gauche, posez le bout du ruban sur le plancher et montez-le jusqu’en haut du cadre. Lisez la mesure en haut. Ici, il indique {left}."
+      "text": "Dans le cadre de la porte, à gauche, posez le bout du ruban sur le plancher et montez-le jusqu’en haut du cadre."
     },
     {
       "label": "Mesurez au milieu",
-      "text": "Faites de même au milieu. Ici, il indique {mid}."
+      "text": "Comme à gauche : du plancher jusqu’en haut du cadre."
     },
     {
       "label": "Mesurez à droite",
-      "text": "Et à droite : {right}. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+      "text": "De la même façon. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
     },
     {
       "label": "Commandez la plus courte",
-      "text": "Commandez la plus courte des trois, ici {right}, pour que le store dégage le plancher partout. Il descend juste au-dessus du plancher, remonte complètement et s’arrête où vous voulez entre les deux."
+      "text": "Commandez la plus courte, pour que le store dégage le plancher partout. Il remonte complètement et s’arrête où vous voulez entre les deux."
     }
   ],
   "values": {

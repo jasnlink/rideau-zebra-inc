@@ -2,16 +2,16 @@
   "title": "Outside mount: the height",
   "steps": [
     {
-      "label": "Measure from the top of the trim to the sill",
-      "text": "Hook the tape on the top of the trim, beside the window, and pull it down to the top of the sill. Here it reads {height}."
+      "label": "Measure down to the sill",
+      "text": "Hook the tape on the top of the trim, beside the window, and pull it down to the top of the sill."
     },
     {
-      "label": "Add {extra}, so it rests on the sill",
-      "text": "Add {extra}. All the way down, the bottom of the blind rests on the sill instead of stopping short of it."
+      "label": "Add {extra} to rest on the sill",
+      "text": "All the way down, the bottom of the blind rests on the sill instead of stopping short of it."
     },
     {
-      "label": "A blind {total} high",
-      "text": "Order a blind {total} high: {height} plus {extra}. It rests on the sill, and rolls up and down in front of the trim."
+      "label": "Order the total height",
+      "text": "Your measurement plus {extra}. It rests on the sill, and rolls up and down in front of the trim."
     }
   ],
   "values": {

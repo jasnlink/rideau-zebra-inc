@@ -3,23 +3,23 @@
   "steps": [
     {
       "label": "Mesurez à gauche",
-      "text": "Dans le cadre, à gauche, posez le bout du ruban sur le fond plat du cadre et montez-le jusqu’en haut du cadre. Lisez la mesure en haut. Ici, il indique {left}."
+      "text": "Dans le cadre, à gauche, posez le bout du ruban sur le fond plat du cadre et montez-le jusqu’en haut."
     },
     {
       "label": "Mesurez au milieu",
-      "text": "Faites de même au milieu. Ici, il indique {mid}."
+      "text": "Comme à gauche : du bas du cadre jusqu’en haut."
     },
     {
       "label": "Mesurez à droite",
-      "text": "Et à droite : {right}. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+      "text": "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
     },
     {
       "label": "Commandez la plus longue",
-      "text": "Commandez la plus longue des trois, ici {mid}, pour que le store couvre toute la fenêtre."
+      "text": "Commandez la plus longue des trois, pour que le store couvre toute la fenêtre."
     },
     {
-      "label": "Le store à cette hauteur",
-      "text": "Votre store est fait à cette hauteur : il descend jusqu’au bas du cadre, remonte complètement et s’arrête où vous voulez entre les deux."
+      "label": "Votre store à cette hauteur",
+      "text": "Il descend jusqu’au bas du cadre, remonte complètement et s’arrête où vous voulez entre les deux."
     }
   ],
   "values": {

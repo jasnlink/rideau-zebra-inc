@@ -3,15 +3,15 @@
   "steps": [
     {
       "label": "Marquez le rail {above} au-dessus du cadrage",
-      "text": "Le rail se fixe au mur, {above} au-dessus du cadrage de la fenêtre. Mesurez à partir du haut du cadrage et faites une petite marque au crayon."
+      "text": "Mesurez à partir du haut du cadrage de la fenêtre et faites une petite marque au crayon."
     },
     {
       "label": "Mesurez jusqu’à la marque",
-      "text": "Posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’à la marque. Ici, il indique {drop}."
+      "text": "Posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’à la marque."
     },
     {
       "label": "Retirez {gap}",
-      "text": "Retirez {gap} pour que le rideau ne touche pas le sol : {length}. Il tombe droit depuis le rail, puis s’ouvre en partie."
+      "text": "Pour que le rideau ne touche pas le sol. Il tombe droit depuis le rail."
     }
   ],
   "values": {

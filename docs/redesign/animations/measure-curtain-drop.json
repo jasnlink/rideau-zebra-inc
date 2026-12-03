@@ -3,15 +3,15 @@
   "steps": [
     {
       "label": "Mark the track {above} above the trim",
-      "text": "The track goes on the wall {above} above the window’s trim. Measure up from the top of the trim and make a small pencil mark."
+      "text": "Measure up from the top of the window’s trim and make a small pencil mark."
     },
     {
       "label": "Measure up to the mark",
-      "text": "Rest the tape on the floor beside the window and run it straight up to the mark. Here it reads {drop}."
+      "text": "Rest the tape on the floor beside the window and run it straight up to the mark."
     },
     {
       "label": "Take off {gap}",
-      "text": "Take off {gap} so the curtain clears the floor: {length}. It hangs straight from the track, then opens part way."
+      "text": "So the curtain clears the floor. It hangs straight from the track."
     }
   ],
   "values": {

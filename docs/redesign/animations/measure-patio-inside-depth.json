@@ -2,16 +2,16 @@
   "title": "Patio door, inside mount: is there room at the top?",
   "steps": [
     {
-      "label": "Measure the depth at the top",
-      "text": "Hold the tape up under the top of the door frame. Put its end against the door’s frame and read it at the front edge. Here it reads {depth}."
+      "label": "Measure the depth",
+      "text": "Under the top of the door frame, hold the tape’s end against the frame and read it at the front edge."
     },
     {
-      "label": "Compare with standard and premium",
-      "text": "Standard blinds (zebra, motorized and blackout) need {min} at the top of the frame, and premium zebra blinds {premium}. You have {depth}, so both fit."
+      "label": "Check it against the blinds",
+      "text": "Zebra, motorized and blackout blinds need {min} at the top of the frame; premium zebra blinds need {premium}."
     },
     {
       "label": "Order an inside mount",
-      "text": "Choose an inside mount: your blind hangs inside the frame, in front of the door. With less than {premium}, choose a standard blind. With less than {min}, choose an outside mount instead."
+      "text": "Your blind hangs inside the frame, in front of the door. With less than {premium}, choose a standard blind; with less than {min}, an outside mount."
     }
   ],
   "values": {

@@ -3,15 +3,15 @@
   "steps": [
     {
       "label": "Measure across the trim",
-      "text": "For an outside mount the blind goes on the trim, around the window. Hook the tape on one outer edge of the trim and read it at the other. Here it reads {trim}."
+      "text": "For an outside mount the blind goes on the trim around the window. Measure from one outer edge of the trim to the other."
     },
     {
       "label": "Add {extra} each side",
-      "text": "Add {extra} on each side, so the blind covers the trim and the light can’t get round the edges."
+      "text": "So the blind covers the trim and the light can’t get round the edges."
     },
     {
-      "label": "A blind {total} wide",
-      "text": "Order a blind {total} wide: {trim} plus {extra} twice. It goes on the trim, a little wider than it."
+      "label": "Order the total width",
+      "text": "The trim plus {extra} on each side: the blind goes on the trim, a little wider than it."
     }
   ],
   "values": {

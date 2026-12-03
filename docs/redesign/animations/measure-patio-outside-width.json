@@ -3,15 +3,15 @@
   "steps": [
     {
       "label": "Measure across the casing",
-      "text": "For an outside mount the blind goes on the casing, above the door. Hook the tape on one outer edge of the casing and read it at the other. Here it reads {trim}."
+      "text": "For an outside mount the blind goes on the casing above the door. Measure from one outer edge of the casing to the other."
     },
     {
       "label": "Add {extra} each side",
-      "text": "Add {extra} on each side, so the blind covers the casing and the light can’t get round the edges."
+      "text": "So the blind covers the casing and the light can’t get round the edges."
     },
     {
-      "label": "A blind {total} wide",
-      "text": "Order a blind {total} wide: {trim} plus {extra} twice. It goes on the casing, a little wider than it."
+      "label": "Order the total width",
+      "text": "The casing plus {extra} on each side: the blind goes on the casing, a little wider than it."
     }
   ],
   "values": {

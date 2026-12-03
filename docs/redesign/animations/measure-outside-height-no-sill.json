@@ -2,16 +2,16 @@
   "title": "Outside mount: the height, no sill",
   "steps": [
     {
-      "label": "Measure from the top of the trim to its bottom edge",
-      "text": "Hook the tape on the top of the trim, beside the window, and pull it down past the bottom of the trim. Read it at that edge: here, {height}."
+      "label": "Measure down the trim",
+      "text": "Hook the tape on the top of the trim, beside the window, and read it at the trim’s bottom edge."
     },
     {
-      "label": "Add {extra}, so it covers the trim",
-      "text": "Add {extra}, so the blind comes past the bottom of the trim and covers it."
+      "label": "Add {extra} to cover the trim",
+      "text": "So the blind comes past the bottom of the trim and covers it."
     },
     {
-      "label": "A blind {total} high",
-      "text": "Order a blind {total} high: {height} plus {extra}. All the way down, it comes {extra} past the bottom of the trim."
+      "label": "Order the total height",
+      "text": "Your measurement plus {extra}: all the way down, it comes {extra} past the bottom of the trim."
     }
   ],
   "values": {

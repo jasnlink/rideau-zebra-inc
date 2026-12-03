@@ -3,19 +3,19 @@
   "steps": [
     {
       "label": "Measure on the left",
-      "text": "Inside the door frame on the left, rest the end of the tape on the floor and run it up to the top of the frame. Read it where it meets the top. Here it reads {left}."
+      "text": "Inside the door frame on the left, rest the tape on the floor and run it up to the top of the frame."
     },
     {
       "label": "Measure in the middle",
-      "text": "Do the same in the middle. Here it reads {mid}."
+      "text": "The same way as on the left: from the floor up to the top of the frame."
     },
     {
       "label": "Measure on the right",
-      "text": "And on the right: {right}. Door frames are rarely perfectly square, so the three can differ a little."
+      "text": "The same way again. Door frames are rarely perfectly square, so the three can differ a little."
     },
     {
       "label": "Order the shortest",
-      "text": "Order the shortest of the three, here {right}, so the blind clears the floor everywhere. It comes down to just above the floor, rolls all the way up, and stops anywhere in between."
+      "text": "Order the shortest, so the blind clears the floor everywhere. It rolls all the way up and stops anywhere in between."
     }
   ],
   "values": {

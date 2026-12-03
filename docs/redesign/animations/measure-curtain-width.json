@@ -3,15 +3,15 @@
   "steps": [
     {
       "label": "Measure across the trim",
-      "text": "A curtain hangs from a track on the wall, above and past the window. Hook the tape on one outer edge of the trim and read it at the other. Here it reads {trim}."
+      "text": "A curtain hangs from a track on the wall, above and past the window. Measure from one outer edge of the trim to the other."
     },
     {
       "label": "Add {extra} each side",
-      "text": "Add {extra} on each side, so the open curtain gathers beside the window and leaves all the glass clear."
+      "text": "So the open curtain gathers beside the window and leaves all the glass clear."
     },
     {
-      "label": "A track {total} wide",
-      "text": "Your track is {total}: {trim} plus {extra} twice. The curtain closes across the whole window and opens clear of it."
+      "label": "Order the total width",
+      "text": "The trim plus {extra} on each side. The curtain closes across the whole window and opens clear of it."
     }
   ],
   "values": {

@@ -3,15 +3,15 @@
   "steps": [
     {
       "label": "Mesurez le cadrage",
-      "text": "En montage extérieur, le store se pose sur le cadrage, autour de la fenêtre. Accrochez le ruban à un bord extérieur du cadrage et lisez la mesure à l’autre. Ici, il indique {trim}."
+      "text": "En montage extérieur, le store se pose sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
     },
     {
       "label": "Ajoutez {extra} de chaque côté",
-      "text": "Ajoutez {extra} de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
+      "text": "Pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
     },
     {
-      "label": "Un store de {total} de large",
-      "text": "Commandez un store de {total} de large : {trim} plus deux fois {extra}. Il se pose sur le cadrage, un peu plus large que lui."
+      "label": "Commandez la largeur totale",
+      "text": "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
     }
   ],
   "values": {

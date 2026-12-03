@@ -928,15 +928,15 @@
       "steps": {
         "1": {
           "label": "Measure the depth",
-          "text": "Hold the tape up under the top of the window frame. Put its end against the window, and read it at the front edge of the frame. Here it reads {depth}."
+          "text": "Under the top of the frame, hold the tape’s end against the window and read it at the frame’s front edge."
         },
         "2": {
-          "label": "Compare with standard and premium",
-          "text": "Standard blinds (zebra, motorized and blackout) need {min} at the top of the frame, and premium zebra blinds {premium}. You have {depth}, so both fit."
+          "label": "Check it against the blinds",
+          "text": "Zebra, motorized and blackout blinds need {min} at the top of the frame; premium zebra blinds need {premium}."
         },
         "3": {
           "label": "Order an inside mount",
-          "text": "Choose an inside mount: your blind will hang right here, inside the frame. With less than {premium}, choose a standard blind. With less than {min}, choose an outside mount instead."
+          "text": "Your blind hangs inside the frame. With less than {premium}, choose a standard blind; with less than {min}, an outside mount."
         }
       },
       "values": {
@@ -966,19 +966,19 @@
       "steps": {
         "1": {
           "label": "Measure across the top",
-          "text": "Inside the window frame, near the top, put the end of the tape against one side and run it across to the other side. Read it where it meets that side. Here it reads {top}."
+          "text": "Inside the frame, near the top, run the tape from one side to the other."
         },
         "2": {
-          "label": "Across the middle",
-          "text": "Now measure across the middle the same way. Here it reads {middle}."
+          "label": "Measure across the middle",
+          "text": "The same way as the top: from one side of the frame to the other, halfway down."
         },
         "3": {
-          "label": "Across the bottom",
-          "text": "Then across the bottom. Here it reads {bottom}. Frames are rarely perfectly square, so the three often differ a little."
+          "label": "Measure across the bottom",
+          "text": "The same way again, near the bottom. Frames are rarely perfectly square, so the three often differ a little."
         },
         "4": {
           "label": "Order the narrowest",
-          "text": "Order the narrowest of the three, here the top: {top}. Your blind is made to that width, so it fits inside the frame without rubbing."
+          "text": "Your blind is made to the narrowest of the three, so it fits inside the frame without rubbing."
         }
       },
       "values": {
@@ -1004,23 +1004,23 @@
       "steps": {
         "1": {
           "label": "Measure on the left",
-          "text": "Inside the frame on the left, rest the end of the tape on the sill and run it up to the top of the frame. Read it where it meets the top. Here it reads {left}."
+          "text": "Inside the frame on the left, rest the tape on the sill and run it up to the top of the frame."
         },
         "2": {
           "label": "Measure in the middle",
-          "text": "Do the same in the middle. Here it reads {mid}."
+          "text": "The same way as on the left: from the sill up to the top of the frame."
         },
         "3": {
           "label": "Measure on the right",
-          "text": "And on the right: {right}. Windows are rarely perfectly square, so the three can differ a little."
+          "text": "The same way again. Windows are rarely perfectly square, so the three can differ a little."
         },
         "4": {
           "label": "Order the longest",
-          "text": "Order the longest of the three, here {mid}, so the blind covers the whole window."
+          "text": "Order the longest of the three, so the blind covers the whole window."
         },
         "5": {
-          "label": "The blind at that height",
-          "text": "Your blind is made to that height: it comes all the way down to the sill, rolls all the way up, and stops anywhere in between."
+          "label": "Your blind at that height",
+          "text": "It comes all the way down to the sill, rolls all the way up, and stops anywhere in between."
         }
       },
       "values": {
@@ -1046,23 +1046,23 @@
       "steps": {
         "1": {
           "label": "Measure on the left",
-          "text": "Inside the frame on the left, rest the end of the tape on the flat bottom of the frame and run it up to the top of the frame. Read it where it meets the top. Here it reads {left}."
+          "text": "Inside the frame on the left, rest the tape on the flat bottom of the frame and run it up to the top."
         },
         "2": {
           "label": "Measure in the middle",
-          "text": "Do the same in the middle. Here it reads {mid}."
+          "text": "The same way as on the left: from the bottom of the frame up to its top."
         },
         "3": {
           "label": "Measure on the right",
-          "text": "And on the right: {right}. Windows are rarely perfectly square, so the three can differ a little."
+          "text": "The same way again. Windows are rarely perfectly square, so the three can differ a little."
         },
         "4": {
           "label": "Order the longest",
-          "text": "Order the longest of the three, here {mid}, so the blind covers the whole window."
+          "text": "Order the longest of the three, so the blind covers the whole window."
         },
         "5": {
-          "label": "The blind at that height",
-          "text": "Your blind is made to that height: it comes all the way down to the bottom of the frame, rolls all the way up, and stops anywhere in between."
+          "label": "Your blind at that height",
+          "text": "It comes all the way down to the bottom of the frame, rolls all the way up, and stops anywhere in between."
         }
       },
       "values": {
@@ -1088,15 +1088,15 @@
       "steps": {
         "1": {
           "label": "Measure across the trim",
-          "text": "For an outside mount the blind goes on the trim, around the window. Hook the tape on one outer edge of the trim and read it at the other. Here it reads {trim}."
+          "text": "For an outside mount the blind goes on the trim around the window. Measure from one outer edge of the trim to the other."
         },
         "2": {
           "label": "Add {extra} each side",
-          "text": "Add {extra} on each side, so the blind covers the trim and the light can’t get round the edges."
+          "text": "So the blind covers the trim and the light can’t get round the edges."
         },
         "3": {
-          "label": "A blind {total} wide",
-          "text": "Order a blind {total} wide: {trim} plus {extra} twice. It goes on the trim, a little wider than it."
+          "label": "Order the total width",
+          "text": "The trim plus {extra} on each side: the blind goes on the trim, a little wider than it."
         }
       },
       "values": {
@@ -1119,16 +1119,16 @@
       "title": "Outside mount: the height",
       "steps": {
         "1": {
-          "label": "Measure from the top of the trim to the sill",
-          "text": "Hook the tape on the top of the trim, beside the window, and pull it down to the top of the sill. Here it reads {height}."
+          "label": "Measure down to the sill",
+          "text": "Hook the tape on the top of the trim, beside the window, and pull it down to the top of the sill."
         },
         "2": {
-          "label": "Add {extra}, so it rests on the sill",
-          "text": "Add {extra}. All the way down, the bottom of the blind rests on the sill instead of stopping short of it."
+          "label": "Add {extra} to rest on the sill",
+          "text": "All the way down, the bottom of the blind rests on the sill instead of stopping short of it."
         },
         "3": {
-          "label": "A blind {total} high",
-          "text": "Order a blind {total} high: {height} plus {extra}. It rests on the sill, and rolls up and down in front of the trim."
+          "label": "Order the total height",
+          "text": "Your measurement plus {extra}. It rests on the sill, and rolls up and down in front of the trim."
         }
       },
       "values": {
@@ -1151,16 +1151,16 @@
       "title": "Outside mount: the height, no sill",
       "steps": {
         "1": {
-          "label": "Measure from the top of the trim to its bottom edge",
-          "text": "Hook the tape on the top of the trim, beside the window, and pull it down past the bottom of the trim. Read it at that edge: here, {height}."
+          "label": "Measure down the trim",
+          "text": "Hook the tape on the top of the trim, beside the window, and read it at the trim’s bottom edge."
         },
         "2": {
-          "label": "Add {extra}, so it covers the trim",
-          "text": "Add {extra}, so the blind comes past the bottom of the trim and covers it."
+          "label": "Add {extra} to cover the trim",
+          "text": "So the blind comes past the bottom of the trim and covers it."
         },
         "3": {
-          "label": "A blind {total} high",
-          "text": "Order a blind {total} high: {height} plus {extra}. All the way down, it comes {extra} past the bottom of the trim."
+          "label": "Order the total height",
+          "text": "Your measurement plus {extra}: all the way down, it comes {extra} past the bottom of the trim."
         }
       },
       "values": {
@@ -1183,16 +1183,16 @@
       "title": "Patio door, inside mount: is there room at the top?",
       "steps": {
         "1": {
-          "label": "Measure the depth at the top",
-          "text": "Hold the tape up under the top of the door frame. Put its end against the door’s frame and read it at the front edge. Here it reads {depth}."
+          "label": "Measure the depth",
+          "text": "Under the top of the door frame, hold the tape’s end against the frame and read it at the front edge."
         },
         "2": {
-          "label": "Compare with standard and premium",
-          "text": "Standard blinds (zebra, motorized and blackout) need {min} at the top of the frame, and premium zebra blinds {premium}. You have {depth}, so both fit."
+          "label": "Check it against the blinds",
+          "text": "Zebra, motorized and blackout blinds need {min} at the top of the frame; premium zebra blinds need {premium}."
         },
         "3": {
           "label": "Order an inside mount",
-          "text": "Choose an inside mount: your blind hangs inside the frame, in front of the door. With less than {premium}, choose a standard blind. With less than {min}, choose an outside mount instead."
+          "text": "Your blind hangs inside the frame, in front of the door. With less than {premium}, choose a standard blind; with less than {min}, an outside mount."
         }
       },
       "values": {
@@ -1222,19 +1222,19 @@
       "steps": {
         "1": {
           "label": "Measure across the top",
-          "text": "Inside the door frame, near the top, put the end of the tape against one side and run it across to the other side. Read it where it meets that side. Here it reads {top}."
+          "text": "Inside the door frame, near the top, run the tape from one side to the other."
         },
         "2": {
-          "label": "Across the middle",
-          "text": "Now measure across the middle the same way. Here it reads {middle}."
+          "label": "Measure across the middle",
+          "text": "The same way as the top: from one side of the frame to the other, halfway down."
         },
         "3": {
-          "label": "Across the bottom",
-          "text": "Then across the bottom, just above the floor. Here it reads {bottom}. Door frames are rarely perfectly square, so the three often differ a little."
+          "label": "Measure across the bottom",
+          "text": "The same way again, just above the floor. Door frames are rarely perfectly square, so the three often differ a little."
         },
         "4": {
           "label": "Order the narrowest",
-          "text": "Order the narrowest of the three, here the middle: {middle}. Your blind is made to that width, so it fits inside the frame without rubbing."
+          "text": "Your blind is made to the narrowest of the three, so it fits inside the frame without rubbing."
         }
       },
       "values": {
@@ -1260,19 +1260,19 @@
       "steps": {
         "1": {
           "label": "Measure on the left",
-          "text": "Inside the door frame on the left, rest the end of the tape on the floor and run it up to the top of the frame. Read it where it meets the top. Here it reads {left}."
+          "text": "Inside the door frame on the left, rest the tape on the floor and run it up to the top of the frame."
         },
         "2": {
           "label": "Measure in the middle",
-          "text": "Do the same in the middle. Here it reads {mid}."
+          "text": "The same way as on the left: from the floor up to the top of the frame."
         },
         "3": {
           "label": "Measure on the right",
-          "text": "And on the right: {right}. Door frames are rarely perfectly square, so the three can differ a little."
+          "text": "The same way again. Door frames are rarely perfectly square, so the three can differ a little."
         },
         "4": {
           "label": "Order the shortest",
-          "text": "Order the shortest of the three, here {right}, so the blind clears the floor everywhere. It comes down to just above the floor, rolls all the way up, and stops anywhere in between."
+          "text": "Order the shortest, so the blind clears the floor everywhere. It rolls all the way up and stops anywhere in between."
         }
       },
       "values": {
@@ -1298,15 +1298,15 @@
       "steps": {
         "1": {
           "label": "Measure across the casing",
-          "text": "For an outside mount the blind goes on the casing, above the door. Hook the tape on one outer edge of the casing and read it at the other. Here it reads {trim}."
+          "text": "For an outside mount the blind goes on the casing above the door. Measure from one outer edge of the casing to the other."
         },
         "2": {
           "label": "Add {extra} each side",
-          "text": "Add {extra} on each side, so the blind covers the casing and the light can’t get round the edges."
+          "text": "So the blind covers the casing and the light can’t get round the edges."
         },
         "3": {
-          "label": "A blind {total} wide",
-          "text": "Order a blind {total} wide: {trim} plus {extra} twice. It goes on the casing, a little wider than it."
+          "label": "Order the total width",
+          "text": "The casing plus {extra} on each side: the blind goes on the casing, a little wider than it."
         }
       },
       "values": {
@@ -1329,12 +1329,12 @@
       "title": "Patio door, outside mount: the height",
       "steps": {
         "1": {
-          "label": "Measure from the top of the casing to the floor",
-          "text": "Stand the end of the tape on the floor beside the door and pull it up the casing to its top. Here it reads {height}."
+          "label": "Measure up the casing",
+          "text": "Stand the end of the tape on the floor beside the door and pull it up the casing to its top."
         },
         "2": {
-          "label": "A blind {height} high, down to the floor",
-          "text": "Order a blind {height} high, with nothing added. It goes on the casing, and all the way down it reaches the floor."
+          "label": "Order that height",
+          "text": "Nothing is added: the blind goes on the casing, and all the way down it reaches the floor."
         }
       },
       "values": {
@@ -1350,15 +1350,15 @@
       "steps": {
         "1": {
           "label": "Measure across the trim",
-          "text": "A curtain hangs from a track on the wall, above and past the window. Hook the tape on one outer edge of the trim and read it at the other. Here it reads {trim}."
+          "text": "A curtain hangs from a track on the wall, above and past the window. Measure from one outer edge of the trim to the other."
         },
         "2": {
           "label": "Add {extra} each side",
-          "text": "Add {extra} on each side, so the open curtain gathers beside the window and leaves all the glass clear."
+          "text": "So the open curtain gathers beside the window and leaves all the glass clear."
         },
         "3": {
-          "label": "A track {total} wide",
-          "text": "Your track is {total}: {trim} plus {extra} twice. The curtain closes across the whole window and opens clear of it."
+          "label": "Order the total width",
+          "text": "The trim plus {extra} on each side. The curtain closes across the whole window and opens clear of it."
         }
       },
       "values": {
@@ -1382,15 +1382,15 @@
       "steps": {
         "1": {
           "label": "Mark the track {above} above the trim",
-          "text": "The track goes on the wall {above} above the window’s trim. Measure up from the top of the trim and make a small pencil mark."
+          "text": "Measure up from the top of the window’s trim and make a small pencil mark."
         },
         "2": {
           "label": "Measure up to the mark",
-          "text": "Rest the tape on the floor beside the window and run it straight up to the mark. Here it reads {drop}."
+          "text": "Rest the tape on the floor beside the window and run it straight up to the mark."
         },
         "3": {
           "label": "Take off {gap}",
-          "text": "Take off {gap} so the curtain clears the floor: {length}. It hangs straight from the track, then opens part way."
+          "text": "So the curtain clears the floor. It hangs straight from the track."
         }
       },
       "values": {
@@ -1418,15 +1418,15 @@
       "steps": {
         "1": {
           "label": "Measure up to the ceiling",
-          "text": "For a track on the ceiling, rest the tape on the floor beside the window and run it straight up to the ceiling. Here it reads {drop}."
+          "text": "Rest the tape on the floor beside the window and run it straight up to the ceiling."
         },
         "2": {
           "label": "Take off {gap}",
-          "text": "Take off {gap} so the curtain clears the floor: {length}."
+          "text": "So the curtain just clears the floor."
         },
         "3": {
-          "label": "It hangs from the ceiling",
-          "text": "The track goes on the ceiling and the curtain falls from it to just above the floor: it closes across the window, then opens part way."
+          "label": "Your curtain from the ceiling",
+          "text": "The track goes on the ceiling, and the curtain falls from it to just above the floor."
         }
       },
       "values": {

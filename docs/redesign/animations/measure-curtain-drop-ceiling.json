@@ -3,15 +3,15 @@
   "steps": [
     {
       "label": "Measure up to the ceiling",
-      "text": "For a track on the ceiling, rest the tape on the floor beside the window and run it straight up to the ceiling. Here it reads {drop}."
+      "text": "Rest the tape on the floor beside the window and run it straight up to the ceiling."
     },
     {
       "label": "Take off {gap}",
-      "text": "Take off {gap} so the curtain clears the floor: {length}."
+      "text": "So the curtain just clears the floor."
     },
     {
-      "label": "It hangs from the ceiling",
-      "text": "The track goes on the ceiling and the curtain falls from it to just above the floor: it closes across the window, then opens part way."
+      "label": "Your curtain from the ceiling",
+      "text": "The track goes on the ceiling, and the curtain falls from it to just above the floor."
     }
   ],
   "values": {

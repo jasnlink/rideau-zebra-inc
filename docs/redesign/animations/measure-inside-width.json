@@ -3,19 +3,19 @@
   "steps": [
     {
       "label": "Measure across the top",
-      "text": "Inside the window frame, near the top, put the end of the tape against one side and run it across to the other side. Read it where it meets that side. Here it reads {top}."
+      "text": "Inside the frame, near the top, run the tape from one side to the other."
     },
     {
-      "label": "Across the middle",
-      "text": "Now measure across the middle the same way. Here it reads {middle}."
+      "label": "Measure across the middle",
+      "text": "The same way as the top: from one side of the frame to the other, halfway down."
     },
     {
-      "label": "Across the bottom",
-      "text": "Then across the bottom. Here it reads {bottom}. Frames are rarely perfectly square, so the three often differ a little."
+      "label": "Measure across the bottom",
+      "text": "The same way again, near the bottom. Frames are rarely perfectly square, so the three often differ a little."
     },
     {
       "label": "Order the narrowest",
-      "text": "Order the narrowest of the three, here the top: {top}. Your blind is made to that width, so it fits inside the frame without rubbing."
+      "text": "Your blind is made to the narrowest of the three, so it fits inside the frame without rubbing."
     }
   ],
   "values": {

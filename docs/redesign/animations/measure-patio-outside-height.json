@@ -2,12 +2,12 @@
   "title": "Patio door, outside mount: the height",
   "steps": [
     {
-      "label": "Measure from the top of the casing to the floor",
-      "text": "Stand the end of the tape on the floor beside the door and pull it up the casing to its top. Here it reads {height}."
+      "label": "Measure up the casing",
+      "text": "Stand the end of the tape on the floor beside the door and pull it up the casing to its top."
     },
     {
-      "label": "A blind {height} high, down to the floor",
-      "text": "Order a blind {height} high, with nothing added. It goes on the casing, and all the way down it reaches the floor."
+      "label": "Order that height",
+      "text": "Nothing is added: the blind goes on the casing, and all the way down it reaches the floor."
     }
   ],
   "values": {

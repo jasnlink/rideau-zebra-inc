@@ -928,15 +928,15 @@
       "steps": {
         "1": {
           "label": "Mesurez la profondeur",
-          "text": "Tenez le ruban sous le haut du cadre de la fenêtre. Appuyez son bout contre la fenêtre et lisez la mesure au bord avant du cadre. Ici, il indique {depth}."
+          "text": "Sous le haut du cadre, appuyez le bout du ruban contre la fenêtre et lisez la mesure au bord avant du cadre."
         },
         "2": {
-          "label": "Comparez avec standard et premium",
-          "text": "Les stores standard (zébrés, motorisés et occultants) demandent {min} en haut du cadre, et les zébrés premium {premium}. Vous avez {depth} : les deux entrent."
+          "label": "Comparez avec les stores",
+          "text": "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
         },
         "3": {
           "label": "Commandez un montage intérieur",
-          "text": "Choisissez un montage intérieur : votre store sera posé ici, dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, choisissez plutôt un montage extérieur."
+          "text": "Votre store est posé dans le cadre. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
         }
       },
       "values": {
@@ -966,19 +966,19 @@
       "steps": {
         "1": {
           "label": "Mesurez en haut",
-          "text": "Dans le cadre de la fenêtre, près du haut, appuyez le bout du ruban contre un côté et déroulez-le jusqu’à l’autre côté. Lisez la mesure à cet endroit. Ici, il indique {top}."
+          "text": "Dans le cadre, près du haut, déroulez le ruban d’un côté à l’autre."
         },
         "2": {
-          "label": "Au milieu",
-          "text": "Mesurez ensuite au milieu de la même façon. Ici, il indique {middle}."
+          "label": "Mesurez au milieu",
+          "text": "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
         },
         "3": {
-          "label": "En bas",
-          "text": "Puis en bas. Ici, il indique {bottom}. Les cadres sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
+          "label": "Mesurez en bas",
+          "text": "De la même façon, près du bas. Les cadres sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
         },
         "4": {
           "label": "Commandez la plus étroite",
-          "text": "Commandez la plus étroite des trois, ici celle du haut : {top}. Votre store est fait à cette largeur, il entre donc dans le cadre sans frotter."
+          "text": "Votre store est fait à la plus étroite des trois, il entre donc dans le cadre sans frotter."
         }
       },
       "values": {
@@ -1004,23 +1004,23 @@
       "steps": {
         "1": {
           "label": "Mesurez à gauche",
-          "text": "Dans le cadre, à gauche, posez le bout du ruban sur le rebord et montez-le jusqu’en haut du cadre. Lisez la mesure en haut. Ici, il indique {left}."
+          "text": "Dans le cadre, à gauche, posez le bout du ruban sur le rebord et montez-le jusqu’en haut du cadre."
         },
         "2": {
           "label": "Mesurez au milieu",
-          "text": "Faites de même au milieu. Ici, il indique {mid}."
+          "text": "Comme à gauche : du rebord jusqu’en haut du cadre."
         },
         "3": {
           "label": "Mesurez à droite",
-          "text": "Et à droite : {right}. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+          "text": "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
         },
         "4": {
           "label": "Commandez la plus longue",
-          "text": "Commandez la plus longue des trois, ici {mid}, pour que le store couvre toute la fenêtre."
+          "text": "Commandez la plus longue des trois, pour que le store couvre toute la fenêtre."
         },
         "5": {
-          "label": "Le store à cette hauteur",
-          "text": "Votre store est fait à cette hauteur : il descend jusqu’au rebord, remonte complètement et s’arrête où vous voulez entre les deux."
+          "label": "Votre store à cette hauteur",
+          "text": "Il descend jusqu’au rebord, remonte complètement et s’arrête où vous voulez entre les deux."
         }
       },
       "values": {
@@ -1046,23 +1046,23 @@
       "steps": {
         "1": {
           "label": "Mesurez à gauche",
-          "text": "Dans le cadre, à gauche, posez le bout du ruban sur le fond plat du cadre et montez-le jusqu’en haut du cadre. Lisez la mesure en haut. Ici, il indique {left}."
+          "text": "Dans le cadre, à gauche, posez le bout du ruban sur le fond plat du cadre et montez-le jusqu’en haut."
         },
         "2": {
           "label": "Mesurez au milieu",
-          "text": "Faites de même au milieu. Ici, il indique {mid}."
+          "text": "Comme à gauche : du bas du cadre jusqu’en haut."
         },
         "3": {
           "label": "Mesurez à droite",
-          "text": "Et à droite : {right}. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+          "text": "De la même façon. Les fenêtres sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
         },
         "4": {
           "label": "Commandez la plus longue",
-          "text": "Commandez la plus longue des trois, ici {mid}, pour que le store couvre toute la fenêtre."
+          "text": "Commandez la plus longue des trois, pour que le store couvre toute la fenêtre."
         },
         "5": {
-          "label": "Le store à cette hauteur",
-          "text": "Votre store est fait à cette hauteur : il descend jusqu’au bas du cadre, remonte complètement et s’arrête où vous voulez entre les deux."
+          "label": "Votre store à cette hauteur",
+          "text": "Il descend jusqu’au bas du cadre, remonte complètement et s’arrête où vous voulez entre les deux."
         }
       },
       "values": {
@@ -1088,15 +1088,15 @@
       "steps": {
         "1": {
           "label": "Mesurez le cadrage",
-          "text": "En montage extérieur, le store se pose sur le cadrage, autour de la fenêtre. Accrochez le ruban à un bord extérieur du cadrage et lisez la mesure à l’autre. Ici, il indique {trim}."
+          "text": "En montage extérieur, le store se pose sur le cadrage, autour de la fenêtre. Mesurez d’un bord extérieur du cadrage à l’autre."
         },
         "2": {
           "label": "Ajoutez {extra} de chaque côté",
-          "text": "Ajoutez {extra} de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
+          "text": "Pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
         },
         "3": {
-          "label": "Un store de {total} de large",
-          "text": "Commandez un store de {total} de large : {trim} plus deux fois {extra}. Il se pose sur le cadrage, un peu plus large que lui."
+          "label": "Commandez la largeur totale",
+          "text": "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
         }
       },
       "values": {
@@ -1119,16 +1119,16 @@
       "title": "Montage extérieur : la hauteur",
       "steps": {
         "1": {
-          "label": "Mesurez du haut du cadrage jusqu’au rebord",
-          "text": "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et tirez-le jusqu’au haut du rebord. Ici, il indique {height}."
+          "label": "Mesurez jusqu’au rebord",
+          "text": "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et tirez-le jusqu’au haut du rebord."
         },
         "2": {
-          "label": "Ajoutez {extra}, pour qu’il repose sur le rebord",
-          "text": "Ajoutez {extra}. Une fois descendu, le bas du store repose sur le rebord au lieu de s’arrêter juste avant."
+          "label": "Ajoutez {extra} pour reposer sur le rebord",
+          "text": "Une fois descendu, le bas du store repose sur le rebord au lieu de s’arrêter juste avant."
         },
         "3": {
-          "label": "Un store de {total} de haut",
-          "text": "Commandez un store de {total} de haut : {height} plus {extra}. Il repose sur le rebord, et monte et descend devant le cadrage."
+          "label": "Commandez la hauteur totale",
+          "text": "Votre mesure plus {extra}. Il repose sur le rebord, et monte et descend devant le cadrage."
         }
       },
       "values": {
@@ -1151,16 +1151,16 @@
       "title": "Montage extérieur : la hauteur, sans rebord",
       "steps": {
         "1": {
-          "label": "Mesurez du haut du cadrage jusqu’à son bord du bas",
-          "text": "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et tirez-le plus bas que le bas du cadrage. Lisez la mesure à ce bord : ici, {height}."
+          "label": "Mesurez jusqu’au bas du cadrage",
+          "text": "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et lisez la mesure au bord du bas du cadrage."
         },
         "2": {
-          "label": "Ajoutez {extra}, pour couvrir le cadrage",
-          "text": "Ajoutez {extra}, pour que le store dépasse le bas du cadrage et le couvre."
+          "label": "Ajoutez {extra} pour couvrir le cadrage",
+          "text": "Pour que le store dépasse le bas du cadrage et le couvre."
         },
         "3": {
-          "label": "Un store de {total} de haut",
-          "text": "Commandez un store de {total} de haut : {height} plus {extra}. Une fois descendu, il dépasse le bas du cadrage de {extra}."
+          "label": "Commandez la hauteur totale",
+          "text": "Votre mesure plus {extra} : une fois descendu, il dépasse le bas du cadrage de {extra}."
         }
       },
       "values": {
@@ -1183,16 +1183,16 @@
       "title": "Porte-patio, montage intérieur : y a-t-il de la place en haut?",
       "steps": {
         "1": {
-          "label": "Mesurez la profondeur en haut",
-          "text": "Tenez le ruban sous le haut du cadre de la porte. Appuyez son bout contre le cadre de la porte et lisez la mesure au bord avant. Ici, il indique {depth}."
+          "label": "Mesurez la profondeur",
+          "text": "Sous le haut du cadre de la porte, appuyez le bout du ruban contre le cadre et lisez la mesure au bord avant."
         },
         "2": {
-          "label": "Comparez avec standard et premium",
-          "text": "Les stores standard (zébrés, motorisés et occultants) demandent {min} en haut du cadre, et les zébrés premium {premium}. Vous avez {depth} : les deux entrent."
+          "label": "Comparez avec les stores",
+          "text": "Les stores zébrés, motorisés et occultants demandent {min} en haut du cadre. Les zébrés premium demandent {premium}."
         },
         "3": {
           "label": "Commandez un montage intérieur",
-          "text": "Choisissez un montage intérieur : votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, choisissez plutôt un montage extérieur."
+          "text": "Votre store est posé dans le cadre, devant la porte. Avec moins de {premium}, choisissez un store standard. Avec moins de {min}, un montage extérieur."
         }
       },
       "values": {
@@ -1222,19 +1222,19 @@
       "steps": {
         "1": {
           "label": "Mesurez en haut",
-          "text": "Dans le cadre de la porte, près du haut, appuyez le bout du ruban contre un côté et déroulez-le jusqu’à l’autre côté. Lisez la mesure à cet endroit. Ici, il indique {top}."
+          "text": "Dans le cadre de la porte, près du haut, déroulez le ruban d’un côté à l’autre."
         },
         "2": {
-          "label": "Au milieu",
-          "text": "Mesurez ensuite au milieu de la même façon. Ici, il indique {middle}."
+          "label": "Mesurez au milieu",
+          "text": "Comme en haut : d’un côté du cadre à l’autre, à mi-hauteur."
         },
         "3": {
-          "label": "En bas",
-          "text": "Puis en bas, juste au-dessus du plancher. Ici, il indique {bottom}. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
+          "label": "Mesurez en bas",
+          "text": "De la même façon, juste au-dessus du plancher. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures diffèrent souvent un peu."
         },
         "4": {
           "label": "Commandez la plus étroite",
-          "text": "Commandez la plus étroite des trois, ici celle du milieu : {middle}. Votre store est fait à cette largeur, il entre donc dans le cadre sans frotter."
+          "text": "Votre store est fait à la plus étroite des trois, il entre donc dans le cadre sans frotter."
         }
       },
       "values": {
@@ -1260,19 +1260,19 @@
       "steps": {
         "1": {
           "label": "Mesurez à gauche",
-          "text": "Dans le cadre de la porte, à gauche, posez le bout du ruban sur le plancher et montez-le jusqu’en haut du cadre. Lisez la mesure en haut. Ici, il indique {left}."
+          "text": "Dans le cadre de la porte, à gauche, posez le bout du ruban sur le plancher et montez-le jusqu’en haut du cadre."
         },
         "2": {
           "label": "Mesurez au milieu",
-          "text": "Faites de même au milieu. Ici, il indique {mid}."
+          "text": "Comme à gauche : du plancher jusqu’en haut du cadre."
         },
         "3": {
           "label": "Mesurez à droite",
-          "text": "Et à droite : {right}. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
+          "text": "De la même façon. Les cadres de porte sont rarement parfaitement d’équerre : les trois mesures peuvent différer un peu."
         },
         "4": {
           "label": "Commandez la plus courte",
-          "text": "Commandez la plus courte des trois, ici {right}, pour que le store dégage le plancher partout. Il descend juste au-dessus du plancher, remonte complètement et s’arrête où vous voulez entre les deux."
+          "text": "Commandez la plus courte, pour que le store dégage le plancher partout. Il remonte complètement et s’arrête où vous voulez entre les deux."
         }
       },
       "values": {
@@ -1298,15 +1298,15 @@
       "steps": {
         "1": {
           "label": "Mesurez le cadrage",
-          "text": "En montage extérieur, le store se pose sur le cadrage, au-dessus de la porte. Accrochez le ruban à un bord extérieur du cadrage et lisez la mesure à l’autre. Ici, il indique {trim}."
+          "text": "En montage extérieur, le store se pose sur le cadrage, au-dessus de la porte. Mesurez d’un bord extérieur du cadrage à l’autre."
         },
         "2": {
           "label": "Ajoutez {extra} de chaque côté",
-          "text": "Ajoutez {extra} de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
+          "text": "Pour que le store couvre le cadrage et que la lumière ne passe pas sur les bords."
         },
         "3": {
-          "label": "Un store de {total} de large",
-          "text": "Commandez un store de {total} de large : {trim} plus deux fois {extra}. Il se pose sur le cadrage, un peu plus large que lui."
+          "label": "Commandez la largeur totale",
+          "text": "Le cadrage plus {extra} de chaque côté : le store se pose sur le cadrage, un peu plus large que lui."
         }
       },
       "values": {
@@ -1329,12 +1329,12 @@
       "title": "Porte-patio, montage extérieur : la hauteur",
       "steps": {
         "1": {
-          "label": "Mesurez du haut du cadrage jusqu’au plancher",
-          "text": "Appuyez le bout du ruban sur le plancher, à côté de la porte, et tirez-le le long du cadrage jusqu’en haut. Ici, il indique {height}."
+          "label": "Mesurez jusqu’en haut du cadrage",
+          "text": "Appuyez le bout du ruban sur le plancher, à côté de la porte, et tirez-le le long du cadrage jusqu’en haut."
         },
         "2": {
-          "label": "Un store de {height} de haut, jusqu’au plancher",
-          "text": "Commandez un store de {height} de haut, sans rien ajouter. Il se pose sur le cadrage et, une fois descendu, il touche le plancher."
+          "label": "Commandez cette hauteur",
+          "text": "Rien à ajouter : le store se pose sur le cadrage et, une fois descendu, il touche le plancher."
         }
       },
       "values": {
@@ -1349,16 +1349,16 @@
       "title": "Un rideau : la largeur du rail",
       "steps": {
         "1": {
-          "label": "Mesurez d’un bord à l’autre du cadrage",
-          "text": "Un rideau se suspend à un rail fixé au mur, au-dessus de la fenêtre et plus large qu’elle. Accrochez le ruban à un bord extérieur du cadrage et lisez-le à l’autre. Ici, il indique {trim}."
+          "label": "Mesurez le cadrage",
+          "text": "Un rideau se suspend à un rail fixé au mur, au-dessus de la fenêtre et plus large qu’elle. Mesurez d’un bord extérieur du cadrage à l’autre."
         },
         "2": {
           "label": "Ajoutez {extra} de chaque côté",
-          "text": "Ajoutez {extra} de chaque côté : ouvert, le rideau se regroupe à côté de la fenêtre et laisse toute la vitre dégagée."
+          "text": "Pour que le rideau ouvert se regroupe à côté de la fenêtre et laisse toute la vitre dégagée."
         },
         "3": {
-          "label": "Un rail de {total}",
-          "text": "Votre rail mesure {total} : {trim} plus deux fois {extra}. Le rideau se ferme sur toute la fenêtre et s’ouvre sans la cacher."
+          "label": "Commandez la largeur totale",
+          "text": "Le cadrage plus {extra} de chaque côté. Le rideau se ferme sur toute la fenêtre et s’ouvre sans la cacher."
         }
       },
       "values": {
@@ -1382,15 +1382,15 @@
       "steps": {
         "1": {
           "label": "Marquez le rail {above} au-dessus du cadrage",
-          "text": "Le rail se fixe au mur, {above} au-dessus du cadrage de la fenêtre. Mesurez à partir du haut du cadrage et faites une petite marque au crayon."
+          "text": "Mesurez à partir du haut du cadrage de la fenêtre et faites une petite marque au crayon."
         },
         "2": {
           "label": "Mesurez jusqu’à la marque",
-          "text": "Posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’à la marque. Ici, il indique {drop}."
+          "text": "Posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’à la marque."
         },
         "3": {
           "label": "Retirez {gap}",
-          "text": "Retirez {gap} pour que le rideau ne touche pas le sol : {length}. Il tombe droit depuis le rail, puis s’ouvre en partie."
+          "text": "Pour que le rideau ne touche pas le sol. Il tombe droit depuis le rail."
         }
       },
       "values": {
@@ -1418,15 +1418,15 @@
       "steps": {
         "1": {
           "label": "Mesurez jusqu’au plafond",
-          "text": "Pour un rail au plafond, posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’au plafond. Ici, il indique {drop}."
+          "text": "Posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’au plafond."
         },
         "2": {
           "label": "Retirez {gap}",
-          "text": "Retirez {gap} pour que le rideau ne touche pas le sol : {length}."
+          "text": "Pour que le rideau s’arrête juste au-dessus du sol."
         },
         "3": {
-          "label": "Il tombe du plafond",
-          "text": "Le rail se fixe au plafond et le rideau tombe jusqu’au ras du sol : il se ferme sur la fenêtre, puis s’ouvre en partie."
+          "label": "Votre rideau au plafond",
+          "text": "Le rail se fixe au plafond, et le rideau tombe jusqu’au ras du sol."
         }
       },
       "values": {

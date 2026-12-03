@@ -3,15 +3,15 @@
   "steps": [
     {
       "label": "Mesurez jusqu’au plafond",
-      "text": "Pour un rail au plafond, posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’au plafond. Ici, il indique {drop}."
+      "text": "Posez le ruban au sol à côté de la fenêtre et montez-le bien droit jusqu’au plafond."
     },
     {
       "label": "Retirez {gap}",
-      "text": "Retirez {gap} pour que le rideau ne touche pas le sol : {length}."
+      "text": "Pour que le rideau s’arrête juste au-dessus du sol."
     },
     {
-      "label": "Il tombe du plafond",
-      "text": "Le rail se fixe au plafond et le rideau tombe jusqu’au ras du sol : il se ferme sur la fenêtre, puis s’ouvre en partie."
+      "label": "Votre rideau au plafond",
+      "text": "Le rail se fixe au plafond, et le rideau tombe jusqu’au ras du sol."
     }
   ],
   "values": {

@@ -2,16 +2,16 @@
   "title": "Montage extérieur : la hauteur, sans rebord",
   "steps": [
     {
-      "label": "Mesurez du haut du cadrage jusqu’à son bord du bas",
-      "text": "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et tirez-le plus bas que le bas du cadrage. Lisez la mesure à ce bord : ici, {height}."
+      "label": "Mesurez jusqu’au bas du cadrage",
+      "text": "Accrochez le ruban sur le haut du cadrage, à côté de la fenêtre, et lisez la mesure au bord du bas du cadrage."
     },
     {
-      "label": "Ajoutez {extra}, pour couvrir le cadrage",
-      "text": "Ajoutez {extra}, pour que le store dépasse le bas du cadrage et le couvre."
+      "label": "Ajoutez {extra} pour couvrir le cadrage",
+      "text": "Pour que le store dépasse le bas du cadrage et le couvre."
     },
     {
-      "label": "Un store de {total} de haut",
-      "text": "Commandez un store de {total} de haut : {height} plus {extra}. Une fois descendu, il dépasse le bas du cadrage de {extra}."
+      "label": "Commandez la hauteur totale",
+      "text": "Votre mesure plus {extra} : une fois descendu, il dépasse le bas du cadrage de {extra}."
     }
   ],
   "values": {

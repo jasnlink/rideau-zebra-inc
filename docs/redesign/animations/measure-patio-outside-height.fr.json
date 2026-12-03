@@ -2,12 +2,12 @@
   "title": "Porte-patio, montage extérieur : la hauteur",
   "steps": [
     {
-      "label": "Mesurez du haut du cadrage jusqu’au plancher",
-      "text": "Appuyez le bout du ruban sur le plancher, à côté de la porte, et tirez-le le long du cadrage jusqu’en haut. Ici, il indique {height}."
+      "label": "Mesurez jusqu’en haut du cadrage",
+      "text": "Appuyez le bout du ruban sur le plancher, à côté de la porte, et tirez-le le long du cadrage jusqu’en haut."
     },
     {
-      "label": "Un store de {height} de haut, jusqu’au plancher",
-      "text": "Commandez un store de {height} de haut, sans rien ajouter. Il se pose sur le cadrage et, une fois descendu, il touche le plancher."
+      "label": "Commandez cette hauteur",
+      "text": "Rien à ajouter : le store se pose sur le cadrage et, une fois descendu, il touche le plancher."
     }
   ],
   "values": {
