@@ -705,8 +705,9 @@ registerScreen('name', () => {
     const step = priceFor(state.product.ladder, toInches(d.width, d.unit));
     const fit = fitFor({ ...d, next: null }, state.product.ladder, state.product.rules);
     foot = installToggle() +
-      primary(fmt(T.add, { price: step ? formatMoney(step.priceCents + (installOn ? 6000 : 0)) : '' }), (ready || typing) && step && fit.ok ? 'data-add' : 'data-add disabled');
-  } else foot = primary(fmt(T.save, { name: name || '' }), ready || typing ? 'data-save' : 'data-save disabled');
+      primary(fmt(T.add, { price: step ? formatMoney(step.priceCents + (installOn ? 6000 : 0)) : '' }).replace(/,\s*$/, ''), (ready || typing) && step && fit.ok ? 'data-add' : 'data-add disabled');
+  // Until a room is picked the window has no name: the button still says what it saves.
+  } else foot = primary(name ? fmt(T.save, { name }) : strings().quick.save_this, ready || typing ? 'data-save' : 'data-save disabled');
 
   return {
     body,

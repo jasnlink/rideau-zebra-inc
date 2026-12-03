@@ -27,6 +27,10 @@
     in: { readings: [34.875, 35.125, 35], texts: ['34 ⅞″', '35 ⅛″', '35″'] },
     cm: { readings: [88.6, 89.2, 88.9], texts: ['88.6 cm', '89.2 cm', '88.9 cm'] }
   };
+  // A French page writes the centimetre readings with a decimal comma.
+  if (typeof document !== 'undefined' && document.documentElement && /^fr/.test(document.documentElement.lang || '')) {
+    UNITS.cm.texts = UNITS.cm.texts.map(function (t) { return t.replace('.', ','); });
+  }
 
   // The beat for each reading: when its tape starts going out. The close-up, the line and its value follow.
   var OUT = [4300, 12400, 20400];

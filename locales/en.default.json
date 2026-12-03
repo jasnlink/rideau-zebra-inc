@@ -613,6 +613,7 @@
     "edit": "Edit {name}",
     "continue": "Continue measuring",
     "next_step": "{step} next",
+    "name_sep": ": ",
     "steps": {
       "ready": "Getting ready",
       "mount": "Mount",
@@ -807,7 +808,7 @@
       "install": "Have us install it (+ $60)",
       "install_area": "Montreal, North and South Shores",
       "install_remembered": "Ticked because you asked us to install your blinds.",
-      "add": "Add this blind to cart, {price}",
+      "add": "Add to cart, {price}",
       "save": "Save {name}",
       "forget": "Forget {name}",
       "forget_confirm": "Forget {name}? Its blind leaves your cart too.",
@@ -900,7 +901,7 @@
       "not_online": "This curtain can’t be ordered online yet. Call or text (450) 912-9327 and we’ll make it to your sizes.",
       "fit_wide": "Our widest track is {max} in. For a wider window, call (450) 912-9327.",
       "fit_narrow": "Our narrowest track is {min} in. For a smaller window, call (450) 912-9327.",
-      "add": "Add this curtain to cart, {price}",
+      "add": "Add to cart, {price}",
       "done_choose": "Choose its curtain",
       "done_see": "See the curtains",
       "name": {

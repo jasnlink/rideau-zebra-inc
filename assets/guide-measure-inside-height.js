@@ -40,6 +40,10 @@
     in: { readings: [48, 48.125, 47.875], texts: ['48″', '48 ⅛″', '47 ⅞″'] },
     cm: { readings: [121.9, 122.2, 121.6], texts: ['121.9 cm', '122.2 cm', '121.6 cm'] }
   };
+  // A French page writes the centimetre readings with a decimal comma.
+  if (typeof document !== 'undefined' && document.documentElement && /^fr/.test(document.documentElement.lang || '')) {
+    UNITS.cm.texts = UNITS.cm.texts.map(function (t) { return t.replace('.', ','); });
+  }
 
   // Each reading's beat, from the start of its step: tape out, close-up, summary line.
   // First reading: the tape goes out after the camera has settled.

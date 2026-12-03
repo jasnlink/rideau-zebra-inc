@@ -27,6 +27,13 @@ test('fmt writes both units', () => {
   assert.equal(P.fmt(41.5, 'in', 'words', 'fr'), '41 ½ po');
 });
 
+test('on a French page the picture writes a decimal comma without being told the language', () => {
+  const sb = vm.createContext({ document: { documentElement: { lang: 'fr' } } });
+  for (const f of KIT) if (existsSync(new URL(f, A))) vm.runInContext(readFileSync(new URL(f, A), 'utf8'), sb, { filename: f });
+  assert.equal(sb.RZParts.fmt(9.5, 'cm', 'mark'), '9,5 cm');
+  assert.equal(sb.RZParts.fmt(9.5, 'cm', 'mark', 'en'), '9.5 cm');
+});
+
 test('the outside blind sits on the trim', () => {
   const b = P.mountBox('outside', 'window');
   assert.equal(b.x0, -5.25);
@@ -529,4 +536,17 @@ test('guard: on another site, one report to the store’s analytics with that pa
   assert.match(sb.RZScenes['measure-outside-width'].frame(5000, {}, 'in'), /data-rz-foreign/, 'the big mark over the guide');
   vm.runInContext(readFileSync(new URL('guard.js', A), 'utf8'), sb); // loaded again in the same visit: no second report
   assert.equal(sent.length, 1);
+});
+
+test('a scene drawn on a French page writes its centimetre readings with a decimal comma', () => {
+  const sb = vm.createContext({ document: { documentElement: { lang: 'fr' } } });
+  for (const f of KIT) if (existsSync(new URL(f, A))) vm.runInContext(readFileSync(new URL(f, A), 'utf8'), sb, { filename: f });
+  for (const id of ['measure-inside-height', 'measure-inside-width', 'measure-patio-inside-width']) {
+    vm.runInContext(readFileSync(new URL(id + '.scene.js', A), 'utf8'), sb);
+    const sc = sb.RZScenes[id], total = sc.durations.reduce((a, b) => a + b, 0);
+    let all = '';
+    for (let t = 0; t <= total; t += 500) all += sc.frame(t, {}, 'cm');
+    assert.match(all, /\d+,\d cm/, id);
+    assert.doesNotMatch(all, /\d+\.\d cm/, id);
+  }
 });

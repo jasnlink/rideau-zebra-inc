@@ -28,6 +28,10 @@
     in: { widths: [70, 69.875, 70.125], texts: ['70″', '69 ⅞″', '70 ⅛″'] },
     cm: { widths: [177.8, 177.5, 178.1], texts: ['177.8 cm', '177.5 cm', '178.1 cm'] }
   };
+  // A French page writes the centimetre readings with a decimal comma.
+  if (typeof document !== 'undefined' && document.documentElement && /^fr/.test(document.documentElement.lang || '')) {
+    UNITS.cm.texts = UNITS.cm.texts.map(function (t) { return t.replace('.', ','); });
+  }
 
   // ---- step times ----
   // 1 across the top: from the room in close at the left side; the camera follows the tape across to the right

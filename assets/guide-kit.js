@@ -1116,9 +1116,11 @@
   // ---------- numbers, as the person reads them ----------
   var EIGHTHS = ['', '⅛', '¼', '⅜', '½', '⅝', '¾', '⅞'];
   // v in unit ('in' or 'cm'); style 'mark' (41 ½″, drawn in the picture) or 'words' (41 ½ in, in the text);
-  // lang 'fr' writes po and a decimal comma. Inches to the nearest ⅛; cm to one decimal, under 1 cm in mm.
+  // lang 'fr' writes po and a decimal comma; without a lang, the page's own language decides. Inches to the nearest
+  // ⅛; cm to one decimal, under 1 cm in mm.
+  var PAGE_LANG = typeof document !== 'undefined' && document.documentElement ? String(document.documentElement.lang || '') : '';
   function fmt(v, unit, style, lang) {
-    var fr = lang === 'fr';
+    var fr = (lang || PAGE_LANG).slice(0, 2) === 'fr';
     if (unit === 'cm') {
       if (v < 1) return Math.round(v * 10) + ' mm';
       var c = String(Math.round(v * 10) / 10);

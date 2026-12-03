@@ -115,27 +115,27 @@
         "zebra-blinds-light-filtering": {
           "light": "Adoucit la lumière du jour",
           "opens": "Sans cordon, à la main",
-          "depth": "70 mm (2 ¾ po)"
+          "depth": "70\u00a0mm (2\u00a0¾\u00a0po)"
         },
         "zebra-blinds-motorized": {
           "light": "Adoucit la lumière du jour",
           "opens": "Télécommande",
-          "depth": "70 mm (2 ¾ po)"
+          "depth": "70\u00a0mm (2\u00a0¾\u00a0po)"
         },
         "zebra-blinds-blackout": {
           "light": "Assombrit la pièce",
           "opens": "Sans cordon, à la main",
-          "depth": "70 mm (2 ¾ po)"
+          "depth": "70\u00a0mm (2\u00a0¾\u00a0po)"
         },
         "roller-shades-blackout": {
           "light": "Assombrit la pièce, un seul tissu uni",
           "opens": "Sans cordon, à la main",
-          "depth": "70 mm (2 ¾ po)"
+          "depth": "70\u00a0mm (2\u00a0¾\u00a0po)"
         },
         "zebra-blinds-premium": {
           "light": "Adoucit la lumière du jour",
           "opens": "Sans cordon, à la main",
-          "depth": "90 mm (3 ½ po)"
+          "depth": "90\u00a0mm (3\u00a0½\u00a0po)"
         },
         "curtains": {
           "light": "Filtre en douceur",

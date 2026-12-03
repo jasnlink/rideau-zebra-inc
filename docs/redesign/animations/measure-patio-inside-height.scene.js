@@ -27,6 +27,10 @@
     in: { heights: [77.125, 77, 76.875], texts: ['77 ⅛″', '77″', '76 ⅞″'] },
     cm: { heights: [195.9, 195.6, 195.3], texts: ['195.9 cm', '195.6 cm', '195.3 cm'] }
   };
+  // A French page writes the centimetre readings with a decimal comma.
+  if (typeof document !== 'undefined' && document.documentElement && /^fr/.test(document.documentElement.lang || '')) {
+    UNITS.cm.texts = UNITS.cm.texts.map(function (t) { return t.replace('.', ','); });
+  }
 
   // ---- step times ----
   // 1 on the left: from the room in close at the floor; the tape's end on the floor, up to the top, the camera

@@ -110,7 +110,7 @@
    "privacy": { "label": "Lumière et intimité", "short": "Lumière", "hint": "Des bandes zébrées qu’on décale pour laisser entrer la lumière" },
    "reach": { "label": "Fenêtres difficiles d’accès", "short": "Difficiles d’accès", "hint": "Motorisés, relevés avec une télécommande" },
    "bright": { "label": "Une pièce claire et aérée", "short": "Clair, aéré", "hint": "Des blancs lumineux et le rideau voilé" },
-   "budget": { "label": "Moins de 150 $", "short": "Moins de 150 $", "hint": "Des stores offerts à moins de 150 $" }
+   "budget": { "label": "Moins de 150\u00a0$", "short": "Moins de 150\u00a0$", "hint": "Des stores offerts à moins de 150\u00a0$" }
   }
  }
 }

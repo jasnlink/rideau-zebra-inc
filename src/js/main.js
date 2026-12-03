@@ -313,10 +313,12 @@ function initDrawers() {
             top: '-' + lockedScrollY + 'px', paddingRight: scrollbarW + 'px',
             overflow: 'hidden', position: 'fixed', width: '100%',
         })
+        document.documentElement.setAttribute('data-rz-drawer-open', '') // input.css moves the chat bubble aside
     }
 
     function unlockScroll() {
         Object.assign(document.body.style, { position: '', top: '', width: '', overflow: '', paddingRight: '' })
+        document.documentElement.removeAttribute('data-rz-drawer-open')
         window.scrollTo({ top: lockedScrollY, behavior: 'instant' })
     }
 

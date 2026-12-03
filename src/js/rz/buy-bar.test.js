@@ -170,3 +170,11 @@ test('the coverage line agrees with how many windows have a blind, in both langu
   assert.equal(coverageLine(wordsFor(fr, 'curtain'), 1, 2), '1 de vos 2 fenêtres a un rideau dans votre panier.');
   assert.equal(coverageLine(wordsFor(en, 'curtain'), 1, 1), 'Your window has a curtain in your cart.');
 });
+
+test('the bar names a half-measured window with the language’s own colon', () => {
+  const F = JSON.parse(readFileSync(new URL('../../../locales/fr.json', import.meta.url), 'utf8')).your_windows;
+  const v = buyView({ ...base, partial: { name: 'Cuisine', step: 'width' } }, { ...F, reassure: '', add_to_cart: '' }, money);
+  assert.equal(v.sub, 'Cuisine : Prochaine étape : largeur');
+  assert.equal(v.lead + v.rest, v.sub);
+  assert.equal(buyView({ ...base, partial: { name: 'Kitchen', step: 'width' } }, T, money).sub, 'Kitchen: Width next');
+});

@@ -51,8 +51,8 @@ export function buyView(s, T, money) {
     }
     case 'continue': {
       const steps = T.steps || {};
-      const next = fill(T.next_step, { step: steps[s.partial.step] || s.partial.step });
-      return { state, ...from, tone: 'quiet', sub: s.partial.name + ': ' + next, lead: s.partial.name, rest: ': ' + next, label: T.continue, short: T.continue, action: 'continue' };
+      const next = fill(T.next_step, { step: steps[s.partial.step] || s.partial.step }), sep = T.name_sep || ': ';
+      return { state, ...from, tone: 'quiet', sub: s.partial.name + sep + next, lead: s.partial.name, rest: sep + next, label: T.continue, short: T.continue, action: 'continue' };
     }
     case 'ready':
       return { state, ...totals(s, T, money), ...quiet, ...addLabels(s.n, T), action: 'add' };

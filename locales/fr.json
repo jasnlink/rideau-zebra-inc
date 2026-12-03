@@ -13,14 +13,14 @@
       "unit": "Mesurer en",
       "track": "Rail",
       "track_cm": "Jusqu’à 2 m",
-      "track_in": "Jusqu’à 78 po",
-      "track_sub_cm": "Coupé pour votre fenêtre, 20 cm au-delà du cadrage de chaque côté",
-      "track_sub_in": "Coupé pour votre fenêtre, 8 po au-delà du cadrage de chaque côté",
+      "track_in": "Jusqu’à 78\u00a0po",
+      "track_sub_cm": "Coupé pour votre fenêtre, 20\u00a0cm au-delà du cadrage de chaque côté",
+      "track_sub_in": "Coupé pour votre fenêtre, 8\u00a0po au-delà du cadrage de chaque côté",
       "drop": "Hauteur",
-      "drop_cm": "Jusqu’à 304 cm",
-      "drop_in": "Jusqu’à 119 ⅝ po",
-      "drop_sub_cm": "Coupé pour votre fenêtre, 1 cm au-dessus du plancher",
-      "drop_sub_in": "Coupé pour votre fenêtre, ½ po au-dessus du plancher",
+      "drop_cm": "Jusqu’à 304\u00a0cm",
+      "drop_in": "Jusqu’à 119\u00a0⅝\u00a0po",
+      "drop_sub_cm": "Coupé pour votre fenêtre, 1\u00a0cm au-dessus du plancher",
+      "drop_sub_in": "Coupé pour votre fenêtre, ½\u00a0po au-dessus du plancher",
       "fabric": "Tissu",
       "fabric_text": "Soyeux et tamisant, d’un blanc éclatant",
       "hangs": "Pose",
@@ -34,13 +34,13 @@
       "box_1": "Le rideau, coupé à la largeur et à la hauteur de votre fenêtre",
       "box_2": "Son rail, à poser au mur ou au plafond",
       "install": "Installation",
-      "install_closed": "Posez-le vous-même, ou nous l’installons pour 60 $",
+      "install_closed": "Posez-le vous-même, ou nous l’installons pour 60\u00a0$",
       "install_answer": "Le rail se pose d’abord, puis le rideau s’y accroche.",
       "rather_title": "Vous préférez qu’on s’en occupe?",
-      "rather_text": "Notre installateur le pose pour vous\u00a0: 60 $ par fenêtre, à Montréal, sur la Rive-Nord et sur la Rive-Sud.",
+      "rather_text": "Notre installateur le pose pour vous\u00a0: 60\u00a0$ par fenêtre, à Montréal, sur la Rive-Nord et sur la Rive-Sud.",
       "rather_button": "Faire installer ce rideau",
       "opted_title": "Nous installerons vos rideaux",
-      "opted_text": "L’installation (60 $) s’ajoute à votre panier avec chaque rideau. Vous la verrez à la dernière étape de la prise de mesures.",
+      "opted_text": "L’installation (60\u00a0$) s’ajoute à votre panier avec chaque rideau. Vous la verrez à la dernière étape de la prise de mesures.",
       "opted_undo": "Je les poserai moi-même",
       "returns": "Retours",
       "returns_closed": "30 jours pour changer d’idée",
@@ -96,27 +96,27 @@
         "zebra-blinds-light-filtering": {
           "light": "Adoucit la lumière du jour",
           "opens": "Sans cordon, à la main",
-          "depth": "70 mm (2 ¾ po)"
+          "depth": "70\u00a0mm (2\u00a0¾\u00a0po)"
         },
         "zebra-blinds-motorized": {
           "light": "Adoucit la lumière du jour",
           "opens": "Télécommande",
-          "depth": "70 mm (2 ¾ po)"
+          "depth": "70\u00a0mm (2\u00a0¾\u00a0po)"
         },
         "zebra-blinds-blackout": {
           "light": "Assombrit la pièce",
           "opens": "Sans cordon, à la main",
-          "depth": "70 mm (2 ¾ po)"
+          "depth": "70\u00a0mm (2\u00a0¾\u00a0po)"
         },
         "roller-shades-blackout": {
           "light": "Assombrit la pièce, un seul tissu uni",
           "opens": "Sans cordon, à la main",
-          "depth": "70 mm (2 ¾ po)"
+          "depth": "70\u00a0mm (2\u00a0¾\u00a0po)"
         },
         "zebra-blinds-premium": {
           "light": "Adoucit la lumière du jour",
           "opens": "Sans cordon, à la main",
-          "depth": "90 mm (3 ½ po)"
+          "depth": "90\u00a0mm (3\u00a0½\u00a0po)"
         },
         "curtains": {
           "light": "Filtre en douceur",
@@ -287,9 +287,9 @@
         "hint": "Des blancs lumineux et le rideau voilé"
       },
       "budget": {
-        "label": "Moins de 150 $",
-        "short": "Moins de 150 $",
-        "hint": "Des stores offerts à moins de 150 $"
+        "label": "Moins de 150\u00a0$",
+        "short": "Moins de 150\u00a0$",
+        "hint": "Des stores offerts à moins de 150\u00a0$"
       }
     }
   },
@@ -313,26 +313,26 @@
     "box_2": "3 supports, 6 vis et 6 chevilles (un store plus étroit\u00a0: 2 supports, 4 vis, 4 chevilles)",
     "box_3": "Stores motorisés\u00a0: la MagicRemote aussi",
     "need_title": "Il vous faut",
-    "need_inside_1_in": "Une perceuse avec une mèche de ⅛ po; 3/16 po si le haut du cadre est en gypse",
-    "need_inside_1_cm": "Une perceuse avec une mèche de 3 mm; 5 mm si le haut du cadre est en gypse",
-    "need_outside_1_in": "Une perceuse avec une mèche de ⅛ po\u00a0: les supports se vissent directement dans le cadrage, sans chevilles",
-    "need_outside_1_cm": "Une perceuse avec une mèche de 3 mm\u00a0: les supports se vissent directement dans le cadrage, sans chevilles",
+    "need_inside_1_in": "Une perceuse avec une mèche de ⅛\u00a0po; 3/16\u00a0po si le haut du cadre est en gypse",
+    "need_inside_1_cm": "Une perceuse avec une mèche de 3\u00a0mm; 5\u00a0mm si le haut du cadre est en gypse",
+    "need_outside_1_in": "Une perceuse avec une mèche de ⅛\u00a0po\u00a0: les supports se vissent directement dans le cadrage, sans chevilles",
+    "need_outside_1_cm": "Une perceuse avec une mèche de 3\u00a0mm\u00a0: les supports se vissent directement dans le cadrage, sans chevilles",
     "need_2": "Un crayon et un ruban à mesurer",
     "need_3": "Un peu de ruban de peintre",
     "need_4": "Un tournevis",
     "step": "Étape {n}",
     "brackets_title": "Posez les supports",
-    "brackets_inside_in": "Mesurez 1 ½ à 2 po à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 32 po environ l’une de l’autre, marquez les trous de vis de chaque support, percez de petits trous et vissez les supports.",
-    "brackets_inside_cm": "Mesurez 4 à 5 cm à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 80 cm environ l’une de l’autre, marquez les trous de vis de chaque support, percez de petits trous et vissez les supports.",
-    "brackets_outside_in": "Faites un repère à 1 po de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 32 po l’un de l’autre; marquez les trous de vis de chaque support, percez de petits trous et vissez les supports sur le cadrage.",
-    "brackets_outside_cm": "Faites un repère à 2,5 cm de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 80 cm l’un de l’autre; marquez les trous de vis de chaque support, percez de petits trous et vissez les supports sur le cadrage.",
+    "brackets_inside_in": "Mesurez 1\u00a0½ à 2\u00a0po à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 32\u00a0po environ l’une de l’autre, marquez les trous de vis de chaque support, percez de petits trous et vissez les supports.",
+    "brackets_inside_cm": "Mesurez 4 à 5\u00a0cm à partir de chaque côté, ajoutez un support au milieu si les extrémités sont à plus de 80\u00a0cm environ l’une de l’autre, marquez les trous de vis de chaque support, percez de petits trous et vissez les supports.",
+    "brackets_outside_in": "Faites un repère à 1\u00a0po de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 32\u00a0po l’un de l’autre; marquez les trous de vis de chaque support, percez de petits trous et vissez les supports sur le cadrage.",
+    "brackets_outside_cm": "Faites un repère à 2,5\u00a0cm de chaque extrémité du cadrage, et au milieu aussi si les deux repères sont à plus de 80\u00a0cm l’un de l’autre; marquez les trous de vis de chaque support, percez de petits trous et vissez les supports sur le cadrage.",
     "clip_title": "Enclenchez le store",
     "clip_text": "Accrochez l’arrière du haut du store aux supports, poussez l’avant vers le haut jusqu’à ce que chaque pince s’enclenche, puis descendez le store et laissez-le remonter.",
     "clip_tools": "Aucun outil\u00a0: seulement le store.",
     "help_title": "S’il ne s’enroule pas bien",
     "help_text": "Vérifiez que chaque pince s’est enclenchée sur l’avant du store et que les supports sont de niveau. Le problème persiste? Appelez-nous au (450) 912-9327.",
     "rather_title": "Vous préférez ne pas percer?",
-    "rather_text": "Nous installons vos stores pour 60 $ chacun à Montréal, sur la Rive-Nord et sur la Rive-Sud. Ajoutez l’installation à chaque store dans votre panier.",
+    "rather_text": "Nous installons vos stores pour 60\u00a0$ chacun à Montréal, sur la Rive-Nord et sur la Rive-Sud. Ajoutez l’installation à chaque store dans votre panier.",
     "rather_link": "Ouvrir votre panier"
   },
   "measure_page": {
@@ -356,7 +356,7 @@
     "unit": "Mesurer en",
     "tools": "Il vous faut un ruban à mesurer en acier (un ruban en tissu s’étire), un crayon et du papier.",
     "inside_title": "Montage intérieur",
-    "inside_text": "Le store se place dans le cadre, pour un fini net et intégré. Il demande 2 ¾ po (70 mm) de profondeur en haut; les stores zébrés Premium demandent 3 ½ po (90 mm).",
+    "inside_text": "Le store se place dans le cadre, pour un fini net et intégré. Il demande 2\u00a0¾\u00a0po (70\u00a0mm) de profondeur en haut; les stores zébrés Premium demandent 3\u00a0½\u00a0po (90\u00a0mm).",
     "outside_title": "Montage extérieur",
     "outside_text": "Le store se pose sur le cadrage autour de la fenêtre, un peu plus large que lui. Il convient à tous les cadres.",
     "step": "Étape {n}",
@@ -367,7 +367,7 @@
     "steps": {
       "measure_inside_depth": {
         "title": "Y a-t-il de la place en haut?",
-        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur."
+        "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2\u00a0¾\u00a0po (70\u00a0mm). Moins que ça? Choisissez un montage extérieur."
       },
       "measure_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -383,19 +383,19 @@
       },
       "measure_outside_width": {
         "title": "Mesurez le cadrage d’un bord à l’autre",
-        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 po (5 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2\u00a0po (5\u00a0cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
       },
       "measure_outside_height": {
         "title": "Mesurez depuis le haut du cadrage",
-        "rule": "Du haut du cadrage jusqu’au haut du rebord. Ajoutez 2 po (5 cm), pour que le store repose sur le rebord une fois descendu."
+        "rule": "Du haut du cadrage jusqu’au haut du rebord. Ajoutez 2\u00a0po (5\u00a0cm), pour que le store repose sur le rebord une fois descendu."
       },
       "measure_outside_height_no_sill": {
         "title": "Mesurez depuis le haut du cadrage",
-        "rule": "Du haut du cadrage jusqu’à son bord inférieur. Ajoutez 2 po (5 cm), pour que le store couvre aussi le cadrage."
+        "rule": "Du haut du cadrage jusqu’à son bord inférieur. Ajoutez 2\u00a0po (5\u00a0cm), pour que le store couvre aussi le cadrage."
       },
       "measure_patio_inside_depth": {
         "title": "Y a-t-il de la place en haut?",
-        "rule": "Mesurez la profondeur sous le haut du cadre, du cadre de la porte jusqu’au bord avant. Un store standard demande au moins 2 ¾ po (7 cm), un store zébré Premium 3 ½ po (9 cm)."
+        "rule": "Mesurez la profondeur sous le haut du cadre, du cadre de la porte jusqu’au bord avant. Un store standard demande au moins 2\u00a0¾\u00a0po (7\u00a0cm), un store zébré Premium 3\u00a0½\u00a0po (9\u00a0cm)."
       },
       "measure_patio_inside_width": {
         "title": "Mesurez la largeur trois fois",
@@ -407,7 +407,7 @@
       },
       "measure_patio_outside_width": {
         "title": "Mesurez le cadrage d’un bord à l’autre",
-        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 po (5 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
+        "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2\u00a0po (5\u00a0cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés."
       },
       "measure_patio_outside_height": {
         "title": "Mesurez depuis le haut du cadrage",
@@ -432,37 +432,37 @@
       "width": "Largeur",
       "height": "Hauteur",
       "cassette": "Cassette",
-      "width_in": "20 ½ à 90 po",
-      "width_cm": "52 à 228,6 cm",
-      "width_sub_in": "52 à 228,6 cm, fabriqué pour votre fenêtre",
-      "width_sub_cm": "20 ½ à 90 po, fabriqué pour votre fenêtre",
-      "range_min_in": "20 ½ po",
-      "range_min_cm": "52 cm",
+      "width_in": "20\u00a0½ à 90\u00a0po",
+      "width_cm": "52 à 228,6\u00a0cm",
+      "width_sub_in": "52 à 228,6\u00a0cm, fabriqué pour votre fenêtre",
+      "width_sub_cm": "20\u00a0½ à 90\u00a0po, fabriqué pour votre fenêtre",
+      "range_min_in": "20\u00a0½\u00a0po",
+      "range_min_cm": "52\u00a0cm",
       "range_mid": "fait pour la vôtre",
-      "range_max_in": "90 po",
-      "range_max_cm": "228,6 cm",
-      "height_in": "Jusqu’à 84 po",
-      "height_cm": "Jusqu’à 213,4 cm",
-      "height_sub_in": "213,4 cm de long, à partir de 20 ½ po · s’arrête à n’importe quelle hauteur",
-      "height_sub_cm": "84 po de long, à partir de 52 cm · s’arrête à n’importe quelle hauteur",
-      "standard_high_in": "2,4 po de haut",
-      "standard_high_cm": "61 mm de haut",
-      "standard_deep_in": "61 mm · 2,3 à 2,6 po (59 à 67 mm) de profondeur",
-      "standard_deep_cm": "2,4 po · 59 à 67 mm (2,3 à 2,6 po) de profondeur",
-      "standard_needs_in_html": "Un montage intérieur demande <b>2 ¾ po (70 mm)</b> entre la fenêtre et l’avant du cadre.",
-      "standard_needs_cm_html": "Un montage intérieur demande <b>70 mm (2 ¾ po)</b> entre la fenêtre et l’avant du cadre.",
-      "premium_high_in": "2,8 po de haut",
-      "premium_high_cm": "72 mm de haut",
-      "premium_deep_in": "72 mm · 3 à 3,4 po (75,5 à 87 mm) de profondeur",
-      "premium_deep_cm": "2,8 po · 75,5 à 87 mm (3 à 3,4 po) de profondeur",
-      "premium_needs_in_html": "Un montage intérieur demande <b>3 ½ po (90 mm)</b> entre la fenêtre et l’avant du cadre.",
-      "premium_needs_cm_html": "Un montage intérieur demande <b>90 mm (3 ½ po)</b> entre la fenêtre et l’avant du cadre.",
+      "range_max_in": "90\u00a0po",
+      "range_max_cm": "228,6\u00a0cm",
+      "height_in": "Jusqu’à 84\u00a0po",
+      "height_cm": "Jusqu’à 213,4\u00a0cm",
+      "height_sub_in": "213,4\u00a0cm de long, à partir de 20\u00a0½\u00a0po · s’arrête à n’importe quelle hauteur",
+      "height_sub_cm": "84\u00a0po de long, à partir de 52\u00a0cm · s’arrête à n’importe quelle hauteur",
+      "standard_high_in": "2,4\u00a0po de haut",
+      "standard_high_cm": "61\u00a0mm de haut",
+      "standard_deep_in": "61\u00a0mm · 2,3 à 2,6\u00a0po (59 à 67\u00a0mm) de profondeur",
+      "standard_deep_cm": "2,4\u00a0po · 59 à 67\u00a0mm (2,3 à 2,6\u00a0po) de profondeur",
+      "standard_needs_in_html": "Un montage intérieur demande <b>2\u00a0¾\u00a0po (70\u00a0mm)</b> entre la fenêtre et l’avant du cadre.",
+      "standard_needs_cm_html": "Un montage intérieur demande <b>70\u00a0mm (2\u00a0¾\u00a0po)</b> entre la fenêtre et l’avant du cadre.",
+      "premium_high_in": "2,8\u00a0po de haut",
+      "premium_high_cm": "72\u00a0mm de haut",
+      "premium_deep_in": "72\u00a0mm · 3 à 3,4\u00a0po (75,5 à 87\u00a0mm) de profondeur",
+      "premium_deep_cm": "2,8\u00a0po · 75,5 à 87\u00a0mm (3 à 3,4\u00a0po) de profondeur",
+      "premium_needs_in_html": "Un montage intérieur demande <b>3\u00a0½\u00a0po (90\u00a0mm)</b> entre la fenêtre et l’avant du cadre.",
+      "premium_needs_cm_html": "Un montage intérieur demande <b>90\u00a0mm (3\u00a0½\u00a0po)</b> entre la fenêtre et l’avant du cadre.",
       "operation": "Fonctionnement",
       "operation_cordless": "Sans cordon\u00a0: poussez le rail du bas vers le haut ou tirez-le vers le bas, d’une seule main. Sans danger pour les enfants et les animaux.",
       "operation_motorized": "Motorisé\u00a0: montez-le ou descendez-le avec la MagicRemote, et arrêtez-le à n’importe quelle hauteur. Aucun cordon, sans danger pour les enfants et les animaux.",
       "colors": "Couleurs",
       "colors_count": "{n} en ligne, d’autres sur demande",
-      "label_width": "Un store fabriqué à n’importe quelle largeur de 20 ½ à 90 pouces",
+      "label_width": "Un store fabriqué à n’importe quelle largeur de 20\u00a0½ à 90 pouces",
       "label_height": "Le store descendu à mi-hauteur d’une fenêtre; il s’arrête à n’importe quelle hauteur",
       "label_cassette": "La cassette vue de côté sous le haut du cadre, avec sa hauteur et sa profondeur"
     },
@@ -474,7 +474,7 @@
       "box_2": "3 supports, 6 vis et 6 chevilles; un store plus étroit en a 2, 4 et 4",
       "box_3": "Stores motorisés\u00a0: la MagicRemote aussi",
       "install": "Installation",
-      "install_closed": "Facile à installer vous-même, ou nous l’installons pour 60 $",
+      "install_closed": "Facile à installer vous-même, ou nous l’installons pour 60\u00a0$",
       "install_answer": "Trois courtes étapes avec quelques outils de base.",
       "install_step_1": "Marquez et percez",
       "install_step_2": "Vissez les supports",
@@ -482,10 +482,10 @@
       "install_tools": "Il vous faut une perceuse, un tournevis, un ruban à mesurer et un crayon",
       "install_guide": "Voir chaque étape dans notre guide",
       "rather_title": "Vous préférez qu’on s’en occupe?",
-      "rather_text": "Notre installateur le pose pour vous\u00a0: 60 $ par store, à Montréal, sur la Rive-Nord et sur la Rive-Sud.",
+      "rather_text": "Notre installateur le pose pour vous\u00a0: 60\u00a0$ par store, à Montréal, sur la Rive-Nord et sur la Rive-Sud.",
       "rather_button": "Faire installer ce store",
       "opted_title": "Nous installerons vos stores",
-      "opted_text": "L’installation (60 $) s’ajoute à votre panier avec chaque store que vous ajoutez. Vous la verrez à la dernière étape de mesure.",
+      "opted_text": "L’installation (60\u00a0$) s’ajoute à votre panier avec chaque store que vous ajoutez. Vous la verrez à la dernière étape de mesure.",
       "opted_undo": "Je les installerai moi-même",
       "delivery": "Livraison et ramassage",
       "delivery_closed": "La plupart des commandes arrivent en 3 semaines ou moins; livraison ou ramassage gratuit",
@@ -504,7 +504,7 @@
       "care_closed": "Aluminium et polyester; époussetez ou essuyez",
       "care_answer": "Léger, solide et facile à garder propre.",
       "care_1": "Cassette\u00a0: aluminium, peint pour s’agencer au tissu",
-      "care_2": "Tissu\u00a0: 100 % polyester, doux et résistant aux taches, pour bien doser la lumière et préserver l’intimité",
+      "care_2": "Tissu\u00a0: 100\u00a0% polyester, doux et résistant aux taches, pour bien doser la lumière et préserver l’intimité",
       "care_3": "Entretien\u00a0: époussetez avec un plumeau ou essuyez avec un linge doux et humide; pas de nettoyants forts ou abrasifs",
       "help": "Des questions sur les mesures, l’installation ou la livraison? Appelez-nous au (450) 912-9327."
     }
@@ -530,10 +530,10 @@
     "colours_one": "1 couleur",
     "colours": "{n} couleurs",
     "price_for": "{price} pour cette fenêtre",
-    "unfit_depth": "{kind} demande un cadre de {need} mm de profondeur; celui-ci fait {mm} mm.",
-    "unfit_narrow": "{kind} est fabriqué à partir de {min} po de large.",
-    "unfit_wide": "{kind} est fabriqué jusqu’à {max} po de large.",
-    "nothing_fits": "{name}\u00a0: le cadre fait {mm} mm de profondeur. Chaque store demande au moins {need} mm pour un montage intérieur.",
+    "unfit_depth": "{kind} demande un cadre de {need}\u00a0mm de profondeur; celui-ci fait {mm}\u00a0mm.",
+    "unfit_narrow": "{kind} est fabriqué à partir de {min}\u00a0po de large.",
+    "unfit_wide": "{kind} est fabriqué jusqu’à {max}\u00a0po de large.",
+    "nothing_fits": "{name}\u00a0: le cadre fait {mm}\u00a0mm de profondeur. Chaque store demande au moins {need}\u00a0mm pour un montage intérieur.",
     "fix_outside": "Mesurer {name} pour un montage extérieur",
     "next_step": "Prochaine étape\u00a0: {step}",
     "steps": {
@@ -551,8 +551,8 @@
     "not_in_order_one": "{names} n’est pas dans cette commande. On garde ses mesures pour plus tard.",
     "not_in_order": "{names} ne sont pas dans cette commande. On garde leurs mesures pour plus tard.",
     "and": "et",
-    "checkout": "Passer au paiement, {n} stores, {total}",
-    "checkout_one": "Passer au paiement, 1 store, {total}",
+    "checkout": "Payer {n} stores, {total}",
+    "checkout_one": "Payer 1 store, {total}",
     "empty_title": "Commencez par une fenêtre",
     "empty_text": "Mesurez une fois et chaque store affiche son prix pour votre fenêtre. Cela prend environ 5 minutes, et nous vous montrons chaque étape.",
     "empty_measure": "Mesurer une fenêtre",
@@ -562,8 +562,8 @@
     "card_for": "pour {name}",
     "mismatch": "Son store est toujours de {line}; vous avez mesuré {win}.",
     "mismatch_unfinished": "Son store est toujours de {line}; les mesures de {name} ne sont pas terminées.",
-    "mismatch_narrow": "Ce store est fabriqué à partir de {min} po de large.",
-    "mismatch_wide": "Ce store est fabriqué jusqu’à {max} po de large.",
+    "mismatch_narrow": "Ce store est fabriqué à partir de {min}\u00a0po de large.",
+    "mismatch_wide": "Ce store est fabriqué jusqu’à {max}\u00a0po de large.",
     "keep": "Garder {size}",
     "update": "Ajuster son store à {size}",
     "curtain": {
@@ -574,14 +574,14 @@
       "mismatch": "Son rideau est toujours de {line}; vous avez mesuré {win}.",
       "mismatch_unfinished": "Son rideau est toujours de {line}; les mesures de {name} ne sont pas terminées.",
       "update": "Ajuster son rideau à {size}",
-      "narrow": "Ce rideau est fabriqué à partir de {min} po de large.",
-      "wide": "Ce rideau est fabriqué jusqu’à {max} po de large.",
+      "narrow": "Ce rideau est fabriqué à partir de {min}\u00a0po de large.",
+      "wide": "Ce rideau est fabriqué jusqu’à {max}\u00a0po de large.",
       "waiting": "Mesurée pour un rideau.",
       "see": "Voir les rideaux",
       "heading": "Dans cette commande\u00a0: {n} de vos {windows} fenêtres mesurées",
       "heading_one_window": "Dans cette commande\u00a0: {n} sur 1 fenêtre mesurée",
-      "checkout": "Passer au paiement, {n} articles, {total}",
-      "checkout_one": "Passer au paiement, 1 article, {total}"
+      "checkout": "Payer {n} articles, {total}",
+      "checkout_one": "Payer 1 article, {total}"
     },
     "also": "Également dans cette commande",
     "state": {
@@ -613,6 +613,7 @@
     "edit": "Modifier {name}",
     "continue": "Continuer à mesurer",
     "next_step": "Prochaine étape\u00a0: {step}",
+    "name_sep": "\u00a0: ",
     "steps": {
       "ready": "préparation",
       "mount": "montage",
@@ -626,10 +627,10 @@
     "patio": "porte-patio",
     "inside": "montage intérieur",
     "outside": "montage extérieur",
-    "fit_depth": "{name}\u00a0: le cadre fait {mm} mm de profondeur. Ce store demande {need} mm pour un montage intérieur.",
+    "fit_depth": "{name}\u00a0: le cadre fait {mm}\u00a0mm de profondeur. Ce store demande {need}\u00a0mm pour un montage intérieur.",
     "fix_depth": "Mesurer {name} pour un montage extérieur",
-    "fit_narrow": "{name}\u00a0: la fenêtre est trop étroite. Ce store est fabriqué à partir de {min} po de large.",
-    "fit_wide": "{name}\u00a0: la fenêtre est trop large. Ce store est fabriqué jusqu’à {max} po de large. Appelez-nous au (450) 912-9327.",
+    "fit_narrow": "{name}\u00a0: la fenêtre est trop étroite. Ce store est fabriqué à partir de {min}\u00a0po de large.",
+    "fit_wide": "{name}\u00a0: la fenêtre est trop large. Ce store est fabriqué jusqu’à {max}\u00a0po de large. Appelez-nous au (450) 912-9327.",
     "in_cart": "Dans votre panier",
     "picked": "Choisi pour cette fenêtre",
     "replaces": "Remplace le store de votre panier",
@@ -659,8 +660,8 @@
       "empty_title": "Mesurons pour votre rideau",
       "empty_text": "Environ 5 minutes avec un ruban à mesurer. Nous vous montrons chaque étape, calculons la largeur du rail et la hauteur du rideau, et gardons tout au fur et à mesure.",
       "measure": "Mesurer pour un rideau",
-      "fit_narrow": "Ce rideau est fabriqué à partir de {min} po de large; le rail de {name} est plus étroit.",
-      "fit_wide": "Ce rideau est fabriqué jusqu’à {max} po de large; le rail de {name} est plus large. Appelez le (450) 912-9327.",
+      "fit_narrow": "Ce rideau est fabriqué à partir de {min}\u00a0po de large; le rail de {name} est plus étroit.",
+      "fit_wide": "Ce rideau est fabriqué jusqu’à {max}\u00a0po de large; le rail de {name} est plus large. Appelez le (450) 912-9327.",
       "fit_long": "{name}\u00a0: la hauteur dépasse notre plus long rideau, {max}. Appelez le (450) 912-9327.",
       "not_online": "Ce rideau ne peut pas encore être commandé en ligne. Appelez ou textez le (450) 912-9327 et nous le ferons à vos mesures.",
       "replaces": "Remplace le rideau de votre panier",
@@ -728,10 +729,10 @@
       "title": "Y a-t-il assez de place en haut?",
       "title_patio": "Y a-t-il assez de place pour un montage intérieur?",
       "field": "Profondeur en haut du cadre",
-      "fits": "{mm} mm\u00a0: le montage intérieur est possible.",
-      "short": "{mm} mm, c’est moins que les 2 ¾ po (70 mm) qu’il faut pour un montage intérieur.",
+      "fits": "{mm}\u00a0mm\u00a0: le montage intérieur est possible.",
+      "short": "{mm}\u00a0mm, c’est moins que les 2\u00a0¾\u00a0po (70\u00a0mm) qu’il faut pour un montage intérieur.",
       "use_outside": "Choisir le montage extérieur",
-      "premium": "Les stores Premium demandent 3 ½ po (90 mm).",
+      "premium": "Les stores Premium demandent 3\u00a0½\u00a0po (90\u00a0mm).",
       "next": "Suivant\u00a0: la largeur"
     },
     "width": {
@@ -766,13 +767,13 @@
       "result_past_trim": "Nous le ferons de {h} de haut\u00a0: {x} sous le cadrage, pour le couvrir.",
       "result_on_sill": "Nous le ferons de {h} de haut\u00a0: {x} de plus, pour qu’il repose sur le rebord.",
       "result_measured": "Nous le ferons de {h} de haut.",
-      "next": "Suivant\u00a0: le nommer"
+      "next": "Suivant\u00a0: la nommer"
     },
     "limits": {
-      "width_large": "Le store le plus large que nous faisons mesure 90 po (228,6 cm). Pour une fenêtre plus large, appelez le (450) 912-9327.",
-      "width_small": "Le store le plus étroit que nous faisons mesure 20 ½ po (52 cm). Pour une fenêtre plus petite, appelez le (450) 912-9327.",
-      "height_large": "Le store le plus haut que nous faisons mesure 84 po (213,4 cm). Pour une fenêtre plus haute, appelez le (450) 912-9327.",
-      "height_small": "Le store le moins haut que nous faisons mesure 20 ½ po (52 cm). Pour une fenêtre plus petite, appelez le (450) 912-9327.",
+      "width_large": "Le store le plus large que nous faisons mesure 90\u00a0po (228,6\u00a0cm). Pour une fenêtre plus large, appelez le (450) 912-9327.",
+      "width_small": "Le store le plus étroit que nous faisons mesure 20\u00a0½\u00a0po (52\u00a0cm). Pour une fenêtre plus petite, appelez le (450) 912-9327.",
+      "height_large": "Le store le plus haut que nous faisons mesure 84\u00a0po (213,4\u00a0cm). Pour une fenêtre plus haute, appelez le (450) 912-9327.",
+      "height_small": "Le store le moins haut que nous faisons mesure 20\u00a0½\u00a0po (52\u00a0cm). Pour une fenêtre plus petite, appelez le (450) 912-9327.",
       "not_a_size": "Entrez une mesure, comme 35 ou 35 1/8."
     },
     "storage_off": "Vos fenêtres ne seront pas enregistrées dans ce navigateur.",
@@ -804,10 +805,10 @@
         "small": "Petite fenêtre",
         "patio-door": "Porte-patio"
       },
-      "install": "Installation par notre équipe (+ 60 $)",
+      "install": "Installation par notre équipe (+ 60\u00a0$)",
       "install_area": "Montréal, Rive-Nord et Rive-Sud",
       "install_remembered": "Coché parce que vous nous avez demandé d’installer vos stores.",
-      "add": "Ajouter ce store au panier, {price}",
+      "add": "Ajouter au panier, {price}",
       "save": "Enregistrer {name}",
       "forget": "Oublier {name}",
       "forget_confirm": "Oublier {name}? Son store sera aussi retiré de votre panier.",
@@ -825,8 +826,8 @@
       "updating": "Mise à jour de son store dans votre panier…",
       "updated_same": "Son store est aussi mis à jour dans votre panier\u00a0: {size}. Toujours {price}.",
       "updated_new": "Son store est aussi mis à jour dans votre panier\u00a0: {size}. Maintenant {price}.",
-      "refused_narrow": "Le modèle {blind} se fabrique à partir de {min} po de large; son store dans votre panier garde donc ses anciennes mesures.",
-      "refused_wide": "Le modèle {blind} se fabrique jusqu’à {max} po de large; son store dans votre panier garde donc ses anciennes mesures.",
+      "refused_narrow": "Le modèle {blind} se fabrique à partir de {min}\u00a0po de large; son store dans votre panier garde donc ses anciennes mesures.",
+      "refused_wide": "Le modèle {blind} se fabrique jusqu’à {max}\u00a0po de large; son store dans votre panier garde donc ses anciennes mesures.",
       "update_failed": "Nous n’avons pas pu mettre à jour son store dans votre panier. Réessayez avec «\u00a0Modifier les mesures\u00a0», ou appelez le (450) 912-9327.",
       "choose": "Choisissez son store",
       "see_all_rooms": {
@@ -862,8 +863,8 @@
       "need_which": "Vous avez déjà une fenêtre dans la pièce «\u00a0{room}\u00a0». Répondez à «\u00a0Laquelle\u00a0» pour que chacune ait son propre nom.",
       "name_taken": "Vous avez déjà une fenêtre appelée {name}. Choisissez une autre réponse à «\u00a0Laquelle\u00a0».",
       "typing": "Vous entrez",
-      "typing_measured": "Ce que vous avez mesuré",
-      "typing_size": "Les dimensions du store",
+      "typing_measured": "Vos mesures",
+      "typing_size": "La taille du store",
       "note_measured": "Entrez ce que votre ruban indique. Nous calculons les dimensions de chaque store comme le fait le guide.",
       "answer": "Nous le ferons de {w} × {h}.",
       "save_this": "Enregistrer cette fenêtre",
@@ -898,9 +899,9 @@
       "drop_large": "C’est plus long que notre plus long rideau, {max}. Vérifiez la mesure, ou appelez le (450) 912-9327.",
       "drop_small": "Notre rideau le plus court mesure {min}. Pour un rideau plus court, appelez le (450) 912-9327.",
       "not_online": "Ce rideau ne peut pas encore être commandé en ligne. Appelez ou textez le (450) 912-9327 et nous le ferons à vos mesures.",
-      "fit_wide": "Notre rail le plus large mesure {max} po. Pour une fenêtre plus large, appelez le (450) 912-9327.",
-      "fit_narrow": "Notre rail le plus étroit mesure {min} po. Pour une fenêtre plus petite, appelez le (450) 912-9327.",
-      "add": "Ajouter ce rideau au panier, {price}",
+      "fit_wide": "Notre rail le plus large mesure {max}\u00a0po. Pour une fenêtre plus large, appelez le (450) 912-9327.",
+      "fit_narrow": "Notre rail le plus étroit mesure {min}\u00a0po. Pour une fenêtre plus petite, appelez le (450) 912-9327.",
+      "add": "Ajouter au panier, {price}",
       "done_choose": "Choisissez son rideau",
       "done_see": "Voir les rideaux",
       "name": {
@@ -913,8 +914,8 @@
         "updating": "Mise à jour de son rideau dans votre panier…",
         "updated_same": "Son rideau est aussi mis à jour dans votre panier\u00a0: {size}. Toujours {price}.",
         "updated_new": "Son rideau est aussi mis à jour dans votre panier\u00a0: {size}. Maintenant {price}.",
-        "refused_narrow": "Le modèle {blind} se fabrique à partir de {min} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
-        "refused_wide": "Le modèle {blind} se fabrique jusqu’à {max} po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
+        "refused_narrow": "Le modèle {blind} se fabrique à partir de {min}\u00a0po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
+        "refused_wide": "Le modèle {blind} se fabrique jusqu’à {max}\u00a0po de large; son rideau dans votre panier garde donc ses anciennes mesures.",
         "update_failed": "Nous n’avons pas pu mettre à jour son rideau dans votre panier. Réessayez avec «\u00a0Modifier les mesures\u00a0», ou appelez le (450) 912-9327."
       },
       "same_window": "Vous avez déjà mesuré cette fenêtre pour un store?"
@@ -1935,7 +1936,7 @@
       "try_again": "Réessayer",
       "charity_donation": {
         "title": "Soutenir Orbis Canada",
-        "description": "Orbis Canada aide à rendre les soins oculaires accessibles et à redonner la vue dans le monde entier — parce que quand les gens peuvent voir, ils peuvent s’épanouir. Choisissez un montant de don à ajouter à votre commande. 100 % de votre don sera remis à Orbis Canada. Les dons de 20 $ ou plus donnent droit à un reçu fiscal.",
+        "description": "Orbis Canada aide à rendre les soins oculaires accessibles et à redonner la vue dans le monde entier — parce que quand les gens peuvent voir, ils peuvent s’épanouir. Choisissez un montant de don à ajouter à votre commande. 100\u00a0% de votre don sera remis à Orbis Canada. Les dons de 20\u00a0$ ou plus donnent droit à un reçu fiscal.",
         "description_cart": "Choisissez un montant de don à ajouter à votre commande. 100\u00a0% est remis aux programmes de soins oculaires d’Orbis Canada.",
         "of_order": "de votre commande",
         "custom": "Autre",
@@ -1950,8 +1951,8 @@
         "cart_description": "Merci de soutenir les soins oculaires dans le monde.",
         "cart_line_dynamic": "{{ type }} à Orbis Canada. Merci.",
         "remove": "Retirer",
-        "consent_label": "Je consens à ce que Rideau Zebra partage mes coordonnées avec Orbis Canada pour qu’elle puisse émettre un reçu fiscal pour mon don (dons de 20 $ et plus).",
-        "consent_label_cart": "Je consens à partager mes coordonnées pour un reçu fiscal (dès 20 $)",
+        "consent_label": "Je consens à ce que Rideau Zebra partage mes coordonnées avec Orbis Canada pour qu’elle puisse émettre un reçu fiscal pour mon don (dons de 20\u00a0$ et plus).",
+        "consent_label_cart": "Je consens à partager mes coordonnées pour un reçu fiscal (dès 20\u00a0$)",
         "consent_label_short": "Consentement pour reçu fiscal",
         "info_icon_label": "Plus d’infos",
         "consent_given": "Consentement pour reçu fiscal accordé",
@@ -2303,7 +2304,7 @@
       "title": "Nous soutenons Orbis Canada",
       "learn_more": "En savoir plus sur Orbis Canada",
       "description_paragraph_1": "Orbis Canada est un organisme international à but non lucratif. Avec ses partenaires locaux, il forme des professionnels des soins oculaires, renforce les établissements de santé, s’attaque aux obstacles à l’accès et soutient des soins qui sauvent la vue et changent des vies, là où ces soins sont souvent hors de portée.",
-      "description_paragraph_2": "Dans le monde, 1,1 milliard de personnes vivent avec une perte de vision, alors que 90 % des cas peuvent être traités ou évités. Chaque commande passée chez Rideau Zebra soutient la mission d’Orbis Canada\u00a0: un monde où tout le monde, partout, a accès aux soins des yeux nécessaires pour s’épanouir.",
+      "description_paragraph_2": "Dans le monde, 1,1 milliard de personnes vivent avec une perte de vision, alors que 90\u00a0% des cas peuvent être traités ou évités. Chaque commande passée chez Rideau Zebra soutient la mission d’Orbis Canada\u00a0: un monde où tout le monde, partout, a accès aux soins des yeux nécessaires pour s’épanouir.",
       "image_alt": "Des enfants qui sourient après avoir reçu des soins oculaires soutenus par Orbis Canada",
       "stat_1_value": "2,2\u00a0M+",
       "stat_1_label": "dépistages et examens de la vue en 2024",
@@ -2313,7 +2314,7 @@
       "stat_3_label": "paires de lunettes prescrites dans le monde"
     },
     "header": {
-      "top_bar_1_html": "Profitez de 5 % de rabais sur votre première commande avec le code\u00a0: <strong>ZEBRA5</strong>",
+      "top_bar_1_html": "Profitez de 5\u00a0% de rabais sur votre première commande avec le code\u00a0: <strong>ZEBRA5</strong>",
       "top_bar_2_html": "Appelez-nous <a href=\"tel:+14509129327\" class=\"underline\">(450) 912-9327<\/a>",
       "home": "Accueil",
       "catalog": "Catalogue",
@@ -2695,7 +2696,7 @@
         },
         "2": {
           "question": "Puis-je installer les stores moi-même?",
-          "answer": "Oui. L’installation se fait en deux étapes simples\u00a0: poser les supports, puis enclencher le store. Il vous faut une perceuse, un tournevis, un ruban à mesurer et un crayon; les supports, les vis et les chevilles sont dans la boîte. Vous préférez ne pas le faire? Nous l’installons pour 60 $ par store à Montréal, sur la Rive-Nord et sur la Rive-Sud."
+          "answer": "Oui. L’installation se fait en deux étapes simples\u00a0: poser les supports, puis enclencher le store. Il vous faut une perceuse, un tournevis, un ruban à mesurer et un crayon; les supports, les vis et les chevilles sont dans la boîte. Vous préférez ne pas le faire? Nous l’installons pour 60\u00a0$ par store à Montréal, sur la Rive-Nord et sur la Rive-Sud."
         },
         "3": {
           "question": "Vos stores sont-ils sécuritaires pour les enfants et les animaux?",

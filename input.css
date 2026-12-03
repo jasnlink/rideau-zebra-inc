@@ -606,6 +606,16 @@
             display: none !important;
         }
     }
+    /* Shopify's chat bubble sits over the bottom right corner: it steps out of an open drawer, whose footer button is
+       there, and rides above the phone's buy bar instead of covering its button */
+    html[data-rz-drawer-open] shopify-chat {
+        display: none !important;
+    }
+    @media (max-width: 1023px) {
+        html[data-rz-buy-bar] shopify-chat {
+            bottom: var(--rz-buy-bar-h, 0px) !important;
+        }
+    }
     /* The catalogue's desktop panel stays in view only where the whole card fits on screen */
     @media (min-width: 1024px) and (min-height: 1080px) {
         .rz-cat-panel {

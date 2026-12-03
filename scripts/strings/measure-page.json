@@ -64,7 +64,7 @@
     "unit": "Mesurer en",
     "tools": "Il vous faut un ruban à mesurer en acier (un ruban en tissu s’étire), un crayon et du papier.",
     "inside_title": "Montage intérieur",
-    "inside_text": "Le store se place dans le cadre, pour un fini net et intégré. Il demande 2 ¾ po (70 mm) de profondeur en haut; les stores zébrés Premium demandent 3 ½ po (90 mm).",
+    "inside_text": "Le store se place dans le cadre, pour un fini net et intégré. Il demande 2\u00a0¾\u00a0po (70\u00a0mm) de profondeur en haut; les stores zébrés Premium demandent 3\u00a0½\u00a0po (90\u00a0mm).",
     "outside_title": "Montage extérieur",
     "outside_text": "Le store se pose sur le cadrage autour de la fenêtre, un peu plus large que lui. Il convient à tous les cadres.",
     "step": "Étape {n}",
@@ -73,17 +73,17 @@
     "sill_hint": "Pas de rebord? Changez le choix «\u00a0En bas\u00a0» ci-dessus\u00a0: vous mesurerez à partir du bas plat du cadre.",
     "no_sill_hint": "Vous avez un rebord? Changez le choix «\u00a0En bas\u00a0» ci-dessus\u00a0: vous mesurerez à partir du rebord.",
     "steps": {
-      "measure_inside_depth": { "title": "Y a-t-il de la place en haut?", "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2 ¾ po (70 mm). Moins que ça? Choisissez un montage extérieur." },
+      "measure_inside_depth": { "title": "Y a-t-il de la place en haut?", "rule": "Mesurez de la fenêtre jusqu’au bord avant du cadre, sous le haut. Il faut au moins 2\u00a0¾\u00a0po (70\u00a0mm). Moins que ça? Choisissez un montage extérieur." },
       "measure_inside_width": { "title": "Mesurez la largeur trois fois", "rule": "En haut, au milieu et en bas, à l’intérieur du cadre. Notez les trois et commandez la plus étroite, pour que le store ne frotte jamais." },
       "measure_inside_height": { "title": "Mesurez la hauteur trois fois", "rule": "À gauche, au milieu et à droite, du rebord jusqu’au haut du cadre. Commandez la plus longue, pour que le store couvre toute la fenêtre." },
       "measure_inside_height_no_sill": { "title": "Mesurez la hauteur trois fois", "rule": "À gauche, au milieu et à droite, du bas plat du cadre jusqu’en haut. Commandez la plus longue, pour que le store couvre toute la fenêtre." },
-      "measure_outside_width": { "title": "Mesurez le cadrage d’un bord à l’autre", "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 po (5 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés." },
-      "measure_outside_height": { "title": "Mesurez depuis le haut du cadrage", "rule": "Du haut du cadrage jusqu’au haut du rebord. Ajoutez 2 po (5 cm), pour que le store repose sur le rebord une fois descendu." },
-      "measure_outside_height_no_sill": { "title": "Mesurez depuis le haut du cadrage", "rule": "Du haut du cadrage jusqu’à son bord inférieur. Ajoutez 2 po (5 cm), pour que le store couvre aussi le cadrage." },
-      "measure_patio_inside_depth": { "title": "Y a-t-il de la place en haut?", "rule": "Mesurez la profondeur sous le haut du cadre, du cadre de la porte jusqu’au bord avant. Un store standard demande au moins 2 ¾ po (7 cm), un store zébré Premium 3 ½ po (9 cm)." },
+      "measure_outside_width": { "title": "Mesurez le cadrage d’un bord à l’autre", "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2\u00a0po (5\u00a0cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés." },
+      "measure_outside_height": { "title": "Mesurez depuis le haut du cadrage", "rule": "Du haut du cadrage jusqu’au haut du rebord. Ajoutez 2\u00a0po (5\u00a0cm), pour que le store repose sur le rebord une fois descendu." },
+      "measure_outside_height_no_sill": { "title": "Mesurez depuis le haut du cadrage", "rule": "Du haut du cadrage jusqu’à son bord inférieur. Ajoutez 2\u00a0po (5\u00a0cm), pour que le store couvre aussi le cadrage." },
+      "measure_patio_inside_depth": { "title": "Y a-t-il de la place en haut?", "rule": "Mesurez la profondeur sous le haut du cadre, du cadre de la porte jusqu’au bord avant. Un store standard demande au moins 2\u00a0¾\u00a0po (7\u00a0cm), un store zébré Premium 3\u00a0½\u00a0po (9\u00a0cm)." },
       "measure_patio_inside_width": { "title": "Mesurez la largeur trois fois", "rule": "En haut, au milieu et en bas, juste au-dessus du plancher, à l’intérieur du cadre de porte. Commandez la plus étroite, pour que le store ne frotte jamais." },
       "measure_patio_inside_height": { "title": "Mesurez la hauteur trois fois", "rule": "À gauche, au milieu et à droite, du plancher jusqu’au haut du cadre. Commandez la plus courte, pour que le store dégage le plancher partout." },
-      "measure_patio_outside_width": { "title": "Mesurez le cadrage d’un bord à l’autre", "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2 po (5 cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés." },
+      "measure_patio_outside_width": { "title": "Mesurez le cadrage d’un bord à l’autre", "rule": "D’un bord extérieur du cadrage à l’autre. Ajoutez 2\u00a0po (5\u00a0cm) de chaque côté, pour que le store couvre le cadrage et que la lumière ne passe pas sur les côtés." },
       "measure_patio_outside_height": { "title": "Mesurez depuis le haut du cadrage", "rule": "Du haut du cadrage jusqu’au plancher. Commandez cette hauteur\u00a0: le store s’arrête au plancher." }
     }
   }
