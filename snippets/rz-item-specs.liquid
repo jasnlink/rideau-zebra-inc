@@ -1,7 +1,7 @@
 {%- comment -%}
   An item's details (templates/product.item.liquid): one row per field the owner filled among dimensions, weight,
   materials and care (rz_v2.* product metafields). No field filled, nothing renders: no heading, no empty row.
-  Weight is shown with its unit, with a decimal comma in French ("2,83 kg").
+  Weight is shown with its unit (snippets/rz-weight.liquid: "2,83 kg" in French, no ".0").
   Params: product
   Usage: {% render 'rz-item-specs', product: product %}
 {%- endcomment -%}
@@ -10,11 +10,9 @@
   assign weight_text = blank
   if f.weight != blank
     assign w = f.weight.value
-    assign weight_text = w.value | append: ''
-    if request.locale.iso_code == 'fr'
-      assign weight_text = weight_text | replace: '.', ','
-    endif
-    assign weight_text = weight_text | append: '&nbsp;' | append: w.unit
+    capture weight_text
+      render 'rz-weight', value: w.value, unit: w.unit
+    endcapture
   endif
   assign any = false
   if f.dimensions != blank or weight_text != blank or f.materials != blank or f.care != blank

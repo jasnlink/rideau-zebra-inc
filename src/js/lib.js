@@ -1,6 +1,6 @@
 import { visibleProperties } from './rz/properties.js';
 import { rememberCart } from "./analytics";
-import { clampQty, cartItems } from './rz/item.js';
+import { clampQty, cartItems, analyticsLines } from './rz/item.js';
 export function initAddCartAction() {
 
     const addCartActionElementList = document.querySelectorAll('[data-add-cart]');
@@ -247,31 +247,20 @@ export function initAddCartAction() {
                 return
             }
 
-            const gtagItems = []
-            let totalValue = 0
-
-            for (let pushId of pushIds) {
-                const itemInfoElement = document.querySelector('[data-info-variant-id="'+ pushId +'"]')
-                const infoSource = itemInfoElement || (sourceElement && sourceElement.getAttribute('data-info-variant-id') === pushId ? sourceElement : null)
-                if (infoSource) {
-                    gtagItems.push({
-                        item_id: infoSource.getAttribute('data-info-product-id'),
-                        item_name: infoSource.getAttribute('data-info-product-title'),
-                        item_brand: infoSource.getAttribute('data-info-product-vendor'),
-                        item_category: infoSource.getAttribute('data-info-product-collection'),
-                        item_variant: infoSource.getAttribute('data-info-variant-id'),
-                        price: infoSource.getAttribute('data-info-variant-price'),
-                        quantity: 1
-                    })
-                    totalValue += parseFloat(infoSource.getAttribute('data-info-variant-price'))
-                } else {
-                    gtagItems.push({
-                        item_id: pushId,
-                        quantity: 1
-                    })
+            // What the page knows of each variant added (snippets/product.section.info.liquid), at the quantity added
+            const infos = pushIds.map((pushId) => {
+                const infoSource = document.querySelector('[data-info-variant-id="'+ pushId +'"]') || (sourceElement && sourceElement.getAttribute('data-info-variant-id') === pushId ? sourceElement : null)
+                if (!infoSource) return { id: pushId }
+                return {
+                    id: infoSource.getAttribute('data-info-variant-id'),
+                    product_id: infoSource.getAttribute('data-info-product-id'),
+                    title: infoSource.getAttribute('data-info-product-title'),
+                    vendor: infoSource.getAttribute('data-info-product-vendor'),
+                    category: infoSource.getAttribute('data-info-product-collection'),
+                    price: infoSource.getAttribute('data-info-variant-price'),
                 }
-
-            }
+            })
+            const { items: gtagItems, value: totalValue } = analyticsLines(infos, formData.items.length ? formData.items[0].quantity : 1)
 
             const currencySource = document.querySelector('[data-info-variant-id]') || sourceElement
             gtag("event", "add_to_cart", {

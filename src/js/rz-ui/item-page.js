@@ -18,6 +18,7 @@ export function initItemPage() {
   const more = qtyBox.querySelector('[data-item-more]');
   const btn = document.querySelector('[data-overlay-listen] [data-add-cart-quantity]');
   const priceEl = document.querySelector('[data-product-display-price]');
+  const status = document.querySelector('[data-item-status]');
   const variants = readJSON('rz-item-variants');
   const fieldsets = Array.from(document.querySelectorAll('[data-item-option]'));
 
@@ -67,6 +68,8 @@ export function initItemPage() {
       // setBtnState (lib.js) puts disabled back from this when an add settles; the buy bar reads it too
       btn.dataset.itemUnavailable = String(s.unavailable);
       if (s.disabled !== null) btn.disabled = s.disabled;
+      // Says why the button is off when the picked options aren't sold together (empty hides it)
+      if (status) status.textContent = s.note;
     }
     if (variant && priceEl) {
       priceEl.setAttribute('data-product-display-price-cents', String(variant.price));

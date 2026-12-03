@@ -1,0 +1,30 @@
+{%- comment -%}
+  One blind collection as a card (the item page's "Works with"): its image, title, "From" price and a link.
+  The price is the lowest of its products (the first 50, Liquid's limit).
+  Params: collection
+  Usage: {% render 'rz-collection-card', collection: c %}
+{%- endcomment -%}
+{%- liquid
+  assign c = collection
+  assign img = c.featured_image | default: c.products.first.featured_image
+  assign from_cents = nil
+  for p in c.products limit: 50
+    if from_cents == nil or p.price_min < from_cents
+      assign from_cents = p.price_min
+    endif
+  endfor
+  assign price_slot = '{price' | append: '}'
+-%}
+<a href="{{ c.url }}" class="rz-card flex items-center gap-4 p-3 h-full hover:bg-surface-100 transition-colors">
+    {%- if img != blank -%}
+        <img src="{{ img | image_url: width: 160 }}" width="80" height="80" alt="" loading="lazy" class="w-20 h-20 rounded-md object-cover shrink-0">
+    {%- endif -%}
+    <span class="min-w-0 flex flex-col gap-1">
+        <span class="font-semibold leading-snug">{{ c.title }}</span>
+        {%- if from_cents != nil -%}
+            {%- capture from_price -%}{% render 'price', cents: from_cents %}{%- endcapture -%}
+            <span class="text-sm text-content-secondary">{{ 'your_windows.from' | t | replace: price_slot, from_price }}</span>
+        {%- endif -%}
+        <span class="text-sm rz-link">{{ 'item.see_blinds' | t }}</span>
+    </span>
+</a>

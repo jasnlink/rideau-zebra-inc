@@ -21,17 +21,8 @@
     <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 list-none">
         {%- for c in product.metafields.rz_v2.works_with.value -%}
             {%- if c.products_count > 0 -%}
-                {%- assign img = c.featured_image | default: c.products.first.featured_image -%}
                 <li class="min-w-0">
-                    <a href="{{ c.url }}" class="rz-card flex items-center gap-4 p-3 h-full hover:bg-surface-100 transition-colors">
-                        {%- if img != blank -%}
-                            <img src="{{ img | image_url: width: 160 }}" width="80" height="80" alt="" loading="lazy" class="w-20 h-20 rounded-md object-cover shrink-0">
-                        {%- endif -%}
-                        <span class="min-w-0 flex flex-col gap-1">
-                            <span class="font-semibold leading-snug">{{ c.title }}</span>
-                            <span class="text-sm rz-link">{{ 'item.see_blinds' | t }}</span>
-                        </span>
-                    </a>
+                    {% render 'rz-collection-card', collection: c %}
                 </li>
             {%- endif -%}
         {%- endfor -%}

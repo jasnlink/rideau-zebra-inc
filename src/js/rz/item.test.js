@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clampQty, addLabel, variantFor, optionState, cartItems, buttonState } from './item.js';
+import { clampQty, addLabel, variantFor, optionState, cartItems, buttonState, analyticsLines } from './item.js';
 
-const T = { add: 'Add to cart', add_qty: 'Add {n} to cart', sold_out: 'Sold out', unavailable_btn: 'Unavailable' };
+const T = { add: 'Add to cart', add_qty: 'Add {n} to cart', sold_out: 'Sold out', unavailable_btn: 'Unavailable', unavailable: 'Not available in this combination' };
 const V = [
   { id: 1, options: ['Blue', 'S'], available: true },
   { id: 2, options: ['Blue', 'M'], available: false },
@@ -34,15 +34,26 @@ test('cartItems sends the quantity for every id', () =>
   assert.deepEqual(cartItems(['12', 34], 2), [{ id: 12, quantity: 2 }, { id: 34, quantity: 2 }]));
 
 test('buttonState: a missing combination says Unavailable and can\'t be pressed', () => {
-  assert.deepEqual(buttonState(T, 2, null, false), { label: 'Unavailable', unavailable: true, disabled: true });
+  assert.deepEqual(buttonState(T, 2, null, false), { label: 'Unavailable', unavailable: true, disabled: true, note: 'Not available in this combination' });
 });
 test('buttonState: a sold-out variant says Sold out and can\'t be pressed', () => {
-  assert.deepEqual(buttonState(T, 1, V[1], false), { label: 'Sold out', unavailable: true, disabled: true });
+  assert.deepEqual(buttonState(T, 1, V[1], false), { label: 'Sold out', unavailable: true, disabled: true, note: '' });
 });
 test('buttonState: an available variant names the quantity', () => {
-  assert.deepEqual(buttonState(T, 3, V[0], false), { label: 'Add 3 to cart', unavailable: false, disabled: false });
+  assert.deepEqual(buttonState(T, 3, V[0], false), { label: 'Add 3 to cart', unavailable: false, disabled: false, note: '' });
 });
 test('buttonState: while an add is in progress the button\'s pressed state is left to the add', () => {
   assert.equal(buttonState(T, 3, V[0], true).disabled, null);
   assert.equal(buttonState(T, 3, null, true).disabled, null);
+});
+
+test('analyticsLines reports the quantity added and its value', () => {
+  const info = { id: '7', product_id: '1', title: 'Chair', vendor: 'RZ', category: 'Decor', price: '119' };
+  assert.deepEqual(analyticsLines([info], 4), {
+    items: [{ item_id: '1', item_name: 'Chair', item_brand: 'RZ', item_category: 'Decor', item_variant: '7', price: '119', quantity: 4 }],
+    value: 476,
+  });
+});
+test('analyticsLines keeps a line it knows nothing about, at the quantity, worth nothing', () => {
+  assert.deepEqual(analyticsLines([{ id: '9' }], 2), { items: [{ item_id: '9', quantity: 2 }], value: 0 });
 });

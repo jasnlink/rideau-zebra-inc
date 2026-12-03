@@ -1,0 +1,17 @@
+{%- comment -%}
+  A weight as the item page prints it: "2.83 kg", "2 kg"; French "2,83 kg" (no-break space before the unit, no ".0").
+  Params: value (number), unit (text, e.g. "kg")
+  Usage: {% render 'rz-weight', value: w.value, unit: w.unit %}
+{%- endcomment -%}
+{%- liquid
+  assign whole = value | round
+  if whole == value
+    assign out = whole | append: ''
+  else
+    assign out = value | append: ''
+  endif
+  if request.locale.iso_code == 'fr'
+    assign out = out | replace: '.', ','
+  endif
+  echo out | append: '&nbsp;' | append: unit
+-%}

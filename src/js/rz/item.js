@@ -21,7 +21,9 @@ export function addLabel(T, n, available) {
 export function buttonState(T, n, variant, busy) {
   const unavailable = !variant || !variant.available;
   const label = variant ? addLabel(T, n, variant.available) : T.unavailable_btn;
-  return { label, unavailable, disabled: busy ? null : unavailable };
+  // note: the line under the button saying why it can't be pressed ("Sold out" already says it on the button)
+  const note = variant ? '' : (T.unavailable || '');
+  return { label, unavailable, disabled: busy ? null : unavailable, note };
 }
 
 const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
@@ -43,4 +45,16 @@ export function optionState(variants, chosen, index, value) {
 // The cart/add.js lines: every id at the chosen quantity.
 export function cartItems(ids, quantity) {
   return ids.map((id) => ({ id: parseInt(id, 10), quantity }));
+}
+
+// Google Analytics' add_to_cart lines for what was added, at the quantity added. infos: per variant id, what the page
+// knows of it (snippets/product.section.info.liquid), or just { id } when it knows nothing.
+export function analyticsLines(infos, quantity) {
+  let value = 0;
+  const items = infos.map((i) => {
+    if (i.product_id == null) return { item_id: i.id, quantity };
+    value += parseFloat(i.price) * quantity;
+    return { item_id: i.product_id, item_name: i.title, item_brand: i.vendor, item_category: i.category, item_variant: i.id, price: i.price, quantity };
+  });
+  return { items, value };
 }
