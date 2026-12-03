@@ -24,29 +24,41 @@
         "description": {{ article.excerpt_or_content | strip_html | truncate: 160 | json }}
     }
 </script>
-<div class="rz-container pt-4 pb-24">
-    <div class="sm:w-10/12 mx-auto">
-        <div>
-            <picture>
-                {% assign image = article.image %}
-                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:1536px)" />
-                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:1280px)" />
-                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:1024px)" />
-                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:768px)" />
-                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:640px)" />
-                <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:0px)" />
-                <img src="{{ image | image_url: width: 1200 }}" alt="{{ image.alt }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" class="w-full h-auto rounded-md" />
-            </picture>
-        </div>
-        <div class="mt-4 text-center">
-            <a href="{{ blog.url }}" title="{{ 'blogs.article.back_to_blog' | t }}" class="rz-link text-lg">{{ 'blogs.article.back_to_blog' | t }}</a>
-        </div>
-        <div class="mt-8">
-            <h1 class="rz-h1">{{ article.title }}</h1>
-        </div>
-        <div class="mt-8 text-xl text-content">{{ article.content | replace: "<h2", '<h2 class="mt-6 mb-4 font-serif font-bold text-5xl"' | replace: "<h3", '<h3 class="mt-6 mb-4 font-serif font-bold text-3xl"' | replace: '<p', '<p class="mb-4"' | replace: '<a', '<a class="underline underline-offset-4"' }}</div>
+{%- comment -%}
+  An article: where it sits (Home / Blog), its title and date, the photo at a fixed shape, the text at a reading width
+  (styled by .rz-article in input.css), then three other articles and the "Shop the collection" band.
+{%- endcomment -%}
+<article class="rz-container rz-section-gap text-content">
+    <div class="max-w-3xl mx-auto">
+        <nav class="text-sm text-content-secondary" aria-label="Breadcrumb"><a href="{{ routes.root_url }}" class="hover:underline">{{ 'sections.header.home' | t }}</a> / <a href="{{ blog.url }}" class="hover:underline">{{ 'blogs.article.blog' | t }}</a></nav>
+        <h1 class="mt-3 rz-h1 text-balance">{{ article.title }}</h1>
+        <p class="mt-3 text-sm text-content-secondary"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time></p>
     </div>
-</div>
+    {%- if article.image -%}
+        {%- assign image = article.image -%}
+        <img src="{{ image | image_url: width: 1200 }}" srcset="{{ image | image_url: width: 600 }} 600w, {{ image | image_url: width: 1200 }} 1200w, {{ image | image_url: width: 1800 }} 1800w" sizes="(min-width: 1024px) 64rem, 100vw" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" class="mt-8 mx-auto w-full max-w-5xl aspect-[16/9] object-cover rounded-md bg-surface-200">
+    {%- endif -%}
+    <div class="mt-10 max-w-3xl mx-auto rz-article">{{ article.content }}</div>
+</article>
+
+{%- assign shown = 0 -%}
+{%- capture more -%}
+    {%- for other in blog.articles -%}
+        {%- if other.id == article.id -%}{%- continue -%}{%- endif -%}
+        {% render 'component.blog-card', article: other, tag: 'h3' %}
+        {%- assign shown = shown | plus: 1 -%}
+        {%- if shown == 3 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+{%- endcapture -%}
+{%- if shown > 0 -%}
+    <section class="rz-container pb-16 text-content" aria-labelledby="more-articles">
+        <div class="pt-10 border-t border-content-tertiary flex flex-wrap items-end justify-between gap-4">
+            <h2 id="more-articles" class="rz-h2">{{ 'blogs.article.more' | t }}</h2>
+            <a href="{{ blog.url }}" class="rz-link font-semibold">{{ 'templates.homepage.showcase_12.see_blog_button' | t }} <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{{ more }}</div>
+    </section>
+{%- endif -%}
 <div class="mt-12 relative">
     <div>
         {% assign image = 'product-showcase-wide-3.jpg' %}

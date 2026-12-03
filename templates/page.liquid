@@ -1,25 +1,11 @@
+{%- comment -%} About us has its own section (sections/rz-about-us.liquid), its words in the locales; other pages show their admin text. {%- endcomment -%}
+{%- if page.handle == 'about-us' -%}
+    {% section 'rz-about-us' %}
+{%- else -%}
 <div data-no-overlay class="rz-container rz-section-gap">
     <div class="w-full lg:w-3/5 mx-auto">
-        {% if page.handle == 'about-us' %}
-            <div class="mb-8">
-                {%- assign image = 'page-about-main.png' -%}
-                <picture>
-                    <source srcset="{{ image | asset_img_url: '1154x' }}" media="(min-width:1536px)" />
-                    <source srcset="{{ image | asset_img_url: '1018x' }}" media="(min-width:1280px)" />
-                    <source srcset="{{ image | asset_img_url: '868x' }}" media="(min-width:1024px)" />
-                    <source srcset="{{ image | asset_img_url: '1152x' }}" media="(min-width:768px)" />
-                    <source srcset="{{ image | asset_img_url: '896x' }}" media="(min-width:640px)" />
-                    <source srcset="{{ image | asset_img_url: '768x' }}" media="(min-width:0px)" />
-                    <img src="{{ image | asset_img_url: '768x' }}" alt="{{ image.alt }}" width="1000" height="811" loading="lazy" class="w-full h-auto rounded-md" />
-                </picture>
-            </div>
-        {% endif %}
         <h1 class="rz-h1">{{ page.title }}</h1>
         <div class="mt-8 text-lg space-y-4">{{ page.content }}</div>
-        {% if page.handle == 'about-us' %}
-            <div class="mt-24">
-                {% render 'component.cta-statement' %}
-            </div>
-        {% endif %}
     </div>
 </div>
+{%- endif -%}

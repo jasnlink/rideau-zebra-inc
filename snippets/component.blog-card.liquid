@@ -1,22 +1,22 @@
 {%- comment -%}
-  Blog article card: square photo with a dark overlay, the title and a "Read" ghost button.
+  Blog article card: a square photo, its title and date at the bottom over a dark gradient. The whole card is the link.
 
   Params:
     article      (required)
-    title_class  (optional) heading size, default 'rz-h3' ('rz-h4' in the overview strip)
+    title_class  (optional) heading size, default 'rz-h4' ('rz-h5' in the home strip)
+    tag          (optional) heading element, default 'h2' ('h3' under a section heading)
 
-  Usage: {% render 'component.blog-card', article: article %}
+  Usage: {% render 'component.blog-card', article: article, tag: 'h3' %}
 {%- endcomment -%}
-{%- assign card_title_class = title_class | default: 'rz-h3' -%}
-<a href="{{ article.url }}" title="{{ article.title }}" class="block">
-    <div class="aspect-square rounded-md overflow-hidden relative flex align-bottom">
-        <div class="absolute top-0 left-0 bottom-0 right-0">
-            <img src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt | escape }}" height="200" width="200" loading="lazy" class="w-full h-full object-cover" />
-        </div>
-        <div class="absolute top-0 left-0 right-0 bottom-0 bg-content opacity-40"></div>
-        <div class="relative my-12 mx-12 flex flex-col justify-between">
-            <div class="{{ card_title_class }} text-content-inverse">{{ article.title }}</div>
-            <div class="rz-btn-md rz-btn-ghost w-fit">{{ 'templates.homepage.showcase_12.read_button' | t }}</div>
-        </div>
-    </div>
+{%- assign card_title_class = title_class | default: 'rz-h4' -%}
+{%- assign card_tag = tag | default: 'h2' -%}
+<a href="{{ article.url }}" class="group block relative aspect-square rounded-md overflow-hidden bg-surface-200 rz-focus">
+    {%- if article.image -%}
+        <img src="{{ article.image | image_url: width: 800 }}" srcset="{{ article.image | image_url: width: 500 }} 500w, {{ article.image | image_url: width: 800 }} 800w, {{ article.image | image_url: width: 1200 }} 1200w" sizes="(min-width: 1024px) 33vw, 100vw" alt="" width="800" height="800" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]">
+    {%- endif -%}
+    <span class="absolute inset-0 bg-gradient-to-t from-content/85 via-content/40 to-transparent" aria-hidden="true"></span>
+    <span class="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-col gap-2">
+        <{{ card_tag }} class="{{ card_title_class }} text-content-inverse text-balance line-clamp-4 group-hover:underline underline-offset-4">{{ article.title }}</{{ card_tag }}>
+        <time class="text-sm text-content-inverse/80" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time>
+    </span>
 </a>

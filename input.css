@@ -334,6 +334,54 @@
         @apply text-sm font-medium uppercase tracking-wide text-content-secondary;
     }
 
+    /* An article's text from admin (templates/article.liquid): the site's heading sizes, a reading width set by the
+       caller, and room between blocks. */
+    .rz-article {
+        @apply text-lg font-light leading-relaxed text-content;
+    }
+    .rz-article > * + * {
+        @apply mt-5;
+    }
+    .rz-article h2 {
+        @apply rz-h3 mt-12;
+    }
+    .rz-article h3 {
+        @apply rz-h4 mt-10;
+    }
+    .rz-article h4 {
+        @apply rz-h5 mt-8;
+    }
+    .rz-article :is(h2, h3, h4) + * {
+        @apply mt-3;
+    }
+    .rz-article :is(strong, b) {
+        @apply font-semibold;
+    }
+    .rz-article a {
+        @apply rz-link;
+    }
+    .rz-article ul {
+        @apply list-disc pl-6;
+    }
+    .rz-article ol {
+        @apply list-decimal pl-6;
+    }
+    .rz-article li + li {
+        @apply mt-2;
+    }
+    .rz-article img {
+        @apply rounded-md mx-auto h-auto;
+    }
+    .rz-article blockquote {
+        @apply border-l-2 border-brand-500 pl-4 italic;
+    }
+    .rz-article table {
+        @apply w-full text-base;
+    }
+    .rz-article :is(th, td) {
+        @apply border-b border-content-light py-2 pr-4 text-left align-top;
+    }
+
     /* ----------------------------------------------------------
        LINKS
        ---------------------------------------------------------- */
