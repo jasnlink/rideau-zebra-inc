@@ -3,11 +3,11 @@
 import { createStore } from '../rz/store.js';
 import { parseLength, formatLength, toInches } from '../rz/units.js';
 import { widthToMake, heightToMake, expertToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN, CURTAIN, CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
-import { guideFor, stepRows } from '../rz/guides.js';
+import { guideFor, stepRows, stepAnnouncement, stepRowLook } from '../rz/guides.js';
 import { drawerWords } from '../rz/drawer-words.js';
 import { othersOfKind, curtainFrom, blindFrom, curtainCandidates, blindCandidates } from '../rz/same-window.js';
 import { screensFor, resumeAt, nextAfter, unitLocked, startScreen } from '../rz/flow.js';
-import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, quickNameProblems } from '../rz/naming.js';
+import { ROOM_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, quickNameProblems, cardName } from '../rz/naming.js';
 import { lineProperties } from '../rz/properties.js';
 import { expertNameRivals, editBlock } from '../rz/expert.js';
 import { planAdd, restoreItems } from '../rz/cart-pairs.js';
@@ -130,27 +130,45 @@ function guidedBody(sc) {
   return '<div class="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-10 lg:gap-y-0 lg:items-start">' +
     `<div class="lg:col-start-2">${sc.head}</div>` +
     '<div class="lg:col-start-1 lg:row-start-1 lg:row-span-4 w-full max-w-xl mx-auto lg:max-w-none" data-guide></div>' +
-    '<ol class="flex flex-col gap-1 -mx-1 lg:-mx-3 lg:mt-4 lg:col-start-2" data-steps-list aria-live="polite"></ol>' +
+    '<div class="lg:mt-4 lg:col-start-2" data-steps><ol class="flex flex-col gap-1 -mx-1 lg:-mx-3" data-steps-list></ol>' +
+    '<p class="sr-only" aria-live="polite" data-steps-now></p></div>' +
     `<div class="lg:col-start-2 lg:mt-2">${sc.body}<div class="hidden lg:block mt-8" data-next-col>${sc.foot || ''}</div></div>` +
     '</div>';
 }
 const ICON_TICK = ICON_CHECK.replace('w-4 h-4 shrink-0 mt-0.5', 'w-3.5 h-3.5');
 // The guide's steps beside its picture: done ticked, the current one with its line, the rest to come. A step's row
-// plays that step.
+// plays that step. The rows are drawn once per guide and only their look changes as it plays, so a row that has focus
+// keeps it; one hidden line says the current step to a screen reader.
 function drawSteps(id, unit, current) {
   const list = els.body.querySelector('[data-steps-list]');
   const words = guidesData().guides[id];
   if (!list || !words) return;
-  const show = (guidesData().player || {}).show || 'Show step {n}: {label}';
-  list.innerHTML = stepRows(words.steps, words.values, unit, current).map((r) => {
-    const dot = r.state === 'done' ? `<span class="w-6 h-6 shrink-0 rounded-full bg-content text-content-inverse flex items-center justify-center">${ICON_TICK}</span>`
-      : `<span class="w-6 h-6 shrink-0 rounded-full border text-xs flex items-center justify-center ${r.state === 'now' ? 'border-brand-600 text-brand-600 bg-surface-white font-semibold' : 'border-content-light text-content-secondary'}">${r.n}</span>`;
-    const name = `<span class="pt-0.5 ${r.state === 'now' ? 'font-semibold' : r.state === 'done' ? 'font-medium' : 'text-content-secondary'}">${esc(r.name)}</span>`;
-    return `<li class="rounded-lg px-3 py-2 ${r.state === 'now' ? 'bg-brand-50' : ''}">` +
-      `<button type="button" class="w-full flex gap-3 text-left rz-focus" data-show-step="${r.n - 1}" aria-label="${esc(show.replace('{n}', r.n).replace('{label}', r.name))}">${dot}${name}</button>` +
-      (r.line ? `<p class="mt-0.5 pl-9 text-sm">${esc(r.line)}</p>` : '') + '</li>';
-  }).join('');
-  list.querySelectorAll('[data-show-step]').forEach((b) => b.addEventListener('click', () => player && player.show(+b.getAttribute('data-show-step'))));
+  const rows = stepRows(words.steps, words.values, unit, current);
+  const key = `${id}|${unit}`;
+  if (list.dataset.key !== key) {
+    const show = (guidesData().player || {}).show || 'Show step {n}: {label}';
+    list.innerHTML = rows.map((r) => '<li>' +
+      `<button type="button" class="w-full flex gap-3 text-left rz-focus" data-show-step="${r.n - 1}" aria-label="${esc(show.replace('{n}', r.n).replace('{label}', r.name))}"><span data-dot></span><span data-name>${esc(r.name)}</span></button>` +
+      '<p class="mt-0.5 pl-9 text-sm" data-line hidden></p></li>').join('');
+    list.dataset.key = key;
+    list.querySelectorAll('[data-show-step]').forEach((b) => b.addEventListener('click', () => player && player.show(+b.getAttribute('data-show-step'))));
+  }
+  rows.forEach((r, i) => {
+    const li = list.children[i], look = stepRowLook(r.state);
+    if (!li) return;
+    li.className = look.row;
+    const btn = li.querySelector('[data-show-step]');
+    if (look.current) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
+    const dot = li.querySelector('[data-dot]');
+    dot.className = look.dot;
+    dot.innerHTML = look.tick ? ICON_TICK : String(r.n);
+    li.querySelector('[data-name]').className = look.name;
+    const line = li.querySelector('[data-line]');
+    line.textContent = r.line || '';
+    line.hidden = !r.line;
+  });
+  const now = els.body.querySelector('[data-steps-now]');
+  if (now) now.textContent = stepAnnouncement(rows);
 }
 // The last frame of a guide (the blind in place), as a picture for a choice tile.
 function drawLastFrames() {
@@ -296,9 +314,8 @@ const SCREENS = {
           const [depth] = parsedFields('depth-', 1);
           if (depth != null) save({ depth });
           else state.draft.depth = depth;
-          renderKeepFocus();
         };
-        els.body.querySelectorAll('[data-field^="depth-"]').forEach((i) => i.addEventListener('change', onInput));
+        els.body.querySelectorAll('[data-field^="depth-"]').forEach((i) => i.addEventListener('change', () => { onInput(); renderSoon(); }));
         const out = els.body.querySelector('[data-outside]');
         if (out) out.addEventListener('click', () => { save({ mount: 'outside', depth: null }); go('width'); });
         onNext(() => {
@@ -348,7 +365,7 @@ const SCREENS = {
             save({ source: 'guided', readings: readingsNow, width: checkSize({ width: w.value, unit: u, kind }).length ? null : w.value });
           } else { state.draft.readings = readingsNow; state.draft.width = null; }
         };
-        els.body.querySelectorAll('[data-field^="width-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderKeepFocus(); }));
+        els.body.querySelectorAll('[data-field^="width-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderSoon(); }));
         onNext(() => {
           commit();
           if (state.draft.width != null) go('height'); else { state.tried = true; renderKeepFocus(); }
@@ -407,7 +424,7 @@ const SCREENS = {
             save({ source: 'guided', readings: readingsNow, sill: patio || curtain ? null : sill, height: checkSize({ height: h.value, unit: u, kind }).length ? null : h.value });
           } else { state.draft.readings = readingsNow; state.draft.height = null; }
         };
-        els.body.querySelectorAll('[data-field^="height-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderKeepFocus(); }));
+        els.body.querySelectorAll('[data-field^="height-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderSoon(); }));
         onNext(() => {
           commit();
           if (state.draft.height != null) go('name'); else { state.tried = true; renderKeepFocus(); }
@@ -468,6 +485,12 @@ function render() {
   if (sc.guide) playGuide(els.body.querySelector('[data-guide]'), sc.guide);
 }
 
+// Re-render after a field changes, once focus has settled: a field left with Tab has handed focus to the next one,
+// which is the one kept. Skipped if the screen moved on meanwhile (a tap on Next).
+function renderSoon() {
+  const screen = state.screen;
+  setTimeout(() => { if (state.screen === screen) renderKeepFocus(); });
+}
 // Re-render after a field changes, keeping the guide playing and focus where it was.
 function renderKeepFocus() {
   const fn = SCREENS[state.screen];
@@ -481,7 +504,7 @@ function renderKeepFocus() {
   if (guide && newGuide) newGuide.replaceWith(guide);
   // The step list and, when it hasn't changed, the desktop Next stay the same nodes: a click on Next that blurred a
   // field lands on the button it started on.
-  const steps = els.body.querySelector('[data-steps-list]'), newSteps = tmp.querySelector('[data-steps-list]');
+  const steps = els.body.querySelector('[data-steps]'), newSteps = tmp.querySelector('[data-steps]');
   if (steps && newSteps) newSteps.replaceWith(steps);
   const next = els.body.querySelector('[data-next-col]'), newNext = tmp.querySelector('[data-next-col]');
   if (newNext) {
@@ -889,9 +912,9 @@ registerScreen('quick', () => {
     const problems = b.problems ? b.problems.map(problem).join('') : '';
     const [wl, hl] = labelsFor(b);
     // One card per window: its name as typed (or "Window 2") and, with two or more, where it is in the list.
-    const name = b.room ? displayName({ room: b.room, which: b.which || '' }) : fmt(T.window_n, { n: i + 1 });
+    const name = cardName(b, i, T.window_n);
     return `<section class="mt-4 rounded-xl border border-content-light bg-surface-white overflow-hidden shadow-sm">` +
-      `<h3 class="flex items-baseline justify-between gap-3 px-4 sm:px-5 py-3 bg-surface-50 border-b border-content-light"><span class="font-serif font-bold text-xl min-w-0">${esc(name)}</span>` +
+      `<h3 class="flex items-baseline justify-between gap-3 px-4 sm:px-5 py-3 bg-surface-50 border-b border-content-light"><span class="font-serif font-bold text-xl min-w-0" data-qname="${i}">${esc(name)}</span>` +
       (q.length > 1 ? `<span class="shrink-0 text-sm text-content-secondary">${esc(fmt(T.window_of, { n: i + 1, total: q.length }))}</span>` : '') + `</h3>` +
       `<div class="p-4 sm:p-5 flex flex-col gap-4"><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${roomCtl}${whichCtl}${coversCtl}</div>` +
       `<div>${mount}</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-3 items-end">${box('w', i, wl, b.w)}${box('h', i, hl, b.h)}${b.mount === 'inside' ? box('d', i, T.depth, b.d) : `<span class="text-xs text-content-secondary pb-3">${esc(T.no_depth)}</span>`}</div>` +
@@ -926,9 +949,12 @@ registerScreen('quick', () => {
         });
         else el.addEventListener('change', () => {
           if (k === 'room' && el.value === N.other) { q[i].roomOther = true; q[i].room = ''; render(); return; }
+          if (k === 'covers') { set(i, 'covers', el.value === T.patio ? 'patio' : 'window'); render(); return; }
           if (k === 'room-text') set(i, 'room', el.value.trim());
-          else if (k === 'covers') { set(i, 'covers', el.value === T.patio ? 'patio' : 'window'); render(); return; }
           else set(i, k, el.value);
+          // The card's header follows its room and which, changed in place so focus stays on the field.
+          const head = els.body.querySelector(`[data-qname="${i}"]`);
+          if (head) head.textContent = cardName(q[i], i, T.window_n);
         });
       });
       // Switching what the numbers mean (or their unit) makes the last Save's complaints stale: they go until the next.

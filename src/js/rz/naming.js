@@ -55,3 +55,8 @@ export function quickNameProblems(blocks, windows) {
     return problem;
   });
 }
+
+// An expert-entry card's header: the window's name once it has a room, until then its place ("Window 2").
+export function cardName({ room, which }, i, windowN) {
+  return room ? displayName({ room, which: which || '' }) : windowN.replace('{n}', i + 1);
+}

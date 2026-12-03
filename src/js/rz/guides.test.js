@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { guideFor, installGuides, fillValues, stepRows } from './guides.js';
+import { guideFor, installGuides, fillValues, stepRows, stepAnnouncement, stepRowLook } from './guides.js';
 
 const g = (covers, mount, screen, sill = true) => guideFor({ covers, mount, sill, screen });
 
@@ -72,4 +72,24 @@ test('step rows follow the unit', () => {
 });
 test('step rows at the end (reduced motion): the last is now, the rest done', () => {
   assert.deepEqual(stepRows(STEPS, VALUES, 'in', 2).map((r) => r.state), ['done', 'done', 'now']);
+});
+
+// The step list is drawn once per guide; on each step only its look changes, and one live line says the current step.
+const LIST_STEPS = [{ label: 'Find the trim', text: 'Look at the frame.' }, { label: 'Order the total width', text: 'The trim plus {extra} on each side.' }];
+const LIST_VALUES = { extra: { in: '2 in', cm: '5 cm' } };
+test('the live line says the current step and its line', () => {
+  assert.equal(stepAnnouncement(stepRows(LIST_STEPS, LIST_VALUES, 'cm', 1)), 'Order the total width. The trim plus 5 cm on each side.');
+  assert.equal(stepAnnouncement(stepRows(LIST_STEPS, LIST_VALUES, 'in', 0)), 'Find the trim. Look at the frame.');
+});
+test('a step row looks like its state, and only the current one is current', () => {
+  const now = stepRowLook('now'), done = stepRowLook('done'), next = stepRowLook('next');
+  assert.equal(now.current, true);
+  assert.equal(done.current, false);
+  assert.equal(next.current, false);
+  assert.equal(done.tick, true);
+  assert.equal(now.tick, false);
+  assert.match(now.row, /bg-brand-50/);
+  assert.doesNotMatch(next.row, /bg-brand-50/);
+  assert.match(now.name, /font-semibold/);
+  assert.match(next.name, /text-content-secondary/);
 });

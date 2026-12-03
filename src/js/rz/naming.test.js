@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ROOM_PICKS, WHICH_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms } from './naming.js';
+import { ROOM_PICKS, WHICH_PICKS, whichPicksFor, displayName, whichTaken, nameIsFree, roomCounts, typedRooms, cardName } from './naming.js';
 
 const W = (id, room, which = '') => ({ id, room, which });
 
@@ -52,4 +52,11 @@ test('editing one window leaves it out of the name check', async () => {
   const others = saved.filter((w) => w.id !== 'w_1');
   assert.deepEqual(quickNameProblems([{ room: 'Bedroom', which: '' }], others), [null]);
   assert.deepEqual(quickNameProblems([{ room: 'Office', which: '' }], others), ['which'], 'another window’s name is still taken');
+});
+
+// An expert-entry card's header: the window's name once it has a room, until then "Window 2".
+test('a card is named by its room, or by its place until it has one', () => {
+  assert.equal(cardName({ room: 'Salon', which: '' }, 0, 'Fenêtre {n}'), 'Salon');
+  assert.equal(cardName({ room: 'Salon', which: 'Gauche' }, 0, 'Fenêtre {n}'), 'Salon, gauche');
+  assert.equal(cardName({ room: '', which: 'Gauche' }, 1, 'Fenêtre {n}'), 'Fenêtre 2');
 });

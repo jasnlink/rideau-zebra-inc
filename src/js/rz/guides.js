@@ -39,3 +39,23 @@ export function stepRows(steps, values, unit, current) {
     state: i < current ? 'done' : i === current ? 'now' : 'next',
   }));
 }
+
+// What the live line under the list says: the current step's name and its line.
+export function stepAnnouncement(rows) {
+  const r = rows.find((x) => x.state === 'now');
+  return r ? `${r.name}. ${r.line}` : '';
+}
+
+// How a step row looks in each state (classes for the row, its circle and its name). The list is drawn once per guide
+// and only these change as the guide plays, so a row that has focus keeps it.
+const DOT = 'w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs';
+export function stepRowLook(state) {
+  const now = state === 'now', done = state === 'done';
+  return {
+    current: now,
+    tick: done,
+    row: `rounded-lg px-3 py-2${now ? ' bg-brand-50' : ''}`,
+    dot: `${DOT} ${done ? 'bg-content text-content-inverse' : now ? 'border border-brand-600 text-brand-600 bg-surface-white font-semibold' : 'border border-content-light text-content-secondary'}`,
+    name: `pt-0.5 ${now ? 'font-semibold' : done ? 'font-medium' : 'text-content-secondary'}`,
+  };
+}
