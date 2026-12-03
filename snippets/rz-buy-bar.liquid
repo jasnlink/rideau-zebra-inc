@@ -7,10 +7,20 @@
   flow's own words. A color is a real link to that color's product; the measured windows come along.
   Colors: the same set and order as component.color-selector (the color-group: tag). Desktop names the current one
   and shows up to six more; past that, five and "+N". Phones fit four; past that, the current, two more and "+N".
+  Item pages (templates/product.item.liquid): no star rating (the store's reviews are not this item's), the region is
+  "Order this item", the label is the item page's own; src/js/rz-ui/item-page.js keeps it at the chosen quantity.
   Params: part ('top' | 'bottom'), product
   Usage: {% render 'rz-buy-bar', part: 'top', product: product %}
 {%- endcomment -%}
 {%- liquid
+  assign item_page = false
+  if template.suffix == 'item'
+    assign item_page = true
+  endif
+  assign region_label = 'buy_bar.region' | t
+  if item_page
+    assign region_label = 'item.region' | t
+  endif
   assign windows = false
   assign curtain = false
   for tag in product.tags
@@ -51,6 +61,9 @@
       render 'price', cents: product.selected_or_first_available_variant.price
     endcapture
     assign bar_label = 'products.product.add_to_cart' | t
+    if item_page
+      assign bar_label = 'item.add' | t
+    endif
   endif
 
   comment
@@ -81,16 +94,18 @@
 
 {%- if part == 'top' -%}
   {% render 'rz-buy-bar-strings' %}
-  <div data-buy-bar="top" data-from-cents="{{ product.selected_or_first_available_variant.price }}" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="absolute inset-x-0 top-full z-20 border-b border-content-light bg-surface-50/95 backdrop-blur shadow-[0_8px_16px_-12px_rgba(28,25,23,0.35)]">
+  <div data-buy-bar="top" data-from-cents="{{ product.selected_or_first_available_variant.price }}" hidden role="region" aria-label="{{ region_label | escape }}" class="absolute inset-x-0 top-full z-20 border-b border-content-light bg-surface-50/95 backdrop-blur shadow-[0_8px_16px_-12px_rgba(28,25,23,0.35)]">
     <div class="rz-container py-2.5 flex items-center gap-3 xl:gap-5">
       <div class="hidden xl:flex flex-[0_1_auto] min-w-[120px] max-w-[300px] items-center gap-3">
         {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 88, height: 88, crop: 'center' | image_tag: alt: '', width: 44, height: 44, loading: 'lazy', class: 'h-11 w-11 shrink-0 rounded-md object-cover bg-surface-200' }}{%- endif -%}
         <div class="min-w-0">
           <p title="{{ short_name | escape }}" class="font-serif font-bold text-base leading-tight truncate">{{ short_name }}</p>
+          {%- unless item_page -%}
           {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
           {%- assign review_count = review_count | strip | plus: 0 -%}
           {%- assign review_label = 'products.reviews.review_count' | t: count: review_count -%}
           <div class="mt-0.5 whitespace-nowrap">{% render 'component.star-rating', rating: 5.0, label: review_label, size_class: 'h-3 w-3', text_class: 'text-[13px]' %}</div>
+          {%- endunless -%}
         </div>
       </div>
       {%- if count > 0 -%}
@@ -139,7 +154,7 @@
     {%- endif -%}
   </div>
 {%- else -%}
-  <div data-buy-bar="bottom" data-from-cents="{{ product.selected_or_first_available_variant.price }}" hidden role="region" aria-label="{{ 'buy_bar.region' | t }}" class="fixed inset-x-0 bottom-0 z-30 border-t border-content-light bg-surface-50/95 backdrop-blur shadow-[0_-8px_16px_-12px_rgba(28,25,23,0.35)] pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
+  <div data-buy-bar="bottom" data-from-cents="{{ product.selected_or_first_available_variant.price }}" hidden role="region" aria-label="{{ region_label | escape }}" class="fixed inset-x-0 bottom-0 z-30 border-t border-content-light bg-surface-50/95 backdrop-blur shadow-[0_-8px_16px_-12px_rgba(28,25,23,0.35)] pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))]">
     {%- if count > 0 -%}
       <div id="bb-tray-bottom" data-bb-tray hidden class="absolute inset-x-0 bottom-full px-4 pt-3.5 pb-4 border-t border-content-light bg-surface-white shadow-[0_-12px_24px_-12px_rgba(28,25,23,0.35)]">
         <div class="flex items-center justify-between gap-3">

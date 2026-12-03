@@ -70,6 +70,8 @@ export function initItemPage() {
     }
     if (variant) updateCharityDonationAmounts(variant.price * qty);
     paintPills();
+    // The buy bar (src/js/rz-ui/buy-bar.js) re-reads the button's words and shows this variant's price
+    document.dispatchEvent(new CustomEvent('rz:buy-state', { detail: Object.assign({ windows: false, phase: 'idle' }, variant ? { fromCents: variant.price } : {}) }));
   }
 
   function setQty(value) { qty = clampQty(value); paint(); }

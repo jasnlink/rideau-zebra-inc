@@ -57,6 +57,8 @@ export function initBuyBar() {
 
   // ── Words: from the windows module's state
   function render(s) {
+    // The main button's words can change (an item page's quantity: "Add 3 to cart"); the bar says the same
+    if (mainBtn) T.add_to_cart = (mainBtn.querySelector('[data-add-state="default"]') || mainBtn).textContent.trim();
     view = buyView(s, T, formatMoney);
     const busy = view.state === 'adding';
     bars.forEach((bar) => {

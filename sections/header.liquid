@@ -39,7 +39,7 @@
         </div>
     </nav>
     {% if request.page_type == 'product' %}
-        {%- if template.suffix == 'v2' -%}
+        {%- if template.suffix == 'v2' or template.suffix == 'item' -%}
             {% render 'rz-buy-bar', part: 'top', product: product %}
         {%- else -%}
             {% render 'product.component.purchase-overlay' %}
