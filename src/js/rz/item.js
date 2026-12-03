@@ -16,6 +16,14 @@ export function addLabel(T, n, available) {
   return n > 1 ? String(T.add_qty).replace('{n}', n) : T.add;
 }
 
+// The add button for a variant (null: a combination that isn't sold) at quantity n. While an add is in progress
+// (busy) its pressed state belongs to the add (lib.js setBtnState): disabled is null, leave it alone.
+export function buttonState(T, n, variant, busy) {
+  const unavailable = !variant || !variant.available;
+  const label = variant ? addLabel(T, n, variant.available) : T.unavailable_btn;
+  return { label, unavailable, disabled: busy ? null : unavailable };
+}
+
 const same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 
 // The variant whose options are exactly the chosen ones, or null when that combination isn't sold.

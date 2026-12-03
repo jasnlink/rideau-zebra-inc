@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clampQty, addLabel, variantFor, optionState, cartItems } from './item.js';
+import { clampQty, addLabel, variantFor, optionState, cartItems, buttonState } from './item.js';
 
-const T = { add: 'Add to cart', add_qty: 'Add {n} to cart', sold_out: 'Sold out' };
+const T = { add: 'Add to cart', add_qty: 'Add {n} to cart', sold_out: 'Sold out', unavailable_btn: 'Unavailable' };
 const V = [
   { id: 1, options: ['Blue', 'S'], available: true },
   { id: 2, options: ['Blue', 'M'], available: false },
@@ -32,3 +32,17 @@ test('optionState marks a missing combination', () => {
 });
 test('cartItems sends the quantity for every id', () =>
   assert.deepEqual(cartItems(['12', 34], 2), [{ id: 12, quantity: 2 }, { id: 34, quantity: 2 }]));
+
+test('buttonState: a missing combination says Unavailable and can\'t be pressed', () => {
+  assert.deepEqual(buttonState(T, 2, null, false), { label: 'Unavailable', unavailable: true, disabled: true });
+});
+test('buttonState: a sold-out variant says Sold out and can\'t be pressed', () => {
+  assert.deepEqual(buttonState(T, 1, V[1], false), { label: 'Sold out', unavailable: true, disabled: true });
+});
+test('buttonState: an available variant names the quantity', () => {
+  assert.deepEqual(buttonState(T, 3, V[0], false), { label: 'Add 3 to cart', unavailable: false, disabled: false });
+});
+test('buttonState: while an add is in progress the button\'s pressed state is left to the add', () => {
+  assert.equal(buttonState(T, 3, V[0], true).disabled, null);
+  assert.equal(buttonState(T, 3, null, true).disabled, null);
+});

@@ -2717,6 +2717,7 @@
     "add_qty": "Add {n} to cart",
     "sold_out": "Sold out",
     "unavailable": "Not available in this combination",
+    "unavailable_btn": "Unavailable",
     "promise": "Free shipping across Canada · Free pickup in Montreal or Longueuil · 30-day returns",
     "specs_title": "Details",
     "dimensions": "Dimensions",

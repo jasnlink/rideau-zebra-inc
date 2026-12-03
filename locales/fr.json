@@ -2724,6 +2724,7 @@
     "add_qty": "Ajouter {n} au panier",
     "sold_out": "Épuisé",
     "unavailable": "Pas offert dans cette combinaison",
+    "unavailable_btn": "Indisponible",
     "promise": "Livraison gratuite partout au Canada · Ramassage gratuit à Montréal ou à Longueuil · Retours sous 30\u00a0jours",
     "specs_title": "Détails",
     "dimensions": "Dimensions",

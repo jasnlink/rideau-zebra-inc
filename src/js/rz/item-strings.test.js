@@ -22,3 +22,11 @@ test('the French item words follow the store’s typography', () => {
   assert.equal(fr.item.add, 'Ajouter au panier');
   assert.ok(fr.item.promise.includes('30 jours'));
 });
+
+test('the add button has a short word for a combination that isn’t sold (one line at 375 px)', () => {
+  for (const L of [en, fr]) {
+    assert.ok(L.item.unavailable_btn, 'item.unavailable_btn');
+    assert.ok(L.item.unavailable_btn.length <= L.item.add.length, L.item.unavailable_btn);
+  }
+  assert.match(readFileSync(new URL('../../../snippets/rz-item-strings.liquid', import.meta.url), 'utf8'), /"unavailable_btn":\{\{ 'item\.unavailable_btn' \| t \| json \}\}/);
+});

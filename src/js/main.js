@@ -35,8 +35,8 @@ window.addEventListener('DOMContentLoaded', (event) => {
     safely(initMeasurePage);
     safely(initInstallPage);
     safely(initCatalogue);
-    safely(initItemPage); // before initBuyBar: the bar copies the main button's label
     safely(initBuyBar); // after initYourWindows: it reads RZYourWindows' first state
+    safely(initItemPage); // after initBuyBar: its first state reaches the bar (sold out, the variant's price)
     initAddCartAction();
     initCharityDonation();
     initAnalytics();

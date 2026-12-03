@@ -76,7 +76,11 @@ export function initBuyBar() {
       set('[data-bb-short]', view.short);
       bar.querySelectorAll('[data-bb-icon]').forEach((el) => { el.innerHTML = view.action === 'add' || view.state === 'adding' ? CART : RULER; el.hidden = busy; });
       bar.querySelectorAll('[data-bb-spinner]').forEach((el) => { el.hidden = !busy; });
-      bar.querySelectorAll('[data-bb-action]').forEach((el) => el.setAttribute('aria-busy', busy ? 'true' : 'false'));
+      bar.querySelectorAll('[data-bb-action]').forEach((el) => {
+        el.setAttribute('aria-busy', busy ? 'true' : 'false');
+        // Item pages: sold out or not sold in this combination, like the main button (src/js/rz-ui/item-page.js)
+        el.disabled = !!mainBtn && mainBtn.dataset.itemUnavailable === 'true';
+      });
     });
   }
   const fromCents = Number(bars[0].getAttribute('data-from-cents')) || 0;

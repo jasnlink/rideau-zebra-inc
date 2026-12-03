@@ -4750,10 +4750,6 @@ html[data-units="in"] .u-cm {
   padding-top: 2.5rem;
 }
 
-.pt-12 {
-  padding-top: 3rem;
-}
-
 .pt-16 {
   padding-top: 4rem;
 }
@@ -6048,6 +6044,10 @@ html[data-rz-drawer-open] shopify-chat {
   outline-color: #6366f1;
 }
 
+.disabled\:pointer-events-none:disabled {
+  pointer-events: none;
+}
+
 .disabled\:border-content-subtle:disabled {
   --tw-border-opacity: 1;
   border-color: rgb(214 211 209 / var(--tw-border-opacity));
@@ -6061,6 +6061,10 @@ html[data-rz-drawer-open] shopify-chat {
 .disabled\:text-content-tertiary:disabled {
   --tw-text-opacity: 1;
   color: rgb(168 162 158 / var(--tw-text-opacity));
+}
+
+.disabled\:opacity-50:disabled {
+  opacity: 0.5;
 }
 
 .group[open] .group-open\:rotate-45 {
@@ -6587,14 +6591,6 @@ html[data-rz-drawer-open] shopify-chat {
     padding-right: 3rem;
   }
 
-  .md\:pb-32 {
-    padding-bottom: 8rem;
-  }
-
-  .md\:pt-24 {
-    padding-top: 6rem;
-  }
-
   .md\:text-start {
     text-align: start;
   }
@@ -7056,13 +7052,6 @@ html[data-rz-drawer-open] shopify-chat {
   .xl\:px-6 {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
-  }
-}
-
-@media (min-width: 1536px) {
-  .\32xl\:px-0 {
-    padding-left: 0px;
-    padding-right: 0px;
   }
 }
 

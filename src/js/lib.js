@@ -1290,7 +1290,8 @@ export function setBtnState(btn, state) {
         btn.disabled = true;
         setTimeout(function() {
             btn.classList.remove('rz-btn-success');
-            btn.disabled = false;
+            // Item pages: a variant that can't be bought (picked during the add) keeps the button off
+            btn.disabled = btn.dataset.itemUnavailable === 'true';
             if (!hasStateChildren && btn.dataset.originalText) {
                 btn.textContent = btn.dataset.originalText;
             }
@@ -1300,13 +1301,13 @@ export function setBtnState(btn, state) {
         btn.disabled = true;
         setTimeout(function() {
             btn.classList.remove('rz-btn-error');
-            btn.disabled = false;
+            btn.disabled = btn.dataset.itemUnavailable === 'true';
             if (!hasStateChildren && btn.dataset.originalText) {
                 btn.textContent = btn.dataset.originalText;
             }
         }, 600);
     } else {
-        btn.disabled = false;
+        btn.disabled = btn.dataset.itemUnavailable === 'true';
         if (!hasStateChildren && btn.dataset.originalText) {
             btn.textContent = btn.dataset.originalText;
         }

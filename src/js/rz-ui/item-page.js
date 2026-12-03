@@ -1,7 +1,7 @@
 // The item page (templates/product.item.liquid): option pills pick the variant, the quantity stepper keeps 1 to 10,
 // and the add button, the price and Orbis follow both. Adding itself stays in lib.js (handleAddCart reads
 // data-add-cart and data-add-cart-quantity from the button).
-import { clampQty, addLabel, variantFor, optionState } from '../rz/item.js';
+import { clampQty, variantFor, optionState, buttonState } from '../rz/item.js';
 import { formatMoney, updateCharityDonationAmounts } from '../lib';
 
 function readJSON(id) {
@@ -49,20 +49,24 @@ export function initItemPage() {
     });
   }
 
+  // An add in progress (lib.js setBtnState) owns the button's pressed state until it settles
+  const busy = () => !!btn && ['rz-btn-loading', 'rz-btn-success', 'rz-btn-error'].some((c) => btn.classList.contains(c));
+
   function paint() {
-    const available = !!(variant && variant.available);
+    const adding = busy();
     if (input) input.value = String(qty);
     if (less) less.disabled = qty <= 1;
     if (more) more.disabled = qty >= 10;
     if (btn) {
-      if (variant) {
-        btn.setAttribute('data-add-cart', String(variant.id));
-        btn.setAttribute('data-add-cart-selected-product-variant-id', String(variant.id));
-      }
+      // A combination that isn't sold carries no id: nothing stale can reach the cart (handleAddCart needs one)
+      btn.setAttribute('data-add-cart', variant ? String(variant.id) : '');
+      btn.setAttribute('data-add-cart-selected-product-variant-id', variant ? String(variant.id) : '');
       btn.setAttribute('data-add-cart-quantity', String(qty));
-      const label = variant ? addLabel(T, qty, available) : (T.unavailable || '');
-      btn.querySelectorAll('[data-add-state="default"], [data-add-state="loading"]').forEach((el) => { el.textContent = label; });
-      btn.disabled = !available;
+      const s = buttonState(T, qty, variant, adding);
+      btn.querySelectorAll('[data-add-state="default"], [data-add-state="loading"]').forEach((el) => { el.textContent = s.label; });
+      // setBtnState (lib.js) puts disabled back from this when an add settles; the buy bar reads it too
+      btn.dataset.itemUnavailable = String(s.unavailable);
+      if (s.disabled !== null) btn.disabled = s.disabled;
     }
     if (variant && priceEl) {
       priceEl.setAttribute('data-product-display-price-cents', String(variant.price));
@@ -70,8 +74,9 @@ export function initItemPage() {
     }
     if (variant) updateCharityDonationAmounts(variant.price * qty);
     paintPills();
-    // The buy bar (src/js/rz-ui/buy-bar.js) re-reads the button's words and shows this variant's price
-    document.dispatchEvent(new CustomEvent('rz:buy-state', { detail: Object.assign({ windows: false, phase: 'idle' }, variant ? { fromCents: variant.price } : {}) }));
+    // The buy bar (src/js/rz-ui/buy-bar.js) re-reads the button's words and shows this variant's price.
+    // Not while an add is in progress: the bar is showing "Adding…" / "Added" from lib.js.
+    if (!adding) document.dispatchEvent(new CustomEvent('rz:buy-state', { detail: Object.assign({ windows: false, phase: 'idle' }, variant ? { fromCents: variant.price } : {}) }));
   }
 
   function setQty(value) { qty = clampQty(value); paint(); }

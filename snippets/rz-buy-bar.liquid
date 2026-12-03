@@ -142,7 +142,7 @@
         <p data-bb-price class="text-lg whitespace-nowrap">{{ bar_price }}</p>
         <p data-bb-sub class="hidden xl:block mt-0.5 ml-auto max-w-[240px] text-xs text-content-secondary data-[tone=good]:text-green-700 data-[tone=bad]:text-red-700">{{ 'buy_bar.reassure' | t }}</p>
       </div>
-      <button type="button" data-bb-action class="shrink-0 inline-flex items-center gap-2 min-h-11 px-4 xl:px-5 rounded-md bg-content text-content-inverse text-sm font-medium uppercase tracking-wide whitespace-nowrap hover:bg-brand-500 transition-colors">
+      <button type="button" data-bb-action class="disabled:opacity-50 disabled:pointer-events-none shrink-0 inline-flex items-center gap-2 min-h-11 px-4 xl:px-5 rounded-md bg-content text-content-inverse text-sm font-medium uppercase tracking-wide whitespace-nowrap hover:bg-brand-500 transition-colors">
         {{ spinner }}<span data-bb-icon>{%- if windows -%}{{ ruler }}{%- else -%}{{ cart_icon }}{%- endif -%}</span><span data-bb-label>{{ bar_label }}</span>
       </button>
     </div>
@@ -201,7 +201,7 @@
       {%- else -%}
         <span></span>
       {%- endif -%}
-      <button type="button" data-bb-action class="shrink-0 inline-flex items-center gap-1.5 h-10 px-3.5 max-[379px]:px-3 rounded-md bg-content text-content-inverse text-[13px] max-[379px]:text-xs max-[379px]:[&_[data-bb-icon]]:hidden font-medium uppercase tracking-wide whitespace-nowrap">
+      <button type="button" data-bb-action class="disabled:opacity-50 disabled:pointer-events-none shrink-0 inline-flex items-center gap-1.5 h-10 px-3.5 max-[379px]:px-3 rounded-md bg-content text-content-inverse text-[13px] max-[379px]:text-xs max-[379px]:[&_[data-bb-icon]]:hidden font-medium uppercase tracking-wide whitespace-nowrap">
         {{ spinner }}<span data-bb-icon>{%- if windows -%}{{ ruler }}{%- else -%}{{ cart_icon }}{%- endif -%}</span><span data-bb-short>{{ bar_label }}</span>
       </button>
     </div>
