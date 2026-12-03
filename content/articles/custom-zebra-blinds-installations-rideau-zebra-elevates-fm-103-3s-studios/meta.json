@@ -27,12 +27,19 @@
     "The English title says “Enhances” (handle: “elevates”) and the French « rehausse »; salesy by the voice guide. Suggest “Custom Zebra Blinds for FM 103.3’s Studios” / « Des stores zébrés sur mesure pour les studios de FM 103.3 » — not changed; keep the handle either way.",
     "The old article linked https://www.fm1033.ca/; it returned HTTP 403 to our fetch, so it is not linked. Add it back if you confirm it is the station’s site, and link the station’s own feature if you have its address.",
     "The “What the station said” section paraphrases the old article (the team featured the work and credited the adjustable light). No quotes, no date. Check it still matches what the station published.",
-    "Your four photos are back: the studio (three) and a kitchen window (IMG_9529), which sits beside the line about the same blinds for homes. If the kitchen photo isn't one of your installs, say so and it comes out."
+    "Your four photos are back: the studio (three) and a kitchen window (IMG_9529), which sits beside the line about the same blinds for homes. If the kitchen photo isn't one of your installs, say so and it comes out.",
+    "The cover photo (the man at the broadcast desk) stays as it is. It gets a description in place of the title, which it uses now: English only, since Shopify keeps one description per cover photo."
   ],
   "images": [
     "PXL_20230901_222326029",
     "PXL_20230901_230651747",
     "PXL_20230901_230716246",
     "IMG_9529"
-  ]
+  ],
+  "cover_image": {
+    "file": "PXL_20230815_190014738",
+    "note": "The article's cover photo, set in Shopify, not in the body. Push only the body; set this alt on the cover with articleUpdate image.altText. Shopify keeps one alt per cover (not translatable), so it goes in English.",
+    "alt_en": "A man standing at the broadcast desk in FM 103.3’s studio, with microphones, screens and the station’s logo around him",
+    "alt_fr": "Un homme debout à la console du studio de FM 103.3, entouré de micros, d’écrans et du logo de la station"
+  }
 }
