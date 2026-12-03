@@ -73,7 +73,14 @@
       "checkout": "Check out, {n} items, {total}",
       "checkout_one": "Check out, 1 item, {total}"
     },
-    "also": "Also in this order"
+    "also": "Also in this order",
+    "state": {
+      "blind_in": "Blind in your order",
+      "curtain_in": "Curtain in your order",
+      "needs_blind": "Needs its blind",
+      "needs_curtain": "Needs its curtain",
+      "no_fit": "No blind fits it"
+    }
   },
   "fr": {
     "heading": "{blinds} stores pour {windows} fenêtres mesurées",
@@ -149,6 +156,13 @@
       "checkout": "Passer la commande, {n} articles, {total}",
       "checkout_one": "Passer la commande, 1 article, {total}"
     },
-    "also": "Aussi dans cette commande"
+    "also": "Aussi dans cette commande",
+    "state": {
+      "blind_in": "Store dans votre commande",
+      "curtain_in": "Rideau dans votre commande",
+      "needs_blind": "Il manque son store",
+      "needs_curtain": "Il manque son rideau",
+      "no_fit": "Aucun store ne lui convient"
+    }
   }
 }

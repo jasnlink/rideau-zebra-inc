@@ -583,7 +583,14 @@
       "checkout": "Check out, {n} items, {total}",
       "checkout_one": "Check out, 1 item, {total}"
     },
-    "also": "Also in this order"
+    "also": "Also in this order",
+    "state": {
+      "blind_in": "Blind in your order",
+      "curtain_in": "Curtain in your order",
+      "needs_blind": "Needs its blind",
+      "needs_curtain": "Needs its curtain",
+      "no_fit": "No blind fits it"
+    }
   },
   "catalog_kinds": {
     "zebra_standard": "Cordless Zebra",

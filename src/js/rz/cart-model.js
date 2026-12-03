@@ -7,6 +7,7 @@ import { fitFor } from './fit.js';
 import { priceFor } from './ladder.js';
 import { displayName } from './naming.js';
 import { windowKey } from './same-window.js';
+import { stepLeft } from './flow.js';
 import { parseLength, toInches } from './units.js';
 
 // The donation: by its properties, or by its title as the cart drawer finds it.
@@ -208,4 +209,15 @@ export function blindMismatch(win, item, labelsByLocale) {
     && (!l.mount || win.mount === l.mount)
     && (l.mount !== 'curtain' || win.track === l.track); // a curtain's drop is measured from its track
   return ok ? null : { line };
+}
+
+// What the cart says beside each window, one line per entry (its blind, then its curtain): in the order (ok), or
+// what it still needs.
+const WAITING = { choose: 'needs_blind', curtain: 'needs_curtain', 'nothing-fits': 'no_fit' };
+export function stateLines(entries) {
+  return entries.map((e) => {
+    if (e.state === 'with-blind') return { key: e.win.mount === 'curtain' ? 'curtain_in' : 'blind_in', ok: true, win: e.win };
+    if (e.state === 'unfinished') return { key: 'next', ok: false, step: stepLeft(e.win), win: e.win };
+    return { key: WAITING[e.state], ok: false, win: e.win };
+  });
 }

@@ -77,3 +77,11 @@ test('expert entry card words', () => {
   };
   for (const [f, w] of Object.entries(want)) for (const [k, v] of Object.entries(w)) assert.equal(locale(f).measure.quick[k], v, `${f} measure.quick.${k}`);
 });
+
+test('cart state words', () => {
+  const want = {
+    'en.default': { blind_in: 'Blind in your order', curtain_in: 'Curtain in your order', needs_blind: 'Needs its blind', needs_curtain: 'Needs its curtain', no_fit: 'No blind fits it' },
+    fr: { blind_in: 'Store dans votre commande', curtain_in: 'Rideau dans votre commande', needs_blind: 'Il manque son store', needs_curtain: 'Il manque son rideau', no_fit: 'Aucun store ne lui convient' },
+  };
+  for (const [f, w] of Object.entries(want)) for (const [k, v] of Object.entries(w)) assert.equal(locale(f).cart_windows.state?.[k], v, `${f} cart_windows.state.${k}`);
+});

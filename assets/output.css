@@ -3957,6 +3957,10 @@ html[data-units="in"] .u-cm {
   border-left-width: 1px;
 }
 
+.border-l-2 {
+  border-left-width: 2px;
+}
+
 .border-r {
   border-right-width: 1px;
 }
@@ -4775,6 +4779,10 @@ html[data-units="in"] .u-cm {
 
 .pt-48 {
   padding-top: 12rem;
+}
+
+.pt-5 {
+  padding-top: 1.25rem;
 }
 
 .pt-6 {
@@ -6272,6 +6280,10 @@ html .rz-container {
     display: inline;
   }
 
+  .sm\:grid {
+    display: grid;
+  }
+
   .sm\:h-14 {
     height: 3.5rem;
   }
@@ -6325,6 +6337,10 @@ html .rz-container {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .sm\:grid-cols-\[148px_minmax\(0\2c 1fr\)\] {
+    grid-template-columns: 148px minmax(0,1fr);
+  }
+
   .sm\:grid-cols-\[minmax\(0\2c 1\.1fr\)_minmax\(0\2c 1fr\)\] {
     grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
   }
@@ -6347,6 +6363,10 @@ html .rz-container {
 
   .sm\:gap-4 {
     gap: 1rem;
+  }
+
+  .sm\:gap-5 {
+    gap: 1.25rem;
   }
 
   .sm\:gap-8 {
@@ -6376,6 +6396,10 @@ html .rz-container {
     row-gap: 1.5rem;
   }
 
+  .sm\:border-l-0 {
+    border-left-width: 0px;
+  }
+
   .sm\:p-5 {
     padding: 1.25rem;
   }
@@ -6398,6 +6422,15 @@ html .rz-container {
   .sm\:py-2 {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
+  }
+
+  .sm\:py-5 {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .sm\:pl-0 {
+    padding-left: 0px;
   }
 
   .sm\:pl-8 {

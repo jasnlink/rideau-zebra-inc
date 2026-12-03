@@ -583,7 +583,14 @@
       "checkout": "Passer la commande, {n} articles, {total}",
       "checkout_one": "Passer la commande, 1 article, {total}"
     },
-    "also": "Aussi dans cette commande"
+    "also": "Aussi dans cette commande",
+    "state": {
+      "blind_in": "Store dans votre commande",
+      "curtain_in": "Rideau dans votre commande",
+      "needs_blind": "Il manque son store",
+      "needs_curtain": "Il manque son rideau",
+      "no_fit": "Aucun store ne lui convient"
+    }
   },
   "catalog_kinds": {
     "zebra_standard": "Store zébré sans cordon",

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { groupCart, rebuildWindow, orphanInstalls, checkoutCount, showAlso } from './cart-model.js';
+import { groupCart, rebuildWindow, orphanInstalls, checkoutCount, showAlso, stateLines } from './cart-model.js';
 
 const L = {
   en: { keys: { room: 'Room name', which: 'Window', covers: 'Covers', mount: 'Mount Type', depth: 'Depth', width: 'Width', height: 'Height', sill: 'Sill' },
@@ -309,4 +309,16 @@ test("keeping the blind's size keeps an expert window an expert one", async () =
   assert.equal(kept.entry, 'expert');
   assert.equal(kept.width, 45.5);
   assert.equal(keepBlindSize({ ...expert, source: 'guided', entry: undefined }, line, L).source, 'cart');
+});
+
+test('state lines: one per entry, a blind then its curtain', () => {
+  const lines = stateLines([{ state: 'with-blind', win: { mount: 'inside' } }, { state: 'with-blind', win: { mount: 'curtain' } }]);
+  assert.deepEqual(lines.map((l) => [l.key, l.ok]), [['blind_in', true], ['curtain_in', true]]);
+});
+test('state lines: each waiting state', () => {
+  const win = { covers: 'window', mount: 'inside', depth: 3, width: 30, height: null };
+  const lines = stateLines([{ state: 'choose', win: {} }, { state: 'curtain', win: {} }, { state: 'nothing-fits', win: {} }, { state: 'unfinished', win }]);
+  assert.deepEqual(lines.map((l) => [l.key, l.ok]), [['needs_blind', false], ['needs_curtain', false], ['no_fit', false], ['next', false]]);
+  assert.equal(lines[3].step, 'height');
+  assert.equal(lines[3].win, win);
 });

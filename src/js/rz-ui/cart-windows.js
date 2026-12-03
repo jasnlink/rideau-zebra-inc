@@ -2,7 +2,7 @@
 // lib.js's renderCartItems asks window.RZCartWindows.render(container, items) first and renders the lines it doesn't
 // claim as before. Windows are saved on the device (store), blinds are cart lines paired by `_window`.
 import { store, openMeasuring, display, addBlindsToCart, setCartHooks, current } from './measure-drawer';
-import { groupCart, orphanInstalls, blindMismatch, keepBlindSize, checkoutCount, showAlso } from '../rz/cart-model.js';
+import { groupCart, orphanInstalls, blindMismatch, keepBlindSize, checkoutCount, showAlso, stateLines } from '../rz/cart-model.js';
 import { readCatalog, loadLadders, loadLadder } from '../rz/catalog.js';
 import { resizePlan } from '../rz/resize.js';
 import { lineProperties } from '../rz/properties.js';
@@ -10,13 +10,14 @@ import { ROOM_PICKS } from '../rz/naming.js';
 import { ORDER_LABELS } from '../rz/order-keys.js';
 import { visibleProperties } from '../rz/properties.js';
 import { displayName } from '../rz/naming.js';
-import { stepLeft, toOutside } from '../rz/flow.js';
+import { toOutside } from '../rz/flow.js';
 import { toInches } from '../rz/units.js';
 import { formatMoney, syncCartUI } from '../lib';
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
 const ARROW = ' <span aria-hidden="true">→</span>';
+const CHECK = '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
 const PLUS = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M11 5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5Z"/></svg>';
 const routeRoot = () => (window.Shopify && Shopify.routes && Shopify.routes.root) || '/';
 const mmOf = (v, u) => Math.round(toInches(v, u) * 25.4);
@@ -63,7 +64,8 @@ function withBlind(e, alone) {
   const mm = blindMismatch(e.win, b, ORDER_LABELS);
   const made = mm ? { ...e.win, ...mm.line, mount: mm.line.mount || e.win.mount } : e.win;
   return `<div class="flex gap-3">${img(b.image)}<div class="grow min-w-0">` +
-    `<div class="flex justify-between gap-3"><div class="min-w-0"><div class="text-sm text-content-secondary">${esc(sizeLine(made, alone))}</div>` +
+    // The window's size is beside it; the line's own size shows here only when it no longer matches the window.
+    `<div class="flex justify-between gap-3"><div class="min-w-0">${mm ? `<div class="text-sm text-content-secondary">${esc(sizeLine(made, alone))}</div>` : ''}` +
     `<div class="font-medium">${esc(b.product_title)}</div>` +
     (e.install ? `<div class="text-sm">${esc(fmt(T.installation, { price: formatMoney(e.install.final_line_price, { full: true }) }))}</div>` : '') +
     `</div><div class="shrink-0 font-medium">${esc(formatMoney(total, { full: true }))}</div></div>` +
@@ -125,8 +127,7 @@ export function optionsList(e) {
 
 function choose(e, alone) {
   const T = strings();
-  return `<div class="text-sm text-content-secondary">${esc(sizeLine(e.win, alone))}</div>` +
-    `<div class="mt-1 font-medium">${esc(T.choose)}</div><div class="mt-2">${optionsList(e)}</div>`;
+  return `<div class="font-medium">${esc(T.choose)}</div><div class="mt-2">${optionsList(e)}</div>`;
 }
 
 function nothingFits(e, alone) {
@@ -135,22 +136,19 @@ function nothingFits(e, alone) {
   const why = Number.isFinite(min)
     ? fmt(T.nothing_fits, { name: n, mm: mmOf(e.win.depth, e.win.unit), need: need(min) })
     : e.unfit.map((u) => unfitLine(u, e.win)).join(' ');
-  return `<div class="text-sm text-content-secondary">${esc(sizeLine(e.win, alone))}</div>` +
-    `<div class="mt-2 rounded-md border border-amber-300 bg-amber-50 p-3"><p class="text-sm">${esc(why)}</p>` +
+  return `<div class="rounded-md border border-amber-300 bg-amber-50 p-3"><p class="text-sm">${esc(why)}</p>` +
     (e.win.mount === 'inside' ? `<div class="mt-1">${textBtn(esc(fmt(T.fix_outside, { name: n })) + ARROW, `data-cw-outside="${esc(e.win.id)}"`)}</div>` : '') + `</div>`;
 }
 
 // Measured for a curtain, not in this order: the cart suggests blinds only, so it points to the curtains.
 function curtainWaiting(e, alone) {
   const T = strings();
-  return `<div class="text-sm text-content-secondary">${esc(sizeLine(e.win, alone))}</div>` +
-    `<p class="mt-1 text-sm">${esc(T.curtain.waiting)} <a class="rz-link font-semibold" href="${esc(routeRoot() + 'collections/curtains')}">${esc(T.curtain.see)}${ARROW}</a></p>`;
+  return `<p class="text-sm">${esc(T.curtain.waiting)} <a class="rz-link font-semibold" href="${esc(routeRoot() + 'collections/curtains')}">${esc(T.curtain.see)}${ARROW}</a></p>`;
 }
 
+// Not finished measuring: the step it's at is beside it, so here only the way back in.
 function unfinished(e) {
-  const T = strings(), next = stepLeft(e.win);
-  return `<div class="flex items-center justify-between gap-3"><span class="text-sm text-content-secondary">${esc(fmt(T.next_step, { step: T.steps[next] || next }))}</span>` +
-    textBtn(esc(T.continue) + ARROW, `data-cw-continue="${esc(e.win.id)}"`) + `</div>`;
+  return textBtn(esc(strings().continue) + ARROW, `data-cw-continue="${esc(e.win.id)}"`);
 }
 
 export function renderCartWindows(block, model) {
@@ -161,17 +159,29 @@ export function renderCartWindows(block, model) {
   block.innerHTML = (model.windows ? `<p class="text-sm text-content-secondary">${esc(fmt(heading, { blinds: model.blinds, n: model.curtains ? model.windowsInOrder : model.blinds, windows: model.windows }))}</p>` : '') +
     model.rooms.map((r) => {
       const alone = r.count === 1;
-      return `<section class="mt-5"><h3 class="flex items-baseline justify-between gap-3 pb-2 border-b border-content/10"><span class="font-serif font-bold text-lg">${esc(r.room || T.new_window)}</span>` +
-        `<span class="text-sm text-content-secondary">${esc(fmt(alone ? T.room_count_one : T.room_count, { n: r.count }))}</span></h3>` +
-        // One item per window: its label once (when the room has more than one), then what's made for it.
-        `<ul class="flex flex-col">${r.windows.map((w) => {
-          const label = alone ? '' : `<div class="text-sm font-semibold">${esc(w.label || T.new_window)}</div>`;
+      // Each room is a card: its name in a band, then one row per window.
+      return `<section class="mt-5 rounded-xl border border-content-light bg-surface-white overflow-hidden shadow-sm">` +
+        `<h3 class="flex items-baseline justify-between gap-3 px-4 sm:px-5 py-3 bg-surface-50 border-b border-content-light"><span class="font-serif font-bold text-xl min-w-0">${esc(r.room || T.new_window)}</span>` +
+        `<span class="shrink-0 text-sm text-content-secondary">${esc(fmt(alone ? T.room_count_one : T.room_count, { n: r.count }))}</span></h3>` +
+        // A window's row: on the left its name (when the room has more than one), size and state, one per entry
+        // (its blind, then its curtain); on the right what's made for it.
+        `<ul class="flex flex-col">${r.windows.map((w, k) => {
+          const label = alone ? '' : `<div class="font-semibold">${esc(w.label || T.new_window)}</div>`;
+          const side = stateLines(w.entries).map((l, i) => {
+            const size = l.win.width != null && l.win.height != null ? `<div class="text-sm text-content-secondary">${esc(sizeLine(l.win, alone))}</div>` : '';
+            const text = l.key === 'next' ? fmt(T.next_step, { step: T.steps[l.step] || l.step }) : T.state[l.key];
+            const state = l.ok ? `<div class="mt-1 flex gap-1.5 text-sm font-medium text-trust-700">${CHECK}<span>${esc(text)}</span></div>`
+              : `<div class="mt-1 text-sm text-content-secondary">${esc(text)}</div>`;
+            return `<div class="${i ? 'mt-3' : label ? 'mt-0.5' : ''}">${size}${state}</div>`;
+          }).join('');
           const parts = w.entries.map((e, i) => {
             const body = e.state === 'with-blind' ? withBlind(e, alone) : e.state === 'choose' ? choose(e, alone) : e.state === 'nothing-fits' ? nothingFits(e, alone)
               : e.state === 'curtain' ? curtainWaiting(e, alone) : unfinished(e);
-            return `<div class="${i ? 'mt-5' : label ? 'mt-1.5' : ''}" data-cw-window="${esc(e.win.id)}">${body}</div>`;
+            return `<div class="${i ? 'mt-5 pt-5 border-t border-content-light' : ''}" data-cw-window="${esc(e.win.id)}">${body}</div>`;
           }).join('');
-          return `<li class="py-4 border-b border-content/10">${label}${parts}</li>`;
+          return `<li class="${k ? 'border-t border-content-light ' : ''}px-4 py-4 sm:px-5 sm:py-5 sm:grid sm:grid-cols-[148px_minmax(0,1fr)] sm:gap-5">` +
+            `<div class="min-w-0">${label}${side}</div>` +
+            `<div class="min-w-0 mt-3 pl-3 border-l-2 border-content-subtle sm:mt-0 sm:pl-0 sm:border-l-0">${parts}</div></li>`;
         }).join('')}</ul></section>`;
     }).join('') +
     `<div class="mt-4 flex flex-col items-start gap-2">` +
