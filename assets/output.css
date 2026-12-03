@@ -2655,6 +2655,10 @@ html[data-units="in"] .u-cm {
   max-width: 48rem;
 }
 
+.max-w-6xl {
+  max-width: 72rem;
+}
+
 .max-w-\[160px\] {
   max-width: 160px;
 }
@@ -6267,10 +6271,6 @@ html .rz-container {
   .sm\:w-fit {
     width: -moz-fit-content;
     width: fit-content;
-  }
-
-  .sm\:max-w-md {
-    max-width: 28rem;
   }
 
   .sm\:basis-auto {

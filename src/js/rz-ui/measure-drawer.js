@@ -16,6 +16,7 @@ import { fitFor } from '../rz/fit.js';
 import { syncCartUI, formatMoney } from '../lib';
 import { loadGuides } from './guide-loader.js';
 import { mountPlayer } from './guide-player.js';
+import { columnFor, COLUMN_CLASS } from '../rz/drawer-layout.js';
 
 export const store = createStore();
 
@@ -401,14 +402,24 @@ function header() {
   els.backLabel.textContent = H.back;
 }
 
+// The column for this screen, on the body and the foot alike.
+function setColumn(sc) {
+  const cls = COLUMN_CLASS[columnFor(sc)];
+  for (const el of [els.body, els.footCol]) {
+    el.classList.remove(...Object.values(COLUMN_CLASS));
+    el.classList.add(cls);
+  }
+}
+
 function render() {
   const fn = SCREENS[state.screen];
   if (!fn) return;
   const sc = fn();
   header();
   stopPlayer();
+  setColumn(sc);
   els.body.innerHTML = sc.body;
-  els.foot.innerHTML = sc.foot || '';
+  els.footCol.innerHTML = sc.foot || '';
   els.foot.dataset.src = sc.foot || '';
   els.foot.hidden = !sc.foot;
   sc.bind && sc.bind();
@@ -428,7 +439,7 @@ function renderKeepFocus() {
   if (guide && newGuide) newGuide.replaceWith(guide);
   els.body.replaceChildren(...tmp.childNodes);
   // Keep the footer when it hasn't changed: a tap on Next that blurred a field must land on the same button.
-  if (els.foot.dataset.src !== (sc.foot || '')) { els.foot.innerHTML = sc.foot || ''; els.foot.dataset.src = sc.foot || ''; }
+  if (els.foot.dataset.src !== (sc.foot || '')) { els.footCol.innerHTML = sc.foot || ''; els.foot.dataset.src = sc.foot || ''; }
   sc.bind && sc.bind();
   if (active) {
     const el = els.body.querySelector(`[data-field="${active}"]`);
@@ -444,7 +455,7 @@ export function go(screen) {
   state.addError = false;
   state.screen = screen;
   render();
-  els.body.scrollTop = 0;
+  els.scroll.scrollTop = 0;
 }
 
 export function current() { return state; }
@@ -474,8 +485,11 @@ function init() {
   if (!root || !strings()) return false;
   els = {
     root,
-    body: root.querySelector('[data-measure-body]'),
+    // body is the screen's column inside the scrolling area; footCol is the foot's column, foot the bar around it
+    body: root.querySelector('[data-measure-col]'),
+    scroll: root.querySelector('[data-measure-body]'),
     foot: root.querySelector('[data-measure-foot]'),
+    footCol: root.querySelector('[data-measure-foot-col]'),
     step: root.querySelector('[data-measure-step]'),
     bar: root.querySelector('[data-measure-bar]'),
     win: root.querySelector('[data-measure-window]'),
@@ -833,6 +847,7 @@ registerScreen('quick', () => {
       blocks + `<p class="mt-3 text-xs text-content-secondary">${esc(mode === 'measured' ? T.note_measured : T.note)}</p>` +
       (editing ? forgetControl(displayName(editing)) : `<button type="button" class="mt-2 inline-flex items-center gap-2 py-2 text-sm font-semibold" data-qadd>+ ${esc(T.add)}</button>` +
       `<p><button type="button" class="rz-link text-sm font-semibold" data-qguided>${esc(T.guided)} →</button></p>`),
+    width: 'form',
     foot: primary(editing ? T.save_this : q.length === 1 ? T.save_one : fmt(T.save, { n: q.length }), 'data-qsave'),
     bind() {
       const set = (i, k, v) => { q[i][k] = v; };
