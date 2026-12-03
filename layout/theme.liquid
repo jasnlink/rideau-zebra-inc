@@ -39,6 +39,8 @@
         <title>
             {% if request.page_type == 'list-collections' %}
                 {{ 'catalogue_after.seo.title' | t }}
+            {% elsif request.page_type == 'page' and page.handle == 'about-us' %}
+                {{ 'about_page.seo_title' | t }}
             {% else %}
                 {{ page_title }}
                 {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
@@ -51,6 +53,8 @@
             <meta name="description" content="{{ 'general.meta.index.description' | t }}">
         {% elsif request.page_type == 'list-collections' %}
             <meta name="description" content="{{ 'catalogue_after.seo.description' | t }}">
+        {% elsif request.page_type == 'page' and page.handle == 'about-us' %}
+            <meta name="description" content="{{ 'about_page.seo_description' | t | escape }}">
         {% else %}
             {% if page_description %}
                 <meta name="description" content="{{ page_description | escape }}">

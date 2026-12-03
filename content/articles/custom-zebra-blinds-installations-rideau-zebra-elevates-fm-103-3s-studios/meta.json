@@ -1,0 +1,32 @@
+{
+  "id": "gid://shopify/Article/558638039093",
+  "handle": "custom-zebra-blinds-installations-rideau-zebra-elevates-fm-103-3s-studios",
+  "en_title": "Custom Zebra Blinds Installations, Rideau Zebra Enhances FM 103.3's Studios",
+  "fr_title": "Installations de stores zébrés sur mesure, Rideau Zebra rehausse les studios de FM 103.3",
+  "keyword_en": "custom zebra blinds installations",
+  "keyword_fr": "installations de stores zébrés sur mesure",
+  "angle": "News: we fitted FM 103.3’s studios with cordless zebra blinds, and what that means for offices and businesses.",
+  "en_meta_description": "Custom zebra blinds installations: we fitted FM 103.3’s studios with cordless zebra blinds made to measure. Our installer: $60 per blind in Montreal.",
+  "fr_meta_description": "Installations de stores zébrés sur mesure : nous avons équipé les studios de FM 103.3 de stores zébrés sans cordon. Installation : 60 $ par store.",
+  "words_en": 392,
+  "words_fr": 417,
+  "links": [
+    "/collections/zebra-blinds-premium",
+    "/collections/home-office-blinds",
+    "/collections/zebra-blinds-light-filtering",
+    "/products/professional-window-blind-installation-service",
+    "/blogs/news/the-art-of-light-and-privacy-navigating-window-shade-opacity",
+    "/fr/collections/zebra-blinds-premium",
+    "/fr/collections/home-office-blinds",
+    "/fr/collections/zebra-blinds-light-filtering",
+    "/fr/products/professional-window-blind-installation-service",
+    "/fr/blogs/news/the-art-of-light-and-privacy-navigating-window-shade-opacity"
+  ],
+  "sources": [],
+  "notes_for_owner": [
+    "The English title says “Enhances” (handle: “elevates”) and the French « rehausse »; salesy by the voice guide. Suggest “Custom Zebra Blinds for FM 103.3’s Studios” / « Des stores zébrés sur mesure pour les studios de FM 103.3 » — not changed; keep the handle either way.",
+    "The old article linked https://www.fm1033.ca/; it returned HTTP 403 to our fetch, so it is not linked. Add it back if you confirm it is the station’s site, and link the station’s own feature if you have its address.",
+    "The old body had four photos of the studios; the brief allows no images in the body, so they are gone. Consider one as the article’s featured image.",
+    "The “What the station said” section paraphrases the old article (the team featured the work and credited the adjustable light). No quotes, no date. Check it still matches what the station published."
+  ]
+}

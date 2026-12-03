@@ -1,0 +1,44 @@
+{
+  "id": "gid://shopify/Article/558474199093",
+  "handle": "understanding-the-zebra-blind-material-and-functionality",
+  "en_title": "Understanding the Zebra Blind: Material and Functionality",
+  "fr_title": "Comprendre le store zébré : matériel et fonctionnalité",
+  "keyword_en": "zebra blind material and functionality",
+  "keyword_fr": "store zébré : matériaux et fonctionnement",
+  "angle": "How a zebra blind is built and works: the two-layer banded polyester loop, the painted aluminium cassette and brackets, cordless EasyGlide (or MagicRemote), and what the materials need from you.",
+  "en_meta_description": "How a zebra blind works: two layers of banded 100% polyester fabric, an aluminium cassette and cordless EasyGlide that stops at any height.",
+  "fr_meta_description": "Comment fonctionne un store zébré : deux couches de tissu 100 % polyester à bandes, une cassette d’aluminium et EasyGlide sans cordon, arrêt à toute hauteur.",
+  "words_en": 1023,
+  "words_fr": 1048,
+  "links": [
+    "/blogs/news/the-art-of-light-and-privacy-navigating-window-shade-opacity",
+    "/collections/zebra-blinds",
+    "/collections/zebra-blinds-blackout",
+    "/collections/roller-shades-blackout",
+    "/products/cordless-window-zebra-blinds-white",
+    "/products/cordless-window-zebra-blinds-gray",
+    "/pages/how-to-install",
+    "/blogs/news/child-safety-and-zebra-blinds-what-you-need-to-know",
+    "/collections/zebra-blinds-motorized",
+    "/blogs/news/how-to-care-for-your-zebra-window-blinds",
+    "/pages/how-to-measure"
+  ],
+  "links_fr": [
+    "/fr/blogs/news/the-art-of-light-and-privacy-navigating-window-shade-opacity",
+    "/fr/collections/zebra-blinds",
+    "/fr/collections/zebra-blinds-blackout",
+    "/fr/collections/roller-shades-blackout",
+    "/fr/products/cordless-window-zebra-blinds-white",
+    "/fr/products/cordless-window-zebra-blinds-gray",
+    "/fr/pages/how-to-install",
+    "/fr/blogs/news/child-safety-and-zebra-blinds-what-you-need-to-know",
+    "/fr/collections/zebra-blinds-motorized",
+    "/fr/blogs/news/how-to-care-for-your-zebra-window-blinds",
+    "/fr/pages/how-to-measure"
+  ],
+  "sources": [],
+  "notes_for_owner": [
+    "The French title says « matériel et fonctionnalité »; « matériaux et fonctionnement » is the natural Québec wording (and the likelier search). Not changed.",
+    "The opening paragraph uses three sentences (mechanism first) rather than repeating the English title word for word."
+  ]
+}

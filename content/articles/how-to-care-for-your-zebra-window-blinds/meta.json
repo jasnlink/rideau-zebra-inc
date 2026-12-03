@@ -1,0 +1,35 @@
+{
+  "id": "gid://shopify/Article/557643694133",
+  "handle": "how-to-care-for-your-zebra-window-blinds",
+  "en_title": "How to Care for your Zebra Window Blinds",
+  "fr_title": "Comment entretenir vos stores zébrés ?",
+  "keyword_en": "care for zebra blinds",
+  "keyword_fr": "entretenir des stores zébrés",
+  "angle": "The care routine itself: dusting, damp-cloth cleaning, stains, what to avoid, and checking brackets and how the blind runs.",
+  "en_meta_description": "How to care for zebra window blinds: dust, wipe with a soft damp cloth, blot stains, check the brackets. Fabric is 100% polyester, stain resistant.",
+  "fr_meta_description": "Comment entretenir vos stores zébrés : dépoussiérer, essuyer au linge doux humide, traiter les taches, vérifier les supports. Tissu 100 % polyester.",
+  "words_en": 845,
+  "words_fr": 857,
+  "links": [
+    "/collections/zebra-blinds",
+    "/blogs/news/understanding-the-zebra-blind-material-and-functionality",
+    "/collections/zebra-blinds-motorized",
+    "/pages/how-to-install",
+    "/blogs/news/how-to-install-zebra-blinds",
+    "/products/cordless-window-zebra-blinds-white",
+    "/blogs/news/the-environmental-benefits-of-zebra-blinds",
+    "/fr/collections/zebra-blinds",
+    "/fr/blogs/news/understanding-the-zebra-blind-material-and-functionality",
+    "/fr/collections/zebra-blinds-motorized",
+    "/fr/pages/how-to-install",
+    "/fr/blogs/news/how-to-install-zebra-blinds",
+    "/fr/products/cordless-window-zebra-blinds-white",
+    "/fr/blogs/news/the-environmental-benefits-of-zebra-blinds"
+  ],
+  "sources": [],
+  "notes_for_owner": [
+    "The French title has a space before « ? » (« Comment entretenir vos stores zébrés ? »); the site’s rule is no space before ?. Not changed.",
+    "The stain step adds “a drop of mild dish soap in a cup of water, tested on a hidden spot”; §5 only says dust or wipe with a soft damp cloth. Remove that step if you would rather stay with water only.",
+    "The article ends with call or text (450) 912-9327 rather than measuring, since a care article’s reader already has the blinds."
+  ]
+}

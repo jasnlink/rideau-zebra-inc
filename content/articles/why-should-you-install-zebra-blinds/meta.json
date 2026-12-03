@@ -1,0 +1,54 @@
+{
+  "id": "gid://shopify/Article/557524942901",
+  "handle": "why-should-you-install-zebra-blinds",
+  "en_title": "Why Should you Install Zebra Blinds?",
+  "fr_title": "Pourquoi installer des stores zébrés ?",
+  "keyword_en": "install zebra blinds",
+  "keyword_fr": "installer des stores zébrés",
+  "angle": "Why choose a zebra blind at all: what it does that a roller shade, slat blind or curtain does not, and when it is the wrong choice.",
+  "en_meta_description": "Why install zebra blinds: daylight and privacy without raising the blind. How they compare with roller shades, slat blinds and curtains. Cordless.",
+  "fr_meta_description": "Pourquoi installer des stores zébrés : la lumière du jour et l’intimité sans monter le store. Comparés aux toiles, lamelles et rideaux. Sans cordon.",
+  "words_en": 908,
+  "words_fr": 964,
+  "links": [
+    "/blogs/news/understanding-the-zebra-blind-material-and-functionality",
+    "/collections/roller-shades-blackout",
+    "/collections/curtains",
+    "/collections/zebra-blinds-light-filtering",
+    "https://www.canada.ca/en/health-canada/news/2019/04/government-of-canada-implements-new-regulations-to-help-stop-strangulation-deaths-linked-to-corded-window-coverings.html",
+    "/blogs/news/child-safety-and-zebra-blinds-what-you-need-to-know",
+    "/blogs/news/understanding-the-different-types-of-zebra-blinds",
+    "/products/cordless-window-zebra-blinds-white",
+    "/pages/how-to-install",
+    "/products/professional-window-blind-installation-service",
+    "/pages/how-to-measure",
+    "/fr/blogs/news/understanding-the-zebra-blind-material-and-functionality",
+    "/fr/collections/roller-shades-blackout",
+    "/fr/collections/curtains",
+    "/fr/collections/zebra-blinds-light-filtering",
+    "https://www.canada.ca/fr/sante-canada/nouvelles/2019/04/le-gouvernement-du-canada-met-en-uvre-un-nouveau-reglement-pour-contribuer-a-mettre-fin-aux-deces-par-strangulation-lies-aux-couvre-fenetres-a-cordon.html",
+    "/fr/blogs/news/child-safety-and-zebra-blinds-what-you-need-to-know",
+    "/fr/blogs/news/understanding-the-different-types-of-zebra-blinds",
+    "/fr/products/cordless-window-zebra-blinds-white",
+    "/fr/pages/how-to-install",
+    "/fr/products/professional-window-blind-installation-service",
+    "/fr/pages/how-to-measure"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/health-canada/news/2019/04/government-of-canada-implements-new-regulations-to-help-stop-strangulation-deaths-linked-to-corded-window-coverings.html",
+      "what": "Health Canada: the safest window coverings have no cords you can see or touch (EN link)",
+      "checked": "fetched and confirmed"
+    },
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/nouvelles/2019/04/le-gouvernement-du-canada-met-en-uvre-un-nouveau-reglement-pour-contribuer-a-mettre-fin-aux-deces-par-strangulation-lies-aux-couvre-fenetres-a-cordon.html",
+      "what": "Santé Canada: même énoncé, version française (FR link; paraphrased, not quoted, because the source sentence has an agreement error)",
+      "checked": "fetched and confirmed"
+    }
+  ],
+  "notes_for_owner": [
+    "The English title has a lowercase “you” (“Why Should you Install…”); suggest “Why Should You Install Zebra Blinds?” — not changed.",
+    "The French title has a space before “?” (« Pourquoi installer des stores zébrés ? »); the design system’s OQLF rule says no space before “?” — not changed.",
+    "French colour names: the store has no settled French names for Midnight Black, Slate Gray and Taupe Beige, so the French text says « blanc, noir, gris et beige » and names a product « blanc (Snow White) ». Settle official French colour names if you want them used."
+  ]
+}

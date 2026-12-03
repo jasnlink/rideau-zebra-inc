@@ -1,0 +1,55 @@
+{
+  "id": "gid://shopify/Article/558407581749",
+  "handle": "choosing-the-right-zebra-blinds-for-different-room-types",
+  "en_title": "Choosing the Right Zebra Blinds for Different Room Types",
+  "fr_title": "Choisir les bons stores zébrés pour différents types de pièces",
+  "keyword_en": "zebra blinds for different room types",
+  "keyword_fr": "stores zébrés selon la pièce",
+  "angle": "Room by room: bedroom (and a child's room), living room, home office, kitchen and bathroom with care, patio door; what to choose for each and what to watch for.",
+  "en_meta_description": "Zebra blinds for different room types: blackout bands for bedrooms, soft daylight for living rooms and offices, patio doors that clear the floor.",
+  "fr_meta_description": "Stores zébrés selon la pièce : bandes occultantes pour la chambre, lumière adoucie au salon et au bureau, porte-patio qui ne touche pas le plancher.",
+  "words_en": 857,
+  "words_fr": 943,
+  "links": [
+    "/collections/bedroom-blinds",
+    "/products/cordless-blackout-zebra-blinds-for-bedroom-game-room-or-home-theater-sweet-dream-black",
+    "https://www.canada.ca/en/health-canada/news/2019/04/government-of-canada-implements-new-regulations-to-help-stop-strangulation-deaths-linked-to-corded-window-coverings.html",
+    "/blogs/news/child-safety-and-zebra-blinds-what-you-need-to-know",
+    "/collections/living-room-blinds",
+    "/blogs/news/modern-living-room-window-coverings",
+    "/products/cordless-premium-zebra-blinds-for-office-windows-dove-white",
+    "/collections/home-office-blinds",
+    "/collections/patio-door-blinds",
+    "/blogs/news/the-art-of-light-and-privacy-navigating-window-shade-opacity",
+    "/pages/how-to-measure"
+  ],
+  "links_fr": [
+    "/fr/collections/bedroom-blinds",
+    "/fr/products/cordless-blackout-zebra-blinds-for-bedroom-game-room-or-home-theater-sweet-dream-black",
+    "https://www.canada.ca/fr/sante-canada/nouvelles/2019/04/le-gouvernement-du-canada-met-en-uvre-un-nouveau-reglement-pour-contribuer-a-mettre-fin-aux-deces-par-strangulation-lies-aux-couvre-fenetres-a-cordon.html",
+    "/fr/blogs/news/child-safety-and-zebra-blinds-what-you-need-to-know",
+    "/fr/collections/living-room-blinds",
+    "/fr/blogs/news/modern-living-room-window-coverings",
+    "/fr/products/cordless-premium-zebra-blinds-for-office-windows-dove-white",
+    "/fr/collections/home-office-blinds",
+    "/fr/collections/patio-door-blinds",
+    "/fr/blogs/news/the-art-of-light-and-privacy-navigating-window-shade-opacity",
+    "/fr/pages/how-to-measure"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/health-canada/news/2019/04/government-of-canada-implements-new-regulations-to-help-stop-strangulation-deaths-linked-to-corded-window-coverings.html",
+      "what": "Health Canada: the safest window coverings have no cords you can see or touch; replace corded ones starting with children's bedrooms and play areas (English body).",
+      "checked": "fetched and confirmed 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/nouvelles/2019/04/le-gouvernement-du-canada-met-en-uvre-un-nouveau-reglement-pour-contribuer-a-mettre-fin-aux-deces-par-strangulation-lies-aux-couvre-fenetres-a-cordon.html",
+      "what": "Same news release in French: « Les couvre-fenêtres les plus sûrs sont ceux qui n’ont pas de cordes apparents et accessibles », starting with children's rooms (French body).",
+      "checked": "fetched and confirmed 2026-12-04"
+    }
+  ],
+  "notes_for_owner": [
+    "Kitchen and bathroom advice (keep out of splashes and shower spray, let it dry lowered) is practical care advice, not a product claim; no moisture rating is stated.",
+    "The French link text for modern-living-room-window-coverings is descriptive (« habiller les fenêtres d’un salon moderne »); adjust if that article's French title ends up different."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "id": "gid://shopify/Article/558414069813",
+  "handle": "maximizing-energy-efficiency-with-zebra-blinds",
+  "en_title": "Maximizing Energy Efficiency with Zebra Blinds",
+  "fr_title": "Maximiser l'efficacité énergétique avec les stores zébrés",
+  "keyword_en": "energy efficiency with zebra blinds",
+  "keyword_fr": "efficacité énergétique stores zébrés",
+  "angle": "How to use zebra blinds through a Québec year (winter sun, nightfall, summer heat) and what a blind cannot do for heating and cooling.",
+  "en_meta_description": "Energy efficiency with zebra blinds: when to open and close them through a Québec winter and summer, per government advice. Made to measure.",
+  "fr_meta_description": "Efficacité énergétique et stores zébrés : quand les ouvrir et les fermer, de l’hiver à l’été québécois, selon les conseils des gouvernements. Faits sur mesure.",
+  "words_en": 963,
+  "words_fr": 1019,
+  "links": [
+    "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/make-small-changes-add.html",
+    "https://www.quebec.ca/en/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/gestion-du-chauffage-et-de-la-climatisation/heating",
+    "https://www.canada.ca/en/health-canada/services/publications/healthy-living/too-hot-protect-yourself-extreme-heat.html",
+    "/collections/zebra-blinds-light-filtering",
+    "/blogs/news/the-art-of-light-and-privacy-navigating-window-shade-opacity",
+    "/products/cordless-zebra-blinds-for-patios-and-windows-simply-white",
+    "/collections/blackout-blinds",
+    "/collections/patio-door-blinds",
+    "/blogs/news/pros-and-cons-of-motorized-zebra-blinds",
+    "/blogs/news/the-environmental-benefits-of-zebra-blinds",
+    "/pages/how-to-measure",
+    "https://www.canada.ca/fr/environnement-changement-climatique/services/efficacite-energetique/efficacite-energetique-maison/apportez-petites-modifications-dont-effets-additionnent.html",
+    "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/gestion-chauffage-climatisation/chauffage",
+    "https://www.canada.ca/fr/sante-canada/services/publications/vie-saine/trop-chaud-rotegez-vous-temps-chaud.html",
+    "/fr/collections/zebra-blinds-light-filtering",
+    "/fr/blogs/news/the-art-of-light-and-privacy-navigating-window-shade-opacity",
+    "/fr/products/cordless-zebra-blinds-for-patios-and-windows-simply-white",
+    "/fr/collections/blackout-blinds",
+    "/fr/collections/patio-door-blinds",
+    "/fr/blogs/news/pros-and-cons-of-motorized-zebra-blinds",
+    "/fr/blogs/news/the-environmental-benefits-of-zebra-blinds",
+    "/fr/pages/how-to-measure"
+  ],
+  "sources": [
+    {
+      "url": "https://www.quebec.ca/en/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/gestion-du-chauffage-et-de-la-climatisation/heating",
+      "what": "Winter: open curtains during the day so the sun warms the house; close them as soon as night falls to cut heat loss (advice is about curtains; the article says so)",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.quebec.ca/habitation-territoire/chauffage-consommation-energie/conseils-consommation-energie-maison/gestion-chauffage-climatisation/chauffage",
+      "what": "Winter: open curtains during the day so the sun warms the house; close them as soon as night falls to cut heat loss (advice is about curtains; the article says so)",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/en/environment-climate-change/services/energy-efficiency/home-energy-efficiency/make-small-changes-add.html",
+      "what": "Use awnings, blinds or drapes to keep direct sunshine from overheating a room in summer; seal air leaks around window casings, with flexible caulking",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/fr/environnement-changement-climatique/services/efficacite-energetique/efficacite-energetique-maison/apportez-petites-modifications-dont-effets-additionnent.html",
+      "what": "Use awnings, blinds or drapes to keep direct sunshine from overheating a room in summer; seal air leaks around window casings, with flexible caulking",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/en/health-canada/services/publications/healthy-living/too-hot-protect-yourself-extreme-heat.html",
+      "what": "In heat: block the sun by closing curtains or blinds during the day; if safe, open windows at night",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/services/publications/vie-saine/trop-chaud-rotegez-vous-temps-chaud.html",
+      "what": "In heat: block the sun by closing curtains or blinds during the day; if safe, open windows at night",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    }
+  ],
+  "notes_for_owner": [
+    "Hydro-Québec and Natural Resources Canada could not be read from here (Hydro-Québec redirects to a restricted-access page from outside Québec; NRCan returned 403), so the article cites the Government of Québec, Environment and Climate Change Canada and Health Canada instead. If you want a Hydro-Québec link, check its winter tips page yourself and add it.",
+    "No percentages or savings figures: none could be verified.",
+    "The French title uses a straight apostrophe (« l'efficacité »); the curly one (l’efficacité) matches the site. Not changed."
+  ]
+}

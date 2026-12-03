@@ -1,0 +1,75 @@
+{
+  "id": "gid://shopify/Article/558419902517",
+  "handle": "child-safety-and-zebra-blinds-what-you-need-to-know",
+  "en_title": "Child Safety and Zebra Blinds: What You Need to Know",
+  "fr_title": "Sécurité des enfants et stores zébrés : Ce que vous devez savoir",
+  "keyword_en": "child safety zebra blinds",
+  "keyword_fr": "sécurité des enfants stores zébrés",
+  "angle": "What Canada’s 2021 corded window covering rules require, why cords endanger young children, and how to make a child’s room safer with cordless blinds.",
+  "en_meta_description": "Child safety and zebra blinds: Canada’s 2021 cord rules, why cordless matters, and how to make a child’s room safer, step by step.",
+  "fr_meta_description": "Sécurité des enfants et stores zébrés : la règle canadienne de 2021 sur les cordons, pourquoi le sans cordon compte et comment protéger une chambre d’enfant.",
+  "words_en": 926,
+  "words_fr": 994,
+  "links": [
+    "https://www.canada.ca/en/health-canada/services/home-safety/blind-cord-safety.html",
+    "https://www.canada.ca/en/health-canada/news/2019/04/government-of-canada-implements-new-regulations-to-help-stop-strangulation-deaths-linked-to-corded-window-coverings.html",
+    "https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/industry-professionals/corded-window-coverings-regulations/safety-requirements.html",
+    "/products/cordless-window-zebra-blinds-white",
+    "/collections/zebra-blinds",
+    "/blogs/news/pros-and-cons-of-motorized-zebra-blinds",
+    "/pages/how-to-install",
+    "/products/cordless-blackout-zebra-blinds-for-bedroom-swan-white",
+    "/collections/bedroom-blinds",
+    "/blogs/news/choosing-the-right-zebra-blinds-for-different-room-types",
+    "/blogs/news/how-to-install-zebra-blinds",
+    "/pages/how-to-measure",
+    "https://www.canada.ca/fr/sante-canada/services/securite-domicile/securite-cordons-stores.html",
+    "https://www.canada.ca/fr/sante-canada/nouvelles/2019/04/le-gouvernement-du-canada-met-en-uvre-un-nouveau-reglement-pour-contribuer-a-mettre-fin-aux-deces-par-strangulation-lies-aux-couvre-fenetres-a-cordon.html",
+    "https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/rapports-publications/industrie-professionnels/reglement-couvre-fenetres-cordes/exigences-securite.html",
+    "/fr/products/cordless-window-zebra-blinds-white",
+    "/fr/collections/zebra-blinds",
+    "/fr/blogs/news/pros-and-cons-of-motorized-zebra-blinds",
+    "/fr/pages/how-to-install",
+    "/fr/products/cordless-blackout-zebra-blinds-for-bedroom-swan-white",
+    "/fr/collections/bedroom-blinds",
+    "/fr/blogs/news/choosing-the-right-zebra-blinds-for-different-room-types",
+    "/fr/blogs/news/how-to-install-zebra-blinds",
+    "/fr/pages/how-to-measure"
+  ],
+  "sources": [
+    {
+      "url": "https://www.canada.ca/en/health-canada/services/home-safety/blind-cord-safety.html",
+      "what": "Children 1 to 3 most at risk; how strangulation happens; 22 cm of cord or a 44 cm loop is enough; safest coverings have no long accessible cords; advice on cleats, knots, cribs away from windows, replace children’s rooms first",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/services/securite-domicile/securite-cordons-stores.html",
+      "what": "Children 1 to 3 most at risk; how strangulation happens; 22 cm of cord or a 44 cm loop is enough; safest coverings have no long accessible cords; advice on cleats, knots, cribs away from windows, replace children’s rooms first",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/en/health-canada/news/2019/04/government-of-canada-implements-new-regulations-to-help-stop-strangulation-deaths-linked-to-corded-window-coverings.html",
+      "what": "Regulations in force May 1, 2021; apply to all window coverings sold in Canada, custom-made or off the shelf; 39 deaths in Canada since 1989 known to Health Canada in 2019; parents encouraged to replace corded coverings with cordless, starting in children’s rooms",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/nouvelles/2019/04/le-gouvernement-du-canada-met-en-uvre-un-nouveau-reglement-pour-contribuer-a-mettre-fin-aux-deces-par-strangulation-lies-aux-couvre-fenetres-a-cordon.html",
+      "what": "Regulations in force May 1, 2021; apply to all window coverings sold in Canada, custom-made or off the shelf; 39 deaths in Canada since 1989 known to Health Canada in 2019; parents encouraged to replace corded coverings with cordless, starting in children’s rooms",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/reports-publications/industry-professionals/corded-window-coverings-regulations/safety-requirements.html",
+      "what": "Reachable cords must not exceed 22 cm in length nor form loops over 44 cm in perimeter (under pull)",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    },
+    {
+      "url": "https://www.canada.ca/fr/sante-canada/services/securite-produits-consommation/rapports-publications/industrie-professionnels/reglement-couvre-fenetres-cordes/exigences-securite.html",
+      "what": "Reachable cords must not exceed 22 cm in length nor form loops over 44 cm in perimeter (under pull)",
+      "checked": "fetched and confirmed (EN and FR pages), 2026-12-04"
+    }
+  ],
+  "notes_for_owner": [
+    "The French title capitalises after the colon (« … : Ce que vous devez savoir »); sentence case would be « Sécurité des enfants et stores zébrés : ce que vous devez savoir ». Not changed.",
+    "The 39 deaths figure is as Health Canada stated it in its 2019 announcement (since 1989); the French page’s sentence was cut off where I read it, the English page gives 1989."
+  ]
+}

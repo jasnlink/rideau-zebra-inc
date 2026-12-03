@@ -32,13 +32,83 @@
     <div class="max-w-3xl mx-auto">
         <nav class="text-sm text-content-secondary" aria-label="Breadcrumb"><a href="{{ routes.root_url }}" class="hover:underline">{{ 'sections.header.home' | t }}</a> / <a href="{{ blog.url }}" class="hover:underline">{{ 'blogs.article.blog' | t }}</a></nav>
         <h1 class="mt-3 rz-h1 text-balance">{{ article.title }}</h1>
-        <p class="mt-3 text-sm text-content-secondary"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time></p>
+        {%- assign words = article.content | strip_html | split: ' ' | size -%}
+        {%- assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 -%}
+        <p class="mt-3 text-sm text-content-secondary"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time> · {{ 'blogs.article.reading_time' | t: count: minutes }}</p>
     </div>
     {%- if article.image -%}
         {%- assign image = article.image -%}
         <img src="{{ image | image_url: width: 1200 }}" srcset="{{ image | image_url: width: 600 }} 600w, {{ image | image_url: width: 1200 }} 1200w, {{ image | image_url: width: 1800 }} 1800w" sizes="(min-width: 1024px) 64rem, 100vw" alt="{{ image.alt | escape }}" width="{{ image.width }}" height="{{ image.height }}" class="mt-8 mx-auto w-full max-w-5xl aspect-[16/9] object-cover rounded-md bg-surface-200">
     {%- endif -%}
     <div class="mt-10 max-w-3xl mx-auto rz-article">{{ article.content }}</div>
+
+    {%- comment -%}
+      The products the article links to (/products/<handle>), in the order it links them, up to 3; an article that links
+      none shows the collections it links instead. Missing or unpublished ones are skipped.
+    {%- endcomment -%}
+    {%- liquid
+      assign seen = '|'
+      assign product_count = 0
+      capture product_cards
+        assign parts = article.content | split: '/products/'
+        for part in parts offset: 1
+          assign h = part | split: '"' | first | split: '?' | first | split: '#' | first | split: '/' | first
+          assign probe = '|' | append: h | append: '|'
+          if seen contains probe
+            continue
+          endif
+          assign seen = seen | append: h | append: '|'
+          assign p = all_products[h]
+          if p == blank or p.id == blank
+            continue
+          endif
+          echo '<li>'
+          render 'product-card', product: p
+          echo '</li>'
+          assign product_count = product_count | plus: 1
+          if product_count == 3
+            break
+          endif
+        endfor
+      endcapture
+
+      assign collection_count = 0
+      if product_count == 0
+        capture collection_cards
+          assign parts = article.content | split: '/collections/'
+          for part in parts offset: 1
+            assign h = part | split: '"' | first | split: '?' | first | split: '#' | first | split: '/' | first
+            assign probe = '|' | append: h | append: '|'
+            if h == 'all' or seen contains probe
+              continue
+            endif
+            assign seen = seen | append: h | append: '|'
+            assign c = collections[h]
+            if c == blank or c.products_count == 0
+              continue
+            endif
+            echo '<li>'
+            render 'rz-collection-card', collection: c
+            echo '</li>'
+            assign collection_count = collection_count | plus: 1
+            if collection_count == 3
+              break
+            endif
+          endfor
+        endcapture
+      endif
+    -%}
+    {%- if product_count > 0 -%}
+        <section class="mt-16 pt-10 border-t border-content-tertiary" aria-labelledby="article-products">
+            <h2 id="article-products" class="rz-h2">{{ 'blogs.article.products_title' | t }}</h2>
+            <ul class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8">{{ product_cards }}</ul>
+        </section>
+    {%- elsif collection_count > 0 -%}
+        <section class="mt-16 pt-10 border-t border-content-tertiary" aria-labelledby="article-products">
+            <h2 id="article-products" class="rz-h2">{{ 'blogs.article.collections_title' | t }}</h2>
+            <ul class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">{{ collection_cards }}</ul>
+        </section>
+    {%- endif -%}
 </article>
 
 {%- assign shown = 0 -%}

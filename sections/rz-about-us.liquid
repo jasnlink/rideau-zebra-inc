@@ -1,10 +1,29 @@
 {%- comment -%}
-  About us (/pages/about-us, rendered by templates/page.liquid for that handle in place of the admin text). Who the
-  store is, what every order comes with (the owner's confirmed store facts), where it's been in the news, then the
-  next step. Words: the "about_page" locale block.
+  About us (/pages/about-us, rendered by templates/page.liquid for that handle in place of the admin text). The story
+  of the work, not of the people (the brand stays anonymous): how we work, what we make, what every order comes with,
+  Orbis Canada, the press, the showroom, then the next step. Words: the "about_page" locale block. Voice:
+  .claude/brand-voice-guidelines.md.
 {%- endcomment -%}
 {%- capture arrow %} <span aria-hidden="true">→</span>{%- endcapture -%}
 {%- assign fm_article = articles['news/custom-zebra-blinds-installations-rideau-zebra-elevates-fm-103-3s-studios'] -%}
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "url": {{ request.origin | append: routes.root_url | json }},
+        "logo": {{ 'logo-main.png' | asset_url | prepend: "https:" | json }},
+        "description": {{ 'about_page.seo_description' | t | json }},
+        "telephone": "+1-450-912-9327",
+        "areaServed": { "@type": "Country", "name": "Canada" },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+1-450-912-9327",
+            "contactType": "customer service",
+            "availableLanguage": ["French", "English"]
+        }
+    }
+</script>
 <div class="rz-container rz-section-gap text-content">
     <nav class="text-sm text-content-secondary" aria-label="Breadcrumb"><a href="{{ routes.root_url }}" class="hover:underline">{{ 'sections.header.home' | t }}</a> / <span>{{ 'about_page.title' | t }}</span></nav>
     <div class="mt-3 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 lg:gap-12 items-center">
@@ -16,7 +35,43 @@
         <img src="{{ image | asset_img_url: '1000x' }}" srcset="{{ image | asset_img_url: '600x' }} 600w, {{ image | asset_img_url: '1000x' }} 1000w" sizes="(min-width: 1024px) 50vw, 100vw" alt="" width="1000" height="811" class="w-full aspect-[3/2] object-cover rounded-md bg-surface-200">
     </div>
 
-    <section class="mt-12 rz-card px-4 sm:px-6 py-6" aria-labelledby="about-promises">
+    <section class="mt-16" aria-labelledby="about-way">
+        <h2 id="about-way" class="rz-h2">{{ 'about_page.way_title' | t }}</h2>
+        <p class="mt-2 text-content-secondary">{{ 'about_page.way_intro' | t }}</p>
+        {%- assign ways = 'made,cordless,shown,delivered' | split: ',' -%}
+        <ol class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {%- for w in ways -%}
+                <li class="rz-card p-5 flex flex-col">
+                    <span class="w-9 h-9 rounded-full bg-surface-200 flex items-center justify-center" aria-hidden="true">
+                        {%- case w -%}
+                            {%- when 'made' -%}<svg viewBox="0 0 24 24" class="h-5 w-5 fill-content"><path d="M2.3 15.3 15.3 2.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-13 13a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 0-1.4Zm2.1.7 3.6 3.6L19.6 8 16 4.4l-1.3 1.3 1.6 1.6-1.4 1.4-1.6-1.6-1.2 1.2 1.6 1.6-1.4 1.4-1.6-1.6-1.2 1.2 1.6 1.6-1.4 1.4-1.6-1.6L4.4 16Z"/></svg>
+                            {%- when 'cordless' -%}{% render 'icon-childsafe', class: 'h-5 w-auto fill-content' %}
+                            {%- when 'shown' -%}<svg viewBox="0 0 24 24" class="h-5 w-5 fill-content"><path d="M12 5C6.5 5 2.7 9.4 1.5 11.4a1.2 1.2 0 0 0 0 1.2C2.7 14.6 6.5 19 12 19s9.3-4.4 10.5-6.4a1.2 1.2 0 0 0 0-1.2C21.3 9.4 17.5 5 12 5Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+                            {%- when 'delivered' -%}{% render 'icon-shipping', class: 'h-5 w-auto fill-content' %}
+                        {%- endcase -%}
+                    </span>
+                    <h3 class="mt-4 font-semibold">{{ 'about_page.' | append: w | t }}</h3>
+                    <p class="mt-1 text-sm text-content-secondary leading-relaxed">{{ 'about_page.' | append: w | append: '_text' | t }}</p>
+                </li>
+            {%- endfor -%}
+        </ol>
+    </section>
+
+    <section class="mt-16" aria-labelledby="about-make">
+        <h2 id="about-make" class="rz-h2">{{ 'about_page.make_title' | t }}</h2>
+        <p class="mt-2 text-content-secondary">{{ 'about_page.make_intro' | t }}</p>
+        {%- assign makes = 'zebra-blinds-light-filtering,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-motorized,zebra-blinds-premium,curtains' | split: ',' -%}
+        <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {%- for h in makes -%}
+                {%- assign c = collections[h] -%}
+                {%- if c != blank and c.products_count > 0 -%}
+                    <li>{% render 'rz-collection-card', collection: c %}</li>
+                {%- endif -%}
+            {%- endfor -%}
+        </ul>
+    </section>
+
+    <section class="mt-16 rz-card px-4 sm:px-6 py-6" aria-labelledby="about-promises">
         <h2 id="about-promises" class="rz-h3">{{ 'about_page.promises_title' | t }}</h2>
         {%- assign promises = 'shipping,pickup,delivery,warranty,returns' | split: ',' -%}
         <ul class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
@@ -42,10 +97,14 @@
             {%- endfor -%}
         </ul>
     </section>
+</div>
 
-    <section class="mt-12" aria-labelledby="about-news">
-        <h2 id="about-news" class="rz-h3">{{ 'about_page.news_title' | t }}</h2>
-        <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+{% render 'component.orbis-partnership' %}
+
+<div class="rz-container rz-section-gap text-content">
+    <section aria-labelledby="about-news">
+        <h2 id="about-news" class="rz-h2">{{ 'about_page.news_title' | t }}</h2>
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
             {%- assign news = 'fm,courrier,fadoq' | split: ',' -%}
             {%- for n in news -%}
                 {%- case n -%}
@@ -59,6 +118,21 @@
                     <p class="mt-3 text-sm"><a class="rz-link font-semibold" href="{{ href }}"{% if outside %} target="_blank" rel="noopener"{% endif %}>{{ 'about_page.' | append: n | append: '_link' | t }}{{ arrow }}</a></p>
                 </article>
             {%- endfor -%}
+        </div>
+    </section>
+
+    <section class="mt-16 rz-card p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-6 lg:gap-12 items-center" aria-labelledby="about-visit">
+        <div class="min-w-0">
+            <h2 id="about-visit" class="rz-h2">{{ 'about_page.visit_title' | t }}</h2>
+            <p class="mt-3 text-content-secondary leading-relaxed">{{ 'about_page.visit_text' | t }}</p>
+            <p class="mt-3 text-content-secondary leading-relaxed">{{ 'about_page.photo_text' | t }}</p>
+        </div>
+        <div class="flex flex-col gap-3">
+            <a href="tel:+14509129327" class="rz-btn-md rz-btn-outline w-full inline-flex items-center justify-center gap-2">
+                <svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8Z"/></svg>
+                <span>{{ 'about_page.call' | t }}</span>
+            </a>
+            <p class="text-center text-sm"><a class="rz-link font-semibold" href="{{ pages.contact.url | default: routes.root_url }}">{{ 'about_page.contact' | t }}{{ arrow }}</a></p>
         </div>
     </section>
 
