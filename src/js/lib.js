@@ -1,5 +1,6 @@
 import { visibleProperties } from './rz/properties.js';
 import { rememberCart } from "./analytics";
+import { clampQty, cartItems } from './rz/item.js';
 export function initAddCartAction() {
 
     const addCartActionElementList = document.querySelectorAll('[data-add-cart]');
@@ -44,8 +45,9 @@ export function initAddCartAction() {
         const tellBar = (phase) => { if (!yourWindows) document.dispatchEvent(new CustomEvent('rz:buy-state', { detail: { windows: false, phase } })); };
         tellBar('adding');
 
+        // Item pages choose a quantity (data-add-cart-quantity, src/js/rz-ui/item-page.js); everything else adds one
         let formData = {
-            'items': productIds.map((productId) => ({ 'id': parseInt(productId), 'quantity': 1 }))
+            'items': cartItems(productIds, clampQty(targetElement.dataset.addCartQuantity || 1))
         };
 
         // ── Charity Donation ── capture for second request
@@ -734,7 +736,9 @@ function syncCharitySection(section, donationItem, donationPrice, cleanSubtotal,
         var priceEl = document.querySelector('[data-product-display-price]');
         var centsAttr = priceEl ? parseInt(priceEl.getAttribute('data-product-display-price-cents'), 10) : NaN;
         if (centsAttr > 0) {
-            productPriceCents = centsAttr;
+            // Item pages: the projected order holds the chosen quantity (src/js/rz-ui/item-page.js)
+            var qtyBtn = document.querySelector('[data-overlay-listen] [data-add-cart-quantity]');
+            productPriceCents = centsAttr * (qtyBtn ? clampQty(qtyBtn.dataset.addCartQuantity || 1) : 1);
         } else if (priceEl) {
             // Fallback: parse the displayed text (handles "$1,234.00 CAD" and "1 234,00 $")
             var raw = priceEl.textContent.replace(/[^0-9.,]/g, '').trim();

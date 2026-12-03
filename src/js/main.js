@@ -11,6 +11,7 @@ import { initMeasurePage } from "./rz-ui/measure-page";
 import { initInstallPage } from "./rz-ui/install-page";
 import { initCatalogue } from "./rz-ui/catalogue";
 import { initBuyBar } from "./rz-ui/buy-bar";
+import { initItemPage } from "./rz-ui/item-page";
 import { store } from "./rz-ui/measure-drawer";
 
 function safely(init) {
@@ -34,6 +35,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     safely(initMeasurePage);
     safely(initInstallPage);
     safely(initCatalogue);
+    safely(initItemPage); // before initBuyBar: the bar copies the main button's label
     safely(initBuyBar); // after initYourWindows: it reads RZYourWindows' first state
     initAddCartAction();
     initCharityDonation();
