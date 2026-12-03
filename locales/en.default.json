@@ -2587,7 +2587,7 @@
           "text": "Order Processing: We will process your order within the timeframe specified on the website. We reserve the right to cancel or refuse any order that appears suspect or fraudulent."
         },
         "item3": {
-          "text": "Payment: We accept the payment methods specified on the website. We will not charge you until we have shipped your order."
+          "text": "Payment: We accept the payment methods specified on the website."
         },
         "item4": {
           "text": "Shipping and Delivery: We will ship your order to the address specified in your order. Shipping costs will be calculated and displayed at checkout. We are not responsible for any delays in shipping or delivery caused by the carrier."
@@ -2648,7 +2648,7 @@
         }
       },
       "contact_html": "To initiate a return or exchange, please contact our customer service team at <a href=\"mailto:contact@rideauzebra.ca\" class=\"underline\">contact@rideauzebra.ca<\/a>. They will provide you with instructions on how to proceed.",
-      "thanks": "Thank you for choosing rideauzebra.ca!"
+      "thanks": "Thank you for choosing rideauzebra.ca."
     }
   },
   "components": {
