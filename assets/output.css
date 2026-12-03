@@ -4032,6 +4032,11 @@ html[data-units="in"] .u-cm {
   border-color: rgb(231 229 227 / var(--tw-border-opacity));
 }
 
+.border-content-subtle {
+  --tw-border-opacity: 1;
+  border-color: rgb(214 211 209 / var(--tw-border-opacity));
+}
+
 .border-content-tertiary {
   --tw-border-opacity: 1;
   border-color: rgb(168 162 158 / var(--tw-border-opacity));
@@ -4162,6 +4167,15 @@ html[data-units="in"] .u-cm {
 .bg-surface-200 {
   --tw-bg-opacity: 1;
   background-color: rgb(229 229 229 / var(--tw-bg-opacity));
+}
+
+.bg-surface-200\/60 {
+  background-color: rgb(229 229 229 / 0.6);
+}
+
+.bg-surface-50 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 250 250 / var(--tw-bg-opacity));
 }
 
 .bg-surface-50\/95 {
@@ -6360,6 +6374,10 @@ html .rz-container {
 
   .sm\:gap-y-6 {
     row-gap: 1.5rem;
+  }
+
+  .sm\:p-5 {
+    padding: 1.25rem;
   }
 
   .sm\:px-5 {

@@ -23,6 +23,7 @@ export const store = createStore();
 const ICON_ARROW = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.29-4.3H4a1 1 0 1 1 0-2h13.59L13.3 6.7a1 1 0 0 1 0-1.4Z"/></svg>';
 // A filled sheet: expert entry's form.
 const ICON_SHEET = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm8 1.5V8h4.5L14 3.5ZM7 12h10v2H7v-2Zm0 4h10v2H7v-2Zm0-8h5v2H7V8Z"/></svg>';
+const ICON_PLUS = '<svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path fill="currentColor" d="M11 5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5Z"/></svg>';
 const ICON_CHECK = '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -863,15 +864,17 @@ registerScreen('quick', () => {
     return b.mount === 'inside' ? [T.w_inside, patio ? T.h_inside_patio : T.h_inside]
       : [patio ? T.w_outside_patio : T.w_outside, patio ? T.h_outside_patio : T.h_outside];
   };
-  // "We'll make it 45 ½ × 62 in." under a block whose two sizes read, when typing what was measured.
+  // "We'll make it 45 ½ × 62 in." in the foot of a card whose two sizes read, when typing what was measured.
   const madeLine = (b) => {
     if (mode !== 'measured') return '';
     const w = parseLength(b.w), h = parseLength(b.h);
     if (!okSize(w) || !okSize(h)) return '';
     const made = expertToMake({ covers: b.covers, mount: b.mount, w, h, unit: u });
     const bare = display(made.width, u).replace(new RegExp('\\s*' + unitWord + '$'), '');
-    return answer(fmt(T.answer, { w: bare, h: display(made.height, u) }), true);
+    return fmt(T.answer, { w: bare, h: display(made.height, u) });
   };
+  const madeBand = (i, line) => `<div data-qmade="${i}" class="border-t border-content-light bg-brand-50 px-4 sm:px-5 py-3 text-sm${line ? '' : ' hidden'}" role="status"><span class="font-semibold">${esc(line)}</span></div>`;
+  const seg = 'inline-flex p-0.5 rounded-full border border-content-light bg-surface-100';
   const rooms = ROOM_PICKS.map((k) => N.rooms[k]);
   const opts = (list, val, empty) => (empty != null ? `<option value="">${esc(empty)}</option>` : '') + list.map((l) => `<option ${l === val ? 'selected' : ''}>${esc(l)}</option>`).join('');
   const sel = (name, i, label, inner) => `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(label)}</span><select class="mt-1 rz-input w-full px-2 py-2.5" data-q="${name}" data-i="${i}">${inner}</select></label>`;
@@ -885,18 +888,28 @@ registerScreen('quick', () => {
     const mount = `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${['inside', 'outside'].map((m) => `<button type="button" data-q="mount" data-i="${i}" data-v="${m}" aria-pressed="${b.mount === m}" class="h-8 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(T[m])}</button>`).join('')}</span>`;
     const problems = b.problems ? b.problems.map(problem).join('') : '';
     const [wl, hl] = labelsFor(b);
-    return `<div class="py-3 border-b border-content-light"><div class="grid grid-cols-3 gap-2">${roomCtl}${whichCtl}${coversCtl}</div>` +
-      `<div class="mt-2">${mount}</div><div class="mt-2 grid grid-cols-3 gap-2 items-end">${box('w', i, wl, b.w)}${box('h', i, hl, b.h)}${b.mount === 'inside' ? box('d', i, T.depth, b.d) : `<span class="text-xs text-content-secondary pb-3">${esc(T.no_depth)}</span>`}</div>` +
-      `<div data-qmade="${i}">${madeLine(b)}</div>${problems}</div>`;
+    // One card per window: its name as typed (or "Window 2") and, with two or more, where it is in the list.
+    const name = b.room ? displayName({ room: b.room, which: b.which || '' }) : fmt(T.window_n, { n: i + 1 });
+    return `<section class="mt-4 rounded-xl border border-content-light bg-surface-white overflow-hidden shadow-sm">` +
+      `<h3 class="flex items-baseline justify-between gap-3 px-4 sm:px-5 py-3 bg-surface-50 border-b border-content-light"><span class="font-serif font-bold text-xl min-w-0">${esc(name)}</span>` +
+      (q.length > 1 ? `<span class="shrink-0 text-sm text-content-secondary">${esc(fmt(T.window_of, { n: i + 1, total: q.length }))}</span>` : '') + `</h3>` +
+      `<div class="p-4 sm:p-5 flex flex-col gap-4"><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${roomCtl}${whichCtl}${coversCtl}</div>` +
+      `<div>${mount}</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-3 items-end">${box('w', i, wl, b.w)}${box('h', i, hl, b.h)}${b.mount === 'inside' ? box('d', i, T.depth, b.d) : `<span class="text-xs text-content-secondary pb-3">${esc(T.no_depth)}</span>`}</div>` +
+      (problems ? `<div>${problems}</div>` : '') + `</div>` + madeBand(i, madeLine(b)) + `</section>`;
   }).join('');
   return {
-    body: title(T.title) + `<div class="mt-2 flex items-center justify-between gap-2"><p class="text-sm text-content-secondary">${esc(T.lede)}</p>` +
-      `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100 shrink-0">${['cm', 'in'].map((x) => `<button type="button" data-qunit="${x}" aria-pressed="${u === x}" class="min-w-9 h-7 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(x === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>` +
-      `<div class="mt-3"><div class="text-sm font-medium mb-1">${esc(T.typing)}</div><span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">` +
-      [['measured', T.typing_measured], ['size', T.typing_size]].map(([m, l]) => `<button type="button" data-qmode="${m}" aria-pressed="${mode === m}" class="h-8 px-2.5 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(l)}</button>`).join('') + `</span></div>` +
-      blocks + `<p class="mt-3 text-xs text-content-secondary">${esc(mode === 'measured' ? T.note_measured : T.note)}</p>` +
-      (editing ? forgetControl(displayName(editing)) : `<button type="button" class="mt-2 inline-flex items-center gap-2 py-2 text-sm font-semibold" data-qadd>+ ${esc(T.add)}</button>` +
-      `<p><button type="button" class="rz-link text-sm font-semibold" data-qguided>${esc(T.guided)} →</button></p>`),
+    body: title(T.title) + `<p class="mt-2 text-sm text-content-secondary">${esc(T.lede)}</p>` +
+      // For every window: the unit and what the numbers mean, with what that means for the cards below.
+      `<div class="mt-4 rounded-xl border border-content-light bg-surface-200/60 p-4 sm:p-5">` +
+      `<div class="text-xs font-semibold tracking-widest uppercase text-content-secondary">${esc(T.every)}</div>` +
+      `<div class="mt-3 flex flex-wrap gap-x-8 gap-y-3">` +
+      `<div><div class="text-sm font-medium mb-1">${esc(strings().ready.units)}</div><span class="${seg}">${['cm', 'in'].map((x) => `<button type="button" data-qunit="${x}" aria-pressed="${u === x}" class="min-w-9 h-8 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(x === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>` +
+      `<div><div class="text-sm font-medium mb-1">${esc(T.typing)}</div><span class="${seg}">` +
+      [['measured', T.typing_measured], ['size', T.typing_size]].map(([m, l]) => `<button type="button" data-qmode="${m}" aria-pressed="${mode === m}" class="h-8 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(l)}</button>`).join('') + `</span></div></div>` +
+      `<p class="mt-3 text-xs text-content-secondary">${esc(mode === 'measured' ? T.note_measured : T.note)}</p></div>` +
+      blocks +
+      (editing ? forgetControl(displayName(editing)) : `<button type="button" class="mt-4 w-full rounded-xl border-2 border-dashed border-content-subtle p-4 flex items-center justify-center gap-2 font-semibold rz-focus" data-qadd>${ICON_PLUS}<span>${esc(T.add)}</span></button>` +
+      `<p class="mt-4"><button type="button" class="rz-link text-sm font-semibold" data-qguided>${esc(T.guided)} →</button></p>`),
     width: 'form',
     foot: primary(editing ? T.save_this : q.length === 1 ? T.save_one : fmt(T.save, { n: q.length }), 'data-qsave'),
     bind() {
@@ -908,8 +921,8 @@ registerScreen('quick', () => {
         // under the pointer.
         else if (k === 'w' || k === 'h' || k === 'd') el.addEventListener('input', () => {
           set(i, k, el.value);
-          const line = els.body.querySelector(`[data-qmade="${i}"]`);
-          if (line) line.innerHTML = madeLine(q[i]);
+          const band = els.body.querySelector(`[data-qmade="${i}"]`);
+          if (band) { const line = madeLine(q[i]); band.firstChild.textContent = line; band.classList.toggle('hidden', !line); }
         });
         else el.addEventListener('change', () => {
           if (k === 'room' && el.value === N.other) { q[i].roomOther = true; q[i].room = ''; render(); return; }

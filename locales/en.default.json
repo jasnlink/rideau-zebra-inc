@@ -857,7 +857,10 @@
       "w_outside": "Across the trim",
       "w_outside_patio": "Across the casing",
       "h_outside": "Height from the top of the trim",
-      "h_outside_patio": "Casing top to floor"
+      "h_outside_patio": "Casing top to floor",
+      "every": "For every window",
+      "window_of": "Window {n} of {total}",
+      "window_n": "Window {n}"
     },
     "curtain": {
       "ready_title": "Let’s measure for your curtain",

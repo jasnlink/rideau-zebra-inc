@@ -857,7 +857,10 @@
       "w_outside": "D’un bord à l’autre du cadrage",
       "w_outside_patio": "D’un bord à l’autre du cadrage",
       "h_outside": "Hauteur à partir du haut du cadrage",
-      "h_outside_patio": "Du haut du cadrage au plancher"
+      "h_outside_patio": "Du haut du cadrage au plancher",
+      "every": "Pour toutes les fenêtres",
+      "window_of": "Fenêtre {n} sur {total}",
+      "window_n": "Fenêtre {n}"
     },
     "curtain": {
       "ready_title": "Mesurons pour votre rideau",

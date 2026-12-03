@@ -69,3 +69,11 @@ test('nothing opens the old quick screen', () => {
     for (const s of ['data-start-at="quick"', "startAt: 'quick'", 'data-cw-quick', 'data-yw-quick']) assert.ok(!src.includes(s), `${f} still has ${s}`);
   }
 });
+
+test('expert entry card words', () => {
+  const want = {
+    'en.default': { every: 'For every window', window_of: 'Window {n} of {total}', window_n: 'Window {n}' },
+    fr: { every: 'Pour toutes les fenêtres', window_of: 'Fenêtre {n} sur {total}', window_n: 'Fenêtre {n}' },
+  };
+  for (const [f, w] of Object.entries(want)) for (const [k, v] of Object.entries(w)) assert.equal(locale(f).measure.quick[k], v, `${f} measure.quick.${k}`);
+});
