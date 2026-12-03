@@ -543,7 +543,8 @@
       "width": "largeur",
       "height": "hauteur",
       "name": "nom",
-      "track": "emplacement du rail"
+      "track": "emplacement du rail",
+      "sizes": "mesures"
     },
     "continue": "Continuer à mesurer",
     "another": "Mesurer une autre fenêtre",
@@ -610,7 +611,8 @@
       "width": "largeur",
       "height": "hauteur",
       "name": "nom",
-      "track": "emplacement du rail"
+      "track": "emplacement du rail",
+      "sizes": "mesures"
     },
     "patio": "porte-patio",
     "inside": "intérieur",

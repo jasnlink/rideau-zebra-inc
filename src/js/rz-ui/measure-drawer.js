@@ -762,7 +762,8 @@ registerScreen('expert-gate', () => {
       `<ul class="mt-5 grid gap-3 text-sm">${point(G.no_guide_lead, G.no_guide)}${point(G.no_checks_lead, G.no_checks)}${point(G.cut_lead, G.cut)}</ul>` +
       `<label class="mt-6 flex gap-3 items-start rounded-md border border-content-light p-3 text-sm cursor-pointer">` +
       `<input type="checkbox" class="mt-0.5 w-5 h-5 shrink-0 accent-content rz-focus" data-gate-tick><span>${esc(G.tick)}</span></label>` +
-      `<p class="mt-3 text-xs text-content-secondary">${esc(G.note)}</p>`,
+      // "This device will remember it" only where it will: private mode and blocked site data keep nothing.
+      (store.remembers() ? `<p class="mt-3 text-xs text-content-secondary">${esc(G.note)}</p>` : ''),
     foot: primary(G.open, 'data-gate-open disabled', ICON_SHEET) +
       `<p class="mt-3 text-center"><button type="button" class="rz-link text-sm font-semibold" data-gate-guided>${esc(Q.guided)} →</button></p>`,
     bind() {
@@ -790,7 +791,7 @@ registerScreen('quick', () => {
   const u = state.quickUnit || (state.quickUnit = store.units());
   // What the numbers mean, for the whole form: what the tape read (we make the blind the way the guide would), or
   // the blind's own size (made as typed).
-  const mode = state.quickMode || (state.quickMode = 'measured');
+  const mode = state.quickMode || (state.quickMode = typingForVisit() || 'measured');
   const unitWord = u === 'cm' ? strings().head.unit_cm : strings().head.unit_in;
   const labelsFor = (b) => {
     if (mode === 'size') return [T.width, T.height];
@@ -852,8 +853,10 @@ registerScreen('quick', () => {
           else set(i, k, el.value);
         });
       });
-      els.body.querySelectorAll('[data-qunit]').forEach((b) => b.addEventListener('click', () => { state.quickUnit = b.getAttribute('data-qunit'); setUnits(state.quickUnit); render(); }));
-      els.body.querySelectorAll('[data-qmode]').forEach((b) => b.addEventListener('click', () => { state.quickMode = b.getAttribute('data-qmode'); render(); }));
+      // Switching what the numbers mean (or their unit) makes the last Save's complaints stale: they go until the next.
+      const fresh = () => q.forEach((b) => { b.problems = null; });
+      els.body.querySelectorAll('[data-qunit]').forEach((b) => b.addEventListener('click', () => { state.quickUnit = b.getAttribute('data-qunit'); setUnits(state.quickUnit); fresh(); render(); }));
+      els.body.querySelectorAll('[data-qmode]').forEach((b) => b.addEventListener('click', () => { state.quickMode = b.getAttribute('data-qmode'); typingForVisit(state.quickMode); fresh(); render(); }));
       if (editing) bindForget();
       if (!editing) els.body.querySelector('[data-qadd]').addEventListener('click', () => { q.push({ covers: 'window', mount: 'inside', room: '', which: '', w: '', h: '', d: '' }); render(); });
       // Choosing the guide: this device forgets expert entry, so Measure a window opens the guide next time.
@@ -894,7 +897,21 @@ registerScreen('quick', () => {
           return;
         }
         window.RZDrawer.close('measure-drawer');
+        // Opened from the cart: back to it, where the windows just saved now show.
+        if (state.from === 'cart') window.RZDrawer.open('cart-drawer');
       });
     },
   };
 });
+
+// The way of typing chosen in expert entry, kept for the visit (this tab), not on the device.
+let typingHere = null;
+function typingForVisit(set) {
+  if (set) {
+    typingHere = set;
+    try { sessionStorage.setItem('rz-expert-typing', set); } catch (e) { /* this page keeps it */ }
+    return set;
+  }
+  try { const v = sessionStorage.getItem('rz-expert-typing'); if (v === 'measured' || v === 'size') return v; } catch (e) { /* fall back */ }
+  return typingHere;
+}

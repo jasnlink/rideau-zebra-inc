@@ -543,7 +543,8 @@
       "width": "Width",
       "height": "Height",
       "name": "Name",
-      "track": "Where the track goes"
+      "track": "Where the track goes",
+      "sizes": "Sizes"
     },
     "continue": "Continue measuring",
     "another": "Measure another window",
@@ -610,7 +611,8 @@
       "width": "Width",
       "height": "Height",
       "name": "Name",
-      "track": "Where the track goes"
+      "track": "Where the track goes",
+      "sizes": "Sizes"
     },
     "patio": "patio door",
     "inside": "inside",

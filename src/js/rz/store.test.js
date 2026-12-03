@@ -106,3 +106,8 @@ test('expert entry holds for the visit when storage refuses', () => {
   assert.doesNotThrow(() => s.setExpert(true));
   assert.equal(s.expert(), true);
 });
+test('the store says whether this device can remember', () => {
+  assert.equal(createStore({ storage: memory() }).remembers(), true);
+  const refusing = { getItem: () => null, setItem: () => { throw new Error('quota'); }, removeItem: () => {} };
+  assert.equal(createStore({ storage: refusing }).remembers(), false);
+});

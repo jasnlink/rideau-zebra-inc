@@ -8,7 +8,7 @@ import { pairLines } from '../rz/cart-pairs.js';
 import { blindMismatch } from '../rz/cart-model.js';
 import { ORDER_LABELS } from '../rz/order-keys.js';
 import { displayName } from '../rz/naming.js';
-import { resumeAt, toOutside } from '../rz/flow.js';
+import { stepLeft, toOutside } from '../rz/flow.js';
 import { toInches } from '../rz/units.js';
 import { formatMoney, updateCharityDonationAmounts } from '../lib';
 import { mainLabel, wordsFor } from '../rz/buy-bar.js';
@@ -86,7 +86,7 @@ function row(r) {
   const n = name(w);
   const edit = `<button type="button" class="shrink-0 self-center inline-flex items-center justify-center w-10 h-10 rounded-full text-content-secondary hover:bg-surface-100 hover:text-content rz-focus" data-yw-edit="${esc(w.id)}" aria-label="${esc(fmt(T.edit, { name: n }))}" title="${esc(fmt(T.edit, { name: n }))}">${PENCIL}</button>`;
   if (fit.reason === 'unfinished') {
-    const next = resumeAt(w) || 'name';
+    const next = stepLeft(w);
     return `<li class="flex items-center gap-2 rounded-md border border-dashed border-content-tertiary p-3">` +
       `<div class="grow min-w-0"><div class="font-medium">${esc(n)}</div><div class="text-sm text-content-secondary">${esc(fmt(T.next_step, { step: T.steps[next] || next }))}</div>${stillNote(r)}</div>` +
       `<button type="button" class="text-sm font-medium underline underline-offset-2 rz-focus" data-yw-continue="${esc(w.id)}">${esc(T.continue)}${ARROW}</button></li>`;
@@ -169,7 +169,7 @@ function buyState() {
     totalCents: after ? after.totalCents : sel.reduce((s, r) => s + r.step.priceCents, 0),
     fromCents: product.ladder.length ? product.ladder[0].priceCents : 0,
     names: after ? after.names : sel.map((r) => name(r.w)),
-    partial: part ? { id: part.w.id, name: name(part.w), step: resumeAt(part.w) || 'name' } : null,
+    partial: part ? { id: part.w.id, name: name(part.w), step: stepLeft(part.w) } : null,
     phase, windows: true, kind: product.kind, oneSize: product.oneSize,
   };
 }

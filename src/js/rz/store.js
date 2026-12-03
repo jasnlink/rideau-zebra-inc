@@ -90,6 +90,8 @@ export function createStore({ storage = deviceStorage(), now = Date.now, newId =
     setUnits(u) { write(KEYS.units, u === 'in' ? 'in' : 'cm'); emit(); },
     // Expert entry: on once someone passes its gate here, so Measure a window opens it next time.
     expert: () => read(KEYS.expert) === '1',
+    // Whether this device keeps anything past the visit (private mode or blocked site data: it doesn't).
+    remembers: () => available,
     setExpert(on) { write(KEYS.expert, on ? '1' : '0'); emit(); },
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };

@@ -53,6 +53,7 @@ test('expert entry has its words, and the old ways in are gone', () => {
       'measure.gate.open': l.measure.gate?.open, 'measure.ready.expert_link': l.measure.ready.expert_link,
       'measure.quick.typing_measured': l.measure.quick.typing_measured, 'measure_page.expert_title': l.measure_page.expert_title,
       'guides_links.expert_entry': l.guides_links.expert_entry,
+      'cart_windows.steps.sizes': l.cart_windows.steps.sizes, 'your_windows.steps.sizes': l.your_windows.steps.sizes,
     })) assert.ok(v, `${f} ${path}`);
     assert.equal(l.measure_page.have, undefined, f + ' measure_page.have');
     assert.equal(l.cart_windows.several, undefined, f + ' cart_windows.several');

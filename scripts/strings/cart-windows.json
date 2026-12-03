@@ -33,7 +33,8 @@
       "width": "Width",
       "height": "Height",
       "name": "Name",
-      "track": "Where the track goes"
+      "track": "Where the track goes",
+      "sizes": "Sizes"
     },
     "continue": "Continue measuring",
     "another": "Measure another window",
@@ -108,7 +109,8 @@
       "width": "largeur",
       "height": "hauteur",
       "name": "nom",
-      "track": "emplacement du rail"
+      "track": "emplacement du rail",
+      "sizes": "mesures"
     },
     "continue": "Continuer à mesurer",
     "another": "Mesurer une autre fenêtre",

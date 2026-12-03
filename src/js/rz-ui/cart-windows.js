@@ -10,7 +10,7 @@ import { ROOM_PICKS } from '../rz/naming.js';
 import { ORDER_LABELS } from '../rz/order-keys.js';
 import { visibleProperties } from '../rz/properties.js';
 import { displayName } from '../rz/naming.js';
-import { resumeAt, toOutside } from '../rz/flow.js';
+import { stepLeft, toOutside } from '../rz/flow.js';
 import { toInches } from '../rz/units.js';
 import { formatMoney, syncCartUI } from '../lib';
 
@@ -148,7 +148,7 @@ function curtainWaiting(e, alone) {
 }
 
 function unfinished(e) {
-  const T = strings(), next = resumeAt(e.win) || 'name';
+  const T = strings(), next = stepLeft(e.win);
   return `<div class="flex items-center justify-between gap-3"><span class="text-sm text-content-secondary">${esc(fmt(T.next_step, { step: T.steps[next] || next }))}</span>` +
     textBtn(esc(T.continue) + ARROW, `data-cw-continue="${esc(e.win.id)}"`) + `</div>`;
 }

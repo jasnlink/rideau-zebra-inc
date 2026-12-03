@@ -54,3 +54,9 @@ export function startScreen({ win = null, startAt, remembered, curtainProduct })
   if (win) return { screen: resumeAt(win) || 'name', edit: false };
   return { screen: remembered && !curtainProduct ? 'quick' : 'ready', edit: false };
 }
+
+// What a window has left, as the cart and the bar name it. An expert window is finished in expert entry, so what it
+// has left is its sizes, not a guided step.
+export function stepLeft(win) {
+  return isExpert(win) ? 'sizes' : resumeAt(win) || 'name';
+}

@@ -18,7 +18,8 @@
       "width": "Width",
       "height": "Height",
       "name": "Name",
-      "track": "Where the track goes"
+      "track": "Where the track goes",
+      "sizes": "Sizes"
     },
     "patio": "patio door",
     "inside": "inside",
@@ -95,7 +96,8 @@
       "width": "largeur",
       "height": "hauteur",
       "name": "nom",
-      "track": "emplacement du rail"
+      "track": "emplacement du rail",
+      "sizes": "mesures"
     },
     "patio": "porte-patio",
     "inside": "intérieur",

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { screensFor, resumeAt, nextAfter } from './flow.js';
+import { screensFor, resumeAt, nextAfter, stepLeft } from './flow.js';
 
 test('inside has a depth screen, outside does not', () => {
   assert.deepEqual(screensFor({ mount: 'inside' }), ['ready', 'mount', 'depth', 'width', 'height', 'name']);
@@ -85,4 +85,11 @@ test('startScreen picks the screen', () => {
     [{ win: { source: 'guided', covers: 'window', mount: 'inside' }, startAt: 'width', remembered: true }, { screen: 'width', edit: false }],
   ];
   for (const [input, want] of rows) assert.deepEqual(startScreen({ remembered: false, curtainProduct: false, ...input }), want, JSON.stringify(input));
+});
+test('the step left: an expert window has its sizes left to type, not a guided step', () => {
+  const expert = { covers: 'window', mount: 'outside', room: 'Office', width: null, height: null, source: 'expert', entry: 'expert' };
+  assert.equal(stepLeft(expert), 'sizes');
+  assert.equal(stepLeft({ ...expert, source: 'expert-size' }), 'sizes');
+  assert.equal(stepLeft({ covers: 'window', mount: 'outside', width: null, source: 'guided' }), 'width');
+  assert.equal(stepLeft({ covers: 'window', mount: 'outside', width: 40, height: 60, room: '' }), 'name');
 });
