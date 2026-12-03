@@ -3,7 +3,7 @@
 import { createStore } from '../rz/store.js';
 import { parseLength, formatLength, toInches } from '../rz/units.js';
 import { widthToMake, heightToMake, expertToMake, checkSize, checkDepth, OVERLAP, DEPTH_MIN_IN, CURTAIN, CURTAIN_DROP_MAX_IN } from '../rz/rules.js';
-import { guideFor } from '../rz/guides.js';
+import { guideFor, stepRows } from '../rz/guides.js';
 import { drawerWords } from '../rz/drawer-words.js';
 import { othersOfKind, curtainFrom, blindFrom, curtainCandidates, blindCandidates } from '../rz/same-window.js';
 import { screensFor, resumeAt, nextAfter, unitLocked, startScreen } from '../rz/flow.js';
@@ -14,7 +14,7 @@ import { planAdd, restoreItems } from '../rz/cart-pairs.js';
 import { priceFor } from '../rz/ladder.js';
 import { fitFor } from '../rz/fit.js';
 import { syncCartUI, formatMoney } from '../lib';
-import { loadGuides } from './guide-loader.js';
+import { loadGuides, guidesData } from './guide-loader.js';
 import { mountPlayer } from './guide-player.js';
 import { columnFor, COLUMN_CLASS } from '../rz/drawer-layout.js';
 
@@ -101,8 +101,15 @@ function problem(text) {
 function amber(text) {
   return `<p class="mt-3 px-3 py-2.5 rounded-md border border-amber-300 bg-amber-50 text-sm" role="status">${esc(text)}</p>`;
 }
-function title(t) {
-  return `<h2 class="font-serif font-bold text-2xl leading-tight">${esc(t)}</h2>`;
+function title(t, extra = '') {
+  return `<h2 class="font-serif font-bold text-2xl leading-tight ${extra}">${esc(t)}</h2>`;
+}
+// Next, on every screen: in the foot, and on a guided step also under the answer on desktop. That one sits under
+// the answer line, which appears when a field is left: pressing it keeps the field's focus, so the line doesn't push
+// it out from under the pointer before the click (its handler reads the fields itself).
+function onNext(fn) {
+  els.root.querySelectorAll('[data-next]').forEach((b) => { b.onclick = fn; });
+  els.body.querySelectorAll('[data-next-col] [data-next]').forEach((b) => { b.onmousedown = (e) => e.preventDefault(); });
 }
 
 // ---- guides ----
@@ -112,8 +119,37 @@ function playGuide(container, id) {
   if (!id || !container) return;
   loadGuides([id]).then(() => {
     if (!container.isConnected) return;
-    player = mountPlayer(container, { id, units: state.draft.unit || store.units(), start: 'now' });
+    const unit = state.draft.unit || store.units();
+    player = mountPlayer(container, { id, units: unit, start: 'now', steps: 'outside', onStep: (i) => drawSteps(id, unit, i) });
   });
+}
+// A guided step: the question, the picture, the guide's steps by name, then the fields. On desktop the picture is on
+// the left across the rows, the rest on the right, and Next sits under the answer instead of in the foot.
+function guidedBody(sc) {
+  return '<div class="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-10 lg:gap-y-0 lg:items-start">' +
+    `<div class="lg:col-start-2">${sc.head}</div>` +
+    '<div class="lg:col-start-1 lg:row-start-1 lg:row-span-4 w-full max-w-xl mx-auto lg:max-w-none" data-guide></div>' +
+    '<ol class="flex flex-col gap-1 -mx-1 lg:-mx-3 lg:mt-4 lg:col-start-2" data-steps-list aria-live="polite"></ol>' +
+    `<div class="lg:col-start-2 lg:mt-2">${sc.body}<div class="hidden lg:block mt-8" data-next-col>${sc.foot || ''}</div></div>` +
+    '</div>';
+}
+const ICON_TICK = ICON_CHECK.replace('w-4 h-4 shrink-0 mt-0.5', 'w-3.5 h-3.5');
+// The guide's steps beside its picture: done ticked, the current one with its line, the rest to come. A step's row
+// plays that step.
+function drawSteps(id, unit, current) {
+  const list = els.body.querySelector('[data-steps-list]');
+  const words = guidesData().guides[id];
+  if (!list || !words) return;
+  const show = (guidesData().player || {}).show || 'Show step {n}: {label}';
+  list.innerHTML = stepRows(words.steps, words.values, unit, current).map((r) => {
+    const dot = r.state === 'done' ? `<span class="w-6 h-6 shrink-0 rounded-full bg-content text-content-inverse flex items-center justify-center">${ICON_TICK}</span>`
+      : `<span class="w-6 h-6 shrink-0 rounded-full border text-xs flex items-center justify-center ${r.state === 'now' ? 'border-brand-600 text-brand-600 bg-surface-white font-semibold' : 'border-content-light text-content-secondary'}">${r.n}</span>`;
+    const name = `<span class="pt-0.5 ${r.state === 'now' ? 'font-semibold' : r.state === 'done' ? 'font-medium' : 'text-content-secondary'}">${esc(r.name)}</span>`;
+    return `<li class="rounded-lg px-3 py-2 ${r.state === 'now' ? 'bg-brand-50' : ''}">` +
+      `<button type="button" class="w-full flex gap-3 text-left rz-focus" data-show-step="${r.n - 1}" aria-label="${esc(show.replace('{n}', r.n).replace('{label}', r.name))}">${dot}${name}</button>` +
+      (r.line ? `<p class="mt-0.5 pl-9 text-sm">${esc(r.line)}</p>` : '') + '</li>';
+  }).join('');
+  list.querySelectorAll('[data-show-step]').forEach((b) => b.addEventListener('click', () => player && player.show(+b.getAttribute('data-show-step'))));
 }
 // The last frame of a guide (the blind in place), as a picture for a choice tile.
 function drawLastFrames() {
@@ -249,7 +285,8 @@ const SCREENS = {
           `<button type="button" class="mt-2 rz-btn-sm rz-btn-outline" data-outside>${esc(T.use_outside)}</button>`;
     }
     return {
-      body: title(patio ? T.title_patio : T.title) + '<div class="mt-3" data-guide></div>' + fieldsHtml + sizeNote('depth-', [d.depth]) + `<div data-result>${result}</div>` +
+      head: title(patio ? T.title_patio : T.title, 'lg:text-3xl'),
+      body: fieldsHtml + sizeNote('depth-', [d.depth]) + `<div data-result>${result}</div>` +
         `<p class="mt-1.5 text-sm text-content-secondary">${esc(T.premium)}</p>`,
       foot: primary(T.next, 'data-next'),
       guide: guideFor({ covers: d.covers, mount: 'inside', sill: d.sill, screen: 'depth' }),
@@ -263,11 +300,11 @@ const SCREENS = {
         els.body.querySelectorAll('[data-field^="depth-"]').forEach((i) => i.addEventListener('change', onInput));
         const out = els.body.querySelector('[data-outside]');
         if (out) out.addEventListener('click', () => { save({ mount: 'outside', depth: null }); go('width'); });
-        els.foot.querySelector('[data-next]').onclick = () => {
+        onNext(() => {
           onInput();
           const c = state.draft.depth != null && checkDepth({ depth: state.draft.depth, unit: u, minIn }).fits;
           if (c) go('width'); else { state.tried = true; renderKeepFocus(); }
-        };
+        });
       },
     };
   },
@@ -297,8 +334,8 @@ const SCREENS = {
     }
     const ttl = inside ? (patio ? T.title_door : T.title) : (patio ? T.title_casing : T.title_trim);
     return {
-      body: title(ttl) + '<div class="mt-3" data-guide></div>' +
-        `<div class="mt-3 grid ${inside ? 'grid-cols-3' : 'grid-cols-1'} gap-2">${inputs}</div>${sizeNote('width-', vals)}<div data-result>${result}</div>`,
+      head: title(ttl, 'lg:text-3xl'),
+      body: `<div class="mt-3 grid ${inside ? 'grid-cols-3' : 'grid-cols-1'} gap-2">${inputs}</div>${sizeNote('width-', vals)}<div data-result>${result}</div>`,
       foot: primary(T.next, 'data-next'),
       guide: guideFor({ covers: d.covers, mount: d.mount, sill: d.sill, track: d.track, screen: 'width' }),
       bind() {
@@ -311,10 +348,10 @@ const SCREENS = {
           } else { state.draft.readings = readingsNow; state.draft.width = null; }
         };
         els.body.querySelectorAll('[data-field^="width-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderKeepFocus(); }));
-        els.foot.querySelector('[data-next]').onclick = () => {
+        onNext(() => {
           commit();
           if (state.draft.width != null) go('height'); else { state.tried = true; renderKeepFocus(); }
-        };
+        });
       },
     };
   },
@@ -351,7 +388,8 @@ const SCREENS = {
       `<span class="inline-flex p-0.5 rounded-full border border-content-light bg-surface-100">${[[true, T.sill], [false, T.no_sill]].map(([v, l]) => `<button type="button" data-sill="${v}" aria-pressed="${sill === v}" class="h-7 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(l)}</button>`).join('')}</span></div>`;
     const ttl = curtain ? (ceiling ? C.title_ceiling : C.title_wall) : inside ? (patio ? T.title_door : T.title) : T.title_outside;
     return {
-      body: title(ttl) + sillSwitch + mark + '<div class="mt-3" data-guide></div>' +
+      head: title(ttl, 'lg:text-3xl'),
+      body: sillSwitch + mark +
         `<div class="mt-3 grid ${inside ? 'grid-cols-3' : 'grid-cols-1'} gap-2">${inputs}</div>${sizeNote('height-', vals)}<div data-result>${result}</div>`,
       foot: primary(T.next, 'data-next'),
       guide: guideFor({ covers: d.covers, mount: d.mount, sill, track: d.track, screen: 'height' }),
@@ -369,10 +407,10 @@ const SCREENS = {
           } else { state.draft.readings = readingsNow; state.draft.height = null; }
         };
         els.body.querySelectorAll('[data-field^="height-"]').forEach((i) => i.addEventListener('change', () => { commit(); renderKeepFocus(); }));
-        els.foot.querySelector('[data-next]').onclick = () => {
+        onNext(() => {
           commit();
           if (state.draft.height != null) go('name'); else { state.tried = true; renderKeepFocus(); }
-        };
+        });
       },
     };
   },
@@ -418,7 +456,10 @@ function render() {
   header();
   stopPlayer();
   setColumn(sc);
-  els.body.innerHTML = sc.body;
+  els.body.innerHTML = sc.guide ? guidedBody(sc) : sc.body;
+  const nextCol = els.body.querySelector('[data-next-col]');
+  if (nextCol) nextCol.dataset.src = sc.foot || '';
+  els.foot.classList.toggle('lg:hidden', !!sc.guide);
   els.footCol.innerHTML = sc.foot || '';
   els.foot.dataset.src = sc.foot || '';
   els.foot.hidden = !sc.foot;
@@ -434,9 +475,18 @@ function renderKeepFocus() {
   const active = document.activeElement && document.activeElement.getAttribute('data-field');
   const guide = els.body.querySelector('[data-guide]');
   const tmp = document.createElement('div');
-  tmp.innerHTML = sc.body;
+  tmp.innerHTML = sc.guide ? guidedBody(sc) : sc.body;
   const newGuide = tmp.querySelector('[data-guide]');
   if (guide && newGuide) newGuide.replaceWith(guide);
+  // The step list and, when it hasn't changed, the desktop Next stay the same nodes: a click on Next that blurred a
+  // field lands on the button it started on.
+  const steps = els.body.querySelector('[data-steps-list]'), newSteps = tmp.querySelector('[data-steps-list]');
+  if (steps && newSteps) newSteps.replaceWith(steps);
+  const next = els.body.querySelector('[data-next-col]'), newNext = tmp.querySelector('[data-next-col]');
+  if (newNext) {
+    if (next && next.dataset.src === (sc.foot || '')) newNext.replaceWith(next);
+    else newNext.dataset.src = sc.foot || '';
+  }
   els.body.replaceChildren(...tmp.childNodes);
   // Keep the footer when it hasn't changed: a tap on Next that blurred a field must land on the same button.
   if (els.foot.dataset.src !== (sc.foot || '')) { els.footCol.innerHTML = sc.foot || ''; els.foot.dataset.src = sc.foot || ''; }
