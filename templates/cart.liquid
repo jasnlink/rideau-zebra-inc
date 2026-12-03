@@ -101,4 +101,21 @@
             </div>
         </form>
     {% endif %}
+{%- comment -%} Windows saved on this device: until cart-windows.js draws them (after cart.js), a grey card holds their place and
+  the start (or the lines it may claim) stays out of view, so nothing jumps when they arrive {%- endcomment -%}
+<script>
+(function() {
+    var saved = 0;
+    try { var p = JSON.parse(localStorage.getItem('rz-windows') || 'null'); saved = p && p.windows ? p.windows.length : 0; } catch (e) {}
+    if (!saved) return;
+    document.querySelectorAll('[data-rz-cart-page]').forEach(function(host) {
+        // About the height the windows will take (one card per room, a row per window), never past a screen and a half
+        var h = Math.min(1200, 80 + saved * 180);
+        if (!host.firstElementChild) host.innerHTML = '<div class="rz-skeleton" data-rz-cart-skeleton aria-hidden="true" style="height:' + h + 'px"></div>';
+    });
+    var empty = document.querySelector('[data-rz-cart-empty]');
+    if (empty) empty.hidden = true;
+    document.querySelectorAll('[data-line-key]').forEach(function(li) { li.hidden = true; });
+})();
+</script>
 </div>

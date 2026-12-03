@@ -1,6 +1,7 @@
 import { visibleProperties } from './rz/properties.js';
 import { rememberCart } from "./analytics";
 import { clampQty, cartItems, analyticsLines } from './rz/item.js';
+import { busy } from './rz-ui/busy';
 export function initAddCartAction() {
 
     const addCartActionElementList = document.querySelectorAll('[data-add-cart]');
@@ -437,6 +438,14 @@ function nudgeConsentRow(section) {
  */
 function updateCharityConsentProperty(variantId, checked, checkbox) {
     var previous = !checked;
+    // While the cart saves the choice: the box can't be flipped again and its row is dimmed
+    var row = checkbox ? checkbox.closest('label') : null;
+    var settle = function() {
+        if (checkbox) checkbox.disabled = false;
+        if (row) { row.classList.remove('opacity-60'); row.removeAttribute('aria-busy'); }
+    };
+    if (checkbox) checkbox.disabled = true;
+    if (row) { row.classList.add('opacity-60', 'transition-opacity'); row.setAttribute('aria-busy', 'true'); }
     fetch(window.Shopify.routes.root + 'cart.js')
         .then(function(r) { return r.json(); })
         .then(function(cart) {
@@ -463,10 +472,12 @@ function updateCharityConsentProperty(variantId, checked, checkbox) {
             return res.json();
         })
         .then(function(cartData) {
+            settle();
             syncCartUI(cartData, true);
         })
         .catch(function(err) {
             console.error('[charity-consent] update failed:', err);
+            settle();
             if (checkbox) checkbox.checked = previous;
         });
 }
@@ -497,6 +508,9 @@ function shouldHideVariant(tags) {
     return hasProductTypeTag(tags, 'zebra-blinds') || hasProductTypeTag(tags, 'opaque-blinds');
 }
 
+// Lines already on screen: a redraw leaves them still, only a line that wasn't there before fades in.
+var _shownLineKeys = new Set();
+
 /**
  * Render cart line items from cart data. No section fetch.
  */
@@ -522,6 +536,7 @@ function renderCartItems(items) {
 
     // Windows first (src/js/rz-ui/cart-windows.js): it claims each window's blind and installation lines.
     container.innerHTML = '';
+    var nowShown = new Set();
     var windowsView = window.RZCartWindows ? window.RZCartWindows.render(container, items) : null;
     var claimed = windowsView ? windowsView.keys : null;
     var hasWindows = !!(windowsView && windowsView.windows > 0);
@@ -544,6 +559,7 @@ function renderCartItems(items) {
         if (itemsEl) itemsEl.classList.add('hidden');
         if (summaryEl) summaryEl.classList.add('hidden');
         container.innerHTML = '';
+        _shownLineKeys = nowShown;
         return;
     }
 
@@ -563,6 +579,8 @@ function renderCartItems(items) {
         var line = i + 1; // 1-based, matches Shopify API line numbers (full items array)
 
         clone.setAttribute('data-cart-line', line);
+        if (!_shownLineKeys.has(item.key)) clone.classList.add('rz-fade-in');
+        nowShown.add(item.key);
 
         var img = clone.querySelector('img');
         if (img && item.image) { img.src = item.image; img.alt = item.product_title || ''; }
@@ -591,8 +609,10 @@ function renderCartItems(items) {
                 variantEl.style.display = shouldHideVariant(_productTagsCache[handle]) ? 'none' : '';
                 if (variantEl.style.display !== 'none') variantEl.textContent = item.variant_title;
             } else {
-                // Hide initially, fetch tags, then re-render
-                variantEl.style.display = 'none';
+                // Held in place (invisible) while the tags load, then drawn again: shown, or gone for a blind
+                variantEl.textContent = item.variant_title;
+                variantEl.style.display = '';
+                variantEl.style.visibility = 'hidden';
                 if (handle) {
                     getProductTags(handle).then(function() { renderCartItems(items); });
                 }
@@ -637,6 +657,7 @@ function renderCartItems(items) {
         }
         container.appendChild(clone);
     }
+    _shownLineKeys = nowShown;
 }
 
 /**
@@ -857,12 +878,13 @@ export function initCharityDonation() {
         const removeCartBtn = event.target.closest('[data-charity-remove-cart]');
         if (removeCartBtn) {
             event.preventDefault();
-            removeCartBtn.disabled = true;
+            busy(removeCartBtn, true);
 
             var removeSection = removeCartBtn.closest('[data-charity-donation]');
             var donatedState = removeSection ? removeSection.querySelector('[data-charity-state="donated"]') : null;
+            // Dimmed, not gone, while the cart changes: the button's ring says it is working
             if (donatedState) {
-                donatedState.classList.add('opacity-0', 'transition-opacity', 'duration-200');
+                donatedState.classList.add('opacity-60', 'transition-opacity', 'duration-200');
             }
 
             fetch(window.Shopify.routes.root + 'cart.js')
@@ -881,6 +903,8 @@ export function initCharityDonation() {
                     });
                 })
                 .then(function(updatedCart) {
+                    busy(removeCartBtn, false);
+                    if (donatedState) donatedState.classList.remove('opacity-60');
                     // syncCartUI handles ALL inline updates — no section refetch needed
                     syncCartUI(updatedCart, false);
 
@@ -896,9 +920,9 @@ export function initCharityDonation() {
                 })
                 .catch(function(err) {
                     console.error('[charity-remove-cart] FAILED:', err);
-                    if (removeCartBtn) removeCartBtn.disabled = false;
+                    busy(removeCartBtn, false);
                     if (donatedState) {
-                        donatedState.classList.remove('opacity-0', 'transition-opacity', 'duration-200');
+                        donatedState.classList.remove('opacity-60', 'transition-opacity', 'duration-200');
                     }
                 });
             return;
@@ -1033,9 +1057,11 @@ export function initCharityDonation() {
             }
             if (!irVariantId) return;
 
-            // Fade out
+            // Dimmed while the cart changes; the button turns into a ring and can't be pressed twice
+            if (inlineRemoveBtn.disabled) return;
+            busy(inlineRemoveBtn, true);
             var charityArea = document.getElementById('cart-drawer-charity');
-            if (charityArea) charityArea.classList.add('opacity-0');
+            if (charityArea) charityArea.classList.add('opacity-60', 'transition-opacity', 'duration-200');
 
             fetch(window.Shopify.routes.root + 'cart.js')
                 .then(function(r) { return r.json(); })
@@ -1053,12 +1079,14 @@ export function initCharityDonation() {
                 })
                 .then(function(updatedCart) {
                     console.log('[inline-remove] cart/change.js OK — items:', updatedCart.items ? updatedCart.items.length : '?', '| subtotal:', updatedCart.items_subtotal_price);
+                    busy(inlineRemoveBtn, false);
                     syncCartUI(updatedCart, false);
-                    if (charityArea) charityArea.classList.remove('opacity-0');
+                    if (charityArea) charityArea.classList.remove('opacity-60');
                 })
                 .catch(function(err) {
                     console.error('[inline-remove] FAILED:', err);
-                    if (charityArea) charityArea.classList.remove('opacity-0');
+                    busy(inlineRemoveBtn, false);
+                    if (charityArea) charityArea.classList.remove('opacity-60');
                 });
             return;
         }
@@ -1096,7 +1124,8 @@ export function initCharityDonation() {
 
         if (quantity <= 0) return;
 
-        donateBtn.disabled = true;
+        if (donateBtn.disabled) return;
+        busy(donateBtn, true, { corner: true });
 
         var consentCheckbox = section.querySelector('[data-charity-state="select"] [data-charity-consent-checkbox]');
         var props = { 'donation_type': donationLabel };
@@ -1116,7 +1145,7 @@ export function initCharityDonation() {
         // Fade out select state while request is in flight
         if (section.dataset.charityContext === 'cart') {
             var selectState = section.querySelector('[data-charity-state="select"]');
-            if (selectState) selectState.classList.add('opacity-0', 'transition-opacity', 'duration-200');
+            if (selectState) selectState.classList.add('opacity-60', 'transition-opacity', 'duration-200');
         }
 
         fetch(window.Shopify.routes.root + 'cart/add.js', {
@@ -1142,11 +1171,13 @@ export function initCharityDonation() {
         .catch(function() {
             // Restore on failure
             var selEl = section.querySelector('[data-charity-state="select"]');
-            if (selEl) selEl.classList.remove('opacity-0');
+            if (selEl) selEl.classList.remove('opacity-60');
             setCartRow(section, 'chips');
         })
         .finally(function() {
-            donateBtn.disabled = false;
+            busy(donateBtn, false);
+            var selDone = section.querySelector('[data-charity-state="select"]');
+            if (selDone) selDone.classList.remove('opacity-60');
         });
     }
 

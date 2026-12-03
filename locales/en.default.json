@@ -940,7 +940,8 @@
     "resume": "Resume",
     "next": "Next step",
     "replay": "Replay all steps",
-    "show": "Show step {n}: {label}"
+    "show": "Show step {n}: {label}",
+    "failed": "This drawing didn’t load. The steps beside it say what to do; reload the page to see it."
   },
   "guide_animations": {
     "measure_inside_depth": {

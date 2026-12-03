@@ -940,7 +940,8 @@
     "resume": "Reprendre",
     "next": "Étape suivante",
     "replay": "Revoir toutes les étapes",
-    "show": "Voir l’étape {n} : {label}"
+    "show": "Voir l’étape {n} : {label}",
+    "failed": "Ce dessin n’a pas pu se charger. Les étapes à côté disent quoi faire; rechargez la page pour le voir."
   },
   "guide_animations": {
     "measure_inside_depth": {

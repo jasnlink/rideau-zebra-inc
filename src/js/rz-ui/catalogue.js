@@ -24,18 +24,25 @@ export function initCatalogue() {
   const all = (sel) => Array.from(document.querySelectorAll(sel));
 
   let current = null;
+  let applied = false;
 
   function apply(pickId) {
     const v = visibleFor(cat, pickId);
     current = v.pick;
     // Cards and sections
-    all('[data-rz-card]').forEach((li) => { li.hidden = !!v.handles && !v.handles.has(li.getAttribute('data-rz-card')); });
+    // A card or section that comes back with a new pick fades in (not on the first draw)
+    const reveal = (el, hide) => {
+      const was = el.hidden;
+      el.hidden = hide;
+      if (applied && was && !hide) { el.classList.remove('rz-fade-in'); void el.offsetWidth; el.classList.add('rz-fade-in'); }
+    };
+    all('[data-rz-card]').forEach((li) => { reveal(li, !!v.handles && !v.handles.has(li.getAttribute('data-rz-card'))); });
     const shownBy = {};
     v.groups.forEach((g) => { shownBy[g.id] = g.shown; });
     all('[data-rz-group]').forEach((sec) => {
       const id = sec.getAttribute('data-rz-group');
       // "Other products" holds what no group does: it shows while any of its cards does
-      sec.hidden = id === 'other' ? !sec.querySelector('[data-rz-card]:not([hidden])') : shownBy[id] === 0;
+      reveal(sec, id === 'other' ? !sec.querySelector('[data-rz-card]:not([hidden])') : shownBy[id] === 0);
     });
     // Counts: numbers in the panel, chips and Browse; "4 colors" under each section title
     all('[data-rz-group-count]').forEach((el) => {
@@ -64,6 +71,7 @@ export function initCatalogue() {
     all('[data-rz-all-wrap]').forEach((el) => { el.hidden = !(offMain || v.pick); });
     const anyCard = all('[data-rz-card]').some((li) => !li.hidden);
     all('[data-rz-none]').forEach((el) => { el.hidden = !(v.pick && !anyCard); });
+    applied = true;
   }
 
   function scrollToFirstGroup() {

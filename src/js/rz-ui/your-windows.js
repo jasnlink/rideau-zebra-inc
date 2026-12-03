@@ -124,7 +124,10 @@ function row(r) {
 // The step's number, from the page ("2. "), so the heading reads like the color step above it.
 const step = () => (root.dataset.ywStep ? root.dataset.ywStep + ' ' : '');
 
+// The box arrives once (fading over its placeholder), and the order summary fades in when the first window is ticked.
+let drawn = false, hadSummary = false;
 function render() {
+  if (!drawn) { drawn = true; root.classList.add('rz-fade-in'); }
   const list = rows();
   if (ticked === null) ticked = startTicks(list); // first render waits for the cart (refresh)
   for (const id of [...ticked]) if (!list.some((r) => r.w.id === id && r.step)) ticked.delete(id);
@@ -145,7 +148,7 @@ function render() {
     const total = sel.reduce((s, r) => s + r.step.priceCents, 0);
     const leaving = sel.filter((r) => r.blind);
     const summary = sel.length
-      ? `<div class="mt-4 pt-3 border-t border-content/10"><div class="font-medium">${esc(T.summary)}: ${esc(fmt(sel.length === 1 ? T.order_total_one : T.order_total, { n: sel.length, total: formatMoney(total, { full: true }) }))}</div>` +
+      ? `<div class="mt-4 pt-3 border-t border-content/10${hadSummary ? '' : ' rz-fade-in'}"><div class="font-medium">${esc(T.summary)}: ${esc(fmt(sel.length === 1 ? T.order_total_one : T.order_total, { n: sel.length, total: formatMoney(total, { full: true }) }))}</div>` +
         `<ul class="mt-1 text-sm text-content-secondary">${sel.map((r) => `<li>${esc(fmt(T.order_line, { name: name(r.w), price: formatMoney(r.step.priceCents) }))}</li>`).join('')}</ul>` +
         leaving.map((r) => `<p class="mt-1 text-sm">${esc(fmt(T.leaves, { name: name(r.w), price: formatMoney(r.blind.final_line_price) }))}</p>`).join('') + '</div>'
       : '';
@@ -154,7 +157,9 @@ function render() {
       offline + `<ul class="mt-3 flex flex-col gap-2">${list.map(row).join('')}</ul>` +
       `<button type="button" class="mt-3 inline-flex items-center gap-2 text-sm font-medium rz-focus" data-yw-measure>${PLUS}<span>${esc(T.another)}</span></button>` +
       summary + quiet;
+    hadSummary = sel.length > 0;
   }
+  if (!list.length) hadSummary = false;
   updateBuyArea();
 }
 

@@ -34,7 +34,7 @@
                                     <p class="text-base">{{ 'sections.footer.email_subscription.description' | t }}</p>
                                     <div class="flex flex-col lg:flex-row gap-4 mt-6">
                                         <input type="email" name="contact[email]" placeholder="{{ 'sections.footer.email_subscription.enter_your_email' | t }}" class="rz-input bg-surface-100 text-content xl:flex-grow" />
-                                        <input type="submit" class="h-fit cursor-pointer rz-btn-md rz-btn-ghost hover:bg-brand-700 hover:text-content-inverse" value="{{ 'sections.footer.email_subscription.subscribe' | t }}" />
+                                        <button type="submit" class="cursor-pointer rz-btn-md rz-btn-ghost hover:bg-brand-700 hover:text-content-inverse inline-flex items-center justify-center gap-2">{{ 'sections.footer.email_subscription.subscribe' | t }}</button>
                                     </div>
                                 {% endform %}
                             </div>

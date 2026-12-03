@@ -23,6 +23,25 @@
     :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
         @apply outline outline-2 outline-offset-2 outline-brand-500;
     }
+    /* Every control eases between its states (hover, pressed, selected, invalid) instead of snapping. Zero
+       specificity: a component's own transition class still wins. */
+    :where(a, button, input, select, textarea, summary, label, [role="button"]) {
+        transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+        transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+        transition-duration: 150ms;
+    }
+    /* Opening and closing a <details> slides, where the browser can animate to height: auto */
+    :root {
+        interpolate-size: allow-keywords;
+    }
+    details::details-content {
+        height: 0;
+        overflow: clip;
+        transition: height 220ms cubic-bezier(0.2, 0, 0, 1), content-visibility 220ms allow-discrete;
+    }
+    details[open]::details-content {
+        height: auto;
+    }
     @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
             animation-duration: 0.01ms !important;
@@ -170,14 +189,24 @@
         animation: rzBtnErrorShake 0.55s ease;
     }
 
-    /* ── Icon visibility: hidden by default, shown during states ── */
-    .rz-icon-processing { display: none; }
+    /* ── Icon visibility: folded away at rest (no width, its gap taken back), it opens beside the label during
+       a state, so the label glides over instead of jumping ── */
+    .rz-icon-processing {
+        display: block;
+        max-width: 0;
+        margin-inline-end: -0.5rem;
+        opacity: 0;
+        transition: max-width 200ms cubic-bezier(0.2, 0, 0, 1), margin 200ms cubic-bezier(0.2, 0, 0, 1), opacity 150ms ease;
+    }
     .rz-btn-loading .rz-icon-processing,
     .rz-btn-success .rz-icon-processing,
     .rz-btn-error .rz-icon-processing,
     .rz-cart-btn-loading .rz-icon-processing,
     .rz-cart-btn-success .rz-icon-processing,
-    .rz-cart-btn-error .rz-icon-processing { display: block; }
+    .rz-cart-btn-error .rz-icon-processing { max-width: 2rem; margin-inline-end: 0; opacity: 1; }
+    /* A slow add: once the ring has drawn, it keeps turning so the button never looks stuck */
+    .rz-btn-loading .rz-icon-processing,
+    .rz-cart-btn-loading .rz-icon-processing { animation: rzSpin 0.8s linear 1s infinite; }
 
     /* ── Loading ring: draws progressively ── */
     @keyframes rzRingDraw {
@@ -331,8 +360,13 @@
     /* ----------------------------------------------------------
        FORM INPUTS
        ---------------------------------------------------------- */
+    /* 46px tall with 16px text: a full touch target, no taller. A field with a unit inside it puts rz-input on its
+       wrapper with rz-input-wrap (no padding of its own) and the padding on the <input>. */
     .rz-input {
-        @apply w-full py-3 px-2 rounded-md bg-surface-white border border-content-light text-content;
+        @apply w-full py-2.5 px-3 rounded-md bg-surface-white border border-content-light text-content;
+    }
+    .rz-input-wrap {
+        @apply py-0 focus-within:border-brand-500 focus-within:ring-1 focus-within:ring-brand-500;
     }
     .rz-select {
         @apply rz-input;
@@ -536,9 +570,65 @@
     animation: rzCartShimmer 1s ease-in-out infinite;
 }
 
+/* A new screen or panel arrives: fades up a few pixels */
+@keyframes rzScreenIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+/* Something still loading: a soft breathing grey in the shape of what will come */
+@keyframes rzSkeleton {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+@keyframes rzBarDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes rzBarUp {
+    from { opacity: 0; transform: translateY(100%); }
+    to { opacity: 1; transform: none; }
+}
+@keyframes rzSpin {
+    to { transform: rotate(360deg); }
+}
+
 @layer utilities {
     .rz-fade-in {
         animation: rzFadeIn 200ms ease-in-out;
+    }
+    .rz-screen-in {
+        animation: rzScreenIn 220ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    /* A panel that drops from a bar (the catalogue's Browse) */
+    .rz-panel-down {
+        animation: rzBarDown 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .rz-skeleton {
+        @apply rounded-md bg-surface-200;
+        animation: rzSkeleton 1.4s ease-in-out infinite;
+    }
+    .rz-spin {
+        animation: rzSpin 0.8s linear infinite;
+    }
+    /* A guide player still loading its drawing: a grey card the size of the player it becomes
+       (caption box, drawing at 576:478, step buttons), so the page does not grow when it arrives */
+    :where([data-mp-player], [data-cg-player], [data-ip-player]):empty {
+        @apply rounded-md bg-surface-200;
+        padding-block: 7.5rem 2.75rem;
+        animation: rzSkeleton 1.4s ease-in-out infinite;
+    }
+    :where([data-mp-player], [data-cg-player], [data-ip-player]):empty::before {
+        content: "";
+        display: block;
+        aspect-ratio: 576 / 478;
+    }
+    @media (min-width: 1024px) {
+        :where([data-mp-player], [data-cg-player], [data-ip-player]):empty {
+            padding-top: 6.5rem;
+        }
+    }
+    [data-mount-frame]:empty {
+        animation: rzSkeleton 1.4s ease-in-out infinite;
     }
     /* Hide scrollbar but keep scroll functionality */
     .scrollbar-hide {
@@ -557,6 +647,22 @@
     [data-rz-bar][data-rz-bar-in] {
         animation: rzFadeIn 150ms ease-out;
     }
+    /* A line that answers an action (added, couldn't add, not in this order) fades in when it gets its words */
+    [data-yw-status]:not(:empty),
+    [data-item-status]:not(:empty),
+    [data-rz-not-in-order]:not(:empty) {
+        animation: rzFadeIn 200ms ease-out;
+    }
+    /* The product's buy bars: the top one drops in under the header, the phone one rises from the bottom edge;
+       the colour trays open the same way */
+    [data-buy-bar="top"]:not([hidden]),
+    [data-buy-bar] [data-bb-tray]#bb-tray-top:not([hidden]) {
+        animation: rzBarDown 200ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    [data-buy-bar="bottom"]:not([hidden]),
+    [data-buy-bar] [data-bb-tray]#bb-tray-bottom:not([hidden]) {
+        animation: rzBarUp 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
     @media (prefers-reduced-motion: reduce) {
         [data-rz-bar][data-rz-bar-in] {
             animation: none;
@@ -564,7 +670,8 @@
     }
     /* On the catalogue, hidden means hidden: a display class (flex, grid) would otherwise win over [hidden] */
     [data-rz-catalogue] [hidden],
-    [data-rz-menu-picks] [hidden] {
+    [data-rz-menu-picks] [hidden],
+    [data-line-key][hidden] {
         display: none !important;
     }
     /* A collection a room or need leaves empty stays listed, faded, with its 0 */

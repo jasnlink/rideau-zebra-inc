@@ -53,7 +53,7 @@
                                 {% endcapture %}
                                 <div class="relative group">
                                     {% capture translated_color %}products.product.cordless_zebra_blinds.color_selector.options.{{ variant_product.metafields.custom.color_key_name.value }}{% endcapture %}
-                                    <div class="invisible group-hover:visible absolute mt-2 top-full left-1/2 -translate-x-1/2 py-1 px-2 text-content-inverse text-sm bg-content/70 rounded-md whitespace-nowrap z-10">{{ translated_color | t }}</div>
+                                    <div class="opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none absolute mt-2 top-full left-1/2 -translate-x-1/2 py-1 px-2 text-content-inverse text-sm bg-content/70 rounded-md whitespace-nowrap z-10">{{ translated_color | t }}</div>
                                     {% if variant_product.handle == product.handle %}
                                         <div aria-current="true" class="rz-option-tile aspect-square w-16 h-16 p-0.5 overflow-hidden">
                                             {{ color_block }}

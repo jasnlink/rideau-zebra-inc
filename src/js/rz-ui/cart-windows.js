@@ -13,6 +13,7 @@ import { displayName } from '../rz/naming.js';
 import { toOutside } from '../rz/flow.js';
 import { toInches } from '../rz/units.js';
 import { formatMoney, syncCartUI } from '../lib';
+import { busy } from './busy';
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fmt = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => (vars[k] != null ? vars[k] : m));
@@ -53,7 +54,7 @@ const sizeLine = (win, alone) => {
 const img = (src, size = 64) => src
   ? `<img src="${esc(src + (src.includes('?') ? '&' : '?') + 'width=' + size * 2)}" alt="" width="${size}" height="${size}" loading="lazy" class="shrink-0 rounded-md object-cover bg-content-light" style="width:${size}px;height:${size}px">`
   : `<span class="shrink-0 rounded-md bg-content-light" style="width:${size}px;height:${size}px"></span>`;
-const textBtn = (label, attrs) => `<button type="button" class="text-sm font-medium underline underline-offset-2 rz-focus" ${attrs}>${label}</button>`;
+const textBtn = (label, attrs) => `<button type="button" class="inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-2 rz-focus" ${attrs}>${label}</button>`;
 
 // ---- entries ----
 function withBlind(e, alone) {
@@ -115,7 +116,8 @@ function unfitLine(u, win) {
 
 export function optionsList(e) {
   const T = strings();
-  if (!e.options || (!e.options.length && !e.unfit.length)) return `<p class="text-sm text-content-secondary">${esc(T.loading)}</p>`;
+  // Still loading: two grey rows the height of the blinds that will fill them
+  if (!e.options || (!e.options.length && !e.unfit.length)) return `<ul class="flex flex-col gap-2" aria-busy="true"><li class="sr-only">${esc(T.loading)}</li><li class="rz-skeleton h-[62px]"></li><li class="rz-skeleton h-[62px]"></li></ul>`;
   return `<ul class="flex flex-col gap-2">${e.options.map((o) => {
     const href = `${o.kind.url}${o.kind.url.includes('?') ? '&' : '?'}window=${encodeURIComponent(e.win.id)}`;
     return `<li><a href="${esc(href)}" class="flex items-center gap-3 rounded-md border border-content-light bg-surface-white p-2 hover:border-brand-300 rz-focus">${img(o.kind.image, 44)}` +
@@ -160,7 +162,7 @@ export function renderCartWindows(block, model) {
     model.rooms.map((r) => {
       const alone = r.count === 1;
       // Each room is a card: its name in a band, then one row per window.
-      return `<section class="mt-5 rounded-xl border border-content-light bg-surface-white overflow-hidden shadow-sm">` +
+      return `<section class="mt-5 rounded-md border border-content-light bg-surface-white overflow-hidden shadow-sm">` +
         `<h3 class="flex items-baseline justify-between gap-3 px-4 sm:px-5 py-3 bg-surface-50 border-b border-content-light"><span class="font-serif font-bold text-xl min-w-0">${esc(r.room || T.new_window)}</span>` +
         `<span class="shrink-0 text-sm text-content-secondary">${esc(fmt(alone ? T.room_count_one : T.room_count, { n: r.count }))}</span></h3>` +
         // A window's row: on the left its name (when the room has more than one), size and state, one per entry
@@ -297,7 +299,11 @@ function draw(container, items, page) {
 function renderPage(cart) {
   const host = document.querySelector('[data-rz-cart-page]');
   if (!host) return;
+  const first = !host.dataset.drawn;
+  host.dataset.drawn = '1';
+  host.querySelectorAll('[data-rz-cart-skeleton]').forEach((s) => s.remove());
   const res = draw(host, cart.items || [], true);
+  if (first) host.classList.add('rz-fade-in');
   document.querySelectorAll('[data-line-key]').forEach((li) => { li.hidden = res.keys.has(li.getAttribute('data-line-key')); });
   document.querySelectorAll('[data-rz-also]').forEach((el) => { el.hidden = !res.also; });
   const empty = document.querySelector('[data-rz-cart-empty]');
@@ -382,19 +388,23 @@ function onClick(e) {
   else if (id('data-cw-continue')) openMeasuring({ windowId: id('data-cw-continue'), from: 'cart' });
   else if (id('data-cw-resize')) openMeasuring({ windowId: id('data-cw-resize'), from: 'cart', startAt: 'width' });
   else if (id('data-cw-update')) {
-    b.disabled = true;
-    syncBlind(id('data-cw-update')).catch(() => { b.disabled = false; });
+    busy(b, true);
+    syncBlind(id('data-cw-update')).catch(() => { busy(b, false); });
   } else if (id('data-cw-keep')) {
     // Put the window back to the size its blind is made at.
     const en = entry(id('data-cw-keep'));
     if (!en || !en.blind) return;
+    // The yellow box dims at once; it goes when the cart is drawn again
+    const box = b.closest('[role="status"]');
+    if (box) { box.classList.add('opacity-60', 'transition-opacity'); box.setAttribute('aria-busy', 'true'); }
+    busy(b, true);
     store.save(keepBlindSize(en.win, en.blind, ORDER_LABELS));
   } else if (id('data-cw-change')) {
     // Change blind: the blinds that fit this window, under it; picking one opens it with the window ticked.
     const li = b.closest('[data-cw-window]');
     const open = li.querySelector('[data-cw-choose]');
     if (open) { open.remove(); b.setAttribute('aria-expanded', 'false'); return; }
-    li.insertAdjacentHTML('beforeend', chooseHtml(id('data-cw-change')).replace('<div data-cw-choose', '<div class="mt-3" data-cw-choose'));
+    li.insertAdjacentHTML('beforeend', chooseHtml(id('data-cw-change')).replace('<div data-cw-choose', '<div class="mt-3 rz-screen-in" data-cw-choose'));
     b.setAttribute('aria-expanded', 'true');
   }
   else if (id('data-cw-outside')) {
@@ -403,8 +413,10 @@ function onClick(e) {
   } else if (id('data-cw-remove')) {
     const en = entry(id('data-cw-remove'));
     if (!en || !en.blind) return;
-    b.disabled = true;
-    removeKeys([en.blind.key, en.install && en.install.key].filter(Boolean)).catch(() => { b.disabled = false; });
+    busy(b, true);
+    const row = b.closest('[data-cw-window]');
+    if (row) row.classList.add('opacity-60', 'transition-opacity');
+    removeKeys([en.blind.key, en.install && en.install.key].filter(Boolean)).catch(() => { busy(b, false); if (row) row.classList.remove('opacity-60'); });
   }
 }
 
@@ -427,6 +439,12 @@ export function initCartWindows() {
   let t = null;
   store.onChange(() => { clearTimeout(t); t = setTimeout(() => { refreshCart().catch(() => {}); }, 600); });
   if (document.querySelector('[data-rz-cart-page]')) {
-    fetch(routeRoot() + 'cart.js').then((r) => r.json()).then(renderPage).catch(() => {});
+    // If the cart can't be read, the page's own lines and start come back (the grey card goes)
+    fetch(routeRoot() + 'cart.js').then((r) => r.json()).then(renderPage).catch(() => {
+      document.querySelectorAll('[data-rz-cart-skeleton]').forEach((s) => s.remove());
+      document.querySelectorAll('[data-line-key]').forEach((li) => { li.hidden = false; });
+      const empty = document.querySelector('[data-rz-cart-empty]');
+      if (empty) empty.hidden = false;
+    });
   }
 }

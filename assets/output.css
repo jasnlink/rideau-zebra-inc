@@ -476,6 +476,31 @@ html {
   outline-color: #6366f1;
 }
 
+/* Every control eases between its states (hover, pressed, selected, invalid) instead of snapping. Zero
+       specificity: a component's own transition class still wins. */
+
+:where(a, button, input, select, textarea, summary, label, [role="button"]) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-duration: 150ms;
+}
+
+/* Opening and closing a <details> slides, where the browser can animate to height: auto */
+
+:root {
+  interpolate-size: allow-keywords;
+}
+
+details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 220ms cubic-bezier(0.2, 0, 0, 1), content-visibility 220ms allow-discrete;
+}
+
+details[open]::details-content {
+  height: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -986,10 +1011,15 @@ select {
   animation: rzBtnErrorShake 0.55s ease;
 }
 
-/* ── Icon visibility: hidden by default, shown during states ── */
+/* ── Icon visibility: folded away at rest (no width, its gap taken back), it opens beside the label during
+       a state, so the label glides over instead of jumping ── */
 
 .rz-icon-processing {
-  display: none;
+  display: block;
+  max-width: 0;
+  margin-inline-end: -0.5rem;
+  opacity: 0;
+  transition: max-width 200ms cubic-bezier(0.2, 0, 0, 1), margin 200ms cubic-bezier(0.2, 0, 0, 1), opacity 150ms ease;
 }
 
 .rz-btn-loading .rz-icon-processing,
@@ -998,7 +1028,16 @@ select {
     .rz-cart-btn-loading .rz-icon-processing,
     .rz-cart-btn-success .rz-icon-processing,
     .rz-cart-btn-error .rz-icon-processing {
-  display: block;
+  max-width: 2rem;
+  margin-inline-end: 0;
+  opacity: 1;
+}
+
+/* A slow add: once the ring has drawn, it keeps turning so the button never looks stuck */
+
+.rz-btn-loading .rz-icon-processing,
+    .rz-cart-btn-loading .rz-icon-processing {
+  animation: rzSpin 0.8s linear 1s infinite;
 }
 
 /* ── Loading ring: draws progressively ── */
@@ -1367,6 +1406,9 @@ select {
        FORM INPUTS
        ---------------------------------------------------------- */
 
+/* 46px tall with 16px text: a full touch target, no taller. A field with a unit inside it puts rz-input on its
+       wrapper with rz-input-wrap (no padding of its own) and the padding on the <input>. */
+
 .rz-input {
   width: 100%;
   border-radius: 0.375rem;
@@ -1375,12 +1417,27 @@ select {
   border-color: rgb(231 229 227 / var(--tw-border-opacity));
   --tw-bg-opacity: 1;
   background-color: rgb(255 255 255 / var(--tw-bg-opacity));
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
   --tw-text-opacity: 1;
   color: rgb(28 25 23 / var(--tw-text-opacity));
+}
+
+.rz-input-wrap {
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.rz-input-wrap:focus-within {
+  --tw-border-opacity: 1;
+  border-color: rgb(99 102 241 / var(--tw-border-opacity));
+  --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);
+  box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000);
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(99 102 241 / var(--tw-ring-opacity));
 }
 
 /* Option tile: one look for every "pick one" choice (mount, colour swatch, donation
@@ -1809,12 +1866,28 @@ html[data-units="in"] .u-cm {
   right: 0px;
 }
 
+.right-1 {
+  right: 0.25rem;
+}
+
+.right-1\.5 {
+  right: 0.375rem;
+}
+
 .start-1 {
   inset-inline-start: 0.25rem;
 }
 
 .top-0 {
   top: 0px;
+}
+
+.top-1 {
+  top: 0.25rem;
+}
+
+.top-1\.5 {
+  top: 0.375rem;
 }
 
 .top-1\/2 {
@@ -2109,6 +2182,10 @@ html[data-units="in"] .u-cm {
   margin-left: auto;
 }
 
+.mr-2 {
+  margin-right: 0.5rem;
+}
+
 .mt-0 {
   margin-top: 0px;
 }
@@ -2328,6 +2405,10 @@ html[data-units="in"] .u-cm {
   aspect-ratio: 6/5;
 }
 
+.aspect-\[607\/558\] {
+  aspect-ratio: 607/558;
+}
+
 .aspect-square {
   aspect-ratio: 1 / 1;
 }
@@ -2410,6 +2491,10 @@ html[data-units="in"] .u-cm {
   height: 1.25rem;
 }
 
+.h-52 {
+  height: 13rem;
+}
+
 .h-6 {
   height: 1.5rem;
 }
@@ -2442,8 +2527,16 @@ html[data-units="in"] .u-cm {
   height: 26px;
 }
 
+.h-\[62px\] {
+  height: 62px;
+}
+
 .h-\[72px\] {
   height: 72px;
+}
+
+.h-\[9\.5rem\] {
+  height: 9.5rem;
 }
 
 .h-auto {
@@ -2479,6 +2572,10 @@ html[data-units="in"] .u-cm {
   min-height: 2.75rem;
 }
 
+.min-h-4 {
+  min-height: 1rem;
+}
+
 .min-h-9 {
   min-height: 2.25rem;
 }
@@ -2489,6 +2586,10 @@ html[data-units="in"] .u-cm {
 
 .min-h-\[26px\] {
   min-height: 26px;
+}
+
+.min-h-\[42rem\] {
+  min-height: 42rem;
 }
 
 .min-h-\[5\.75rem\] {
@@ -2509,6 +2610,10 @@ html[data-units="in"] .u-cm {
 
 .w-1\/2 {
   width: 50%;
+}
+
+.w-1\/3 {
+  width: 33.333333%;
 }
 
 .w-10 {
@@ -2553,6 +2658,10 @@ html[data-units="in"] .u-cm {
 
 .w-3\.5 {
   width: 0.875rem;
+}
+
+.w-3\/4 {
+  width: 75%;
 }
 
 .w-36 {
@@ -2815,26 +2924,6 @@ html[data-units="in"] .u-cm {
 
 .transform-none {
   transform: none;
-}
-
-@keyframes pulse {
-  50% {
-    opacity: .5;
-  }
-}
-
-.animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin {
-  animation: spin 1s linear infinite;
 }
 
 .cursor-pointer {
@@ -3862,10 +3951,6 @@ html[data-units="in"] .u-cm {
   border-radius: 9999px;
 }
 
-.rounded-lg {
-  border-radius: 0.5rem;
-}
-
 .rounded-md {
   border-radius: 0.375rem;
 }
@@ -4462,6 +4547,11 @@ html[data-units="in"] .u-cm {
   padding: 0.08rem;
 }
 
+.px-0 {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
 .px-1 {
   padding-left: 0.25rem;
   padding-right: 0.25rem;
@@ -4565,11 +4655,6 @@ html[data-units="in"] .u-cm {
 .py-4 {
   padding-top: 1rem;
   padding-bottom: 1rem;
-}
-
-.py-5 {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
 }
 
 .py-6 {
@@ -4852,6 +4937,10 @@ html[data-units="in"] .u-cm {
 
 .align-super {
   vertical-align: super;
+}
+
+.align-\[-2px\] {
+  vertical-align: -2px;
 }
 
 .font-serif {
@@ -5208,6 +5297,10 @@ html[data-units="in"] .u-cm {
 
 .opacity-40 {
   opacity: 0.4;
+}
+
+.opacity-60 {
+  opacity: 0.6;
 }
 
 .opacity-80 {
@@ -5574,6 +5667,10 @@ html[data-units="in"] .u-cm {
   transition-duration: 150ms;
 }
 
+.duration-150 {
+  transition-duration: 150ms;
+}
+
 .duration-200 {
   transition-duration: 200ms;
 }
@@ -5611,6 +5708,54 @@ html[data-units="in"] .u-cm {
   animation: rzFadeIn 200ms ease-in-out;
 }
 
+.rz-screen-in {
+  animation: rzScreenIn 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* A panel that drops from a bar (the catalogue's Browse) */
+
+.rz-panel-down {
+  animation: rzBarDown 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.rz-skeleton {
+  border-radius: 0.375rem;
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 229 229 / var(--tw-bg-opacity));
+  animation: rzSkeleton 1.4s ease-in-out infinite;
+}
+
+.rz-spin {
+  animation: rzSpin 0.8s linear infinite;
+}
+
+/* A guide player still loading its drawing: a grey card the size of the player it becomes
+       (caption box, drawing at 576:478, step buttons), so the page does not grow when it arrives */
+
+:where([data-mp-player], [data-cg-player], [data-ip-player]):empty {
+  border-radius: 0.375rem;
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 229 229 / var(--tw-bg-opacity));
+  padding-block: 7.5rem 2.75rem;
+  animation: rzSkeleton 1.4s ease-in-out infinite;
+}
+
+:where([data-mp-player], [data-cg-player], [data-ip-player]):empty::before {
+  content: "";
+  display: block;
+  aspect-ratio: 576 / 478;
+}
+
+@media (min-width: 1024px) {
+  :where([data-mp-player], [data-cg-player], [data-ip-player]):empty {
+    padding-top: 6.5rem;
+  }
+}
+
+[data-mount-frame]:empty {
+  animation: rzSkeleton 1.4s ease-in-out infinite;
+}
+
 /* Hide scrollbar but keep scroll functionality */
 
 .scrollbar-hide {
@@ -5634,6 +5779,27 @@ html[data-units="in"] .u-cm {
   animation: rzFadeIn 150ms ease-out;
 }
 
+/* A line that answers an action (added, couldn't add, not in this order) fades in when it gets its words */
+
+[data-yw-status]:not(:empty),
+    [data-item-status]:not(:empty),
+    [data-rz-not-in-order]:not(:empty) {
+  animation: rzFadeIn 200ms ease-out;
+}
+
+/* The product's buy bars: the top one drops in under the header, the phone one rises from the bottom edge;
+       the colour trays open the same way */
+
+[data-buy-bar="top"]:not([hidden]),
+    [data-buy-bar] [data-bb-tray]#bb-tray-top:not([hidden]) {
+  animation: rzBarDown 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+[data-buy-bar="bottom"]:not([hidden]),
+    [data-buy-bar] [data-bb-tray]#bb-tray-bottom:not([hidden]) {
+  animation: rzBarUp 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-rz-bar][data-rz-bar-in] {
     animation: none;
@@ -5643,7 +5809,8 @@ html[data-units="in"] .u-cm {
 /* On the catalogue, hidden means hidden: a display class (flex, grid) would otherwise win over [hidden] */
 
 [data-rz-catalogue] [hidden],
-    [data-rz-menu-picks] [hidden] {
+    [data-rz-menu-picks] [hidden],
+    [data-line-key][hidden] {
   display: none !important;
 }
 
@@ -5832,6 +5999,62 @@ html[data-rz-drawer-open] shopify-chat {
     );
   transform: translateX(-100%);
   animation: rzCartShimmer 1s ease-in-out infinite;
+}
+
+/* A new screen or panel arrives: fades up a few pixels */
+
+@keyframes rzScreenIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Something still loading: a soft breathing grey in the shape of what will come */
+
+@keyframes rzSkeleton {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes rzBarDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rzBarUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rzSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (min-width: 640px) {
@@ -6070,10 +6293,6 @@ html[data-rz-drawer-open] shopify-chat {
 .group[open] .group-open\:rotate-45 {
   --tw-rotate: 45deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
-}
-
-.group:hover .group-hover\:visible {
-  visibility: visible;
 }
 
 .group:hover .group-hover\:bg-brand-600 {
@@ -6467,6 +6686,10 @@ html[data-rz-drawer-open] shopify-chat {
 
   .sm\:border-l-0 {
     border-left-width: 0px;
+  }
+
+  .sm\:p-4 {
+    padding: 1rem;
   }
 
   .sm\:p-5 {
@@ -6905,11 +7128,6 @@ html[data-rz-drawer-open] shopify-chat {
   .lg\:px-4 {
     padding-left: 1rem;
     padding-right: 1rem;
-  }
-
-  .lg\:px-6 {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
   }
 
   .lg\:py-32 {

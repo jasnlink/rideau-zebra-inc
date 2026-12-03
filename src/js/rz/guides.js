@@ -54,7 +54,7 @@ export function stepRowLook(state) {
   return {
     current: now,
     tick: done,
-    row: `rounded-lg px-3 py-2${now ? ' bg-brand-50' : ''}`,
+    row: `rounded-md px-3 py-2 transition-colors duration-200${now ? ' bg-brand-50' : ''}`,
     dot: `${DOT} ${done ? 'bg-content text-content-inverse' : now ? 'border border-brand-600 text-brand-600 bg-surface-white font-semibold' : 'border border-content-light text-content-secondary'}`,
     name: `pt-0.5 ${now ? 'font-semibold' : done ? 'font-medium' : 'text-content-secondary'}`,
   };

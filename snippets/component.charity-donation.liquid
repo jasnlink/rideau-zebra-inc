@@ -105,7 +105,7 @@
                  transition-colors duration-200 select-none">
           <span class="text-xl font-medium">{{ pct }}%</span>
           <span class="text-xs text-content-secondary leading-tight text-center px-1">
-            {{ 'products.product.charity_donation.of_order' | t }}<br><span class="min-h-[1.25em]" data-charity-amount="{{ pct }}">{% if base_amount_cents > 0 %}{% render 'price', cents: pct_amount, short: true %}{% endif %}</span>
+            {{ 'products.product.charity_donation.of_order' | t }}<br><span class="inline-block min-h-[1.25em]" data-charity-amount="{{ pct }}">{% if base_amount_cents > 0 %}{% render 'price', cents: pct_amount, short: true %}{% endif %}</span>
           </span>
         </button>
         {% endfor %}
@@ -122,18 +122,18 @@
 
       </div>
 
-      <div data-charity-custom-input class="hidden mt-4">
+      <div data-charity-custom-input class="hidden mt-4 rz-fade-in">
         {%- comment -%} The dollar sign follows the amount in French ("20 $"), as in snippets/price.liquid. {%- endcomment -%}
-        <div class="inline-flex items-center rounded-md border border-content-light bg-surface-white rz-focus-within">
+        <div class="rz-input rz-input-wrap inline-flex items-center w-auto px-0">
           {%- if request.locale.iso_code == 'fr' %}
           <input type="number" data-charity-custom-amount min="0.01" step="0.01" placeholder="0"
-            class="w-24 bg-transparent pl-3 py-3 text-right focus:outline-none text-content"
+            class="w-24 bg-transparent pl-3 py-2.5 text-right focus:outline-none text-content"
             aria-label="{{ 'products.product.charity_donation.custom_amount_placeholder' | t }}">
           <span class="pl-1 pr-3 text-content-secondary select-none" aria-hidden="true">$</span>
           {%- else %}
           <span class="pl-3 pr-0.5 text-content-secondary select-none" aria-hidden="true">$</span>
           <input type="number" data-charity-custom-amount min="0.01" step="0.01" placeholder="0"
-            class="w-24 bg-transparent pr-3 py-3 text-right focus:outline-none text-content"
+            class="w-24 bg-transparent pr-3 py-2.5 text-right focus:outline-none text-content"
             aria-label="{{ 'products.product.charity_donation.custom_amount_placeholder' | t }}">
           {%- endif %}
         </div>
@@ -144,7 +144,7 @@
 
       {% comment %} ── Tax receipt consent ── {% endcomment %}
       <div class="mt-4">
-        <label class="py-4 px-5 transition-all cursor-pointer select-none rounded-md flex gap-3 items-start bg-surface-white border border-content-light hover:bg-surface-50 has-[:checked]:bg-brand-200 has-[:checked]:border-brand-500 group" data-charity-consent-row>
+        <label class="p-3 sm:p-4 transition-all cursor-pointer select-none rounded-md flex gap-3 items-start bg-surface-white border border-content-light hover:bg-surface-50 has-[:checked]:bg-brand-200 has-[:checked]:border-brand-500 group" data-charity-consent-row>
           <input type="checkbox" form="rz-charity-consent" data-charity-consent-checkbox class="sr-only peer">
           <span class="transition-all opacity-20 peer-checked:opacity-100 shrink-0 mt-0.5 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand-500 peer-focus-visible:rounded-full">{% render 'icon-success', class: 'h-5 w-auto fill-brand-500' %}</span>
           <span class="text-xs text-content-secondary leading-snug group-hover:text-content transition-colors">

@@ -3,7 +3,7 @@
 import { store } from './measure-drawer';
 import { installGuides, fillValues } from '../rz/guides.js';
 import { loadGuides, guidesData } from './guide-loader.js';
-import { mountPlayer } from './guide-player.js';
+import { mountPlayer, showGuideFailed } from './guide-player.js';
 import { bindChoices } from './measure-page';
 
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -24,14 +24,19 @@ export function initInstallPage() {
   }
 
   function render() {
-    root.querySelectorAll('[data-for-mount]').forEach((el) => { const off = el.dataset.forMount !== state.mount; el.hidden = off; el.classList.toggle('hidden', off); }); // flex ignores [hidden]
+    root.querySelectorAll('[data-for-mount]').forEach((el) => {
+      const off = el.dataset.forMount !== state.mount;
+      const was = el.hidden;
+      el.hidden = off; el.classList.toggle('hidden', off); // flex ignores [hidden]
+      if (was && !off) { el.classList.remove('rz-screen-in'); void el.offsetWidth; el.classList.add('rz-screen-in'); }
+    });
     players.forEach((p) => p.destroy());
     players = [];
     const ids = installGuides(state.mount);
     steps();
     loadGuides(ids).then(() => {
       ids.forEach((id, i) => players.push(mountPlayer(root.querySelector(`[data-ip-player="${i + 1}"]`), { id, units: store.units(), start: 'in-view' })));
-    });
+    }).catch(() => root.querySelectorAll('[data-ip-player]').forEach(showGuideFailed));
   }
 
   bindChoices(root, state, render);

@@ -13,6 +13,29 @@ import { initCatalogue } from "./rz-ui/catalogue";
 import { initBuyBar } from "./rz-ui/buy-bar";
 import { initItemPage } from "./rz-ui/item-page";
 import { store } from "./rz-ui/measure-drawer";
+import { busy, ICON_SPIN } from "./rz-ui/busy";
+
+// Forms that leave the page (newsletter, contact, the cart's update and checkout) and the drawer's checkout link: the
+// button turns into a ring while the next page loads. Coming back with the Back button puts it right again.
+document.addEventListener('submit', (e) => {
+    const btn = e.submitter;
+    if (!btn || btn.tagName !== 'BUTTON') return;
+    setTimeout(() => { if (!e.defaultPrevented) busy(btn, true); }, 0);
+});
+document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-checkout-button]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.hasAttribute('aria-busy')) return;
+    a.setAttribute('aria-busy', 'true');
+    a.insertAdjacentHTML('afterbegin', `<span class="inline-flex align-[-2px] mr-2" data-busy-ring>${ICON_SPIN}</span>`);
+});
+window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    document.querySelectorAll('button[aria-busy="true"]').forEach((b) => busy(b, false));
+    document.querySelectorAll('a[data-checkout-button][aria-busy]').forEach((a) => {
+        a.removeAttribute('aria-busy');
+        a.querySelectorAll('[data-busy-ring]').forEach((r) => r.remove());
+    });
+});
 
 function safely(init) {
     try { init(); } catch (e) { console.error(e); }
@@ -57,6 +80,18 @@ function initHeaderHeight() {
 function initProductHover() {
     const hoverElements = document.querySelectorAll('[data-rz-product-hover]')
     if (!hoverElements.length) return
+
+    // A card's second photo is hidden until hovered, so "lazy" would never fetch it and the first hover shows
+    // nothing: once the card is near the screen, the photo loads in the background.
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+            if (!en.isIntersecting) return
+            io.unobserve(en.target)
+            const img = document.querySelector(`[data-rz-product-hover-action="${en.target.getAttribute('data-rz-product-hover')}"] img`)
+            if (img) img.loading = 'eager'
+        }), { rootMargin: '200px' })
+        hoverElements.forEach((el) => io.observe(el))
+    }
 
     hoverElements.forEach((element) => {
         element.addEventListener('mouseenter', (e) => {
@@ -490,10 +525,20 @@ function initCart() {
                 var currentLineEl = document.querySelector('[data-cart-line="' + line + '"]');
 
                 if (qty === 0) {
-                    if (currentLineEl && currentLineEl.parentNode) {
+                    // The line folds away (fade, then its height and the gap under it), then the list is drawn again so
+                    // every other line carries its new number for the next change
+                    var redraw = function() { syncCartUI(data); };
+                    if (currentLineEl && currentLineEl.parentNode && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        currentLineEl.style.overflow = 'hidden';
+                        currentLineEl.style.height = currentLineEl.offsetHeight + 'px';
+                        void currentLineEl.offsetHeight;
+                        currentLineEl.style.transition = 'opacity 150ms ease, height 220ms cubic-bezier(0.2, 0, 0, 1) 100ms, margin 220ms cubic-bezier(0.2, 0, 0, 1) 100ms';
                         currentLineEl.style.opacity = '0';
-                        currentLineEl.style.transition = '';
-                        currentLineEl.classList.add('hidden');
+                        currentLineEl.style.height = '0px';
+                        currentLineEl.style.marginBottom = '-2rem';
+                        setTimeout(redraw, 340);
+                    } else {
+                        redraw();
                     }
                 } else {
                     var updatedItem = data.items[line - 1];

@@ -258,6 +258,7 @@ function initProductTabAction() {
             // Next
             let nextShownTabElement = currentTabState[clickedTabgroupId].tabgroupElement.querySelector('[data-product-tab="'+ clickedTabId +'"]')
             nextShownTabElement.classList.toggle('hidden');
+            void nextShownTabElement.offsetWidth; // shown first, so the fade to opacity-100 runs
             nextShownTabElement.classList.toggle('opacity-0');
             nextShownTabElement.classList.toggle('opacity-100');
             clickedTabActionElement.classList.toggle('font-light')

@@ -17,6 +17,7 @@ import { syncCartUI, formatMoney } from '../lib';
 import { loadGuides, guidesData } from './guide-loader.js';
 import { mountPlayer } from './guide-player.js';
 import { columnFor, COLUMN_CLASS } from '../rz/drawer-layout.js';
+import { ICON_SPIN, busy } from './busy';
 
 export const store = createStore();
 
@@ -26,8 +27,8 @@ const ICON_SHEET = '<svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true">
 const ICON_PLUS = '<svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><path fill="currentColor" d="M11 5a1 1 0 1 1 2 0v6h6a1 1 0 1 1 0 2h-6v6a1 1 0 1 1-2 0v-6H5a1 1 0 1 1 0-2h6V5Z"/></svg>';
 const ICON_CHECK = '<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
 const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-let S = null;            // strings (#rz-measure-strings)
+// A turning ring: in a button while its action runs, beside a line while something updates.
+let S = null;           // strings (#rz-measure-strings)
 let els = null;          // drawer parts
 let state = null;        // { draft, screen, from, product }
 let player = null;
@@ -69,7 +70,7 @@ function primary(label, attrs = '', icon = ICON_ARROW) {
 }
 function tile(key, label, desc, on, svgId) {
   return `<button type="button" class="rz-option-tile flex flex-col p-2 text-center min-w-0" aria-pressed="${on}" data-choice="${key}">` +
-    `<span class="block w-full aspect-[6/5] overflow-hidden rounded-md bg-surface-white" data-frame="${svgId || ''}"></span>` +
+    `<span class="block w-full aspect-[6/5] overflow-hidden rounded-md ${svgId ? 'rz-skeleton' : 'bg-surface-white'}" data-frame="${svgId || ''}"></span>` +
     `<span class="mt-1.5 text-sm font-medium">${esc(label)}</span>` + (desc ? `<span class="text-xs text-content-secondary leading-snug">${esc(desc)}</span>` : '') + '</button>';
 }
 // What the shopper typed in each size field (kept across re-renders, so a typo stays visible with its message).
@@ -89,7 +90,7 @@ function field(name, label, value, unit, invalid) {
   if (raw != null) value = raw;
   invalid = invalid || rawBad(name);
   return `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(label)}</span>` +
-    `<span class="mt-1 flex items-center rz-input px-3 ${invalid ? 'border-danger' : ''}">` +
+    `<span class="mt-1 flex items-center rz-input rz-input-wrap px-3 ${invalid ? 'border-danger' : ''}">` +
     `<input type="text" inputmode="text" autocomplete="off" class="min-w-0 grow bg-transparent py-2.5 focus:outline-none" data-field="${name}" value="${esc(value)}">` +
     `<span class="text-content-secondary">${esc(unit === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</span></span></label>`;
 }
@@ -129,7 +130,8 @@ function playGuide(container, id) {
 function guidedBody(sc) {
   return '<div class="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-10 lg:gap-y-0 lg:items-start">' +
     `<div class="lg:col-start-2">${sc.head}</div>` +
-    '<div class="lg:col-start-1 lg:row-start-1 lg:row-span-4 w-full max-w-xl mx-auto lg:max-w-none" data-guide></div>' +
+    // Until the guide's script arrives, a grey stand-in the guide's size (picture plus its controls row)
+    '<div class="lg:col-start-1 lg:row-start-1 lg:row-span-4 w-full max-w-xl mx-auto lg:max-w-none" data-guide><div class="rz-skeleton w-full aspect-[607/558]"></div></div>' +
     '<div class="lg:mt-4 lg:col-start-2" data-steps><ol class="flex flex-col gap-1 -mx-1 lg:-mx-3" data-steps-list></ol>' +
     '<p class="sr-only" aria-live="polite" data-steps-now></p></div>' +
     `<div class="lg:col-start-2 lg:mt-2">${sc.body}<div class="hidden lg:block mt-8" data-next-col>${sc.foot || ''}</div></div>` +
@@ -145,13 +147,15 @@ function drawSteps(id, unit, current) {
   if (!list || !words) return;
   const rows = stepRows(words.steps, words.values, unit, current);
   const key = `${id}|${unit}`;
-  if (list.dataset.key !== key) {
+  const rebuilt = list.dataset.key !== key;
+  if (rebuilt) {
     const show = (guidesData().player || {}).show || 'Show step {n}: {label}';
     list.innerHTML = rows.map((r) => '<li>' +
       `<button type="button" class="w-full flex gap-3 text-left rz-focus" data-show-step="${r.n - 1}" aria-label="${esc(show.replace('{n}', r.n).replace('{label}', r.name))}"><span data-dot></span><span data-name>${esc(r.name)}</span></button>` +
       '<p class="mt-0.5 pl-9 text-sm" data-line hidden></p></li>').join('');
     list.dataset.key = key;
     list.querySelectorAll('[data-show-step]').forEach((b) => b.addEventListener('click', () => player && player.show(+b.getAttribute('data-show-step'))));
+    // (its height is reserved below, once the rows have their padding)
   }
   rows.forEach((r, i) => {
     const li = list.children[i], look = stepRowLook(r.state);
@@ -164,11 +168,51 @@ function drawSteps(id, unit, current) {
     dot.innerHTML = look.tick ? ICON_TICK : String(r.n);
     li.querySelector('[data-name]').className = look.name;
     const line = li.querySelector('[data-line]');
+    const showing = !line.hidden;
     line.textContent = r.line || '';
     line.hidden = !r.line;
+    if (r.line && !showing) { line.classList.remove('rz-fade-in'); void line.offsetWidth; line.classList.add('rz-fade-in'); }
   });
+  if (rebuilt) reserveSteps(list, words, unit);
   const now = els.body.querySelector('[data-steps-now]');
   if (now) now.textContent = stepAnnouncement(rows);
+}
+// Only the current step shows its line, and lines differ in length: the list keeps the height of its tallest
+// moment, so the fields and Next under it never move while the guide plays. Measured with each step current in
+// turn (its line shown, its name in the current weight), again whenever the list's width changes.
+let stepsObserver = null;
+function reserveSteps(list, words, unit) {
+  const measure = () => {
+    const items = [...list.children];
+    list.style.minHeight = '';
+    const saved = items.map((li) => {
+      const line = li.querySelector('[data-line]'), name = li.querySelector('[data-name]');
+      return { line, name, text: line.textContent, hidden: line.hidden, cls: name.className };
+    });
+    saved.forEach((s) => { s.line.hidden = true; s.name.className = stepRowLook('next').name; });
+    const base = list.getBoundingClientRect().height;
+    let most = 0;
+    saved.forEach((s, i) => {
+      s.line.textContent = stepRows(words.steps, words.values, unit, i)[i].line || '';
+      s.line.hidden = false;
+      s.name.className = stepRowLook('now').name;
+      most = Math.max(most, list.getBoundingClientRect().height - base);
+      s.line.hidden = true;
+      s.name.className = stepRowLook('next').name;
+    });
+    saved.forEach((s) => { s.line.textContent = s.text; s.line.hidden = s.hidden; s.name.className = s.cls; });
+    list.style.minHeight = `${Math.ceil(base + most)}px`;
+  };
+  measure();
+  if (stepsObserver) stepsObserver.disconnect();
+  if (typeof ResizeObserver !== 'function') return;
+  let width = list.getBoundingClientRect().width;
+  stepsObserver = new ResizeObserver(() => {
+    if (!list.isConnected) { stepsObserver.disconnect(); return; }
+    const w = list.getBoundingClientRect().width;
+    if (Math.abs(w - width) > 1) { width = w; measure(); }
+  });
+  stepsObserver.observe(list);
 }
 // The last frame of a guide (the blind in place), as a picture for a choice tile.
 function drawLastFrames() {
@@ -181,7 +225,9 @@ function drawLastFrames() {
       const sc = window.RZScenes && window.RZScenes[id];
       if (!sc) return;
       const total = sc.durations.reduce((a, b) => a + b, 0);
-      f.innerHTML = `<svg viewBox="${sc.viewBox}" class="block w-full h-full" aria-hidden="true">${sc.frame(total, {}, state.draft.unit || store.units())}</svg>`;
+      f.innerHTML = `<svg viewBox="${sc.viewBox}" class="block w-full h-full rz-fade-in" aria-hidden="true">${sc.frame(total, {}, state.draft.unit || store.units())}</svg>`;
+      f.classList.remove('rz-skeleton');
+      f.classList.add('bg-surface-white');
     });
   });
 }
@@ -448,7 +494,10 @@ function header() {
   const steps = screensFor(d).slice(1);
   const i = steps.indexOf(state.screen);
   els.step.textContent = i >= 0 ? fmt(H.step, { n: i + 1, total: steps.length }) : '';
-  els.bar.innerHTML = i >= 0 ? steps.map((s, j) => `<span class="flex-1 h-1 rounded-full ${j <= i ? 'bg-brand-500' : 'bg-content-light'}"></span>`).join('') : '';
+  // The same segments from step to step, so the next one fills in instead of the bar being redrawn
+  const count = i >= 0 ? steps.length : 0;
+  if (els.bar.children.length !== count) els.bar.innerHTML = '<span class="flex-1 h-1 rounded-full transition-colors duration-300"></span>'.repeat(count);
+  [...els.bar.children].forEach((seg, j) => { seg.classList.toggle('bg-brand-500', j <= i); seg.classList.toggle('bg-content-light', j > i); });
   const label = state.screen === 'quick' || state.screen === 'expert-gate' ? '' : d.room ? displayName(d)
     : (d.covers === 'patio' ? H.new_patio : H.new_window) + (d.mount ? ' · ' + H[d.mount] : '');
   els.win.textContent = label;
@@ -481,9 +530,19 @@ function render() {
   els.footCol.innerHTML = sc.foot || '';
   els.foot.dataset.src = sc.foot || '';
   els.foot.hidden = !sc.foot;
+  // A new screen fades up into place; a re-render of the same screen (a message, a sync) doesn't move
+  if (state.screen !== shownScreen) {
+    shownScreen = state.screen;
+    for (const el of [els.body, els.footCol]) { el.classList.remove('rz-screen-in'); void el.offsetWidth; el.classList.add('rz-screen-in'); }
+  }
   sc.bind && sc.bind();
-  if (sc.guide) playGuide(els.body.querySelector('[data-guide]'), sc.guide);
+  if (sc.guide) {
+    // The steps are there at once, at their full height, before the guide's script arrives
+    drawSteps(sc.guide, state.draft.unit || store.units(), 0);
+    playGuide(els.body.querySelector('[data-guide]'), sc.guide);
+  }
 }
+let shownScreen = null;
 
 // Re-render after a field changes, once focus has settled: a field left with Tab has handed focus to the next one,
 // which is the one kept. Skipped if the screen moved on meanwhile (a tap on Next).
@@ -536,6 +595,7 @@ export function current() { return state; }
 
 export function openMeasuring({ windowId, startAt, from = 'page', product = null } = {}) {
   if (!init()) return;
+  shownScreen = null; // the first screen of each opening fades in
   const win = windowId ? store.get(windowId) : null;
   state = {
     from,
@@ -740,7 +800,7 @@ registerScreen('name', () => {
       const add = els.foot.querySelector('[data-add]');
       if (add) add.addEventListener('click', async () => {
         if (!commitTyped()) return;
-        add.disabled = true;
+        busy(add, true);
         const step = priceFor(state.product.ladder, toInches(state.draft.width, state.draft.unit));
         try {
           const install = state.install == null ? store.installPref() : state.install;
@@ -771,16 +831,17 @@ function bindForget() {
     else forget(false);
   });
   const fy = els.body.querySelector('[data-forget-yes]');
-  if (fy) fy.addEventListener('click', () => { fy.disabled = true; forget(true); });
+  if (fy) fy.addEventListener('click', () => { busy(fy, true); forget(true).then((ok) => { if (!ok) busy(fy, false); }); });
   const fn = els.body.querySelector('[data-forget-no]');
   if (fn) fn.addEventListener('click', () => { state.confirmForget = false; render(); });
 }
 async function forget(withBlind) {
   const id = state.draft.id;
-  try { if (withBlind && cartHooks) await cartHooks.removeBlind(id); } catch (e) { /* the window stays; the cart shows the blind */ return; }
+  try { if (withBlind && cartHooks) await cartHooks.removeBlind(id); } catch (e) { /* the window stays; the cart shows the blind */ return false; }
   store.remove(id);
   window.RZDrawer.close('measure-drawer');
   if (state.from === 'cart') window.RZDrawer.open('cart-drawer');
+  return true;
 }
 
 function textField(name, label, value) {
@@ -809,7 +870,7 @@ registerScreen('done', () => {
     }
     const r = state.cartSync;
     const size = `${display(d.width, d.unit)} × ${display(d.height, d.unit)}`;
-    body += r.action === 'pending' ? `<p class="mt-4 text-sm text-center text-content-secondary" role="status">${esc(T.updating)}</p>`
+    body += r.action === 'pending' ? `<p class="mt-4 flex items-center justify-center gap-2 text-sm text-content-secondary" role="status">${ICON_SPIN}<span>${esc(T.updating)}</span></p>`
       : r.action === 'keep' || r.action === 'swap' ? `<p class="mt-4 text-sm text-center" role="status">${esc(fmt(r.action === 'keep' || r.same ? T.updated_same : T.updated_new, { size, price: formatMoney(r.priceCents, { full: true }) }))}</p>`
       : r.action === 'refuse' ? `<p class="mt-4 px-3 py-2.5 rounded-md border border-amber-300 bg-amber-50 text-sm" role="status">${esc(fmt(r.reason === 'too-narrow' ? T.refused_narrow : T.refused_wide, r))}</p>`
       : r.action === 'error' ? problem(T.update_failed) : '';
@@ -902,7 +963,7 @@ registerScreen('quick', () => {
   const rooms = ROOM_PICKS.map((k) => N.rooms[k]);
   const opts = (list, val, empty) => (empty != null ? `<option value="">${esc(empty)}</option>` : '') + list.map((l) => `<option ${l === val ? 'selected' : ''}>${esc(l)}</option>`).join('');
   const sel = (name, i, label, inner) => `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(label)}</span><select class="mt-1 rz-input w-full px-2 py-2.5" data-q="${name}" data-i="${i}">${inner}</select></label>`;
-  const box = (name, i, label, val) => `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(label)}</span><span class="mt-1 flex items-center rz-input px-2"><input type="text" class="min-w-0 grow bg-transparent py-2.5 focus:outline-none" data-q="${name}" data-i="${i}" value="${esc(val)}"><span class="text-content-secondary text-sm">${esc(u === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</span></span></label>`;
+  const box = (name, i, label, val) => `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(label)}</span><span class="mt-1 flex items-center rz-input rz-input-wrap px-2"><input type="text" class="min-w-0 grow bg-transparent py-2.5 focus:outline-none" data-q="${name}" data-i="${i}" value="${esc(val)}"><span class="text-content-secondary text-sm">${esc(u === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</span></span></label>`;
   const blocks = q.map((b, i) => {
     const roomCtl = b.roomOther ? `<label class="block min-w-0"><span class="block text-sm font-medium">${esc(T.room)}</span><input type="text" class="mt-1 rz-input w-full px-2 py-2.5" data-q="room-text" data-i="${i}" value="${esc(b.room)}"></label>`
       : sel('room', i, T.room, opts([...rooms, N.other], b.room, ''));
@@ -914,7 +975,7 @@ registerScreen('quick', () => {
     const [wl, hl] = labelsFor(b);
     // One card per window: its name as typed (or "Window 2") and, with two or more, where it is in the list.
     const name = cardName(b, i, T.window_n);
-    return `<section class="mt-4 rounded-xl border border-content-light bg-surface-white overflow-hidden shadow-sm">` +
+    return `<section class="mt-4 rounded-md border border-content-light bg-surface-white overflow-hidden shadow-sm">` +
       `<h3 class="flex items-baseline justify-between gap-3 px-4 sm:px-5 py-3 bg-surface-50 border-b border-content-light"><span class="font-serif font-bold text-xl min-w-0" data-qname="${i}">${esc(name)}</span>` +
       (q.length > 1 ? `<span class="shrink-0 text-sm text-content-secondary">${esc(fmt(T.window_of, { n: i + 1, total: q.length }))}</span>` : '') + `</h3>` +
       `<div class="p-4 sm:p-5 flex flex-col gap-4"><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${roomCtl}${whichCtl}${coversCtl}</div>` +
@@ -924,7 +985,7 @@ registerScreen('quick', () => {
   return {
     body: title(T.title) + `<p class="mt-2 text-sm text-content-secondary">${esc(T.lede)}</p>` +
       // For every window: the unit and what the numbers mean, with what that means for the cards below.
-      `<div class="mt-4 rounded-xl border border-content-light bg-surface-200/60 p-4 sm:p-5">` +
+      `<div class="mt-4 rounded-md border border-content-light bg-surface-200/60 p-4 sm:p-5">` +
       `<div class="text-xs font-semibold tracking-widest uppercase text-content-secondary">${esc(T.every)}</div>` +
       `<div class="mt-3 flex flex-wrap gap-x-8 gap-y-3">` +
       `<div><div class="text-sm font-medium mb-1">${esc(strings().ready.units)}</div><span class="${seg}">${['cm', 'in'].map((x) => `<button type="button" data-qunit="${x}" aria-pressed="${u === x}" class="min-w-9 h-8 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(x === 'cm' ? strings().head.unit_cm : strings().head.unit_in)}</button>`).join('')}</span></div>` +
@@ -932,7 +993,7 @@ registerScreen('quick', () => {
       [['measured', T.typing_measured], ['size', T.typing_size]].map(([m, l]) => `<button type="button" data-qmode="${m}" aria-pressed="${mode === m}" class="h-8 px-3 rounded-full text-sm aria-pressed:bg-surface-white aria-pressed:font-semibold aria-pressed:shadow-sm">${esc(l)}</button>`).join('') + `</span></div></div>` +
       `<p class="mt-3 text-xs text-content-secondary">${esc(mode === 'measured' ? T.note_measured : T.note)}</p></div>` +
       blocks +
-      (editing ? forgetControl(displayName(editing)) : `<button type="button" class="mt-4 w-full rounded-xl border-2 border-dashed border-content-subtle p-4 flex items-center justify-center gap-2 font-semibold rz-focus" data-qadd>${ICON_PLUS}<span>${esc(T.add)}</span></button>` +
+      (editing ? forgetControl(displayName(editing)) : `<button type="button" class="mt-4 w-full rounded-md border-2 border-dashed border-content-subtle p-4 flex items-center justify-center gap-2 font-semibold rz-focus" data-qadd>${ICON_PLUS}<span>${esc(T.add)}</span></button>` +
       `<p class="mt-4"><button type="button" class="rz-link text-sm font-semibold" data-qguided>${esc(T.guided)} →</button></p>`),
     width: 'form',
     foot: primary(editing ? T.save_this : q.length === 1 ? T.save_one : fmt(T.save, { n: q.length }), 'data-qsave'),

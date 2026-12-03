@@ -35,7 +35,7 @@
                 <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:768px)" />
                 <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:640px)" />
                 <source srcset="{{ image | image_url: width: 1200 }}" media="(min-width:0px)" />
-                <img src="{{ image | image_url: width: 1200 }}" alt="{{ image.alt }}" height="200" width="200" loading="lazy" class="w-full h-full object-contain rounded-md" />
+                <img src="{{ image | image_url: width: 1200 }}" alt="{{ image.alt }}" width="{{ image.width }}" height="{{ image.height }}" loading="lazy" class="w-full h-auto rounded-md" />
             </picture>
         </div>
         <div class="mt-4 text-center">
@@ -57,7 +57,7 @@
             <source srcset="{{ image | asset_img_url: 'x2100' }}" media="(min-width:768px)" />
             <source srcset="{{ image | asset_img_url: 'x2100' }}" media="(min-width:640px)" />
             <source srcset="{{ image | asset_img_url: 'x2100' }}" media="(min-width:0px)" />
-            <img src="{{ image | asset_img_url: 'x2100' }}" alt="{{ title }}" height="200" width="200" loading="lazy" class="w-full h-auto object-cover" />
+            <img src="{{ image | asset_img_url: 'x2100' }}" alt="{{ title }}" width="2100" height="900" loading="lazy" class="w-full h-auto object-cover" />
         </picture>
     </div>
     <div class="absolute top-0 left-0 right-0 bottom-0 bg-content opacity-25"></div>

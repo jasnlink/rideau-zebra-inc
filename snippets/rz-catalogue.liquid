@@ -405,8 +405,8 @@
     ── Browse (phones and tablets): one panel, placed by catalogue.js right under whatever is above it (the bar while it
     shows, else the header), over a dim backdrop. On a group's address the collections come first.
   {%- endcomment -%}
-  <div data-rz-browse-backdrop class="lg:hidden fixed inset-x-0 bottom-0 z-30 bg-content/45" hidden></div>
-  <div id="rz-browse-panel" role="region" aria-labelledby="rz-browse-title" class="lg:hidden fixed inset-x-0 z-30 max-h-[72vh] overflow-y-auto rz-gradient-surface-white border-b border-content-light shadow-2xl px-4 sm:px-8 pt-4 pb-5" hidden>
+  <div data-rz-browse-backdrop class="rz-fade-in lg:hidden fixed inset-x-0 bottom-0 z-30 bg-content/45" hidden></div>
+  <div id="rz-browse-panel" role="region" aria-labelledby="rz-browse-title" class="rz-panel-down lg:hidden fixed inset-x-0 z-30 max-h-[72vh] overflow-y-auto rz-gradient-surface-white border-b border-content-light shadow-2xl px-4 sm:px-8 pt-4 pb-5" hidden>
     <div class="flex items-center justify-between gap-4">
       <h2 id="rz-browse-title" class="font-serif font-bold text-[22px] leading-tight">{{ 'catalogue.browse_title' | t }}</h2>
       <button type="button" data-rz-browse-close aria-label="{{ 'catalogue.close' | t }}" class="rz-icon-btn !p-0 h-8 w-8 -m-1 shrink-0">{% render 'icon-close', class: 'h-3.5 w-3.5 fill-content-inverse' %}</button>

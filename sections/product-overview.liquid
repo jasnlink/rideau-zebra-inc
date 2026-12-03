@@ -181,8 +181,8 @@
         {% if product_operation == 'motorized' %}
             {% assign assetFileName = 'blinds-motorized-operation-x720.mp4' %}
         {% endif %}
-        <div class="order-first lg:order-last aspect-square">
-            <video autoplay loop playsinline muted preload class="h-full w-full object-cover rounded-md">
+        <div class="order-first lg:order-last aspect-square rounded-md overflow-hidden">
+            <video autoplay loop playsinline muted preload class="h-full w-full object-cover">
                 <source src="{{ assetFileName | asset_url }}" type="video/mp4" />
             </video>
         </div>
@@ -190,8 +190,8 @@
 </div>
 <div class="rz-container mt-24 lg:mt-36">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
-        <div class="aspect-square">
-            <video autoplay loop playsinline muted preload class="h-full w-full object-cover rounded-md">
+        <div class="aspect-square rounded-md overflow-hidden">
+            <video autoplay loop playsinline muted preload class="h-full w-full object-cover">
                 <source src="{{ 'blinds-clean-x720.mp4' | asset_url }}" type="video/mp4" />
             </video>
         </div>

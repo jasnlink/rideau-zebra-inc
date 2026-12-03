@@ -16,6 +16,13 @@ const DEFAULT_STRINGS = { step: 'Step {n} of {total}', pause: 'Pause', resume: '
 const setHidden = (el, on) => { el.hidden = on; el.classList.toggle('hidden', on); };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// A guide whose drawing couldn't load: its box says so plainly instead of staying grey.
+export function showGuideFailed(box) {
+  if (!box || box.firstElementChild) return;
+  const S = { failed: 'This drawing didn’t load. The steps beside it say what to do; reload the page to see it.', ...(guidesData().player || {}) };
+  box.innerHTML = `<p class="rounded-md border border-content-light bg-surface-100 p-4 text-sm text-content-secondary rz-fade-in" role="status">${esc(S.failed)}</p>`;
+}
+
 export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {}, steps = 'inside', onStep = null }) {
   const S = { ...DEFAULT_STRINGS, ...(guidesData().player || {}), ...strings };
   const words = guidesData().guides[id];
@@ -33,11 +40,11 @@ export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {
     `<button type="button" class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-content-light ${outside ? 'bg-surface-white ' : ''}text-xs whitespace-nowrap" data-toggle></button>` +
     `<button type="button" class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full border border-content-light ${outside ? 'bg-surface-white ' : ''}text-xs whitespace-nowrap" data-replay>${ICON_REPLAY}<span>${esc(S.replay)}</span></button>`;
   root.innerHTML = outside
-    ? '<div class="rounded-xl border border-content-light bg-surface-100 overflow-hidden">' +
+    ? '<div class="rounded-md border border-content-light bg-surface-100 overflow-hidden rz-fade-in">' +
       `<svg viewBox="${scene.viewBox}" class="block w-full h-auto" role="img" aria-label="${esc(words.title)}"><g data-scene></g></svg>` +
       `<div class="flex items-center justify-end gap-2 p-3">${controls}</div></div>`
-    : '<div class="rounded-lg border border-content/10 bg-surface-white overflow-hidden">' +
-      '<div class="px-4 py-3 bg-surface-100 border-b border-content/10 min-h-[5.75rem]" aria-live="polite">' +
+    : '<div class="rounded-md border border-content/10 bg-surface-white overflow-hidden rz-fade-in">' +
+      '<div class="px-4 py-3 bg-surface-100 border-b border-content/10 min-h-[5.75rem]" aria-live="polite" data-head>' +
         '<span class="block text-xs font-semibold uppercase tracking-widest text-content-secondary" data-count></span>' +
         '<span class="block mt-1 text-sm font-semibold leading-snug" data-name></span>' +
         '<p class="mt-0.5 text-sm font-normal leading-snug" data-caption></p>' +
@@ -57,6 +64,25 @@ export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {
   const toggle = root.querySelector('[data-toggle]');
   const replay = root.querySelector('[data-replay]');
   const buttons = [...root.querySelectorAll('[data-steps] button')];
+  const head = root.querySelector('[data-head]');
+
+  // The caption box keeps the height of its longest step, so the drawing below it never jumps as the steps play
+  let headWidth = 0;
+  function reserveHead() {
+    if (!head) return;
+    headWidth = head.offsetWidth;
+    const keep = [name.textContent, caption.textContent];
+    head.style.minHeight = '';
+    let max = 0;
+    words.steps.forEach((s) => {
+      name.textContent = fillValues(s.label, words.values, u);
+      caption.textContent = fillValues(s.text, words.values, u);
+      max = Math.max(max, head.offsetHeight);
+    });
+    [name.textContent, caption.textContent] = keep;
+    head.style.minHeight = `${max}px`;
+  }
+  const headObserver = head ? new ResizeObserver(() => { if (Math.abs(head.offsetWidth - headWidth) > 1) reserveHead(); }) : null;
 
   let t = TOTAL, stopAt = TOTAL, playing = false, last = null, shown = -1, started = false, raf = 0, io = null;
   const stepAt = (ms) => { for (let i = 0; i < N; i++) if (ms <= ends[i]) return i; return N - 1; };
@@ -78,7 +104,10 @@ export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {
     const atEnd = t >= TOTAL;
     toggle.innerHTML = playing ? `${ICON_PAUSE}<span>${esc(S.pause)}</span>`
       : `${ICON_PLAY}<span>${esc(reduce || atBoundary(t) ? S.next : S.resume)}</span>`;
-    setHidden(toggle, atEnd);
+    // At the end the toggle steps out of sight but keeps its place, so Replay doesn't slide over
+    toggle.classList.toggle('invisible', atEnd);
+    toggle.toggleAttribute('aria-hidden', atEnd);
+    toggle.tabIndex = atEnd ? -1 : 0;
     setHidden(replay, reduce);
   }
   function frame(now) {
@@ -107,6 +136,8 @@ export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {
   replay.addEventListener('click', () => run(0, TOTAL));
 
   render(true);
+  reserveHead();
+  if (headObserver) headObserver.observe(head);
   const play = () => { if (!reduce) run(0, TOTAL); };
   if (start === 'now') play();
   else {
@@ -118,8 +149,8 @@ export function mountPlayer(root, { id, units = 'in', start = 'now', strings = {
   return {
     play,
     stop,
-    setUnits(next) { u = next; render(true); },
+    setUnits(next) { u = next; render(true); reserveHead(); },
     show(i) { if (i >= 0 && i < N) run(starts[i], ends[i]); },
-    destroy() { stop(); if (io) io.disconnect(); root.innerHTML = ''; },
+    destroy() { stop(); if (io) io.disconnect(); if (headObserver) headObserver.disconnect(); root.innerHTML = ''; },
   };
 }

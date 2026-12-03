@@ -96,7 +96,7 @@
                             </ul>
                         {%- when 'install' -%}
                             <div class="mt-4" data-install-optin>
-                                <div data-optin-off class="rounded-md border border-content-light bg-surface-white p-3 flex gap-3 items-center">
+                                <div data-optin-off class="rz-fade-in rounded-md border border-content-light bg-surface-white p-3 flex gap-3 items-center">
                                     <img src="{{ 'installer.jpg' | asset_url }}" alt="" width="96" height="72" loading="lazy" class="w-24 h-[72px] rounded-md object-cover shrink-0">
                                     <div class="min-w-0">
                                         <p class="font-semibold">{{ 'about_curtain.rows.rather_title' | t }}</p>
@@ -104,7 +104,7 @@
                                         <button type="button" data-optin-on class="mt-2 rz-btn-sm rz-btn-outline inline-flex items-center gap-2">{{ tick | replace: 'text-brand-500', '' | replace: 'mt-[3px] ', '' }}<span>{{ 'about_curtain.rows.rather_button' | t }}</span></button>
                                     </div>
                                 </div>
-                                <div data-optin-on-panel hidden class="rounded-md border border-brand-200 bg-brand-50 p-3" role="status">
+                                <div data-optin-on-panel hidden class="rz-screen-in rounded-md border border-brand-200 bg-brand-50 p-3" role="status">
                                     <p class="font-semibold flex gap-2 items-center">{{ tick }}<span>{{ 'about_curtain.rows.opted_title' | t }}</span></p>
                                     <p class="mt-1 text-sm">{{ 'about_curtain.rows.opted_text' | t }}</p>
                                     <button type="button" data-optin-undo class="mt-2 text-sm font-medium underline underline-offset-2 rz-focus">{{ 'about_curtain.rows.opted_undo' | t }}</button>
