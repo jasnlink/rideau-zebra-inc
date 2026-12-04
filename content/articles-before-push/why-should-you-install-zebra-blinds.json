@@ -1,0 +1,48 @@
+{
+  "article": {
+    "id": "gid://shopify/Article/557524942901",
+    "handle": "why-should-you-install-zebra-blinds",
+    "title": "Why Should you Install Zebra Blinds?",
+    "body": "<p>As far as window treatments go, zebra blinds are a fairly new option on the market. Despite this, they have quickly become a popular choice for many homeowners and businesses for a variety of reasons. Here are just a few of the benefits that zebra blinds can offer.</p>\n<h3><span>Block out light</span></h3>\n<p>First of all, zebra blinds are very effective at blocking out light. If you are looking for a way to keep your home or office dark during the day, zebra blinds are a great option. The way that they are designed, with alternating stripes of light and dark fabric, means that they can block out nearly all of the light that comes in through your windows.</p>\n<h3><span>Reduce heat</span></h3>\n<p>Not only are zebra blinds effective at blocking out light, but they can also help to reduce the amount of heat that comes in through your windows. This is because the dark fabric of the blinds helps to absorb heat, rather than reflecting it back into the room like lighter-colored blinds can. This can help to keep your home or office cooler during the summer months, which can save you money on your energy bills.</p>\n<h3><span>Easy to operate</span></h3>\n<p>Another benefit of zebra blinds is that they are very easy to operate. Unlike some other types of window treatments, zebra blinds can be easily opened and closed with just a few simple clicks. This makes them a great option for people who have children or pets in the home, as they will not have to worry about them accidentally opening or closing the blinds.</p>\n<h3><span>Stylish</span></h3>\n<p>Finally, zebra blinds are a very stylish option for window treatments. Their unique design can add a touch of elegance to any room, and they come in a variety of colors and styles to match any decor. Whether you are looking for a modern look or a more traditional one, you are sure to find zebra blinds that will suit your taste.</p>",
+    "summary": "",
+    "image": {
+      "url": "https://cdn.shopify.com/s/files/1/0599/4551/7109/articles/hero-3.webp?v=1667532835",
+      "altText": ""
+    },
+    "metafields": {
+      "nodes": []
+    }
+  },
+  "translatableResource": {
+    "translatableContent": [
+      {
+        "key": "title",
+        "digest": "2741ded73ad17daf2a3d2ac9e4dd8332707a9b2bc4827f19cde57f6e1436da5b"
+      },
+      {
+        "key": "body_html",
+        "digest": "94143b6fa8d17bb0880ed918e3708ed90df9f02c05a5c81ae33e40720a6cdaeb"
+      },
+      {
+        "key": "summary_html",
+        "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "key": "handle",
+        "digest": "0b0fe08bec83868af8e452bc06c4285db2fc7af5cdab4bf2ed58c0b95477cabd"
+      }
+    ],
+    "translations": [
+      {
+        "key": "body_html",
+        "value": "<p>En matière de traitement des fenêtres, les stores zébrés sont une option relativement nouvelle sur le marché. Malgré cela, ils sont rapidement devenus un choix populaire pour de nombreux propriétaires et entreprises pour diverses raisons. Voici quelques-uns des avantages que les stores zébrés peuvent offrir.</p>\n<h3>Bloque la lumière</h3>\n<p>Tout d'abord, les stores zébrés sont très efficaces pour bloquer la lumière. Si vous cherchez un moyen de maintenir votre maison ou votre bureau dans l'obscurité pendant la journée, les stores zébrés sont une excellente option. La façon dont ils sont conçus, avec des bandes alternées de tissu clair et foncé, signifie qu'ils peuvent bloquer presque toute la lumière qui entre par vos fenêtres.</p>\n<h3>Réduit la chaleur</h3>\n<p>Non seulement les stores zébrés sont efficaces pour bloquer la lumière, mais ils peuvent également contribuer à réduire la quantité de chaleur qui entre par vos fenêtres. En effet, le tissu foncé des stores contribue à absorber la chaleur, au lieu de la renvoyer dans la pièce comme le font les stores de couleur plus claire. Cela peut contribuer à garder votre maison ou votre bureau plus frais pendant les mois d'été, ce qui peut vous faire économiser de l'argent sur vos factures d'énergie.</p>\n<h3>Facilité d'utilisation</h3>\n<p>Un autre avantage des stores zébrés est qu'ils sont très faciles à utiliser. Contrairement à d'autres types de traitements de fenêtres, les stores zébrés peuvent être ouverts et fermés facilement en quelques clics. Cela en fait une excellente option pour les personnes qui ont des enfants ou des animaux domestiques à la maison, car elles n'auront pas à s'inquiéter qu'ils ouvrent ou ferment accidentellement les stores.</p>\n<h3>Élégance</h3>\n<p>Enfin, les stores zébrés sont une option très élégante pour le traitement des fenêtres. Leur design unique peut ajouter une touche d'élégance à n'importe quelle pièce, et ils sont disponibles dans une variété de couleurs et de styles pour s'adapter à n'importe quel décor. Que vous recherchiez un look moderne ou plus traditionnel, vous trouverez certainement des stores zébrés à votre goût.</p>",
+        "outdated": false
+      },
+      {
+        "key": "title",
+        "value": "Pourquoi installer des stores zébrés ?",
+        "outdated": false
+      }
+    ]
+  }
+}
