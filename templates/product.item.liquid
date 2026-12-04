@@ -65,7 +65,7 @@
             <div class="sticky rz-sticky-top">
                 <form data-rz-product-forms="form">
                     <div class="py-4 lg:py-6 mx-auto">
-                        <h1 class="rz-h1 mt-4">{{ product.title }}</h1>
+                        <h1 class="rz-h1 lg:text-4xl mt-4">{{ product.title }}</h1>
                         <p class="mt-5 text-2xl font-light"><span data-product-display-price data-product-display-price-cents="{{ variant.price }}">{% render 'price', cents: variant.price %}</span></p>
                         {%- if highlights != blank -%}
                             <ul class="mt-4 flex flex-col gap-2 text-sm list-none">

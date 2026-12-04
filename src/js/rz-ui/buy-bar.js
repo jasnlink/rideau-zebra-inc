@@ -26,7 +26,7 @@ export function initBuyBar() {
   const T = Object.assign({}, wordsFor(readJSON('rz-your-windows-strings') || {}, productKind((P && P.tags) || [])), { reassure: B.reassure, simple_added: B.simple_added, simple_failed: B.simple_failed, add_to_cart: mainBtn ? (mainBtn.querySelector('[data-add-state="default"]') || mainBtn).textContent.trim() : '' });
   let view = null;
 
-  // ── Visibility: once the main button is above the screen (scrolled past), until it comes back
+  // ── Visibility: whenever the main button is out of view, below the screen or scrolled past
   let shown = false;
   function setShown(on) {
     if (on === shown) return;
@@ -42,7 +42,7 @@ export function initBuyBar() {
   const check = () => {
     queued = false;
     const headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-    setShown(barShows(anchor.getBoundingClientRect().bottom, headerBottom));
+    setShown(barShows(anchor.getBoundingClientRect(), headerBottom, window.innerHeight));
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
   window.addEventListener('scroll', queue, { passive: true });

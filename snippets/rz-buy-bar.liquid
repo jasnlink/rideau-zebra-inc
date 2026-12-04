@@ -2,8 +2,9 @@
 {%- comment -%}
   The product page's buy bar: for the shopper who has decided. Their color and the next step, always in reach.
   Desktop and tablets (part: 'top', rendered in the header, so it hangs flush under it); phones (part: 'bottom', fixed
-  at the bottom with the safe area added). Both start hidden; src/js/rz-ui/buy-bar.js shows them once the main button
-  has scrolled away and fills their words from the windows module's state (src/js/rz/buy-bar.js), in the measuring
+  at the bottom with the safe area added). Both start hidden; src/js/rz-ui/buy-bar.js shows them whenever the main
+  button is out of view (from the top of the page until it comes into view, and again once it has scrolled away) and
+  fills their words from the windows module's state (src/js/rz/buy-bar.js), in the measuring
   flow's own words. A color is a real link to that color's product; the measured windows come along.
   Colors: the same set and order as component.color-selector (the color-group: tag). Desktop names the current one
   and shows up to six more; past that, five and "+N". Phones fit four; past that, the current, two more and "+N".
@@ -95,7 +96,8 @@
 {%- if part == 'top' -%}
   {% render 'rz-buy-bar-strings' %}
   <div data-buy-bar="top" data-from-cents="{{ product.selected_or_first_available_variant.price }}" hidden role="region" aria-label="{{ region_label | escape }}" class="absolute inset-x-0 top-full z-20 border-b border-content-light bg-surface-50/95 backdrop-blur shadow-[0_8px_16px_-12px_rgba(28,25,23,0.35)]">
-    <div class="rz-container py-2.5 flex items-center gap-3 xl:gap-5">
+    {%- comment -%} 65px tall, 83px from xl: the product templates keep exactly this room under the header for it {%- endcomment -%}
+    <div class="rz-container py-2.5 min-h-[65px] xl:min-h-[83px] flex items-center gap-3 xl:gap-5">
       <div class="hidden xl:flex flex-[0_1_auto] min-w-[120px] max-w-[300px] items-center gap-3">
         {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 88, height: 88, crop: 'center' | image_tag: alt: '', width: 44, height: 44, loading: 'lazy', class: 'h-11 w-11 shrink-0 rounded-md object-cover bg-surface-200' }}{%- endif -%}
         <div class="min-w-0">

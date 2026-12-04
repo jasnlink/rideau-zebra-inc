@@ -88,7 +88,8 @@ export function colorSlots(count, current, places) {
   return { shown, rest: count - shown.length };
 }
 
-// The bar shows once the main button's bottom has gone under the header (out of reach), not only off the screen.
-export function barShows(anchorBottom, headerBottom) {
-  return anchorBottom < headerBottom;
+// The bar shows whenever the main button is out of view: still below the screen (the top of the page, owner
+// 2026-12-04) or gone up under the header (out of reach), so measuring or adding is always one press away.
+export function barShows({ top, bottom }, headerBottom, screenBottom) {
+  return bottom < headerBottom || top >= screenBottom;
 }

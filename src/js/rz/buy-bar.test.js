@@ -119,11 +119,15 @@ test('curtains failed: red line, add again', () => {
   assert.equal(v.action, 'add');
 });
 
-test('barShows once the main button has gone under the header, not just off the screen', () => {
-  assert.equal(barShows(120, 113), false); // still below the header's bottom: visible
-  assert.equal(barShows(100, 113), true);  // tucked under the header: out of reach
-  assert.equal(barShows(-400, 113), true);
-  assert.equal(barShows(2400, 113), false); // far below, not reached yet
+test('barShows whenever the main button is out of view: above under the header, or still below the screen', () => {
+  const header = 113, screen = 900;
+  assert.equal(barShows({ top: 1960, bottom: 2020 }, header, screen), true); // at the top of the page, not reached yet
+  assert.equal(barShows({ top: 880, bottom: 940 }, header, screen), false); // coming into view at the bottom edge
+  assert.equal(barShows({ top: 400, bottom: 460 }, header, screen), false); // in view
+  assert.equal(barShows({ top: 60, bottom: 120 }, header, screen), false); // its last pixels still below the header
+  assert.equal(barShows({ top: 40, bottom: 100 }, header, screen), true); // tucked under the header: out of reach
+  assert.equal(barShows({ top: -460, bottom: -400 }, header, screen), true);
+  assert.equal(barShows({ top: 900, bottom: 960 }, header, screen), true); // exactly at the bottom edge: not yet seen
 });
 
 import { wordsFor } from './buy-bar.js';

@@ -98,7 +98,8 @@
         ]
     }
 </script>
-<div class="rz-container pt-6 pb-12">
+{%- comment -%} Desktop keeps the buy bar's room under the header (65px, 83px from xl; snippets/rz-buy-bar.liquid): it shows from the top of the page, so it never covers the photo or the title {%- endcomment -%}
+<div class="rz-container pt-6 lg:pt-[calc(65px+1rem)] xl:pt-[calc(83px+1rem)] pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-8 xl:gap-12">
         <div class="col-span-7">
             {% render 'rz-product-gallery', product: product %}
@@ -138,7 +139,7 @@
                                 assign rz_one_size = true
                             endif
                         -%}
-                        <h1 class="rz-h1 mt-4">{{ product.title }}</h1>
+                        <h1 class="rz-h1 lg:text-4xl mt-4">{{ product.title }}</h1>
                         <a href="#reviews" class="mt-2 block w-fit">
                             {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
                             {% assign review_count = review_count | strip | plus: 0 %}

@@ -92,8 +92,11 @@ When they reverse something, replace its line. The dated sections below keep the
   "1. Choose your color", "2. Your window", installation, Orbis, the price and the main button, the payment cards and
   "Secure payments". The main button measures first: "Measure a window", then "Continue measuring", then "Add 2 blinds
   to cart" (2026-11-29).
-- The buy bar, for the shopper who has decided (not a section index): once the main button has scrolled away, to the
-  end of the page. Desktop: under the header, flush; photo, name, stars; the current color named and up to six more as
+- The buy bar, for the shopper who has decided (not a section index): whenever the main button is out of view, from
+  the top of the page until the button comes into view and again once it has scrolled away, to the end of the page
+  (owner, 2026-12-04: the first screen had no way to start measuring). Desktop keeps its room under the header (65 px,
+  83 px from xl) so it never covers the photo or the title; the title is 36 px there, the description stays.
+  Desktop: under the header, flush; photo, name, stars; the current color named and up to six more as
   swatches ("+N" past that); the price over one quiet line (free shipping, 30-day returns); the button. Phones: at the
   bottom, two slim rows (name and price; colors and a 40 px button), "+N" past four colors, no badges; the bottom adds
   the safe area (viewport-fit=cover). The same words as the main button in every state (2026-11-29).
