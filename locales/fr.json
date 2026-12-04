@@ -2170,6 +2170,14 @@
       }
     },
     "homepage": {
+      "shop_by_type": {
+        "title": "Choisir par type",
+        "line": "Adoucir la lumière du jour, assombrir la pièce ou lever vos stores avec une télécommande.",
+        "see_all": "Voir les {n}",
+        "see_one": "Voir la collection",
+        "next": "Défiler vers la droite\u00a0: {name}",
+        "prev": "Défiler vers la gauche\u00a0: {name}"
+      },
       "hero": {
         "title": "Transformez votre décor",
         "button": "Magasiner"

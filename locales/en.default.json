@@ -2165,6 +2165,14 @@
       }
     },
     "homepage": {
+      "shop_by_type": {
+        "title": "Shop by type",
+        "line": "Soften the daylight, darken the room, or raise them with a remote.",
+        "see_all": "See all {n}",
+        "see_one": "See the collection",
+        "next": "Show more {name}",
+        "prev": "Show previous {name}"
+      },
       "hero": {
         "title": "Transform your decor",
         "button": "Shop now"

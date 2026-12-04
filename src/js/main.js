@@ -12,6 +12,7 @@ import { initInstallPage } from "./rz-ui/install-page";
 import { initCatalogue } from "./rz-ui/catalogue";
 import { initBuyBar } from "./rz-ui/buy-bar";
 import { initItemPage } from "./rz-ui/item-page";
+import { initCollectionRows } from "./rz-ui/collection-rows";
 import { store } from "./rz-ui/measure-drawer";
 import { busy, ICON_SPIN } from "./rz-ui/busy";
 
@@ -58,6 +59,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     safely(initMeasurePage);
     safely(initInstallPage);
     safely(initCatalogue);
+    safely(initCollectionRows);
     safely(initBuyBar); // after initYourWindows: it reads RZYourWindows' first state
     safely(initItemPage); // after initBuyBar: its first state reaches the bar (sold out, the variant's price)
     initAddCartAction();
@@ -87,7 +89,7 @@ function initProductHover() {
         const io = new IntersectionObserver((entries) => entries.forEach((en) => {
             if (!en.isIntersecting) return
             io.unobserve(en.target)
-            const img = document.querySelector(`[data-rz-product-hover-action="${en.target.getAttribute('data-rz-product-hover')}"] img`)
+            const img = en.target.querySelector('[data-rz-product-hover-action] img')
             if (img) img.loading = 'eager'
         }), { rootMargin: '200px' })
         hoverElements.forEach((el) => io.observe(el))
@@ -95,10 +97,9 @@ function initProductHover() {
 
     hoverElements.forEach((element) => {
         element.addEventListener('mouseenter', (e) => {
-            const handle = e.currentTarget.getAttribute('data-rz-product-hover')
-            const containerEl = document.querySelector(`[data-rz-product-container="${handle}"]`)
-            const primaryEl = document.querySelector(`[data-rz-product-primary="${handle}"]`)
-            const hoverEl = document.querySelector(`[data-rz-product-hover-action="${handle}"]`)
+            const containerEl = e.currentTarget.querySelector('[data-rz-product-container]') // this card's own photos: a product can show twice on a page
+            const primaryEl = e.currentTarget.querySelector('[data-rz-product-primary]')
+            const hoverEl = e.currentTarget.querySelector('[data-rz-product-hover-action]')
             if (!primaryEl || !hoverEl || !containerEl) return
             const startH = containerEl.offsetHeight
             containerEl.style.height = startH + 'px'
@@ -113,10 +114,9 @@ function initProductHover() {
             containerEl.addEventListener('transitionend', onEnd)
         })
         element.addEventListener('mouseleave', (e) => {
-            const handle = e.currentTarget.getAttribute('data-rz-product-hover')
-            const containerEl = document.querySelector(`[data-rz-product-container="${handle}"]`)
-            const primaryEl = document.querySelector(`[data-rz-product-primary="${handle}"]`)
-            const hoverEl = document.querySelector(`[data-rz-product-hover-action="${handle}"]`)
+            const containerEl = e.currentTarget.querySelector('[data-rz-product-container]') // this card's own photos: a product can show twice on a page
+            const primaryEl = e.currentTarget.querySelector('[data-rz-product-primary]')
+            const hoverEl = e.currentTarget.querySelector('[data-rz-product-hover-action]')
             if (!primaryEl || !hoverEl || !containerEl) return
             const startH = containerEl.offsetHeight
             containerEl.style.height = startH + 'px'

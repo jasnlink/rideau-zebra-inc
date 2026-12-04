@@ -593,6 +593,18 @@
 
     /* Section vertical spacing: the only three. Lighter on top, heavier below (the theme's rhythm).
        -sm: product groups and page headers · default: content sections · -lg: statement bands */
+    /* The home page's collection rows: the track runs from the container's left edge to the window's right edge,
+       and ends at the container's right edge once scrolled to the end. Slides: 376px, 300px on tablets, 80% on
+       phones (approved 2026-11-26). */
+    .rz-row-track {
+        margin-right: calc(50% - 50vw);
+        padding-right: calc(50vw - 50%);
+        scroll-padding-inline: 0;
+    }
+    .rz-row-slide {
+        @apply w-[80%] sm:w-[300px] lg:w-[376px] shrink-0;
+    }
+
     .rz-section-gap-sm {
         @apply pt-12 pb-16 lg:pt-16 lg:pb-20;
     }

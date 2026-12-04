@@ -1,0 +1,93 @@
+{%- comment -%}
+  The home page's "Shop by type": one row per collection (approved 2026-11-26, docs/redesign/phase-3-design.md).
+  Each row: the collection's name and "See all N", then a cover slide (its photo, colour dots, one-line purpose and
+  "From" price) and its products as the usual product cards. The track is CSS scroll-snap, so it swipes and scrolls
+  with the keyboard on its own; src/js/rz-ui/collection-rows.js adds the arrows and the progress bar, and hides them
+  when a row fits. The collections are the catalogue's; one with no products gets no row.
+  Usage: {% render 'component.collection-rows' %}
+{%- endcomment -%}
+{%- liquid
+  assign row_handles = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains' | split: ','
+  assign tok_n = '{n' | append: '}'
+  assign tok_name = '{name' | append: '}'
+  assign tok_price = '{price' | append: '}'
+-%}
+<section class="bg-surface-white overflow-x-clip" aria-labelledby="shop-by-type">
+    <div class="rz-container rz-section-gap">
+        <div class="border-t border-content-tertiary pt-8">
+            <h2 id="shop-by-type" class="rz-overline text-content-secondary">{{ 'templates.homepage.shop_by_type.title' | t }}</h2>
+            <p class="mt-2 text-content-secondary leading-relaxed max-w-xl">{{ 'templates.homepage.shop_by_type.line' | t }}</p>
+        </div>
+
+        <div class="mt-12 flex flex-col gap-16 lg:gap-24">
+            {%- for h in row_handles -%}
+                {%- assign c = collections[h] -%}
+                {%- if c == blank or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+                {%- liquid
+                  assign name = 'catalogue.groups.' | append: h | append: '.name' | t
+                  assign line = 'catalogue.groups.' | append: h | append: '.line' | t
+                  assign cover = c.image | default: c.products.first.featured_image
+                  assign from_cents = nil
+                  for p in c.products limit: 50
+                    if from_cents == nil or p.price_min < from_cents
+                      assign from_cents = p.price_min
+                    endif
+                  endfor
+                  assign label_name = name | downcase
+                -%}
+                <div data-rz-row="{{ h }}" role="group" aria-labelledby="row-{{ h }}">
+                    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                        <h3 id="row-{{ h }}" class="rz-h2">{{ name }}</h3>
+                        <a href="{{ c.url }}" class="rz-link font-semibold inline-flex items-center gap-1.5">
+                            {%- if c.products_count == 1 -%}{{ 'templates.homepage.shop_by_type.see_one' | t }}{%- else -%}{{ 'templates.homepage.shop_by_type.see_all' | t | replace: tok_n, c.products_count }}{%- endif -%}
+                            {%- render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' -%}
+                        </a>
+                    </div>
+
+                    {%- comment -%} The track runs on past the container to the window's right edge, so the next card peeks in {%- endcomment -%}
+                    <ul data-rz-row-track class="rz-row-track mt-8 flex gap-4 items-stretch overflow-x-auto snap-x snap-mandatory scrollbar-hide list-none" tabindex="0" aria-label="{{ name | escape }}">
+                        <li data-rz-row-slide class="rz-row-slide flex snap-start">
+                            <a href="{{ c.url }}" class="group relative flex-1 flex flex-col justify-end min-h-[26rem] rounded-md overflow-hidden bg-content-secondary p-6 text-content-inverse no-underline">
+                                {%- if cover != blank -%}
+                                    {{ cover | image_url: width: 900 | image_tag: alt: '', loading: 'lazy', sizes: '(min-width: 1024px) 376px, (min-width: 640px) 300px, 80vw', widths: '400, 600, 900', class: 'absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none' }}
+                                {%- endif -%}
+                                <span class="absolute inset-0 bg-gradient-to-b from-transparent from-25% to-content/80" aria-hidden="true"></span>
+                                <span class="relative flex items-center gap-2 text-sm">
+                                    <span class="flex -space-x-1.5" aria-hidden="true">
+                                        {%- for p in c.products limit: 6 -%}
+                                            {%- capture fill -%}{%- if p.metafields.custom_filters.texture != blank -%}background: url('{{ p.metafields.custom_filters.texture | image_url: width: 64 }}') center / cover no-repeat, {{ p.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- else -%}background: url('{{ p.featured_image | image_url: width: 64, height: 64, crop: 'center' }}') center / cover no-repeat, #e7e5e3{%- endif -%}{%- endcapture -%}
+                                            <span class="block h-5 w-5 rounded-full ring-2 ring-surface-white/80" style="{{ fill }}"></span>
+                                        {%- endfor -%}
+                                    </span>
+                                    {%- if c.products_count == 1 -%}{{ 'catalogue.color_one' | t }}{%- else -%}{{ 'catalogue.colors' | t | replace: tok_n, c.products_count }}{%- endif -%}
+                                </span>
+                                <span class="relative mt-3 font-serif font-bold text-2xl leading-tight text-balance">{{ line }}</span>
+                                {%- if from_cents != nil -%}
+                                    {%- capture from_price -%}{% render 'price', cents: from_cents %}{%- endcapture -%}
+                                    <span class="relative mt-3 text-sm">{{ 'your_windows.from' | t | replace: tok_price, from_price }}</span>
+                                {%- endif -%}
+                            </a>
+                        </li>
+                        {%- for p in c.products limit: 12 -%}
+                            <li data-rz-row-slide class="rz-row-slide snap-start">{% render 'product-card', product: p %}</li>
+                        {%- endfor -%}
+                    </ul>
+
+                    <div data-rz-row-controls class="mt-6 flex items-center gap-4" hidden>
+                        <div class="relative h-0.5 flex-1 rounded-full bg-content-light overflow-hidden" aria-hidden="true">
+                            <span data-rz-row-thumb class="absolute inset-y-0 left-0 rounded-full bg-content transition-transform duration-150"></span>
+                        </div>
+                        <div class="hidden sm:flex gap-2">
+                            <button type="button" data-rz-row-prev class="rz-icon-btn w-11 h-11 disabled:bg-content-tertiary disabled:hover:bg-content-tertiary disabled:cursor-default" aria-label="{{ 'templates.homepage.shop_by_type.prev' | t | replace: tok_name, label_name | escape }}">
+                                {%- render 'icon-arrow-right', class: 'h-5 w-5 rotate-180 text-content-inverse' -%}
+                            </button>
+                            <button type="button" data-rz-row-next class="rz-icon-btn w-11 h-11 disabled:bg-content-tertiary disabled:hover:bg-content-tertiary disabled:cursor-default" aria-label="{{ 'templates.homepage.shop_by_type.next' | t | replace: tok_name, label_name | escape }}">
+                                {%- render 'icon-arrow-right', class: 'h-5 w-5 text-content-inverse' -%}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {%- endfor -%}
+        </div>
+    </div>
+</section>
