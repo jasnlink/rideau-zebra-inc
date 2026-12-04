@@ -228,7 +228,7 @@
                 <span class="h-6 w-6 rounded-full overflow-hidden bg-surface-200 flex items-center justify-center text-content-secondary group-aria-[current=page]:ring-[1.5px] group-aria-[current=page]:ring-brand-500">
                   {%- assign img = c.image | default: c.products.first.featured_image -%}
                   {%- if img -%}{{ img | image_url: width: 48, height: 48, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'h-full w-full object-cover' }}{%- else -%}{{ chair_icon }}{%- endif -%}
-                </span>{{ short_key | t }}<span class="font-light text-content-secondary" data-rz-group-count="{{ g }}">{{ c.products_count }}</span></a></li>
+                </span>{{ short_key | t }}</a></li>
             {%- endfor -%}
           {%- endcapture -%}
           {%- capture bar_picks -%}
@@ -272,7 +272,6 @@
                 {%- if img -%}{{ img | image_url: width: 300 | image_tag: alt: '', loading: 'lazy', class: 'absolute inset-0 h-full w-full object-cover' }}{%- endif -%}
                 <span class="absolute inset-0 bg-gradient-to-b from-transparent from-35% to-content/75" aria-hidden="true"></span>
                 <span class="relative font-serif font-bold text-[17px] leading-tight">{{ label_key | t }}</span>
-                <span class="relative mt-0.5 text-[13px]">{{ 'catalogue.blinds' | t | replace: tok_n, c.products_count }}</span>
               </a></li>
             {%- endfor -%}
           </ul>
@@ -280,7 +279,7 @@
           <ul class="list-none">
             <li class="flex border-t border-content-light"><a href="{{ routes.collections_url }}" data-rz-pick="all"{% if pick == blank %} aria-current="true"{% endif %} class="group flex-1 flex items-center justify-between gap-3 min-h-11 my-[3px] -mx-2 px-2 py-1.5 rounded-md no-underline aria-[current=true]:bg-brand-50">
               <span class="flex flex-col gap-0.5 min-w-0"><span class="text-[15px] font-medium leading-snug group-aria-[current=true]:text-brand-700">{{ 'catalogue.show_everything' | t }}</span><span class="text-[13px] font-light leading-snug text-content-secondary">{{ 'catalogue.show_everything_hint' | t }}</span></span>
-              <span class="shrink-0 text-sm font-light text-content-secondary group-aria-[current=true]:hidden">{{ collections['all'].products_count }}</span><span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500">{{ check_icon }}</span>
+              <span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500">{{ check_icon }}</span>
             </a></li>
             {%- for id in need_ids -%}
               {%- assign i = 4 | plus: forloop.index0 -%}
@@ -289,7 +288,7 @@
               {%- assign hint_key = 'catalogue.needs.' | append: id | append: '.hint' -%}
               <li class="flex border-t border-content-light"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}"{% if id == pick %} aria-current="true"{% endif %} class="group flex-1 flex items-center justify-between gap-3 min-h-11 my-[3px] -mx-2 px-2 py-1.5 rounded-md no-underline aria-[current=true]:bg-brand-50">
                 <span class="flex flex-col gap-0.5 min-w-0"><span class="text-[15px] font-medium leading-snug group-aria-[current=true]:text-brand-700">{{ label_key | t }}</span><span class="text-[13px] font-light leading-snug text-content-secondary">{{ hint_key | t }}</span></span>
-                <span class="shrink-0 text-sm font-light text-content-secondary group-aria-[current=true]:hidden">{{ collections[h].products_count }}</span><span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500">{{ check_icon }}</span>
+                <span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500">{{ check_icon }}</span>
               </a></li>
             {%- endfor -%}
           </ul>
@@ -298,7 +297,7 @@
             {%- for g in group_ids -%}
               {%- assign name_key = 'catalogue.groups.' | append: g | append: '.name' -%}
               <li class="border-t border-content-light"><a href="#{{ g }}" data-rz-jump="{{ g }}"{% if g == focus %} aria-current="page"{% endif %} class="flex items-center justify-between gap-3 min-h-10 my-[3px] -mx-2 px-2 py-1.5 rounded-md text-[15px] font-medium no-underline aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700" data-rz-group-link="{{ g }}">
-                <span>{{ name_key | t }}</span><span class="inline-flex items-center gap-2 text-sm font-light text-content-secondary"><span data-rz-group-count="{{ g }}">{{ collections[g].products_count }}</span>{{ arrow }}</span>
+                <span>{{ name_key | t }}</span><span class="inline-flex items-center text-content-secondary">{{ arrow }}</span>
               </a></li>
             {%- endfor -%}
           </ul></nav>
@@ -428,7 +427,7 @@
               {%- if img -%}{{ img | image_url: width: 96, height: 96, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'h-full w-full object-cover' }}{%- else -%}{{ chair_icon }}{%- endif -%}
             </span>
             <span class="flex-1 min-w-0 flex flex-col gap-0.5"><span class="text-[15px] font-medium">{{ name_key | t }}</span><span class="text-[13px] font-light text-content-secondary">{{ line_key | t }}</span></span>
-            <span class="shrink-0 inline-flex items-center gap-2 text-sm font-light text-content-secondary"><span data-rz-group-count="{{ g }}">{{ c.products_count }}</span><span class="group-aria-[current=page]:hidden">{{ arrow }}</span><span class="hidden group-aria-[current=page]:inline text-brand-500">{{ check_icon }}</span></span>
+            <span class="shrink-0 inline-flex items-center text-content-secondary"><span class="group-aria-[current=page]:hidden">{{ arrow }}</span><span class="hidden group-aria-[current=page]:inline text-brand-500">{{ check_icon }}</span></span>
           </a></li>
         {%- endfor -%}
       </ul>
@@ -445,7 +444,6 @@
           {%- if img -%}{{ img | image_url: width: 400 | image_tag: alt: '', loading: 'lazy', class: 'absolute inset-0 h-full w-full object-cover' }}{%- endif -%}
           <span class="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-content/75" aria-hidden="true"></span>
           <span class="relative font-serif font-bold text-[17px] leading-tight">{{ label_key | t }}</span>
-          <span class="relative text-xs">{{ 'catalogue.blinds' | t | replace: tok_n, c.products_count }}</span>
         </a></li>
       {%- endfor -%}
     </ul>
@@ -461,7 +459,7 @@
           {%- assign img = c.image | default: c.products.first.featured_image -%}
           <span class="h-12 w-12 shrink-0 rounded-md overflow-hidden bg-surface-200">{%- if img -%}{{ img | image_url: width: 96, height: 96, crop: 'center' | image_tag: alt: '', loading: 'lazy', class: 'h-full w-full object-cover' }}{%- endif -%}</span>
           <span class="flex-1 min-w-0 flex flex-col gap-0.5"><span class="text-[15px] font-medium leading-snug group-aria-[current=true]:text-brand-700">{{ label_key | t }}</span><span class="text-[13px] font-light leading-snug text-content-secondary">{{ hint_key | t }}</span></span>
-          <span class="shrink-0 text-sm font-light text-content-secondary group-aria-[current=true]:hidden">{{ c.products_count }}</span><span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500">{{ check_icon }}</span>
+          <span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500">{{ check_icon }}</span>
         </a></li>
       {%- endfor -%}
     </ul>

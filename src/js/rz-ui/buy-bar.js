@@ -64,7 +64,7 @@ export function initBuyBar() {
     bars.forEach((bar) => {
       const set = (sel, text) => bar.querySelectorAll(sel).forEach((el) => { el.textContent = text; });
       set('[data-bb-price]', view.price);
-      bar.querySelectorAll('[data-bb-sub]').forEach((el) => { el.textContent = view.sub || ''; el.dataset.tone = view.tone; });
+      bar.querySelectorAll('[data-bb-sub]').forEach((el) => { el.textContent = view.sub || ''; el.title = view.sub || ''; el.dataset.tone = view.tone; });
       bar.querySelectorAll('[data-bb-price-short]').forEach((el) => { el.textContent = view.priceShort; el.hidden = !view.priceShort; });
       bar.querySelectorAll('[data-bb-line]').forEach((el) => {
         el.dataset.tone = view.tone;

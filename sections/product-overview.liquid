@@ -78,7 +78,7 @@
 </div>
 {% if request.page_type != 'product' %}
     <div class="mt-16 py-24 bg-brand-600 rz-gradient-brand">
-        {% render 'component.cta-statement', inverse: true, button: 'outline' %}
+        <div class="rz-container">{% render 'component.cta-statement', inverse: true %}</div>
     </div>
 {% endif %}
 {% if request.page_type == 'product' %}

@@ -372,11 +372,7 @@
     "visit_text": "At our showroom in Montreal or Longueuil you can feel the fabrics and see the colours in daylight. It’s free, by appointment, and pickup is at the same places.",
     "photo_text": "Torn between two blinds? Text a photo of the room to (450) 912-9327 and we’ll suggest one.",
     "call": "Call us",
-    "contact": "Contact us",
-    "next_title": "Ready to start?",
-    "next_text": "Measure a window with our guide. We save each number as you go, and every blind then shows its price for your window.",
-    "measure": "Measure a window",
-    "shop": "See the blinds"
+    "contact": "Contact us"
   },
   "measure_page": {
     "title": "How to measure your windows",
@@ -2740,6 +2736,12 @@
     }
   },
   "components": {
+    "closing": {
+      "title": "Ready to start?",
+      "text": "Measure a window with our guide. We save each number as you go, and every blind then shows its price for your window.",
+      "measure": "Measure a window",
+      "shop": "See the blinds"
+    },
     "faq": {
       "item": {
         "delivery": {

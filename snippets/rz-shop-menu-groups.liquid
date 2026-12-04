@@ -1,0 +1,62 @@
+{%- comment -%}
+  The shop menu's picks: by room (photo tiles), what you need (each with its hint) and the collections, then the whole
+  catalog. One set for the phone menu (sections/mobile-menu.liquid, stacked) and the desktop Catalog menu
+  (snippets/rz-shop-menu.liquid, three columns), the same as the catalogue's own chips and Browse panel. Every one is a
+  real link; on the catalogue, src/js/rz-ui/catalogue.js picks in place instead and closes the menu. No product counts
+  on the picks (owner, 2026-12-04).
+  Params: layout ('drawer' | 'panel')
+{%- endcomment -%}
+{%- if layout == 'panel' -%}
+  {%- assign group_gap = '' -%}{%- assign head_gap = 'mb-2.5' -%}
+{%- else -%}
+  {%- assign group_gap = 'mt-6' -%}{%- assign head_gap = 'mb-1' -%}
+{%- endif -%}
+{%- liquid
+    assign rz_group_ids = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains,outdoor' | split: ','
+    assign rz_pick_handles = 'bedroom-blinds,living-room-blinds,home-office-blinds,patio-door-blinds,blackout-blinds,daylight-privacy-blinds,zebra-blinds-motorized,bright-airy-rooms,blinds-under-150' | split: ','
+    assign rz_room_ids = 'bedroom,living,office,patio' | split: ','
+    assign rz_need_ids = 'sleep,privacy,reach,bright,budget' | split: ','
+-%}
+    <div>
+<h2 class="rz-overline !text-xs mb-2.5">{{ 'catalogue.by_room' | t }}</h2>
+    <ul class="grid grid-cols-2 gap-2 list-none">
+        {%- for id in rz_room_ids -%}
+            {%- assign h = rz_pick_handles[forloop.index0] -%}
+            {%- assign c = collections[h] -%}
+            {%- assign label_key = 'catalogue.rooms.' | append: id | append: '.label' -%}
+            {%- assign img = c.image | default: c.products.first.featured_image -%}
+            <li class="flex"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}" class="relative flex-1 flex flex-col justify-end aspect-[4/3] rounded-md overflow-hidden px-3 py-2.5 bg-content-secondary text-content-inverse no-underline outline-offset-2 aria-[current=true]:outline aria-[current=true]:outline-[3px] aria-[current=true]:outline-brand-500">
+                {%- if img -%}{{ img | image_url: width: 360 | image_tag: alt: '', loading: 'lazy', class: 'absolute inset-0 h-full w-full object-cover' }}{%- endif -%}
+                <span class="absolute inset-0 bg-gradient-to-b from-transparent from-30% to-content/75" aria-hidden="true"></span>
+                <span class="relative font-serif font-bold text-[17px] leading-tight">{{ label_key | t }}</span>
+            </a></li>
+        {%- endfor -%}
+    </ul>
+</div>
+<div class="{{ group_gap }}">
+<h2 class="rz-overline !text-xs {{ head_gap }}">{{ 'catalogue.what_you_need' | t }}</h2>
+    <ul class="list-none">
+        {%- for id in rz_need_ids -%}
+            {%- assign i = 4 | plus: forloop.index0 -%}
+            {%- assign h = rz_pick_handles[i] -%}
+            {%- assign label_key = 'catalogue.needs.' | append: id | append: '.label' -%}
+            {%- assign hint_key = 'catalogue.needs.' | append: id | append: '.hint' -%}
+            <li class="flex border-t border-content-light"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}" class="group flex-1 flex items-center justify-between gap-3 min-h-11 my-[3px] -mx-2 px-2 py-1.5 rounded-md no-underline hover:bg-surface-100 aria-[current=true]:bg-brand-50 aria-[current=true]:hover:bg-brand-50">
+                <span class="flex flex-col gap-0.5 min-w-0"><span class="text-[15px] font-medium leading-snug group-aria-[current=true]:text-brand-700">{{ label_key | t }}</span><span class="text-[13px] font-light leading-snug text-content-secondary">{{ hint_key | t }}</span></span>
+                <span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            </a></li>
+        {%- endfor -%}
+    </ul>
+</div>
+<div class="{{ group_gap }}">
+<h2 class="rz-overline !text-xs {{ head_gap }}">{{ 'catalogue.collections' | t }}</h2>
+    <ul class="list-none">
+        {%- for g in rz_group_ids -%}
+            {%- assign name_key = 'catalogue.groups.' | append: g | append: '.name' -%}
+            <li class="border-t border-content-light"><a href="{{ routes.collections_url }}/{{ g }}" data-rz-menu-jump="{{ g }}" data-rz-group-link="{{ g }}" class="flex items-center justify-between gap-3 min-h-10 my-[3px] -mx-2 px-2 py-1.5 rounded-md text-[15px] font-medium no-underline hover:bg-surface-100">
+                <span>{{ name_key | t }}</span>
+            </a></li>
+        {%- endfor -%}
+    </ul>
+    <p class="mt-5"><a href="{{ routes.collections_url }}" class="inline-flex items-center gap-1.5 font-semibold rz-link">{{ 'catalogue_after.menu_all' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}</a></p>
+</div>

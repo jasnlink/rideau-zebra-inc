@@ -372,11 +372,7 @@
     "visit_text": "Dans notre salle de montre à Montréal ou à Longueuil, vous touchez les tissus et voyez les couleurs à la lumière du jour. C’est gratuit, sur rendez-vous, et le ramassage se fait aux mêmes endroits.",
     "photo_text": "Vous hésitez entre deux stores? Envoyez une photo de la pièce par texto au (450)\u00a0912-9327 et on vous en suggérera un.",
     "call": "Nous appeler",
-    "contact": "Nous joindre",
-    "next_title": "Prêt à commencer?",
-    "next_text": "Mesurez une fenêtre avec notre guide. Nous enregistrons chaque mesure en cours de route, et chaque store affiche ensuite son prix pour votre fenêtre.",
-    "measure": "Mesurer une fenêtre",
-    "shop": "Voir les stores"
+    "contact": "Nous joindre"
   },
   "measure_page": {
     "title": "Comment mesurer vos fenêtres",
@@ -2747,6 +2743,12 @@
     }
   },
   "components": {
+    "closing": {
+      "title": "Prêt à commencer?",
+      "text": "Mesurez une fenêtre avec notre guide. Nous enregistrons chaque mesure en cours de route, et chaque store affiche ensuite son prix pour votre fenêtre.",
+      "measure": "Mesurer une fenêtre",
+      "shop": "Voir les stores"
+    },
     "faq": {
       "item": {
         "delivery": {

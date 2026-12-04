@@ -96,17 +96,17 @@
 {%- if part == 'top' -%}
   {% render 'rz-buy-bar-strings' %}
   <div data-buy-bar="top" data-from-cents="{{ product.selected_or_first_available_variant.price }}" hidden role="region" aria-label="{{ region_label | escape }}" class="absolute inset-x-0 top-full z-20 border-b border-content-light bg-surface-50/95 backdrop-blur shadow-[0_8px_16px_-12px_rgba(28,25,23,0.35)]">
-    {%- comment -%} 65px tall, 83px from xl: the product templates keep exactly this room under the header for it {%- endcomment -%}
-    <div class="rz-container py-2.5 min-h-[65px] xl:min-h-[83px] flex items-center gap-3 xl:gap-5">
+    {%- comment -%} 56px tall at every desktop width: the product page keeps exactly this room under the header for it {%- endcomment -%}
+    <div class="rz-container h-14 flex items-center gap-3 xl:gap-5">
       <div class="hidden xl:flex flex-[0_1_auto] min-w-[120px] max-w-[300px] items-center gap-3">
-        {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 88, height: 88, crop: 'center' | image_tag: alt: '', width: 44, height: 44, loading: 'lazy', class: 'h-11 w-11 shrink-0 rounded-md object-cover bg-surface-200' }}{%- endif -%}
+        {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 88, height: 88, crop: 'center' | image_tag: alt: '', width: 36, height: 36, loading: 'lazy', class: 'h-9 w-9 shrink-0 rounded-md object-cover bg-surface-200' }}{%- endif -%}
         <div class="min-w-0">
-          <p title="{{ short_name | escape }}" class="font-serif font-bold text-base leading-tight truncate">{{ short_name }}</p>
+          <p title="{{ short_name | escape }}" class="font-serif font-bold text-[15px] leading-tight truncate">{{ short_name }}</p>
           {%- unless item_page -%}
           {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
           {%- assign review_count = review_count | strip | plus: 0 -%}
           {%- assign review_label = 'products.reviews.review_count' | t: count: review_count -%}
-          <div class="mt-0.5 whitespace-nowrap">{% render 'component.star-rating', rating: 5.0, label: review_label, size_class: 'h-3 w-3', text_class: 'text-[13px]' %}</div>
+          <div class="whitespace-nowrap">{% render 'component.star-rating', rating: 5.0, label: review_label, size_class: 'h-3 w-3', text_class: 'text-xs' %}</div>
           {%- endunless -%}
         </div>
       </div>
@@ -122,29 +122,29 @@
             {%- assign cname = cname | t -%}
             {%- capture fill -%}{%- if item.metafields.custom_filters.texture != blank -%}background: url('{{ item.metafields.custom_filters.texture | image_url: width: 64 }}') center / cover no-repeat, {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- else -%}background: {{ item.metafields.custom_filters.color.value | default: '#e7e5e3' }}{%- endif -%}{%- endcapture -%}
             {%- if item.id == product.id -%}
-              <a href="{{ item.url }}" data-bb-color aria-current="true" class="inline-flex items-center gap-1.5 h-9 max-w-[160px] xl:max-w-[200px] pl-1 pr-3 rounded-full border border-brand-500 bg-brand-50 text-brand-700 text-[13px] font-medium no-underline whitespace-nowrap">
-                <span class="h-[26px] w-[26px] shrink-0 rounded-full border border-content-tertiary" style="{{ fill }}" aria-hidden="true"></span><span class="truncate">{{ cname }}</span>
+              <a href="{{ item.url }}" data-bb-color aria-current="true" class="inline-flex items-center gap-1.5 h-8 max-w-[160px] xl:max-w-[200px] pl-1 pr-3 rounded-full border border-brand-500 bg-brand-50 text-brand-700 text-[13px] font-medium no-underline whitespace-nowrap">
+                <span class="h-[22px] w-[22px] shrink-0 rounded-full border border-content-tertiary" style="{{ fill }}" aria-hidden="true"></span><span class="truncate">{{ cname }}</span>
               </a>
             {%- elsif shown < others_cap -%}
               {%- assign shown = shown | plus: 1 -%}
-              <a href="{{ item.url }}" data-bb-color aria-label="{{ cname | escape }}" class="group relative inline-flex items-center justify-center h-9 w-9 rounded-full border border-content-light bg-surface-white">
-                <span class="h-[26px] w-[26px] rounded-full border border-content-tertiary" style="{{ fill }}" aria-hidden="true"></span>
+              <a href="{{ item.url }}" data-bb-color aria-label="{{ cname | escape }}" class="group relative inline-flex items-center justify-center h-8 w-8 rounded-full border border-content-light bg-surface-white">
+                <span class="h-[22px] w-[22px] rounded-full border border-content-tertiary" style="{{ fill }}" aria-hidden="true"></span>
                 <span class="pointer-events-none absolute top-full left-1/2 -translate-x-1/2 mt-1.5 px-2 py-1 rounded bg-content text-content-inverse text-xs whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity" aria-hidden="true">{{ cname }}</span>
               </a>
             {%- endif -%}
           {%- endfor -%}
           {%- assign rest = others | minus: shown -%}
           {%- if rest > 0 -%}
-            <button type="button" data-bb-more aria-expanded="false" aria-controls="bb-tray-top" aria-label="{{ 'buy_bar.more' | t | replace: tok_n, rest | escape }}" class="h-9 w-9 rounded-full border border-content-light bg-surface-white aria-expanded:bg-brand-50 text-[13px] font-semibold">+{{ rest }}</button>
+            <button type="button" data-bb-more aria-expanded="false" aria-controls="bb-tray-top" aria-label="{{ 'buy_bar.more' | t | replace: tok_n, rest | escape }}" class="h-8 w-8 rounded-full border border-content-light bg-surface-white aria-expanded:bg-brand-50 text-xs font-semibold">+{{ rest }}</button>
           {%- endif -%}
         </div>
       {%- endif -%}
       <div class="flex-1 min-w-0"></div>
       <div class="shrink-0 text-right leading-snug" aria-live="polite">
-        <p data-bb-price class="text-lg whitespace-nowrap">{{ bar_price }}</p>
-        <p data-bb-sub class="hidden xl:block mt-0.5 ml-auto max-w-[240px] text-xs text-content-secondary data-[tone=good]:text-green-700 data-[tone=bad]:text-red-700">{{ 'buy_bar.reassure' | t }}</p>
+        <p data-bb-price class="text-base whitespace-nowrap">{{ bar_price }}</p>
+        <p data-bb-sub class="hidden xl:block ml-auto max-w-[300px] truncate text-xs text-content-secondary data-[tone=good]:text-green-700 data-[tone=bad]:text-red-700">{{ 'buy_bar.reassure' | t }}</p>
       </div>
-      <button type="button" data-bb-action class="disabled:opacity-50 disabled:pointer-events-none shrink-0 inline-flex items-center gap-2 min-h-11 px-4 xl:px-5 rounded-md bg-content text-content-inverse text-sm font-medium uppercase tracking-wide whitespace-nowrap hover:bg-brand-500 transition-colors">
+      <button type="button" data-bb-action class="disabled:opacity-50 disabled:pointer-events-none shrink-0 inline-flex items-center gap-2 h-10 px-4 xl:px-5 rounded-md bg-content text-content-inverse text-sm font-medium uppercase tracking-wide whitespace-nowrap hover:bg-brand-500 transition-colors">
         {{ spinner }}<span data-bb-icon>{%- if windows -%}{{ ruler }}{%- else -%}{{ cart_icon }}{%- endif -%}</span><span data-bb-label>{{ bar_label }}</span>
       </button>
     </div>

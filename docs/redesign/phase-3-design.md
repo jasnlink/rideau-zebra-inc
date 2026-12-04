@@ -23,6 +23,8 @@ When they reverse something, replace its line. The dated sections below keep the
 - Every color swatch shows its name in a dark tooltip on hover and focus (2026-11-27).
 - Every product card shows its color as a chip on the photo, with the fabric texture (2026-11-26).
 - Header: "Catalog" opens the shop menu, with by room, by need and the collections (2026-11-26).
+- Pages that end on a call to action end on one: "Ready to start?", a line on measuring, Measure a window and See the
+  blinds (`component.cta-statement`). The separate "Discover our selection today / Shop now" is gone (2026-12-04).
 - Free shipping across Canada, and free pickup in Montreal or Longueuil (2026-11-27).
 - Timing: no calendar dates anywhere (the process isn't standard enough for one). Every surface says "Most orders
   arrive within 3 weeks", that we call or email to confirm the details when an order comes in, and that we email when
@@ -94,8 +96,9 @@ When they reverse something, replace its line. The dated sections below keep the
   to cart" (2026-11-29).
 - The buy bar, for the shopper who has decided (not a section index): whenever the main button is out of view, from
   the top of the page until the button comes into view and again once it has scrolled away, to the end of the page
-  (owner, 2026-12-04: the first screen had no way to start measuring). Desktop keeps its room under the header (65 px,
-  83 px from xl) so it never covers the photo or the title; the title is 36 px there, the description stays.
+  (owner, 2026-12-04: the first screen had no way to start measuring). Desktop keeps its room under the header so it never
+  covers the photo or the title; the title is 36 px there, the description stays. The desktop bar is 56 px tall at
+  every width (2026-12-04): a 36 px photo, 32 px swatches, a 40 px button, the status line on one line.
   Desktop: under the header, flush; photo, name, stars; the current color named and up to six more as
   swatches ("+N" past that); the price over one quiet line (free shipping, 30-day returns); the button. Phones: at the
   bottom, two slim rows (name and price; colors and a 40 px button), "+N" past four colors, no badges; the bottom adds
@@ -492,7 +495,7 @@ from the customer's side, picked one at a time.
   products reads "4 for the bedroom".
 - **Look:** a white `rz-card` with the serif heading "Find your blinds" ("Pick what you need, or the room."), small
   uppercase labels "What you need" and "By room", and one full-width option tile per need
-  (`rz-option-tile-text`: indigo border and brand-50 fill when picked), title over a one-line hint, count on the right.
+  (`rz-option-tile-text`: indigo border and brand-50 fill when picked), title over a one-line hint, a check when picked. No product counts on any pick (owner, 2026-12-04).
 - **What the page does:** only the products for that shortcut stay; a collection with none steps aside. A line above
   the products says what is showing ("3 for “Sleep in, even in summer”") with "Show everything".
 - **The collections have their own section:** on desktop, a second card under the shortcuts lists every collection,
@@ -549,10 +552,12 @@ on the catalogue and in the menu; their types already have carousels on the home
 ### Header: "Catalog" opens the shop menu
 
 - **Desktop:** "Catalog ▾" opens a panel under the header (white band, shadow) with three groups: By room (the four
-  photo tiles), What you need (the five needs with their one-line hint) and Collections (the seven, with counts), then
+  photo tiles), What you need (the five needs with their one-line hint) and Collections (the seven), then
   "See the whole catalog →". Blog, Contact and FR stay as they are. Escape, a click outside or a link closes it.
 - **Phones and tablets:** the menu button opens the theme's drawer from the left (scrim, close button, focus kept
   inside) with the same three groups, then Blog, Contact and Français.
+- **Built 2026-12-04** (it had been designed but not built: Catalog still went straight to the catalogue page). Both
+  menus render one snippet, `rz-shop-menu-groups`; the desktop band is `rz-shop-menu`. No counts on any pick.
 - Same header on home, collection and product.
 - **Frames:** home 23,500 at 1440 and 29,250 at 390.
 

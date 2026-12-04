@@ -1576,10 +1576,19 @@ select {
   font-style: italic;
 }
 
+/* A table wider than a phone scrolls sideways inside the article instead of widening the page */
+
 .rz-article table {
   width: 100%;
   font-size: 1rem;
   line-height: 1.5rem;
+}
+
+@media (max-width: 767px) {
+  .rz-article table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 .rz-article :is(th, td) {
@@ -2878,10 +2887,6 @@ html[data-units="in"] .u-cm {
   min-height: 60px;
 }
 
-.min-h-\[65px\] {
-  min-height: 65px;
-}
-
 .w-1 {
   width: 0.25rem;
 }
@@ -2986,6 +2991,10 @@ html[data-units="in"] .u-cm {
   width: 18px;
 }
 
+.w-\[22px\] {
+  width: 22px;
+}
+
 .w-\[26px\] {
   width: 26px;
 }
@@ -3061,10 +3070,6 @@ html[data-units="in"] .u-cm {
 
 .max-w-\[160px\] {
   max-width: 160px;
-}
-
-.max-w-\[240px\] {
-  max-width: 240px;
 }
 
 .max-w-\[260px\] {
@@ -3557,6 +3562,10 @@ html[data-units="in"] .u-cm {
 
 .grid-cols-\[auto_1fr\] {
   grid-template-columns: auto 1fr;
+}
+
+.grid-cols-\[minmax\(0\2c 1\.25fr\)_minmax\(0\2c 1fr\)_minmax\(0\2c 1fr\)\] {
+  grid-template-columns: minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);
 }
 
 .grid-rows-2 {
@@ -4460,8 +4469,9 @@ html[data-units="in"] .u-cm {
   border-color: rgb(239 68 68 / var(--tw-border-opacity));
 }
 
-.border-transparent {
-  border-color: transparent;
+.border-surface-white {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity));
 }
 
 .border-trust-300 {
@@ -4550,6 +4560,10 @@ html[data-units="in"] .u-cm {
 
 .bg-content\/45 {
   background-color: rgb(28 25 23 / 0.45);
+}
+
+.bg-content\/50 {
+  background-color: rgb(28 25 23 / 0.5);
 }
 
 .bg-content\/60 {
@@ -5209,6 +5223,10 @@ html[data-units="in"] .u-cm {
   padding-top: 1.5rem;
 }
 
+.pt-7 {
+  padding-top: 1.75rem;
+}
+
 .pt-8 {
   padding-top: 2rem;
 }
@@ -5512,6 +5530,10 @@ html[data-units="in"] .u-cm {
   color: rgb(245 245 245 / 0.8);
 }
 
+.text-content-inverse\/90 {
+  color: rgb(245 245 245 / 0.9);
+}
+
 .text-content-inverse\/\[\.85\] {
   color: rgb(245 245 245 / .85);
 }
@@ -5804,6 +5826,12 @@ html[data-units="in"] .u-cm {
 .shadow-\[0_-8px_16px_-12px_rgba\(28\2c 25\2c 23\2c 0\.35\)\] {
   --tw-shadow: 0 -8px 16px -12px rgba(28,25,23,0.35);
   --tw-shadow-colored: 0 -8px 16px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+
+.shadow-\[0_16px_32px_-16px_rgba\(28\2c 25\2c 23\2c 0\.35\)\] {
+  --tw-shadow: 0 16px 32px -16px rgba(28,25,23,0.35);
+  --tw-shadow-colored: 0 16px 32px -16px var(--tw-shadow-color);
   box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
 }
 
@@ -6193,7 +6221,15 @@ html[data-units="in"] .u-cm {
   display: none !important;
 }
 
-/* A collection a room or need leaves empty stays listed, faded, with its 0 */
+/* The desktop Catalog menu is a band under the header; below lg the menu drawer has the same groups */
+
+@media (max-width: 1023px) {
+  [data-rz-shop-menu] {
+    display: none !important;
+  }
+}
+
+/* A collection a room or need leaves empty stays listed, faded */
 
 [data-rz-empty] {
   opacity: 0.45;
@@ -6577,6 +6613,11 @@ html[data-rz-drawer-open] shopify-chat {
   background-color: rgb(67 56 202 / var(--tw-bg-opacity));
 }
 
+.hover\:bg-content:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(28 25 23 / var(--tw-bg-opacity));
+}
+
 .hover\:bg-surface-100:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(245 245 245 / var(--tw-bg-opacity));
@@ -6585,6 +6626,11 @@ html[data-rz-drawer-open] shopify-chat {
 .hover\:bg-surface-50:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(250 250 250 / var(--tw-bg-opacity));
+}
+
+.hover\:bg-surface-white:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity));
 }
 
 .hover\:font-bold:hover {
@@ -6855,6 +6901,16 @@ html[data-rz-drawer-open] shopify-chat {
   outline-color: #6366f1;
 }
 
+.aria-\[current\=true\]\:hover\:bg-brand-50:hover[aria-current=true] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(238 242 255 / var(--tw-bg-opacity));
+}
+
+.group[aria-expanded="true"] .group-aria-expanded\:rotate-180 {
+  --tw-rotate: 180deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .group[aria-current=page] .group-aria-\[current\=page\]\:inline {
   display: inline;
 }
@@ -6864,10 +6920,6 @@ html[data-rz-drawer-open] shopify-chat {
 }
 
 .group[aria-current=page] .group-aria-\[current\=page\]\:hidden {
-  display: none;
-}
-
-.group[aria-current=true] .group-aria-\[current\=true\]\:hidden {
   display: none;
 }
 
@@ -7581,6 +7633,11 @@ html[data-rz-drawer-open] shopify-chat {
     padding-right: 1rem;
   }
 
+  .lg\:py-28 {
+    padding-top: 7rem;
+    padding-bottom: 7rem;
+  }
+
   .lg\:py-32 {
     padding-top: 8rem;
     padding-bottom: 8rem;
@@ -7632,8 +7689,8 @@ html[data-rz-drawer-open] shopify-chat {
     padding-top: 1.5rem;
   }
 
-  .lg\:pt-\[calc\(65px\+1rem\)\] {
-    padding-top: calc(65px + 1rem);
+  .lg\:pt-\[calc\(56px\+1rem\)\] {
+    padding-top: calc(56px + 1rem);
   }
 
   .lg\:text-left {
@@ -7692,10 +7749,6 @@ html[data-rz-drawer-open] shopify-chat {
     display: flex;
   }
 
-  .xl\:min-h-\[83px\] {
-    min-height: 83px;
-  }
-
   .xl\:max-w-\[200px\] {
     max-width: 200px;
   }
@@ -7710,6 +7763,10 @@ html[data-rz-drawer-open] shopify-chat {
 
   .xl\:gap-12 {
     gap: 3rem;
+  }
+
+  .xl\:gap-14 {
+    gap: 3.5rem;
   }
 
   .xl\:gap-5 {
@@ -7734,10 +7791,6 @@ html[data-rz-drawer-open] shopify-chat {
   .xl\:px-6 {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
-  }
-
-  .xl\:pt-\[calc\(83px\+1rem\)\] {
-    padding-top: calc(83px + 1rem);
   }
 }
 

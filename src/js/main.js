@@ -14,6 +14,7 @@ import { initBuyBar } from "./rz-ui/buy-bar";
 import { initItemPage } from "./rz-ui/item-page";
 import { initCollectionRows } from "./rz-ui/collection-rows";
 import { initExpanders } from "./rz-ui/expanders";
+import { initShopMenu } from "./rz-ui/shop-menu";
 import { store } from "./rz-ui/measure-drawer";
 import { busy, ICON_SPIN } from "./rz-ui/busy";
 
@@ -62,6 +63,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
     safely(initCatalogue);
     safely(initCollectionRows);
     safely(initExpanders);
+    safely(initShopMenu);
     safely(initBuyBar); // after initYourWindows: it reads RZYourWindows' first state
     safely(initItemPage); // after initBuyBar: its first state reaches the bar (sold out, the variant's price)
     initAddCartAction();

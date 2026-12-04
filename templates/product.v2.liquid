@@ -98,8 +98,8 @@
         ]
     }
 </script>
-{%- comment -%} Desktop keeps the buy bar's room under the header (65px, 83px from xl; snippets/rz-buy-bar.liquid): it shows from the top of the page, so it never covers the photo or the title {%- endcomment -%}
-<div class="rz-container pt-6 lg:pt-[calc(65px+1rem)] xl:pt-[calc(83px+1rem)] pb-12">
+{%- comment -%} Desktop keeps the buy bar's room under the header (56px; snippets/rz-buy-bar.liquid): it shows from the top of the page, so it never covers the photo or the title {%- endcomment -%}
+<div class="rz-container pt-6 lg:pt-[calc(56px+1rem)] pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-8 xl:gap-12">
         <div class="col-span-7">
             {% render 'rz-product-gallery', product: product %}

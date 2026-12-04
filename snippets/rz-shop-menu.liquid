@@ -1,0 +1,11 @@
+{%- comment -%}
+  Desktop's Catalog menu (2026-11-26, docs/redesign/phase-3-design.md): a white band under the header with the shop
+  menu's three groups side by side, then the whole catalog. The header's Catalog button opens it;
+  src/js/rz-ui/shop-menu.js closes it on Escape, a click outside or a pick. Phones and tablets get the same groups in
+  the menu drawer (sections/mobile-menu.liquid).
+{%- endcomment -%}
+<div id="rz-shop-menu" data-rz-shop-menu data-rz-menu-picks hidden role="region" aria-label="{{ 'sections.header.catalog' | t | escape }}" class="absolute inset-x-0 top-full z-30 border-b border-content-light bg-surface-white shadow-[0_16px_32px_-16px_rgba(28,25,23,0.35)]">
+    <div class="rz-container pt-7 pb-8 grid grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,1fr)] gap-10 xl:gap-14">
+        {% render 'rz-shop-menu-groups', layout: 'panel' %}
+    </div>
+</div>

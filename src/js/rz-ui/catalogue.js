@@ -94,7 +94,7 @@ export function initCatalogue() {
   }
 
   const later = (fn) => requestAnimationFrame(() => requestAnimationFrame(fn)); // after the drawer lets go of the page
-  const closeMenu = () => { if (window.RZDrawer) window.RZDrawer.close('mobile-menu'); };
+  const closeMenu = () => { if (window.RZDrawer) window.RZDrawer.close('mobile-menu'); if (window.RZShopMenu) window.RZShopMenu.close(); };
 
   document.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button > 0) return; // a new tab keeps its own address

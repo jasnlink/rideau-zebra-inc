@@ -129,21 +129,12 @@
         <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">{{ more }}</div>
     </section>
 {%- endif -%}
-<div class="mt-12 relative">
-    <div>
-        {% assign image = 'product-showcase-wide-3.jpg' %}
-        <picture>
-            <source srcset="{{ image | asset_img_url: 'x2100' }}" media="(min-width:1536px)" />
-            <source srcset="{{ image | asset_img_url: 'x2100' }}" media="(min-width:1280px)" />
-            <source srcset="{{ image | asset_img_url: 'x2100' }}" media="(min-width:1024px)" />
-            <source srcset="{{ image | asset_img_url: 'x2100' }}" media="(min-width:768px)" />
-            <source srcset="{{ image | asset_img_url: 'x2100' }}" media="(min-width:640px)" />
-            <source srcset="{{ image | asset_img_url: 'x2100' }}" media="(min-width:0px)" />
-            <img src="{{ image | asset_img_url: 'x2100' }}" alt="{{ title }}" width="2100" height="900" loading="lazy" class="w-full h-auto object-cover" />
-        </picture>
-    </div>
-    <div class="absolute top-0 left-0 right-0 bottom-0 bg-content opacity-25"></div>
-    <div class="text-center w-10/12 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+{%- comment -%} The closing call to action over a wide photo: the photo fills the band, the words set its height {%- endcomment -%}
+<div class="mt-12 relative overflow-hidden">
+    {% assign image = 'product-showcase-wide-3.jpg' %}
+    <img src="{{ image | asset_img_url: 'x2100' }}" alt="" width="2100" height="900" loading="lazy" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-content/50" aria-hidden="true"></div>
+    <div class="relative rz-container py-20 lg:py-28">
         {% render 'component.cta-statement', inverse: true %}
     </div>
 </div>
