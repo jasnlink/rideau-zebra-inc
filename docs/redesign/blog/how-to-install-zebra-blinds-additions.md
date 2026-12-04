@@ -12,11 +12,10 @@ checking the work, a row of windows, motorized blinds and taking a blind down. T
 "If it doesn't roll smoothly"), "Several windows on one wall", "Motorized blinds" and "Taking a blind down" after
 Job 2, in that order. "Rather not drill?" and the closing link stay last.
 
-**Status (2026-12-04):** published, apart from "How long it takes". The motorized and taking-down sections were
+**Status (2026-12-04):** every section published; "How long it takes" says about 30 minutes a blind (owner). The motorized and taking-down sections were
 rewritten from the owner's answers (battery with a cable, a charge lasts about a year, or plugged in; a hub for Apple
 Home or Alexa on request; taking down is the two jobs in reverse); the live text is in
-`content/articles/how-to-install-zebra-blinds/`. The owner answered "1 to 3 weeks" for the time, which reads as
-delivery time, so that section waits for the install time per blind. Pairing the remote was not answered.
+`content/articles/how-to-install-zebra-blinds/`. Pairing the remote was not answered.
 
 ## Your answers needed (marked ⟦OWNER⟧ below)
 
