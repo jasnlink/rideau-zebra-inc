@@ -668,6 +668,9 @@
     from { opacity: 0; transform: translateY(100%); }
     to { opacity: 1; transform: none; }
 }
+@keyframes rzDrawerContent {
+    from { opacity: 0; transform: translateX(var(--rz-drawer-from, 28px)); }
+}
 @keyframes rzSpin {
     to { transform: rotate(360deg); }
 }
@@ -678,6 +681,26 @@
     }
     .rz-screen-in {
         animation: rzScreenIn 220ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    /* Drawers (cart, menu, measuring): a long glide in that settles slowly, the content arriving just after the
+       panel; a quicker exit that accelerates away. The close timer in initDrawers() waits out the exit. */
+    .rz-drawer {
+        transition: transform 420ms cubic-bezier(0.4, 0, 0.9, 0.6);
+    }
+    .rz-drawer[data-drawer-state="open"] {
+        transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rz-drawer[data-drawer-state="open"] > * {
+        animation: rzDrawerContent 560ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .rz-drawer[data-drawer-side="left"] {
+        --rz-drawer-from: -28px;
+    }
+    .rz-drawer-overlay {
+        transition: opacity 420ms ease-in;
+    }
+    .rz-drawer-overlay.opacity-40 {
+        transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     /* A panel that drops from a bar (the catalogue's Browse) */
     .rz-panel-down {

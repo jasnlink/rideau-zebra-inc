@@ -4,19 +4,22 @@
 {%- endcomment -%}
 {% capture drawer_content %}
     <div class="flex flex-col h-full bg-surface-white" data-measure>
+        {%- comment -%} The head sits in the screen's own column (set with the body's), so Back, the step and the bar line up with the question below {%- endcomment -%}
         <div class="shrink-0 px-4 sm:px-8 pt-4">
-            <div class="flex items-center justify-between gap-2 min-h-9">
-                <button type="button" data-measure-back class="inline-flex items-center gap-1 text-sm font-medium rz-focus" hidden>
-                    <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M10.7 5.3a1 1 0 0 1 0 1.4L6.41 11H20a1 1 0 1 1 0 2H6.41l4.3 4.3a1 1 0 0 1-1.42 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.42 0Z"/></svg>
-                    <span data-measure-back-label></span>
-                </button>
-                <span data-measure-step class="text-sm text-content-secondary"></span>
-                <button type="button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" class="rz-icon-btn relative">
-                    {% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}
-                </button>
+            <div data-measure-head-col class="mx-auto w-full transition-[max-width] duration-500 ease-out">
+                <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 min-h-9">
+                    <button type="button" data-measure-back class="justify-self-start inline-flex items-center gap-1 text-sm font-medium rz-focus" hidden>
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" aria-hidden="true"><path fill="currentColor" d="M10.7 5.3a1 1 0 0 1 0 1.4L6.41 11H20a1 1 0 1 1 0 2H6.41l4.3 4.3a1 1 0 0 1-1.42 1.4l-6-6a1 1 0 0 1 0-1.4l6-6a1 1 0 0 1 1.42 0Z"/></svg>
+                        <span data-measure-back-label></span>
+                    </button>
+                    <span data-measure-step class="col-start-2 text-sm text-content-secondary"></span>
+                    <button type="button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}" class="col-start-3 justify-self-end rz-icon-btn relative">
+                        {% render 'icon-close', class: 'h-5 w-auto fill-content-inverse text-content-inverse' %}
+                    </button>
+                </div>
+                <div data-measure-bar class="mt-3 flex gap-1 h-1 empty:hidden" aria-hidden="true"></div>
+                <p data-measure-window class="mt-4 text-xs font-semibold tracking-widest uppercase text-brand-600 empty:hidden"></p>
             </div>
-            <p data-measure-window class="mt-2 min-h-4 text-xs font-semibold tracking-widest uppercase text-brand-600"></p>
-            <div data-measure-bar class="mt-2 flex gap-1 h-1" aria-hidden="true"></div>
         </div>
         <div data-measure-body class="grow overflow-y-auto px-4 sm:px-8 pt-3 pb-6"><div data-measure-col class="mx-auto w-full"></div></div>
         <div data-measure-foot class="shrink-0 px-4 sm:px-8 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] border-t border-content/10"><div data-measure-foot-col class="mx-auto w-full"></div></div>

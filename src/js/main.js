@@ -398,7 +398,7 @@ function initDrawers() {
             backdrop.classList.add('invisible', 'pointer-events-none')
             drawer.classList.add('invisible', 'pointer-events-none')
         }
-        setTimeout(finish, 320)
+        setTimeout(finish, 460) // after the exit transition (.rz-drawer, 420ms)
         if (current === id) current = null
         drawer.dispatchEvent(new CustomEvent('rz:drawer-close', { bubbles: true }))
         if (!opts.keepScrollLock) unlockScroll()

@@ -429,7 +429,8 @@ function header() {
   const count = i >= 0 ? steps.length : 0;
   if (els.bar.children.length !== count) els.bar.innerHTML = '<span class="flex-1 h-1 rounded-full transition-colors duration-300"></span>'.repeat(count);
   [...els.bar.children].forEach((seg, j) => { seg.classList.toggle('bg-brand-500', j <= i); seg.classList.toggle('bg-content-light', j > i); });
-  const label = state.screen === 'quick' || state.screen === 'expert-gate' ? '' : d.room ? displayName(d)
+  // The start screen has no label: its title already says what it is, and there is no bar yet for a label to sit with
+  const label = state.screen === 'ready' || state.screen === 'quick' || state.screen === 'expert-gate' ? '' : d.room ? displayName(d)
     : (d.covers === 'patio' ? H.new_patio : H.new_window) + (d.mount ? ' · ' + H[d.mount] : '');
   els.win.textContent = label;
   const noBack = state.screen === 'ready' || state.screen === 'done' || state.screen === 'quick' || state.screen === 'expert-gate';
@@ -438,10 +439,10 @@ function header() {
   els.backLabel.textContent = H.back;
 }
 
-// The column for this screen, on the body and the foot alike.
+// The column for this screen, on the head, the body and the foot alike.
 function setColumn(sc) {
   const cls = COLUMN_CLASS[columnFor(sc)];
-  for (const el of [els.body, els.footCol]) {
+  for (const el of [els.headCol, els.body, els.footCol]) {
     el.classList.remove(...Object.values(COLUMN_CLASS));
     el.classList.add(cls);
   }
@@ -557,6 +558,7 @@ function init() {
     scroll: root.querySelector('[data-measure-body]'),
     foot: root.querySelector('[data-measure-foot]'),
     footCol: root.querySelector('[data-measure-foot-col]'),
+    headCol: root.querySelector('[data-measure-head-col]'),
     step: root.querySelector('[data-measure-step]'),
     bar: root.querySelector('[data-measure-bar]'),
     win: root.querySelector('[data-measure-window]'),

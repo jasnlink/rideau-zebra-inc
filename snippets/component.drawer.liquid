@@ -20,7 +20,7 @@
 {%- endcomment -%}
 {%- assign drawer_side = side | default: 'right' -%}
 {%- assign drawer_panel_class = drawer_class | default: 'bg-surface-white/85 backdrop-blur-md' -%}
-<div id="{{ drawer_id }}-overlay" data-drawer-overlay="{{ drawer_id }}" aria-hidden="true" class="invisible pointer-events-none opacity-0 transition-opacity ease-in-out duration-300 fixed inset-0 bg-content/60 backdrop-blur-sm z-40"></div>
-<div id="{{ drawer_id }}" data-drawer data-drawer-side="{{ drawer_side }}" data-drawer-state="closed" role="dialog" aria-modal="true" aria-label="{{ drawer_label | escape }}" tabindex="-1" class="invisible pointer-events-none {% if drawer_side == 'left' %}left-0 -translate-x-full{% else %}right-0 translate-x-full{% endif %} transition-transform ease-in-out duration-300 fixed top-0 z-50 h-full w-full shadow-2xl overflow-y-auto focus:outline-none {{ drawer_panel_class }}">
+<div id="{{ drawer_id }}-overlay" data-drawer-overlay="{{ drawer_id }}" aria-hidden="true" class="rz-drawer-overlay invisible pointer-events-none opacity-0 fixed inset-0 bg-content/60 backdrop-blur-sm z-40"></div>
+<div id="{{ drawer_id }}" data-drawer data-drawer-side="{{ drawer_side }}" data-drawer-state="closed" role="dialog" aria-modal="true" aria-label="{{ drawer_label | escape }}" tabindex="-1" class="invisible pointer-events-none {% if drawer_side == 'left' %}left-0 -translate-x-full{% else %}right-0 translate-x-full{% endif %} rz-drawer fixed top-0 z-50 h-full w-full shadow-2xl overflow-y-auto focus:outline-none {{ drawer_panel_class }}">
     {{ drawer_content }}
 </div>
