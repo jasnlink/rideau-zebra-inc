@@ -6923,6 +6923,10 @@ html[data-rz-drawer-open] shopify-chat {
   display: none;
 }
 
+.group[aria-current=true] .group-aria-\[current\=true\]\:hidden {
+  display: none;
+}
+
 .group[aria-current=true] .group-aria-\[current\=true\]\:text-brand-700 {
   --tw-text-opacity: 1;
   color: rgb(67 56 202 / var(--tw-text-opacity));

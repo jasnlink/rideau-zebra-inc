@@ -364,7 +364,7 @@
                                     </a>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="{{ alternate_product.url }}" title="{{ alternate_product.title }}" class="rz-link font-semibold">{{ 'products.product.price.see_more' | t }}</a>
+                                    <a href="{{ alternate_product.url }}" title="{{ alternate_product.title }}" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'products.product.price.see_more' | t }}{%- render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' -%}</a>
                                 </div>
                             </div>
                         </div>

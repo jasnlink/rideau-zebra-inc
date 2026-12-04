@@ -43,7 +43,7 @@
             {%- assign hint_key = 'catalogue.needs.' | append: id | append: '.hint' -%}
             <li class="flex border-t border-content-light"><a href="{{ routes.collections_url }}/{{ h }}" data-rz-pick="{{ id }}" class="group flex-1 flex items-center justify-between gap-3 min-h-11 my-[3px] -mx-2 px-2 py-1.5 rounded-md no-underline hover:bg-surface-100 aria-[current=true]:bg-brand-50 aria-[current=true]:hover:bg-brand-50">
                 <span class="flex flex-col gap-0.5 min-w-0"><span class="text-[15px] font-medium leading-snug group-aria-[current=true]:text-brand-700">{{ label_key | t }}</span><span class="text-[13px] font-light leading-snug text-content-secondary">{{ hint_key | t }}</span></span>
-                <span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <span class="shrink-0 inline-flex items-center text-content-secondary group-aria-[current=true]:hidden">{%- render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' -%}</span><span class="shrink-0 hidden group-aria-[current=true]:inline text-brand-500"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
             </a></li>
         {%- endfor -%}
     </ul>
@@ -54,7 +54,7 @@
         {%- for g in rz_group_ids -%}
             {%- assign name_key = 'catalogue.groups.' | append: g | append: '.name' -%}
             <li class="border-t border-content-light"><a href="{{ routes.collections_url }}/{{ g }}" data-rz-menu-jump="{{ g }}" data-rz-group-link="{{ g }}" class="flex items-center justify-between gap-3 min-h-10 my-[3px] -mx-2 px-2 py-1.5 rounded-md text-[15px] font-medium no-underline hover:bg-surface-100">
-                <span>{{ name_key | t }}</span>
+                <span>{{ name_key | t }}</span><span class="shrink-0 inline-flex items-center text-content-secondary">{%- render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' -%}</span>
             </a></li>
         {%- endfor -%}
     </ul>

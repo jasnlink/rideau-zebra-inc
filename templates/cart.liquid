@@ -90,7 +90,7 @@
                     <button type="submit" name="checkout" data-checkout-button class="mt-6 w-full rz-btn-md rz-btn-primary">{{ 'sections.cart.checkout_now' | t }}</button>
                     <div class="mt-6 flex justify-center gap-6 text-sm">
                         <button type="submit" class="underline underline-offset-4 text-content-secondary hover:text-content">{{ 'sections.cart.update_cart' | t }}</button>
-                        <a href="{{ routes.collections_url }}" class="underline underline-offset-4 text-content-secondary hover:text-content">{{ 'sections.cart.continue_shopping' | t }}</a>
+                        <a href="{{ routes.collections_url }}" class="inline-flex items-center gap-1.5 text-content-secondary hover:text-content"><span class="underline underline-offset-4">{{ 'sections.cart.continue_shopping' | t }}</span>{%- render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' -%}</a>
                     </div>
                     <div class="mt-6 flex justify-center gap-1 flex-wrap">
                         {% for type in shop.enabled_payment_types -%}
