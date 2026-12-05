@@ -11,90 +11,141 @@
     </div>
 </div>
 <footer class="bg-content rz-gradient-dark text-content-inverse/[.85] pt-24 pb-24 underline-offset-4">
-    <div>
-        <div class="rz-container pt-16 pb-20">
-            <div class="grid grid-cols-1 xl:grid-cols-2 gap-y-24 sm:gap-y-16 gap-x-48 sm:gap-x-16 xl:gap-x-12">
-                <div class="w-10/12">
-                    <div>
-                        <a href="{{ routes['root_url'] }}" title="{{ shop.name }}">{% render 'logo-inverse', class: 'h-16' %}</a>
-                    </div>
-                    <div class="mt-8">
-                        <span>{{ 'sections.footer.mission.paragraph_1' | t }}</span>
-                    </div>
-                    <div class="mt-4">
-                        <span>{{ 'sections.footer.mission.paragraph_2' | t }}</span>
-                    </div>
-                    <div class="mt-24">
-                        <div>
-                            <div>
-                                <a class="rz-h3 text-content-inverse">{{ 'sections.footer.email_subscription.title' | t }}</a>
-                            </div>
-                            <div class="mt-4">
-                                {% form 'customer' %}
-                                    <p class="text-base">{{ 'sections.footer.email_subscription.description' | t }}</p>
-                                    <div class="flex flex-col lg:flex-row gap-4 mt-6">
-                                        <input type="email" name="contact[email]" placeholder="{{ 'sections.footer.email_subscription.enter_your_email' | t }}" class="rz-input bg-surface-100 text-content xl:flex-grow" />
-                                        <button type="submit" class="cursor-pointer rz-btn-md rz-btn-ghost hover:bg-brand-700 hover:text-content-inverse inline-flex items-center justify-center gap-2">{{ 'sections.footer.email_subscription.subscribe' | t }}</button>
-                                    </div>
-                                {% endform %}
-                            </div>
+    {%- comment -%}
+      The footer's links (owner, 2026-12-05: "more links", from the site's own structure): Shop (the whole catalog,
+      the seven kinds as in the Catalog menu, installation), By room and What you need (the catalog's picks), Help
+      (the guides, the measuring form, the call, contact), Learn (the blog's buying and care guides), Company and
+      Policies. Above them: who we are, how to reach us, and the newsletter. Links to pages, collections or articles
+      that don't exist are left out.
+    {%- endcomment -%}
+    {%- liquid
+      assign rz_group_ids = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains,outdoor' | split: ','
+      assign rz_room_ids = 'bedroom,living,office,patio' | split: ','
+      assign rz_room_handles = 'bedroom-blinds,living-room-blinds,home-office-blinds,patio-door-blinds' | split: ','
+      assign rz_need_ids = 'sleep,privacy,reach,bright,budget' | split: ','
+      assign rz_need_handles = 'blackout-blinds,daylight-privacy-blinds,zebra-blinds-motorized,bright-airy-rooms,blinds-under-150' | split: ','
+      assign rz_learn = 'blinds-window-blinds-101-a-complete-guide-for-new-canadian-homes:new_homes,understanding-the-different-types-of-zebra-blinds:types,the-art-of-light-and-privacy-navigating-window-shade-opacity:opacity,pros-and-cons-of-motorized-zebra-blinds:motorized,how-to-care-for-your-zebra-window-blinds:care,child-safety-and-zebra-blinds-what-you-need-to-know:child_safety' | split: ','
+      assign install = all_products['professional-window-blind-installation-service']
+      assign project = articles['news/custom-zebra-blinds-installations-rideau-zebra-elevates-fm-103-3s-studios']
+      assign link_class = 'no-underline hover:underline'
+      assign head_class = 'rz-h4 text-content-inverse'
+    -%}
+    <div class="rz-container pt-16 pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-y-16 gap-x-16 xl:gap-x-24">
+            <div class="max-w-xl">
+                <a href="{{ routes['root_url'] }}" title="{{ shop.name }}">{% render 'logo-inverse', class: 'h-16' %}</a>
+                <p class="mt-8">{{ 'sections.footer.mission.paragraph_1' | t }}</p>
+                <p class="mt-4">{{ 'sections.footer.mission.paragraph_2' | t }}</p>
+                <ul class="mt-8 list-none space-y-2">
+                    <li><a href="tel:+14509129327" class="font-semibold text-content-inverse {{ link_class }}">(450) 912-9327</a></li>
+                    <li><a href="mailto:{{ 'sections.footer.contact.email' | t }}" class="font-semibold text-content-inverse {{ link_class }}">{{ 'sections.footer.contact.email' | t }}</a></li>
+                    <li>{{ 'sections.footer.contact.showroom' | t }}</li>
+                </ul>
+            </div>
+            <div class="max-w-xl">
+                <h2 class="rz-h3 text-content-inverse">{{ 'sections.footer.email_subscription.title' | t }}</h2>
+                <div class="mt-4">
+                    {% form 'customer' %}
+                        <p class="text-base">{{ 'sections.footer.email_subscription.description' | t }}</p>
+                        <div class="flex flex-col lg:flex-row gap-4 mt-6">
+                            <input type="email" name="contact[email]" placeholder="{{ 'sections.footer.email_subscription.enter_your_email' | t }}" aria-label="{{ 'sections.footer.email_subscription.enter_your_email' | t | escape }}" class="rz-input bg-surface-100 text-content xl:flex-grow" />
+                            <button type="submit" class="cursor-pointer rz-btn-md rz-btn-ghost hover:bg-brand-700 hover:text-content-inverse inline-flex items-center justify-center gap-2">{{ 'sections.footer.email_subscription.subscribe' | t }}</button>
                         </div>
-                    </div>
-                </div>
-                <div>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-y-10 text-lg">
-                        <div>
-                            <div>
-                                <span class="rz-h4 text-content-inverse select-none">{{ 'guides_links.help' | t }}</span>
-                            </div>
-                            {%- assign help_gap = 'mt-8' -%}
-                            {%- if pages['how-to-measure'] != blank -%}
-                                <div class="{{ help_gap }}"><a href="{{ pages['how-to-measure'].url }}" class="no-underline hover:underline">{{ 'guides_links.how_to_measure' | t }}</a></div>
-                                {%- assign help_gap = 'mt-4' -%}
-                            {%- endif -%}
-                            {%- if pages['how-to-install'] != blank -%}
-                                <div class="{{ help_gap }}"><a href="{{ pages['how-to-install'].url }}" class="no-underline hover:underline">{{ 'guides_links.how_to_install' | t }}</a></div>
-                                {%- assign help_gap = 'mt-4' -%}
-                            {%- endif -%}
-                            {%- comment -%} Expert entry: the full measuring form, for pros; opens its gate the first time on a device. {%- endcomment -%}
-                            <div class="{{ help_gap }}"><button type="button" data-measure-open data-from="page" data-start-at="expert" class="text-left no-underline hover:underline rz-focus">{{ 'guides_links.expert_entry' | t }}</button></div>
-                            {%- assign help_gap = 'mt-4' -%}
-                            <div class="{{ help_gap }}">
-                                <a href="{{ pages['contact'].url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_1.contact_us' | t }}">{{ 'sections.footer.links_1.contact_us' | t }}</a>
-                            </div>
-                        </div>
-                        <div>
-                            <div>
-                                <span class="rz-h4 text-content-inverse select-none">{{ 'sections.footer.links_1.title' | t }}</span>
-                            </div>
-                            <div class="mt-8">
-                                <a href="{{ pages['about-us'].url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_1.about_us' | t }}">{{ 'sections.footer.links_1.about_us' | t }}</a>
-                            </div>
-                            <div class="mt-4">
-                                <a href="{{ blogs['news'].url }}" class="no-underline hover:underline" title="{{ 'blogs.article.blog' | t }}">{{ 'blogs.article.blog' | t }}</a>
-                            </div>
-                        </div>
-                        <div>
-                            <div>
-                                <span class="rz-h4 text-content-inverse select-none">{{ 'sections.footer.links_2.title' | t }}</span>
-                            </div>
-                            <div class="mt-8">
-                                <a href="{{ shop.shipping_policy.url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_2.shipping_delivery' | t }}">{{ 'sections.footer.links_2.shipping_delivery' | t }}</a>
-                            </div>
-                            <div class="mt-4">
-                                <a href="{{ shop.refund_policy.url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_2.returns_exchanges' | t }}">{{ 'sections.footer.links_2.returns_exchanges' | t }}</a>
-                            </div>
-                            <div class="mt-4">
-                                <a href="{{ shop.privacy_policy.url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_2.privacy_policy' | t }}">{{ 'sections.footer.links_2.privacy_policy' | t }}</a>
-                            </div>
-                            <div class="mt-4">
-                                <a href="{{ shop.terms_of_service.url }}" class="no-underline hover:underline" title="{{ 'sections.footer.links_2.terms_of_service' | t }}">{{ 'sections.footer.links_2.terms_of_service' | t }}</a>
-                            </div>
-                        </div>
-                    </div>
+                    {% endform %}
                 </div>
             </div>
         </div>
+        <nav aria-label="{{ 'sections.footer.cols.label' | t | escape }}" class="mt-20 pt-16 border-t border-content-inverse/15 grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-x-8 gap-y-14">
+            <div>
+                <h2 class="{{ head_class }}">{{ 'sections.footer.cols.shop' | t }}</h2>
+                <ul class="mt-6 list-none space-y-3">
+                    <li><a href="{{ routes.collections_url }}" class="{{ link_class }}">{{ 'sections.footer.links.all_products' | t }}</a></li>
+                    {%- for g in rz_group_ids -%}
+                        {%- if collections[g] != blank -%}
+                            {%- assign name_key = 'catalogue.groups.' | append: g | append: '.name' -%}
+                            <li><a href="{{ routes.collections_url }}/{{ g }}" class="{{ link_class }}">{{ name_key | t }}</a></li>
+                        {%- endif -%}
+                    {%- endfor -%}
+                    {%- if install != blank -%}
+                        <li><a href="{{ install.url }}" class="{{ link_class }}">{{ 'sections.footer.links.installation' | t }}</a></li>
+                    {%- endif -%}
+                </ul>
+            </div>
+            <div>
+                <h2 class="{{ head_class }}">{{ 'catalogue.by_room' | t }}</h2>
+                <ul class="mt-6 list-none space-y-3">
+                    {%- for id in rz_room_ids -%}
+                        {%- assign h = rz_room_handles[forloop.index0] -%}
+                        {%- if collections[h] != blank -%}
+                            {%- assign label_key = 'catalogue.rooms.' | append: id | append: '.label' -%}
+                            <li><a href="{{ routes.collections_url }}/{{ h }}" class="{{ link_class }}">{{ label_key | t }}</a></li>
+                        {%- endif -%}
+                    {%- endfor -%}
+                </ul>
+                <h2 class="mt-10 {{ head_class }}">{{ 'catalogue.what_you_need' | t }}</h2>
+                <ul class="mt-6 list-none space-y-3">
+                    {%- for id in rz_need_ids -%}
+                        {%- assign h = rz_need_handles[forloop.index0] -%}
+                        {%- if collections[h] != blank -%}
+                            {%- assign label_key = 'catalogue.needs.' | append: id | append: '.label' -%}
+                            <li><a href="{{ routes.collections_url }}/{{ h }}" class="{{ link_class }}">{{ label_key | t }}</a></li>
+                        {%- endif -%}
+                    {%- endfor -%}
+                </ul>
+            </div>
+            <div>
+                <h2 class="{{ head_class }}">{{ 'guides_links.help' | t }}</h2>
+                <ul class="mt-6 list-none space-y-3">
+                    {%- if pages['how-to-measure'] != blank -%}
+                        <li><a href="{{ pages['how-to-measure'].url }}" class="{{ link_class }}">{{ 'guides_links.how_to_measure' | t }}</a></li>
+                    {%- endif -%}
+                    {%- if pages['how-to-install'] != blank -%}
+                        <li><a href="{{ pages['how-to-install'].url }}" class="{{ link_class }}">{{ 'guides_links.how_to_install' | t }}</a></li>
+                    {%- endif -%}
+                    {%- comment -%} Expert entry: the full measuring form, for pros; opens its gate the first time on a device. {%- endcomment -%}
+                    <li><button type="button" data-measure-open data-from="page" data-start-at="expert" class="text-left {{ link_class }} rz-focus">{{ 'guides_links.expert_entry' | t }}</button></li>
+                    {%- comment -%} The call: the home page's calendar, or this page's own when it has one (component.questions-scheduler points the link there) {%- endcomment -%}
+                    <li><a href="{{ routes.root_url }}#rz-calendar-embed" data-rz-call-link class="{{ link_class }}">{{ 'sections.footer.links.book_call' | t }}</a></li>
+                    <li><a href="{{ pages['contact'].url }}" class="{{ link_class }}">{{ 'sections.footer.links_1.contact_us' | t }}</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="{{ head_class }}">{{ 'sections.footer.cols.learn' | t }}</h2>
+                <ul class="mt-6 list-none space-y-3">
+                    {%- for pair in rz_learn -%}
+                        {%- assign bits = pair | split: ':' -%}
+                        {%- assign a_key = 'news/' | append: bits[0] -%}
+                        {%- assign a = articles[a_key] -%}
+                        {%- if a != blank -%}
+                            {%- assign label_key = 'sections.footer.learn.' | append: bits[1] -%}
+                            <li><a href="{{ a.url }}" class="{{ link_class }}">{{ label_key | t }}</a></li>
+                        {%- endif -%}
+                    {%- endfor -%}
+                    <li><a href="{{ blogs['news'].url }}" class="{{ link_class }}">{{ 'sections.footer.links.all_articles' | t }}</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="{{ head_class }}">{{ 'sections.footer.cols.company' | t }}</h2>
+                <ul class="mt-6 list-none space-y-3">
+                    <li><a href="{{ pages['about-us'].url }}" class="{{ link_class }}">{{ 'sections.footer.links_1.about_us' | t }}</a></li>
+                    <li><a href="{{ routes.root_url }}#reviews" class="{{ link_class }}">{{ 'sections.footer.links.reviews' | t }}</a></li>
+                    {%- if project != blank -%}
+                        <li><a href="{{ project.url }}" class="{{ link_class }}">{{ 'sections.footer.links.our_work' | t }}</a></li>
+                    {%- endif -%}
+                    <li><a href="{{ pages['contact'].url }}" class="{{ link_class }}">{{ 'sections.footer.links.showroom' | t }}</a></li>
+                    <li><a href="{{ blogs['news'].url }}" class="{{ link_class }}">{{ 'blogs.article.blog' | t }}</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2 class="{{ head_class }}">{{ 'sections.footer.cols.policies' | t }}</h2>
+                <ul class="mt-6 list-none space-y-3">
+                    <li><a href="{{ shop.shipping_policy.url }}" class="{{ link_class }}">{{ 'sections.footer.links_2.shipping_delivery' | t }}</a></li>
+                    <li><a href="{{ shop.refund_policy.url }}" class="{{ link_class }}">{{ 'sections.footer.links_2.returns_exchanges' | t }}</a></li>
+                    <li><a href="{{ shop.privacy_policy.url }}" class="{{ link_class }}">{{ 'sections.footer.links_2.privacy_policy' | t }}</a></li>
+                    <li><a href="{{ shop.terms_of_service.url }}" class="{{ link_class }}">{{ 'sections.footer.links_2.terms_of_service' | t }}</a></li>
+                </ul>
+            </div>
+        </nav>
     </div>
     <div>
         <div class="rz-container py-4 sm:py-2">

@@ -2489,7 +2489,35 @@
       "site_secure": "Site is secure",
       "verify_security": "Verify security",
       "protected_checkout": "Protected checkout",
-      "encryption_detail": "256-bit SSL encryption"
+      "encryption_detail": "256-bit SSL encryption",
+      "cols": {
+        "label": "Site links",
+        "shop": "Shop",
+        "learn": "Advice",
+        "company": "Company",
+        "policies": "Policies"
+      },
+      "links": {
+        "all_products": "All blinds and curtains",
+        "installation": "Professional installation",
+        "book_call": "Book a free 15-min call",
+        "all_articles": "All articles",
+        "reviews": "Customer reviews",
+        "our_work": "Our work at FM\u00a0103.3",
+        "showroom": "Visit the showroom"
+      },
+      "learn": {
+        "new_homes": "Blinds for a new home",
+        "types": "The types of zebra blinds",
+        "opacity": "Light, privacy and opacity",
+        "motorized": "Motorized blinds: pros and cons",
+        "care": "Caring for your blinds",
+        "child_safety": "Blinds and child safety"
+      },
+      "contact": {
+        "email": "contact@rideauzebra.ca",
+        "showroom": "Showroom and pickup in Montreal and Longueuil, by appointment"
+      }
     },
     "featured_blog": {
       "view_all": "View all",

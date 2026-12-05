@@ -22,13 +22,18 @@ When they reverse something, replace its line. The dated sections below keep the
 - Grey and white bands alternate, so no two neighbouring sections share a background (2026-11-26).
 - Every color swatch shows its name in a dark tooltip on hover and focus (2026-11-27).
 - Every product card shows its color as a chip on the photo, with the fabric texture (2026-11-26).
+- Every product photo that opens a blind switches to the blind's second photo (open/closed) on hover: product cards,
+  the compare cards and the other-colour tiles. No zoom on top of it (owner, 2026-12-05).
+- The shop menu slides down as it opens and lifts away as it closes (2026-12-05).
+- The footer carries the site's structure: Shop, By room and What you need, Help, Advice (the blog's guides), Company
+  and Policies, with the phone, email and showroom line above them (owner, 2026-12-05: "all 3 and any other thing").
 - Header: "Catalog" opens the shop menu, with by room, by need and the collections (2026-11-26).
 - Pages that end on a call to action end on one: "Ready to start?", a line on measuring, Measure a window and See the
   blinds (`component.cta-statement`). The separate "Discover our selection today / Shop now" is gone (2026-12-04).
 - Free shipping across Canada, and free pickup in Montreal or Longueuil (2026-11-27).
 - The booking calendar loads as its card comes into view and opens slowly (the box grows over 900ms), with no large
-  placeholder held in advance; while it loads, one line says so, and if it fails, a link opens it in a new tab
-  (owner, 2026-12-05). It moves from Calendly to Google Calendar's booking page.
+  placeholder held in advance; while it loads, the calendar's outline breathes in grey with one line saying so, and if
+  it fails, a link opens it in a new tab (owner, 2026-12-05). It is the owner's Google Calendar booking page (link given 2026-12-05).
 - Timing: no calendar dates anywhere (the process isn't standard enough for one). Every surface says "Most orders
   arrive within 3 weeks", that we call or email to confirm the details when an order comes in, and that we email when
   it's ready or on its way, with tracking when it ships. "1 to 2 weeks" is gone everywhere (2026-11-29).
@@ -900,5 +905,50 @@ unchanged.
   from the start. Now the box is one loading line (48 px) until the calendar is ready, then grows to its height over
   900ms (instant with reduced motion). The booking link is one `assign` at the top of the snippet: a Google Calendar
   appointment link shows as a frame (640 px tall on desktop, 760 on phones, as it doesn't report its height); a
-  Calendly link keeps Calendly's widget and follows its height reports. **Waiting for:** the owner's Google Calendar
-  booking link.
+  Calendly link keeps Calendly's widget and follows its height reports. The owner's Google link arrived the same day
+  (see "The footer, and the Google calendar" below).
+
+### Menu motion, the photo switch everywhere, the calendar's outline (2026-12-05)
+
+- **Shop menu:** opens with the bar sliding down (280 ms) and its content easing in; closes by lifting 8 px and fading
+  (160 ms) before it hides (`[data-closing]`, `src/js/rz-ui/shop-menu.js`). Reopening mid-close cancels the close.
+  Instant with reduced motion.
+- **The open/closed photo switch** (`initProductHover` in `src/js/main.js`) had stopped on square cards (home Our
+  products and Shop by need): `[&_picture]:block` showed the hidden second photo under the first. Now
+  `[&_picture:not(.hidden)]:block`. The compare cards and the other-colour tiles use the same switch instead of a zoom.
+- **Calendar loading:** a white panel with the calendar's outline (title, month, two arrows, a 7 × 4 grid of days)
+  breathing in grey (`rz-skeleton`), a spinner and "Loading the calendar…". Once the calendar is ready the outline
+  fades and the box grows to the calendar's height; after 25 s without it (or at once if the script is blocked), the
+  box eases down to the line with the new-tab link. The box is pinned at its current height without a transition
+  first, because the theme's `interpolate-size: allow-keywords` would otherwise ease from `auto`, which is already the
+  new content's height, and jump.
+- **Product page:** the features block ("Compare the blinds by type ↑") ends with the section gap (64 px phones,
+  96 px desktop) before the quality video band, instead of touching it.
+
+### The footer, and the Google calendar (2026-12-05)
+
+- **Booking calendar:** the owner's Google Calendar appointment page (`calendar.app.google/Z7VMJUVQyd3jjK1v9`, which
+  redirects to `calendar.google.com/appointments/schedules/AcZss…`). The frame uses the
+  `/calendar/appointments/schedules/…?gv=true` form, as the other one refuses to be framed (`X-Frame-Options:
+  SAMEORIGIN`); `hl` is the shopper's language, so French shoppers get Google's French. Google doesn't report its
+  height, so the frame is 780 px from 640 px wide (content measured 690–790) and 1,300 px on phones (1,150–1,600);
+  past that the page scrolls inside the frame. The "didn't load" link opens the same page in a new tab.
+- **For the owner, on Google's side:** the booking page shows the calendar owner's name and photo initial, the title
+  "Book a Visit to our Showroom" (the button says "Book a free 15-min call" and the type is "Phone call"), and an
+  English-only description. Those are set in Google Calendar, not the theme.
+- **Footer:** who we are, then the phone (tap to call), the email and "Showroom and pickup in Montreal and Longueuil,
+  by appointment"; the newsletter beside it on desktop. Below, six columns (two on phones, three on tablets):
+  - **Shop:** All blinds and curtains (`/collections`), the seven kinds as in the Catalog menu
+    (`catalogue.groups.*.name`), Professional installation (the installation product).
+  - **By room** (4) and **What you need** (5): the catalog's picks, with the menu's labels.
+  - **Help:** How to measure, How to install, Enter your measurements (the pros' form), Book a free 15-min call, Contact
+    us. The call link goes to the home page's calendar, or to the page's own where there is one (home, blinds,
+    catalogue): `component.questions-scheduler` points `a[data-rz-call-link]` at `#rz-calendar-embed`.
+  - **Advice:** six blog guides with short names (`sections.footer.learn.*`: new homes, types of zebra blinds, light
+    and opacity, motorized pros and cons, care, child safety), then All articles.
+  - **Company:** Our story, Customer reviews (home `#reviews`), Our work at FM 103.3 (the project article), Visit the
+    showroom (contact page), Blog.
+  - **Policies:** the four store policies (this column was headed "Company" before). Every old link is kept.
+  Any page, collection, article or product that doesn't exist is left out. Footer links stay plain, without arrows, as
+  before. Not added: an order lookup (the store has no customer accounts), the showroom addresses (Longueuil's isn't on
+  the site), an accessories link (the collection is empty), a warranty page (the warranty lives in the Terms).

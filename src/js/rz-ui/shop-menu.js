@@ -5,14 +5,26 @@ export function initShopMenu() {
   const toggle = document.querySelector('[data-rz-shop-menu-toggle]');
   if (!menu || !toggle) return;
 
-  const isOpen = () => !menu.hidden;
+  // Opening drops it in (input.css); closing lifts it away for 160ms, then hides it. Reduced motion hides it at once.
+  const EXIT_MS = 160;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let exitTimer = null;
+  const isOpen = () => !menu.hidden && !menu.hasAttribute('data-closing');
   const close = (refocus) => {
     if (!isOpen()) return;
-    menu.hidden = true;
     toggle.setAttribute('aria-expanded', 'false');
     if (refocus) toggle.focus();
+    if (still.matches) { menu.hidden = true; return; }
+    menu.setAttribute('data-closing', '');
+    exitTimer = setTimeout(() => {
+      exitTimer = null;
+      menu.hidden = true;
+      menu.removeAttribute('data-closing');
+    }, EXIT_MS);
   };
   const open = () => {
+    if (exitTimer) { clearTimeout(exitTimer); exitTimer = null; }
+    menu.removeAttribute('data-closing');
     menu.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
   };

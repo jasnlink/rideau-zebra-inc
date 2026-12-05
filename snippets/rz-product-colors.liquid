@@ -95,8 +95,12 @@
                           endif
                         -%}
                         <li data-rz-row-slide class="snap-start shrink-0 flex flex-col w-[80%] sm:w-[300px] lg:w-[360px]">
-                            <a href="{{ href }}" tabindex="-1" aria-hidden="true" class="group block rounded-md overflow-hidden bg-surface-200{% if on %} ring-2 ring-brand-500 ring-offset-2 ring-offset-surface-100{% endif %}">
-                                {{ p.featured_image | image_url: width: 800 | image_tag: alt: '', loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 1024px) 360px, (min-width: 640px) 300px, 80vw', class: 'aspect-square h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none' }}
+                            <a href="{{ href }}" tabindex="-1" aria-hidden="true" data-rz-product-hover="{{ p.handle }}" class="block rounded-md overflow-hidden bg-surface-200{% if on %} ring-2 ring-brand-500 ring-offset-2 ring-offset-surface-100{% endif %}">
+                                {%- comment -%} The cards' photo switch (main.js initProductHover): on hover, the blind's second photo {%- endcomment -%}
+                                <div data-rz-product-container="{{ p.handle }}" class="aspect-square overflow-hidden [&_picture:not(.hidden)]:block [&_picture]:h-full [&_img]:h-full [&_img]:w-full [&_img]:object-cover">
+                                    <picture data-rz-product-primary="{{ p.handle }}">{{ p.featured_image | image_url: width: 800 | image_tag: alt: '', loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 1024px) 360px, (min-width: 640px) 300px, 80vw' }}</picture>
+                                    {%- if p.images[1] -%}<picture class="hidden" data-rz-product-hover-action="{{ p.handle }}">{{ p.images[1] | image_url: width: 800 | image_tag: alt: '', loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 1024px) 360px, (min-width: 640px) 300px, 80vw' }}</picture>{%- endif -%}
+                                </div>
                             </a>
                             <div class="mt-4 flex items-center gap-2.5">
                                 <span class="block h-6 w-6 shrink-0 rounded border border-content-tertiary" style="background: url('{{ fab | strip }}') center / cover no-repeat, #e7e5e3" aria-hidden="true"></span>

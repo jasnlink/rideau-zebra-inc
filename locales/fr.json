@@ -2496,7 +2496,35 @@
       "site_secure": "Site sécurisé",
       "verify_security": "Vérifier la sécurité",
       "protected_checkout": "Paiement protégé",
-      "encryption_detail": "Chiffrement SSL 256 bits"
+      "encryption_detail": "Chiffrement SSL 256 bits",
+      "cols": {
+        "label": "Liens du site",
+        "shop": "Magasiner",
+        "learn": "Conseils",
+        "company": "Entreprise",
+        "policies": "Politiques"
+      },
+      "links": {
+        "all_products": "Tous les stores et rideaux",
+        "installation": "Installation professionnelle",
+        "book_call": "Réserver un appel gratuit de 15 min",
+        "all_articles": "Tous les articles",
+        "reviews": "Avis de clients",
+        "our_work": "Notre travail au FM\u00a0103.3",
+        "showroom": "Visiter la salle de montre"
+      },
+      "learn": {
+        "new_homes": "Des stores pour une maison neuve",
+        "types": "Les types de stores zébrés",
+        "opacity": "Lumière, intimité et opacité",
+        "motorized": "Stores motorisés\u00a0: pour et contre",
+        "care": "Entretenir vos stores",
+        "child_safety": "Les stores et la sécurité des enfants"
+      },
+      "contact": {
+        "email": "contact@rideauzebra.ca",
+        "showroom": "Salle de montre et ramassage à Montréal et à Longueuil, sur rendez-vous"
+      }
     },
     "featured_blog": {
       "view_all": "Tout afficher",

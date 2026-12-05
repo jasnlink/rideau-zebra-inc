@@ -294,7 +294,7 @@
 {%- endcapture -%}
 {%- capture po_features -%}
 {%- if po_gate -%}
-<div class="rz-container mt-24">
+<div class="rz-container mt-24{% if pv2 %} pb-16 lg:pb-24{% endif %}">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-24">
         <div class="flex flex-col gap-8">
             <div class="aspect-square">

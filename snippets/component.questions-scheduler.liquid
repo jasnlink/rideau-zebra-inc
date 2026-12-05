@@ -3,7 +3,12 @@
   The booking page. Google Calendar's appointment schedule link (calendar.google.com/calendar/appointments/...) shows
   as a frame; a Calendly link uses Calendly's widget. Change the call booking here only.
 {%- endcomment -%}
-{%- assign booking_url = 'https://calendly.com/lucie-xie/15min?hide_gdpr_banner=1' -%}
+{%- comment -%}
+  The owner's Google Calendar booking page (2026-12-05; the short link calendar.app.google/Z7VMJUVQyd3jjK1v9 points
+  here). Use the /calendar/appointments/ form: Google refuses to show the /appointments/ form inside a frame. hl sets
+  the page's language to the shopper's.
+{%- endcomment -%}
+{%- assign booking_url = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1DATY1pnnwhLC3QxjbwmmZ__4DxJ2cJu8qu0BPYhJumQk95yyW048DMz8xwpUWZ_mG1_hewRTD?hl=' | append: request.locale.iso_code -%}
 <div class="rz-card bg-content-light rz-gradient-surface-card p-8 max-w-2xl mx-auto" data-rz-scheduler>
     {%- if heading == 'h2' -%}<h2 class="rz-h4 text-center" id="rz-help-title">{{ 'products.product.looking_for_more_1' | t }}</h2>{%- else -%}<h3 class="rz-h4 text-center">{{ 'products.product.looking_for_more_1' | t }}</h3>{%- endif -%}
     <p class="mt-3 text-center text-content-secondary">{{ 'products.product.looking_for_more_2' | t }}</p>
@@ -11,20 +16,34 @@
     <p class="mt-3 text-center rz-caption">{{ 'products.product.plan_a_meeting_sub' | t }}</p>
     <div class="mt-6 rz-divider-light pt-6">
         {%- comment -%}
-          The calendar loads as the card comes into view and then opens: the box grows from the loading line to the
-          calendar's height slowly (900ms), so the page below moves gently rather than jumping (owner, 2026-12-05: no
+          The calendar loads as the card comes into view and then opens: while it loads, its outline breathes in
+          grey; then the box grows from the outline to the calendar's height slowly (900ms), so the page below moves gently rather than jumping (owner, 2026-12-05: no
           big grey placeholder held in advance). Google Calendar's booking page is a plain frame at a set height;
-          Calendly reports its own height, and the box follows it. On phones it runs out to the card's edges.
+          a Calendly link reports its own height, and the box follows it. On phones it runs out to the card's edges.
         {%- endcomment -%}
-        <div data-rz-calendar data-url="{{ booking_url }}" class="relative -mx-8 sm:mx-0 h-12 overflow-hidden transition-[height] duration-[900ms] ease-in-out motion-reduce:transition-none">
-            <p data-rz-calendar-status class="absolute inset-x-0 top-0 h-12 flex [&[hidden]]:hidden items-center justify-center gap-2 text-content-secondary transition-opacity duration-300" role="status">
-                <span class="rz-spin h-4 w-4 rounded-full border-2 border-content-tertiary border-t-content" aria-hidden="true"></span>{{ 'products.product.calendar_loading' | t }}
-            </p>
-            <p data-rz-calendar-failed class="absolute inset-x-0 top-0 h-12 flex [&[hidden]]:hidden flex-wrap items-center justify-center gap-x-2 text-content-secondary" hidden>
+        <div data-rz-calendar data-url="{{ booking_url }}" class="relative -mx-8 sm:mx-0 overflow-hidden transition-[height] duration-[900ms] ease-in-out motion-reduce:transition-none">
+            {%- comment -%} While it loads: the calendar's outline, breathing (rz-skeleton), and one line saying so {%- endcomment -%}
+            <div data-rz-calendar-status class="bg-surface-white sm:rounded-md px-8 py-7 transition-opacity duration-300 [&[hidden]]:hidden" role="status">
+                <div class="mx-auto max-w-sm" aria-hidden="true">
+                    <div class="rz-skeleton mx-auto h-5 w-44"></div>
+                    <div class="mt-6 flex items-center justify-between">
+                        <div class="rz-skeleton h-4 w-28"></div>
+                        <div class="flex gap-2"><div class="rz-skeleton h-7 w-7 !rounded-full"></div><div class="rz-skeleton h-7 w-7 !rounded-full"></div></div>
+                    </div>
+                    <div class="mt-5 grid grid-cols-7 gap-y-2.5 justify-items-center">
+                        {%- for i in (1..7) -%}<div class="rz-skeleton h-2 w-5"></div>{%- endfor -%}
+                        {%- for i in (1..28) -%}<div class="rz-skeleton h-7 w-7 !rounded-full"></div>{%- endfor -%}
+                    </div>
+                </div>
+                <p class="mt-5 flex items-center justify-center gap-2 text-sm text-content-secondary">
+                    <span class="rz-spin h-4 w-4 rounded-full border-2 border-content-tertiary border-t-content" aria-hidden="true"></span>{{ 'products.product.calendar_loading' | t }}
+                </p>
+            </div>
+            <p data-rz-calendar-failed class="h-12 flex flex-wrap items-center justify-center gap-x-2 text-content-secondary [&[hidden]]:hidden" hidden>
                 {{ 'products.product.calendar_failed' | t }}
                 <a href="{{ booking_url }}" target="_blank" rel="noopener" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'products.product.calendar_open' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-45' %}</a>
             </p>
-            <div id="rz-calendar-embed" data-rz-calendar-frame class="opacity-0 transition-opacity duration-500"></div>
+            <div id="rz-calendar-embed" data-rz-calendar-frame class="absolute inset-x-0 top-0 opacity-0 transition-opacity duration-500"></div>
         </div>
     </div>
     <div class="mt-6 text-center rz-divider-light pt-6">
@@ -45,33 +64,52 @@ document.addEventListener('DOMContentLoaded', function() {
         var loaded = false;
         var opened = false;
 
-        // Google's booking page doesn't report its height: phones get a taller frame, as its days stack there.
-        function googleHeight() { return window.matchMedia('(min-width: 640px)').matches ? 640 : 760; }
+        // Google's booking page doesn't report its height. Measured 2026-12-05: about 690 to 790 px from 640 px wide (the
+        // calendar and the times side by side), 1,150 to 1,600 px on phones (stacked, longer in French and on wider
+        // phones). Past these heights the page scrolls inside its frame.
+        function googleHeight() { return window.matchMedia('(min-width: 640px)').matches ? 780 : 1300; }
 
         function setHeight(h) { box.style.height = Math.ceil(h) + 'px'; }
 
+        // Pins the box at the height it shows now, with no transition: the theme lets heights ease from auto
+        // (interpolate-size in input.css), and a box easing from auto would start from the new content's height and jump.
+        function hold() {
+            box.style.transition = 'none';
+            setHeight(box.offsetHeight);
+            void box.offsetHeight;
+            box.style.transition = '';
+        }
+
+        // Opening: the box holds the outline's height, the calendar takes its place (the outline lifts out of the flow
+        // and fades), then the box grows to the calendar's height.
         function open(h) {
-            setHeight(h);
-            if (opened) return;
+            if (opened) { setHeight(h); return; }
             opened = true;
+            hold();
             failed.hidden = true;
-            status.classList.add('opacity-0');
-            frameHolder.classList.remove('opacity-0');
+            status.classList.add('absolute', 'inset-x-0', 'top-0', 'opacity-0');
+            frameHolder.classList.remove('absolute', 'inset-x-0', 'top-0', 'opacity-0');
             box.removeAttribute('aria-busy');
+            setHeight(h);
             setTimeout(function() { status.hidden = true; }, 300);
         }
 
+        // Not there after 25s: the outline gives way to one line with a link to the calendar in a new tab, easing
+        // to its height like the opening does. If the calendar turns up after all, it still opens.
         function fail() {
             if (opened) return;
+            hold();
             status.hidden = true;
             failed.hidden = false;
+            box.removeAttribute('aria-busy');
+            setHeight(failed.offsetHeight);
         }
 
         function load() {
             if (loaded) return;
             loaded = true;
             box.setAttribute('aria-busy', 'true');
-            var giveUp = setTimeout(fail, 15000);
+            var giveUp = setTimeout(fail, 25000);
 
             if (isGoogle) {
                 var frame = document.createElement('iframe');
@@ -137,6 +175,9 @@ document.addEventListener('DOMContentLoaded', function() {
         } else {
             load();
         }
+
+        // The footer's "Book a free 15-min call" opens this page's own calendar instead of the home page's
+        document.querySelectorAll('a[data-rz-call-link]').forEach(function(a) { a.setAttribute('href', '#rz-calendar-embed'); });
 
         // The button loads it at once and scrolls to it
         var cta = scheduler.querySelector('a[href="#rz-calendar-embed"]');
