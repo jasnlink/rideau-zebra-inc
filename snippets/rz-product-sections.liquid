@@ -1,0 +1,23 @@
+{%- comment -%}
+  Small pieces of a blind's page (product.v2) that sections/product-overview.liquid prints in the approved buying
+  order (docs/redesign/phase-3-design.md, "Product page: the overview in buying order", 2026-11-27):
+  - part 'reviews': the reviews on a white band, right after the order (proof next to the offer);
+  - part 'decor': the decor video band, "Transform your decor", with "Start your order" back up to the order (#buy).
+  Params: part
+{%- endcomment -%}
+{%- case part -%}
+    {%- when 'reviews' -%}
+        <div class="bg-surface-white rz-gradient-surface-white">
+            {% render 'component.reviews' %}
+        </div>
+    {%- when 'decor' -%}
+        <div class="rz-h-below-header w-full bg-surface-100 relative overflow-hidden">
+            <video autoplay loop playsinline muted preload="metadata" class="h-full w-full object-cover" aria-hidden="true">
+                <source src="{{ 'page-index-hero-main-v2-x720.mp4' | asset_url }}" type="video/mp4" />
+            </video>
+            <div class="absolute top-1/2 -translate-y-1/2 w-full px-4 text-center">
+                <h2 class="rz-hero-title text-content-inverse">{{ 'templates.homepage.hero.title' | t }}</h2>
+                <a href="#buy" class="mt-12 mx-auto w-fit rz-btn-lg rz-btn-primary px-6 text-base sm:px-8 sm:text-lg inline-flex items-center gap-2.5">{{ 'product_sections.start_order' | t }}{% render 'icon-arrow-right', class: 'h-4 w-4 shrink-0 -rotate-90' %}</a>
+            </div>
+        </div>
+{%- endcase -%}

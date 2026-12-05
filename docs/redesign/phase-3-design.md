@@ -851,3 +851,30 @@ bento of mixed kinds was rejected ("unacceptable, rethink this"). What was appro
   blinds", "Read all reviews on Google". English titles went to sentence case in the locale, so product pages read
   "What our customers say" too. The blog's own title ("Expert Advice and Ideas for Your Space") is store data, still
   in Title Case.
+
+## Product page: the approved order, built (2026-12-05)
+
+The 2026-11-27 design for a blind's page (the 18-block table in "Product page: the overview in buying order") had
+been approved on the canvas but not built: the live page still showed how-to-order, reviews and the FAQ above the
+overview in the old order, with no compare cards, no other colors, no "After you order" and no decor video. Built on
+`templates/product.v2.liquid` (all 13 blinds); the curtain (`product.liquid`), the item page and the home page are
+unchanged.
+
+- `sections/product-overview.liquid` captures each block and, on `product.v2`, prints them in the table's order. Every
+  other page keeps the old order. The order area is `id="buy"`; the blocks end with the table's links ("Choose your
+  color ↑", "Compare with the blackout blinds ↓", "Compare the blinds by type ↑", "Start your order ↑"). A blind
+  with one color (Dove White) says "Start your order" where the others say "Choose your color", and skips the colors
+  section.
+- `snippets/rz-product-sections.liquid`: the reviews on a white band, and the decor video with "Start your order ↑"
+  (the home page's band and title, no overlay, as on the home page).
+- `snippets/rz-product-compare.liquid` (`#compare`): one card per kind, this blind's kind first with the indigo border
+  and "You're looking at it", built from the catalogue's comparison words, the store's prices and `room:` tags. Each
+  other card shows a color no earlier card shows (the motorized blinds reuse the standard blinds' photos).
+- `snippets/rz-product-colors.liquid` (`#colors`): "Four colors, one price" as the carousel in "Other colors as a
+  carousel"; the title counts the colors in words ("Two colors, one price").
+- `component.how-to-order` takes `after: true`: "Start with step 1 ↑", then the "After you order" card. The install
+  price comes from the installation product ($60).
+- The help card stays in the buying column, where it has been since 2024, not after the FAQ as on the canvas.
+- Color chips now read French titles, which put an en dash before the color name; chips show on French cards too.
+- **For the owner:** the French copy for these sections and the one-line descriptions of each color are proposed, not
+  yet approved. Slate Gray's store photo looks almost the same as Snow White's (the same room, a light blind).

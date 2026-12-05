@@ -5,11 +5,13 @@
   The name is the end of the title after " - ", so it matches the product's own name in both languages. The fabric is
   the store's swatch image when the colour fields belong to this colour; otherwise the product's own close-up of the
   fabric (three products carry Snow White's fields under another name; three have none).
-  Params: product, dot (true: only the fabric, as a round dot, for the collection covers)
+  Params: product, dot (true: only the fabric, as a round dot, for the collection covers),
+          part ('url': only the fabric image's URL; 'name': only the colour's name; for the product page's sections)
+  French titles end with " – " (an en dash) where English ones use " - "; both are read.
 {%- endcomment -%}
 {%- liquid
   assign chip_name = ''
-  assign parts = product.title | split: ' - '
+  assign parts = product.title | replace: ' – ', ' - ' | split: ' - '
   if parts.size > 1
     assign chip_name = parts.last | strip
   elsif product.handle contains 'silken-white'
@@ -47,7 +49,9 @@
     assign fabric = product.images[close_up] | default: product.featured_image | image_url: width: 64, height: 64, crop: 'center'
   endif
 -%}
-{%- if dot -%}
+{%- if part == 'url' -%}{{ fabric }}
+{%- elsif part == 'name' -%}{{ chip_name }}
+{%- elsif dot -%}
 <span class="block h-5 w-5 rounded-full ring-2 ring-surface-white/80" style="background: url('{{ fabric }}') center / cover no-repeat, #e7e5e3"></span>
 {%- elsif chip_name != blank -%}
 <span class="pointer-events-none absolute left-3 bottom-3 inline-flex items-center gap-2 rounded-md bg-surface-white/[0.92] py-1.5 pl-1.5 pr-3 text-sm font-medium leading-tight text-content shadow-sm" aria-hidden="true"><span class="block h-7 w-7 shrink-0 rounded border border-content-tertiary" style="background: url('{{ fabric }}') center / cover no-repeat, #e7e5e3"></span>{{ chip_name }}</span>

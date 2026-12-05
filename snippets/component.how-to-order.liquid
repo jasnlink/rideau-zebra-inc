@@ -2,7 +2,11 @@
   "3 easy steps. That's it.": the three ordering steps. Home and product pages.
   Params: home (boolean) — the home page's section heading (component.section-head) and step titles at the item
           size (rz-h4); elsewhere the centred title and rz-h3 steps stay.
-  Usage: {% render 'component.how-to-order' %} / {% render 'component.how-to-order', home: true %}
+          after (boolean) — a blind's page: "Start with step 1" back up to the order, then "After you order" (approved
+          2026-11-29): its own card, the photo beside it on desktop and above it on phones, and the four steps after
+          ordering as a numbered timeline (no dates; "Most orders arrive within 3 weeks").
+  Usage: {% render 'component.how-to-order' %} / {% render 'component.how-to-order', home: true %} /
+         {% render 'component.how-to-order', after: true %}
 {%- endcomment -%}
 <div class="bg-surface-100">
     <div class="rz-container rz-section-gap text-content">
@@ -35,5 +39,36 @@
                 <p class="mt-4 text-content-secondary leading-relaxed">{{ 'templates.homepage.how_to_order.step_3.description' | t }}</p>
             </div>
         </div>
+        {%- if after -%}
+            {%- liquid
+              assign install = all_products['professional-window-blind-installation-service']
+              capture install_price
+                render 'price', cents: install.price
+              endcapture
+              assign tok_price = '{price' | append: '}'
+            -%}
+            <p class="mt-12 text-center"><a href="#buy" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.after.start' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>
+            <div class="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-[5fr_7fr] rounded-md border border-content-light bg-surface-white rz-gradient-surface-white overflow-hidden">
+                <img src="{{ 'after-you-order.jpg' | asset_img_url: '1200x' }}" srcset="{{ 'after-you-order.jpg' | asset_img_url: '600x' }} 600w, {{ 'after-you-order.jpg' | asset_img_url: '900x' }} 900w, {{ 'after-you-order.jpg' | asset_img_url: '1200x' }} 1200w" sizes="(min-width: 1024px) 40vw, 100vw" alt="{{ 'product_sections.after.photo_alt' | t | escape }}" width="1600" height="900" loading="lazy" class="block h-56 sm:h-72 lg:h-full w-full object-cover object-[40%_30%]">
+                <div class="px-6 py-8 sm:px-10 sm:py-10">
+                    <h3 class="rz-h3">{{ 'product_sections.after.title' | t }}</h3>
+                    <p class="mt-2 text-content-secondary">{{ 'product_sections.after.line' | t }}</p>
+                    <ol class="mt-7 list-none">
+                        {%- for i in (1..4) -%}
+                            {%- assign sk = 'product_sections.after.steps.' | append: i -%}
+                            <li class="relative grid grid-cols-[32px_minmax(0,1fr)] gap-x-4{% unless forloop.last %} pb-6{% endunless %}">
+                                {%- unless forloop.last -%}<span class="absolute left-[15px] top-9 bottom-1 w-0.5 rounded-full bg-brand-200" aria-hidden="true"></span>{%- endunless -%}
+                                <span class="relative flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold {% if forloop.first %}bg-brand-600 text-content-inverse{% else %}bg-brand-50 text-brand-700{% endif %}" aria-hidden="true">{{ i }}</span>
+                                <div class="pt-1">
+                                    <p class="text-[13px] font-medium uppercase tracking-wide text-brand-700">{{ sk | append: '.when' | t }}</p>
+                                    <p class="mt-1.5 font-semibold">{{ sk | append: '.what' | t }}</p>
+                                    <p class="mt-1 text-content-secondary leading-relaxed">{{ sk | append: '.text' | t | replace: tok_price, install_price }}</p>
+                                </div>
+                            </li>
+                        {%- endfor -%}
+                    </ol>
+                </div>
+            </div>
+        {%- endif -%}
     </div>
 </div>

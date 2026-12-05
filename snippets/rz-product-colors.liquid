@@ -1,0 +1,129 @@
+{%- comment -%}
+  A blind's page: "Four colors, one price" (approved 2026-11-27, docs/redesign/phase-3-design.md, "Other colors as a
+  carousel, with a line on each color"). The blind's colors (the products sharing its color-group: tag, as step 1's
+  swatches) as a row like the home page's: a large square photo (the color showing is ringed in indigo), the fabric
+  chip and the color's name ("Showing" on the current one), one line on what the color does for a room, then
+  "Switch to …" (that color's page; the saved windows come along) or "Continue with …" back up to the order.
+  A blind with one color shows nothing here. The lines per color are product_sections.colors.about.*.
+  Params: product
+{%- endcomment -%}
+{%- liquid
+  assign group_tag = ''
+  for tag in product.tags
+    if tag contains 'color-group:'
+      assign group_tag = tag
+      break
+    endif
+  endfor
+  assign siblings = ''
+  if group_tag != blank
+    for p in collections.all.products
+      if p.tags contains group_tag
+        assign siblings = siblings | append: p.handle | append: ','
+      endif
+    endfor
+  endif
+  assign siblings = siblings | split: ','
+  assign n = siblings.size
+  assign tok_n = '{n' | append: '}'
+  assign tok_name = '{name' | append: '}'
+-%}
+{%- if n > 1 -%}
+    {%- liquid
+      assign number_key = 'product_sections.colors.numbers.' | append: n
+      assign number = number_key | t
+      if number contains 'translation missing'
+        assign number = n
+      endif
+      assign title = 'product_sections.colors.title' | t | replace: tok_n, number
+      assign label = title | downcase
+    -%}
+    {%- capture arrow -%}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}{%- endcapture -%}
+    {%- capture arrow_up -%}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}{%- endcapture -%}
+    <section id="colors" class="overflow-x-clip scroll-mt-24" aria-labelledby="colors-title">
+        <div class="rz-container rz-section-gap text-content">
+            <h2 id="colors-title" class="rz-h1 text-center text-balance">{{ title }}</h2>
+            <p class="mt-4 mx-auto max-w-prose text-center text-content-secondary leading-relaxed">{{ 'product_sections.colors.line' | t }}</p>
+            <div data-rz-row="colors" class="mt-12">
+                <ul data-rz-row-track class="rz-row-track flex gap-4 items-stretch overflow-x-auto snap-x snap-mandatory scrollbar-hide list-none py-1" tabindex="0" aria-label="{{ title | escape }}">
+                    {%- for h in siblings -%}
+                        {%- liquid
+                          assign p = all_products[h]
+                          assign on = false
+                          if h == product.handle
+                            assign on = true
+                          endif
+                          capture fab
+                            render 'rz-colour-chip', product: p, part: 'url'
+                          endcapture
+                          capture cname
+                            render 'rz-colour-chip', product: p, part: 'name'
+                          endcapture
+                          assign cname = cname | strip | default: p.title
+                          assign slug = ''
+                          if h contains 'swan-white' or h contains 'slumber-white'
+                            assign slug = 'slumber-white'
+                          elsif h contains 'sweet-dream-black'
+                            assign slug = 'sweet-dream-black'
+                          elsif h contains 'simply-white'
+                            assign slug = 'simply-white'
+                          elsif h contains 'silver-birch'
+                            assign slug = 'silver-birch'
+                          elsif h contains 'dove-white'
+                            assign slug = 'dove-white'
+                          elsif h contains 'white'
+                            assign slug = 'snow-white'
+                          elsif h contains 'black'
+                            assign slug = 'midnight-black'
+                          elsif h contains 'gray' or h contains 'grey'
+                            assign slug = 'slate-gray'
+                          elsif h contains 'beige'
+                            assign slug = 'taupe-beige'
+                          endif
+                          assign about = ''
+                          if slug != blank
+                            assign about_key = 'product_sections.colors.about.' | append: slug
+                            assign about = about_key | t
+                            if about contains 'translation missing'
+                              assign about = ''
+                            endif
+                          endif
+                          if on
+                            assign href = '#buy'
+                          else
+                            assign href = p.url
+                          endif
+                        -%}
+                        <li data-rz-row-slide class="snap-start shrink-0 flex flex-col w-[80%] sm:w-[300px] lg:w-[360px]">
+                            <a href="{{ href }}" tabindex="-1" aria-hidden="true" class="group block rounded-md overflow-hidden bg-surface-200{% if on %} ring-2 ring-brand-500 ring-offset-2 ring-offset-surface-100{% endif %}">
+                                {{ p.featured_image | image_url: width: 800 | image_tag: alt: '', loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width: 1024px) 360px, (min-width: 640px) 300px, 80vw', class: 'aspect-square h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none' }}
+                            </a>
+                            <div class="mt-4 flex items-center gap-2.5">
+                                <span class="block h-6 w-6 shrink-0 rounded border border-content-tertiary" style="background: url('{{ fab | strip }}') center / cover no-repeat, #e7e5e3" aria-hidden="true"></span>
+                                <h3 class="rz-h4">{{ cname }}</h3>
+                                {%- if on -%}<span class="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700">{{ 'product_sections.colors.showing' | t }}</span>{%- endif -%}
+                            </div>
+                            {%- if about != blank -%}<p class="mt-2 text-content-secondary leading-relaxed">{{ about }}</p>{%- endif -%}
+                            <a href="{{ href }}" class="mt-auto pt-3 self-start rz-link font-semibold inline-flex items-center gap-1.5">
+                                {%- if on -%}{{ 'product_sections.colors.continue' | t | replace: tok_name, cname }}{{ arrow_up }}{%- else -%}{{ 'product_sections.colors.switch' | t | replace: tok_name, cname }}{{ arrow }}{%- endif -%}
+                            </a>
+                        </li>
+                    {%- endfor -%}
+                </ul>
+                <div data-rz-row-controls class="mt-6 flex items-center gap-4" hidden>
+                    <div class="relative h-0.5 flex-1 rounded-full bg-content-light overflow-hidden" aria-hidden="true">
+                        <span data-rz-row-thumb class="absolute inset-y-0 left-0 rounded-full bg-content transition-transform duration-150"></span>
+                    </div>
+                    <div class="hidden sm:flex gap-2">
+                        <button type="button" data-rz-row-prev class="rz-icon-btn w-11 h-11 disabled:bg-content-tertiary disabled:hover:bg-content-tertiary disabled:cursor-default" aria-label="{{ 'templates.homepage.shop_by_type.prev' | t | replace: tok_name, label | escape }}">
+                            {%- render 'icon-arrow-right', class: 'h-5 w-5 rotate-180 text-content-inverse' -%}
+                        </button>
+                        <button type="button" data-rz-row-next class="rz-icon-btn w-11 h-11 disabled:bg-content-tertiary disabled:hover:bg-content-tertiary disabled:cursor-default" aria-label="{{ 'templates.homepage.shop_by_type.next' | t | replace: tok_name, label | escape }}">
+                            {%- render 'icon-arrow-right', class: 'h-5 w-5 text-content-inverse' -%}
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{%- endif -%}

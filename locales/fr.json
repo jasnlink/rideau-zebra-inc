@@ -2837,5 +2837,73 @@
     "works_with_title": "Compatible avec",
     "see_blinds": "Voir ces stores →",
     "accessories_for_this": "Accessoires pour ce store\u00a0:"
+  },
+  "product_sections": {
+    "start_order": "Commencer votre commande",
+    "choose_color": "Choisir votre couleur",
+    "compare_blackout": "Comparer avec les stores occultants",
+    "compare_motorized": "Comparer les stores sans cordon et motorisés",
+    "compare_types": "Comparer les stores par type",
+    "see_colors": "Voir les autres couleurs",
+    "compare": {
+      "title": "Est-ce le bon store pour votre fenêtre?",
+      "line": "Chaque type est fait sur mesure, livré gratuitement partout au Canada et garanti 2 ans. Voici ce qui les distingue.",
+      "here": "Celui que vous regardez",
+      "suits": "Idéal pour",
+      "windows_note": "Vos mesures vous suivent.",
+      "label": "Types de stores"
+    },
+    "colors": {
+      "title": "{n} couleurs, un seul prix",
+      "numbers": {
+        "2": "Deux",
+        "3": "Trois",
+        "4": "Quatre",
+        "5": "Cinq",
+        "6": "Six"
+      },
+      "line": "Changez de couleur : vos mesures vous suivent.",
+      "showing": "Affichée",
+      "switch": "Passer à {name}",
+      "continue": "Continuer avec {name}",
+      "about": {
+        "snow-white": "Lumineux et aérien. Le plus clair des quatre, pour les pièces que vous voulez pleines de lumière.",
+        "slate-gray": "Frais et moderne. Un gris doux qui s’harmonise avec les murs blancs et les meubles gris ou noirs.",
+        "midnight-black": "Audacieux et graphique. Le plus foncé des quatre, aux bandes nettes, pour un peu plus d’ombre.",
+        "taupe-beige": "Chaleureux et naturel. Pour les planchers de bois et les pièces crème, beiges ou aux tons de terre.",
+        "slumber-white": "Lumineux le jour, sombre la nuit. Un blanc doux qui garde la chambre claire.",
+        "sweet-dream-black": "Un noir profond pour la pièce la plus sombre, de la chambre au cinéma maison.",
+        "simply-white": "Un store blanc uni qui se fond dans les murs et les moulures blanches.",
+        "silver-birch": "Un gris texturé qui donne de la profondeur à une pièce blanche ou grise."
+      }
+    },
+    "after": {
+      "title": "Après votre commande",
+      "line": "La plupart des commandes arrivent en 3 semaines ou moins.",
+      "photo_alt": "Un couple qui rentre chez lui une boîte livrée et une plante",
+      "start": "Commencer par l’étape 1",
+      "steps": {
+        "1": {
+          "when": "Quand vous commandez",
+          "what": "Vous commandez",
+          "text": "Votre confirmation arrive par courriel, avec vos mesures et vos choix."
+        },
+        "2": {
+          "when": "À la réception de la commande",
+          "what": "On confirme, puis on fabrique",
+          "text": "On vous appelle ou on vous écrit pour confirmer les détails, puis on fabrique vos stores selon vos mesures."
+        },
+        "3": {
+          "when": "Quand c’est prêt",
+          "what": "Livraison ou ramassage gratuits",
+          "text": "Livrés gratuitement partout au Canada, ou ramassés gratuitement à Montréal ou à Longueuil, sur rendez-vous. On vous écrit quand c’est prêt ou en route, avec le numéro de suivi à l’expédition."
+        },
+        "4": {
+          "when": "Le jour de l’installation",
+          "what": "Prêts à installer",
+          "text": "Les supports, les vis et les chevilles sont dans la boîte. Ou on les installe pour {price} par store à Montréal, sur la Rive-Nord et sur la Rive-Sud."
+        }
+      }
+    }
   }
 }

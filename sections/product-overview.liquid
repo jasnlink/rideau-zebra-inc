@@ -13,6 +13,35 @@
     {%- assign story_tag = 'div' -%}
     {%- assign story_class = 'rz-h1' -%}
 {%- endif -%}
+{%- comment -%}
+  Each block is captured, then printed in the page's order: the home page and other product pages keep the original
+  order; a blind's page (product.v2) follows the approved buying order (docs/redesign/phase-3-design.md, "Product page:
+  the overview in buying order", 2026-11-27) and brings in the reviews, the comparison, the other colors, the steps
+  with "After you order" and the questions.
+{%- endcomment -%}
+{%- assign pv2 = false -%}
+{%- if request.page_type == 'product' and template.suffix == 'v2' -%}{%- assign pv2 = true -%}{%- endif -%}
+{%- liquid
+  comment
+    For the links that end each block on a blind's page: is it a blackout blind, and how many colors does it come in.
+  endcomment
+  assign po_blackout = false
+  if product.tags contains 'need:blackout'
+    assign po_blackout = true
+  endif
+  assign po_colors = 0
+  for tag in product.tags
+    if tag contains 'color-group:'
+      for p in collections.all.products
+        if p.tags contains tag
+          assign po_colors = po_colors | plus: 1
+        endif
+      endfor
+      break
+    endif
+  endfor
+-%}
+{%- capture po_apart -%}
 <div class="rz-container rz-section-gap text-content">
     {%- if home -%}
         {%- assign head_title = 'templates.overview.sections.what_sets_us_apart.main.title' | t -%}
@@ -96,12 +125,17 @@
             </div>
         </div>
     </div>
+    {%- if pv2 -%}<p class="mt-16 text-center"><a href="#buy" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.start_order' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- endif -%}
 </div>
+{%- endcapture -%}
+{%- capture po_cta -%}
 {% if request.page_type != 'product' %}
     <div class="mt-16 py-24 bg-brand-600 rz-gradient-brand">
         <div class="rz-container">{% render 'component.cta-statement', inverse: true %}</div>
     </div>
 {% endif %}
+{%- endcapture -%}
+{%- capture po_mentioned -%}
 {% if request.page_type == 'product' %}
     {% assign language = localization.language.iso_code %}
     <div class="py-20 bg-brand-50">
@@ -148,10 +182,11 @@
         </div>
     </div>
 {% endif %}
-
+{%- endcapture -%}
+{%- capture po_orbis -%}
 {% comment %} ── Orbis Partnership ── {% endcomment %}
 {% render 'component.orbis-partnership', home: home %}
-
+{%- endcapture -%}
 {% comment %} ── Blinds showcase sections — only on non-product pages or blinds products ── {% endcomment %}
 {% assign is_blinds_product = false %}
 {% for tag in product.tags %}
@@ -160,7 +195,10 @@
         {% break %}
     {% endif %}
 {% endfor %}
-{% if request.page_type != 'product' or is_blinds_product %}
+{%- assign po_gate = false -%}
+{%- if request.page_type != 'product' or is_blinds_product -%}{%- assign po_gate = true -%}{%- endif -%}
+{%- capture po_s1 -%}
+{%- if po_gate -%}
 <div class="rz-container mt-24 lg:mt-36">
     {%- if home -%}
         {%- assign head_title = 'templates.homepage.why_zebra.title' | t -%}
@@ -190,11 +228,16 @@
         </div>
     </div>
 </div>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture po_s2 -%}
+{%- if po_gate -%}
 <div class="rz-container mt-24 lg:mt-36">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
         <div class="order-last lg:order-first flex flex-col justify-center w-4/5">
             <{{ story_tag }} class="{{ story_class }}">{{ 'templates.homepage.showcase_2.title' | t | newline_to_br }}</{{ story_tag }}>
             <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_2.description' | t }}</div>
+            {%- if pv2 -%}<p class="mt-6"><a href="#compare" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.compare_motorized' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- endif -%}
         </div>
         {% assign assetFileName = 'blinds-operation-x720.mp4' %}
         {% comment %} Detect product operation mechanism {% endcomment %}
@@ -215,6 +258,10 @@
         </div>
     </div>
 </div>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture po_s3 -%}
+{%- if po_gate -%}
 <div class="rz-container mt-24 lg:mt-36">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
         <div class="aspect-square rounded-md overflow-hidden">
@@ -225,15 +272,28 @@
         <div class="flex flex-col justify-center w-4/5">
             <{{ story_tag }} class="{{ story_class }}">{{ 'templates.homepage.showcase_3.title' | t | newline_to_br }}</{{ story_tag }}>
             <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_3.description' | t }}</div>
+            {%- if pv2 and po_colors > 1 -%}<p class="mt-6"><a href="#colors" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.see_colors' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- endif -%}
         </div>
     </div>
 </div>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture po_brand -%}
+{%- if po_gate -%}
 <div class="bg-brand-600 rz-gradient-brand">
     <div class="rz-container mt-24 py-32 text-center text-content-inverse">
         <div class="rz-h2 mx-auto leading-relaxed w-11/12 lg:w-10/12">{{ 'templates.homepage.showcase_4.title' | t | newline_to_br }}</div>
+        {%- if pv2 -%}
+        <a href="#buy" class="inline-flex items-center gap-2 mt-8 rz-link hover:text-brand-200 text-lg lg:text-xl">{{ 'product_sections.start_order' | t }}{% render 'icon-arrow-right', class: 'h-4 w-4 shrink-0 -rotate-90' %}</a>
+        {%- else -%}
         <a href="{{ routes['collections_url'] }}" class="inline-flex items-center gap-2 mt-8 rz-link hover:text-brand-200 text-lg lg:text-xl" title="{{ 'templates.homepage.showcase_4.button' | t }}">{{ 'templates.homepage.showcase_4.button' | t }}{% render 'icon-arrow-right', class: 'h-4 w-4 shrink-0' %}</a>
+        {%- endif -%}
     </div>
 </div>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture po_features -%}
+{%- if po_gate -%}
 <div class="rz-container mt-24">
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-24">
         <div class="flex flex-col gap-8">
@@ -291,12 +351,18 @@
             </div>
         </div>
     </div>
+    {%- if pv2 -%}<p class="mt-12 text-center"><a href="#compare" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.compare_types' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- endif -%}
 </div>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture po_s6 -%}
+{%- if po_gate -%}
 <div class="rz-container mt-24 lg:mt-36">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
         <div class="order-last lg:order-first flex flex-col justify-center w-4/5">
             <{{ story_tag }} class="{{ story_class }}">{{ 'templates.homepage.showcase_6.title' | t | newline_to_br }}</{{ story_tag }}>
             <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_6.description' | t }}</div>
+            {%- if pv2 -%}{%- if po_colors > 1 -%}<p class="mt-6"><a href="#buy" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.choose_color' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- else -%}<p class="mt-6"><a href="#buy" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.start_order' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- endif -%}{%- endif -%}
         </div>
         <div class="order-first lg:order-last aspect-square">
             <picture>
@@ -312,6 +378,10 @@
         </div>
     </div>
 </div>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture po_s7 -%}
+{%- if po_gate -%}
 <div class="bg-content rz-gradient-dark mt-36">
     <div class="rz-container pt-48">
         <div class=" text-content-inverse grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
@@ -330,6 +400,7 @@
             <div class="flex flex-col justify-center w-4/5">
                 <{{ story_tag }} class="{{ story_class }}">{{ 'templates.homepage.showcase_7.title' | t | newline_to_br }}</{{ story_tag }}>
                 <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_7.description' | t }}</div>
+                {%- if pv2 -%}{%- if po_blackout -%}<p class="mt-6"><a href="#compare" class="rz-link font-semibold inline-flex items-center gap-1.5 text-content-inverse">{{ 'product_sections.compare_types' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 rotate-90' %}</a></p>{%- else -%}<p class="mt-6"><a href="#compare" class="rz-link font-semibold inline-flex items-center gap-1.5 text-content-inverse">{{ 'product_sections.compare_blackout' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 rotate-90' %}</a></p>{%- endif -%}{%- endif -%}
             </div>
         </div>
     </div>
@@ -337,11 +408,19 @@
         <div class="rz-hero-title text-content-inverse w-11/12 text-center absolute top-1/2 left-1/2 -translate-y-1/2 -translate-x-1/2">{{ 'templates.homepage.showcase_7.sub' | t }}</div>
     </div>
 </div>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture po_wide -%}
+{%- if po_gate -%}
 {% assign component_title = 'templates.homepage.showcase_9.title' | t | newline_to_br %}
 {% assign image = 'product-showcase-wide-3.jpg' %}
 <div>
     {% render 'component.wide-hero', title: component_title, image: image %}
 </div>
+{%- endif -%}
+{%- endcapture -%}
+{%- capture po_quality -%}
+{%- if po_gate -%}
 {% comment %} Testimonials section moved to component.reviews.liquid {% endcomment %}
 <div class="rz-h-below-header w-full bg-surface-100 relative">
     <video autoplay loop playsinline muted preload class="h-full w-full object-cover">
@@ -349,9 +428,12 @@
     </video>
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center w-11/12">
         <div class="rz-hero-title text-content-inverse">{{ 'templates.homepage.showcase_11.title' | t | newline_to_br }}</div>
+        {%- if pv2 -%}<a href="#buy" class="mt-12 rz-btn-lg rz-btn-primary inline-flex items-center gap-2.5">{{ 'product_sections.start_order' | t }}{% render 'icon-arrow-right', class: 'h-4 w-4 shrink-0 -rotate-90' %}</a>{%- endif -%}
     </div>
 </div>
-{% endif %}
+{%- endif -%}
+{%- endcapture -%}
+{%- capture po_blog -%}
 <div>
     <div class="rz-container rz-section-gap text-content">
         {%- if home -%}
@@ -379,6 +461,8 @@
         {%- endunless -%}
     </div>
 </div>
+{%- endcapture -%}
+{%- capture po_mission -%}
 <div>
     <div class="rz-container mt-12 lg:mt-24 py-16 lg:py-32 text-center text-content">
         <div class="rz-h2">{{ 'templates.homepage.showcase_13.title' | t | newline_to_br }}</div>
@@ -386,3 +470,42 @@
         <div class="mt-8 text-sm">{{ 'templates.homepage.showcase_13.sub' | t }}</div>
     </div>
 </div>
+{%- endcapture -%}
+{%- if pv2 -%}
+    {%- render 'rz-product-sections', part: 'reviews' -%}
+    {%- render 'rz-product-sections', part: 'decor' -%}
+    {{ po_s6 }}
+    {{ po_s7 }}
+    {%- render 'rz-product-compare', product: product -%}
+    {%- render 'rz-product-colors', product: product -%}
+    {{ po_wide }}
+    {{ po_s1 }}
+    {{ po_s2 }}
+    {{ po_s3 }}
+    {{ po_brand }}
+    {{ po_features }}
+    {{ po_quality }}
+    {{ po_apart }}
+    {{ po_mentioned }}
+    {{ po_orbis }}
+    {%- render 'component.how-to-order', after: true -%}
+    {%- render 'component.faq', blinds: true -%}
+    {{ po_blog }}
+    {{ po_mission }}
+{%- else -%}
+    {{ po_apart }}
+    {{ po_cta }}
+    {{ po_mentioned }}
+    {{ po_orbis }}
+    {{ po_s1 }}
+    {{ po_s2 }}
+    {{ po_s3 }}
+    {{ po_brand }}
+    {{ po_features }}
+    {{ po_s6 }}
+    {{ po_s7 }}
+    {{ po_wide }}
+    {{ po_quality }}
+    {{ po_blog }}
+    {{ po_mission }}
+{%- endif -%}

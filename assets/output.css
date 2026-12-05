@@ -2113,6 +2113,10 @@ html[data-units="in"] .u-cm {
   bottom: 0px;
 }
 
+.bottom-1 {
+  bottom: 0.25rem;
+}
+
 .bottom-3 {
   bottom: 0.75rem;
 }
@@ -2149,6 +2153,10 @@ html[data-units="in"] .u-cm {
   left: 1rem;
 }
 
+.left-\[15px\] {
+  left: 15px;
+}
+
 .right-0 {
   right: 0px;
 }
@@ -2183,6 +2191,10 @@ html[data-units="in"] .u-cm {
 
 .top-24 {
   top: 6rem;
+}
+
+.top-9 {
+  top: 2.25rem;
 }
 
 .top-\[calc\(var\(--rz-header-h\)-1px\)\] {
@@ -2544,6 +2556,10 @@ html[data-units="in"] .u-cm {
   margin-top: 1.5rem;
 }
 
+.mt-7 {
+  margin-top: 1.75rem;
+}
+
 .mt-8 {
   margin-top: 2rem;
 }
@@ -2804,6 +2820,10 @@ html[data-units="in"] .u-cm {
   height: 1.25rem;
 }
 
+.h-56 {
+  height: 14rem;
+}
+
 .h-6 {
   height: 1.5rem;
 }
@@ -2907,6 +2927,14 @@ html[data-units="in"] .u-cm {
 
 .min-h-\[60px\] {
   min-height: 60px;
+}
+
+.w-0 {
+  width: 0px;
+}
+
+.w-0\.5 {
+  width: 0.125rem;
 }
 
 .w-1 {
@@ -3023,6 +3051,10 @@ html[data-units="in"] .u-cm {
 
 .w-\[520px\] {
   width: 520px;
+}
+
+.w-\[80\%\] {
+  width: 80%;
 }
 
 .w-\[85\%\] {
@@ -3219,8 +3251,18 @@ html[data-units="in"] .u-cm {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
+.-rotate-90 {
+  --tw-rotate: -90deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .rotate-180 {
   --tw-rotate: 180deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.rotate-90 {
+  --tw-rotate: 90deg;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -3576,6 +3618,10 @@ html[data-units="in"] .u-cm {
 
 .grid-cols-\[1fr_auto_1fr\] {
   grid-template-columns: 1fr auto 1fr;
+}
+
+.grid-cols-\[32px_minmax\(0\2c 1fr\)\] {
+  grid-template-columns: 32px minmax(0,1fr);
 }
 
 .grid-cols-\[6rem_1fr\] {
@@ -4873,6 +4919,11 @@ html[data-units="in"] .u-cm {
      object-fit: scale-down;
 }
 
+.object-\[40\%_30\%\] {
+  -o-object-position: 40% 30%;
+     object-position: 40% 30%;
+}
+
 .object-center {
   -o-object-position: center;
      object-position: center;
@@ -4987,6 +5038,16 @@ html[data-units="in"] .u-cm {
 .px-8 {
   padding-left: 2rem;
   padding-right: 2rem;
+}
+
+.py-0 {
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+.py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
 }
 
 .py-1 {
@@ -5958,8 +6019,21 @@ html[data-units="in"] .u-cm {
   --tw-ring-inset: inset;
 }
 
+.ring-brand-500 {
+  --tw-ring-opacity: 1;
+  --tw-ring-color: rgb(99 102 241 / var(--tw-ring-opacity));
+}
+
 .ring-surface-white\/80 {
   --tw-ring-color: rgb(255 255 255 / 0.8);
+}
+
+.ring-offset-2 {
+  --tw-ring-offset-width: 2px;
+}
+
+.ring-offset-surface-100 {
+  --tw-ring-offset-color: #f5f5f5;
 }
 
 .blur {
@@ -6793,6 +6867,10 @@ html[data-rz-drawer-open] shopify-chat {
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
+.group:focus-within .group-focus-within\:opacity-100 {
+  opacity: 1;
+}
+
 .group:hover .group-hover\:scale-\[1\.03\] {
   --tw-scale-x: 1.03;
   --tw-scale-y: 1.03;
@@ -7127,6 +7205,10 @@ html[data-rz-drawer-open] shopify-chat {
     height: 11rem;
   }
 
+  .sm\:h-72 {
+    height: 18rem;
+  }
+
   .sm\:h-\[1090px\] {
     height: 1090px;
   }
@@ -7137,6 +7219,10 @@ html[data-rz-drawer-open] shopify-chat {
 
   .sm\:w-36 {
     width: 9rem;
+  }
+
+  .sm\:w-\[300px\] {
+    width: 300px;
   }
 
   .sm\:w-auto {
@@ -7251,6 +7337,11 @@ html[data-rz-drawer-open] shopify-chat {
     padding: 2rem;
   }
 
+  .sm\:px-10 {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+
   .sm\:px-5 {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
@@ -7264,6 +7355,11 @@ html[data-rz-drawer-open] shopify-chat {
   .sm\:px-8 {
     padding-left: 2rem;
     padding-right: 2rem;
+  }
+
+  .sm\:py-10 {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
   }
 
   .sm\:py-2 {
@@ -7456,6 +7552,10 @@ html[data-rz-drawer-open] shopify-chat {
     margin-top: 0px;
   }
 
+  .lg\:mt-16 {
+    margin-top: 4rem;
+  }
+
   .lg\:mt-2 {
     margin-top: 0.5rem;
   }
@@ -7524,6 +7624,10 @@ html[data-rz-drawer-open] shopify-chat {
     height: 1.75rem;
   }
 
+  .lg\:h-full {
+    height: 100%;
+  }
+
   .lg\:w-10\/12 {
     width: 83.333333%;
   }
@@ -7534,6 +7638,14 @@ html[data-rz-drawer-open] shopify-chat {
 
   .lg\:w-44 {
     width: 11rem;
+  }
+
+  .lg\:w-\[292px\] {
+    width: 292px;
+  }
+
+  .lg\:w-\[360px\] {
+    width: 360px;
   }
 
   .lg\:w-auto {
@@ -7578,6 +7690,10 @@ html[data-rz-drawer-open] shopify-chat {
 
   .lg\:grid-cols-\[1fr_auto\] {
     grid-template-columns: 1fr auto;
+  }
+
+  .lg\:grid-cols-\[5fr_7fr\] {
+    grid-template-columns: 5fr 7fr;
   }
 
   .lg\:grid-cols-\[minmax\(0\2c 1\.2fr\)_minmax\(0\2c 1fr\)\] {

@@ -99,7 +99,8 @@
     }
 </script>
 {%- comment -%} Desktop keeps the buy bar's room under the header (56px; snippets/rz-buy-bar.liquid): it shows from the top of the page, so it never covers the photo or the title {%- endcomment -%}
-<div class="rz-container pt-6 lg:pt-[calc(56px+1rem)] pb-12">
+{%- comment -%} #buy: where every "Start your order", "Choose your color" and "Start with step 1" link lands {%- endcomment -%}
+<div id="buy" class="rz-container pt-6 lg:pt-[calc(56px+1rem)] pb-12">
     <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-8 xl:gap-12">
         <div class="col-span-7">
             {% render 'rz-product-gallery', product: product %}
@@ -411,8 +412,6 @@
 {%- comment -%} Phones: the buy bar at the bottom (the desktop one hangs from the header) {%- endcomment -%}
 {% render 'rz-buy-bar', part: 'bottom', product: product %}
 {% render 'product.section.info' %}
-{% comment %} ── 3-step ordering process ── {% endcomment %}
-{% render 'component.how-to-order' %}
-{% render 'component.reviews' %}
-{% render 'component.faq', blinds: true %}
+{% comment %} ── The rest of the page, in the approved buying order (reviews, decor video, light and dark, compare, other colors,
+   the showcases, proof, the steps with After you order, questions, articles): sections/product-overview.liquid ── {% endcomment %}
 {% section 'product-overview' %}

@@ -2830,5 +2830,73 @@
     "works_with_title": "Works with",
     "see_blinds": "See these blinds →",
     "accessories_for_this": "Accessories for this blind:"
+  },
+  "product_sections": {
+    "start_order": "Start your order",
+    "choose_color": "Choose your color",
+    "compare_blackout": "Compare with the blackout blinds",
+    "compare_motorized": "Compare cordless and motorized",
+    "compare_types": "Compare the blinds by type",
+    "see_colors": "See the other colors",
+    "compare": {
+      "title": "Is this the right blind for your window?",
+      "line": "Every type is made to measure, ships free across Canada and has a 2-year warranty. Here is how they differ.",
+      "here": "You’re looking at it",
+      "suits": "Suits",
+      "windows_note": "Your windows come with you.",
+      "label": "Blind types"
+    },
+    "colors": {
+      "title": "{n} colors, one price",
+      "numbers": {
+        "2": "Two",
+        "3": "Three",
+        "4": "Four",
+        "5": "Five",
+        "6": "Six"
+      },
+      "line": "Switch colors and your windows come with you.",
+      "showing": "Showing",
+      "switch": "Switch to {name}",
+      "continue": "Continue with {name}",
+      "about": {
+        "snow-white": "Bright and airy. The lightest of the four, for rooms you want full of daylight.",
+        "slate-gray": "Cool and modern. A soft gray that sits well with white walls and gray or black furniture.",
+        "midnight-black": "Bold and graphic. The darkest of the four, with crisp stripes and a little more shade.",
+        "taupe-beige": "Warm and natural. Made for wood floors and cream, beige or earthy rooms.",
+        "slumber-white": "Light by day, dark at night. A soft white that keeps the bedroom looking bright.",
+        "sweet-dream-black": "Deep black for the darkest room, from bedrooms to home theatres.",
+        "simply-white": "A plain white shade that blends in with white walls and trim.",
+        "silver-birch": "A textured gray that adds depth to a white or gray room."
+      }
+    },
+    "after": {
+      "title": "After you order",
+      "line": "Most orders arrive within 3 weeks.",
+      "photo_alt": "A couple carrying a delivered box and a plant into their home",
+      "start": "Start with step 1",
+      "steps": {
+        "1": {
+          "when": "When you order",
+          "what": "You order",
+          "text": "Your confirmation arrives by email, with your measurements and choices."
+        },
+        "2": {
+          "when": "When it comes in",
+          "what": "We confirm, then make it",
+          "text": "We call or email you to confirm the details, then make your blinds to your measurements."
+        },
+        "3": {
+          "when": "When it’s ready",
+          "what": "Free shipping or pickup",
+          "text": "Shipped free across Canada, or picked up free in Montreal or Longueuil, by appointment. We email you when it’s ready or on its way, with tracking when it ships."
+        },
+        "4": {
+          "when": "Install day",
+          "what": "Ready to hang",
+          "text": "Brackets, screws and drywall anchors are in the box. Or we install them for {price} a blind in Montreal and on the North and South Shores."
+        }
+      }
+    }
   }
 }
