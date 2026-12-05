@@ -1,19 +1,4 @@
 {%- comment -%}
-  On the home page (request.page_type 'index') the section headings follow the home page's heading system (approved
-  2026-12-05): "What sets us apart", Orbis and the blog take component.section-head; the photo stories sit under one
-  "Why zebra blinds" heading, each story at the inside size (h3, rz-h2). Bands and video banners keep their style.
-  Product pages keep their centred headings.
-{%- endcomment -%}
-{%- assign home = false -%}
-{%- if request.page_type == 'index' -%}{%- assign home = true -%}{%- endif -%}
-{%- if home -%}
-    {%- assign story_tag = 'h3' -%}
-    {%- assign story_class = 'rz-h2' -%}
-{%- else -%}
-    {%- assign story_tag = 'div' -%}
-    {%- assign story_class = 'rz-h1' -%}
-{%- endif -%}
-{%- comment -%}
   Each block is captured, then printed in the page's order: the home page and other product pages keep the original
   order; a blind's page (product.v2) follows the approved buying order (docs/redesign/phase-3-design.md, "Product page:
   the overview in buying order", 2026-11-27) and brings in the reviews, the comparison, the other colors, the steps
@@ -43,16 +28,10 @@
 -%}
 {%- capture po_apart -%}
 <div class="rz-container rz-section-gap text-content">
-    {%- if home -%}
-        {%- assign head_title = 'templates.overview.sections.what_sets_us_apart.main.title' | t -%}
-        {%- assign head_line = 'templates.overview.sections.what_sets_us_apart.main.description' | t -%}
-        {% render 'component.section-head', id: 'rz-apart-title', title: head_title, line: head_line %}
-    {%- else -%}
     <div>
         <h2 class="rz-h1 w-full text-center">{{ 'templates.overview.sections.what_sets_us_apart.main.title' | t | newline_to_br }}</h2>
         <p class="mt-8 text-center">{{ 'templates.overview.sections.what_sets_us_apart.main.description' | t | newline_to_br }}</p>
     </div>
-    {%- endif -%}
     <div class="mt-24 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-48">
         <div class="flex flex-col gap-12 md:gap-24 justify-between">
             <div class="flex flex-col gap-4 items-center justify-between">
@@ -185,7 +164,7 @@
 {%- endcapture -%}
 {%- capture po_orbis -%}
 {% comment %} ── Orbis Partnership ── {% endcomment %}
-{% render 'component.orbis-partnership', home: home %}
+{% render 'component.orbis-partnership' %}
 {%- endcapture -%}
 {% comment %} ── Blinds showcase sections — only on non-product pages or blinds products ── {% endcomment %}
 {% assign is_blinds_product = false %}
@@ -200,11 +179,6 @@
 {%- capture po_s1 -%}
 {%- if po_gate -%}
 <div class="rz-container mt-24 lg:mt-36">
-    {%- if home -%}
-        {%- assign head_title = 'templates.homepage.why_zebra.title' | t -%}
-        {%- assign head_line = 'templates.homepage.why_zebra.line' | t -%}
-        {% render 'component.section-head', id: 'rz-why-title', title: head_title, line: head_line, class: 'mb-12 lg:mb-16' %}
-    {%- endif -%}
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
         <div class="aspect-square">
             <picture>
@@ -219,7 +193,7 @@
             </picture>
         </div>
         <div class="flex flex-col justify-center w-4/5">
-            <{{ story_tag }} class="{{ story_class }}">{{ 'templates.homepage.showcase_1.title' | t | newline_to_br }}</{{ story_tag }}>
+            <div class="rz-h1">{{ 'templates.homepage.showcase_1.title' | t | newline_to_br }}</div>
             <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_1.description' | t }}</div>
             {%- if pages['how-to-measure'] != blank -%}
                 {%- comment -%} On a curtain's page, the guide opens with "A curtain" chosen. {%- endcomment -%}
@@ -235,7 +209,7 @@
 <div class="rz-container mt-24 lg:mt-36">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
         <div class="order-last lg:order-first flex flex-col justify-center w-4/5">
-            <{{ story_tag }} class="{{ story_class }}">{{ 'templates.homepage.showcase_2.title' | t | newline_to_br }}</{{ story_tag }}>
+            <div class="rz-h1">{{ 'templates.homepage.showcase_2.title' | t | newline_to_br }}</div>
             <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_2.description' | t }}</div>
             {%- if pv2 -%}<p class="mt-6"><a href="#compare" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.compare_motorized' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- endif -%}
         </div>
@@ -270,7 +244,7 @@
             </video>
         </div>
         <div class="flex flex-col justify-center w-4/5">
-            <{{ story_tag }} class="{{ story_class }}">{{ 'templates.homepage.showcase_3.title' | t | newline_to_br }}</{{ story_tag }}>
+            <div class="rz-h1">{{ 'templates.homepage.showcase_3.title' | t | newline_to_br }}</div>
             <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_3.description' | t }}</div>
             {%- if pv2 and po_colors > 1 -%}<p class="mt-6"><a href="#colors" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.see_colors' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- endif -%}
         </div>
@@ -360,7 +334,7 @@
 <div class="rz-container mt-24 lg:mt-36">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-24">
         <div class="order-last lg:order-first flex flex-col justify-center w-4/5">
-            <{{ story_tag }} class="{{ story_class }}">{{ 'templates.homepage.showcase_6.title' | t | newline_to_br }}</{{ story_tag }}>
+            <div class="rz-h1">{{ 'templates.homepage.showcase_6.title' | t | newline_to_br }}</div>
             <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_6.description' | t }}</div>
             {%- if pv2 -%}{%- if po_colors > 1 -%}<p class="mt-6"><a href="#buy" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.choose_color' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- else -%}<p class="mt-6"><a href="#buy" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'product_sections.start_order' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-90' %}</a></p>{%- endif -%}{%- endif -%}
         </div>
@@ -398,7 +372,7 @@
                 </picture>
             </div>
             <div class="flex flex-col justify-center w-4/5">
-                <{{ story_tag }} class="{{ story_class }}">{{ 'templates.homepage.showcase_7.title' | t | newline_to_br }}</{{ story_tag }}>
+                <div class="rz-h1">{{ 'templates.homepage.showcase_7.title' | t | newline_to_br }}</div>
                 <div class="inline-block mt-4 text-lg">{{ 'templates.homepage.showcase_7.description' | t }}</div>
                 {%- if pv2 -%}{%- if po_blackout -%}<p class="mt-6"><a href="#compare" class="rz-link font-semibold inline-flex items-center gap-1.5 text-content-inverse">{{ 'product_sections.compare_types' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 rotate-90' %}</a></p>{%- else -%}<p class="mt-6"><a href="#compare" class="rz-link font-semibold inline-flex items-center gap-1.5 text-content-inverse">{{ 'product_sections.compare_blackout' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 rotate-90' %}</a></p>{%- endif -%}{%- endif -%}
             </div>
@@ -436,17 +410,10 @@
 {%- capture po_blog -%}
 <div>
     <div class="rz-container rz-section-gap text-content">
-        {%- if home -%}
-            {%- assign head_title = blogs['news'].title -%}
-            {%- assign head_line = 'templates.homepage.showcase_12.line' | t -%}
-            {%- assign head_link = 'templates.homepage.showcase_12.see_blog_button' | t -%}
-            {% render 'component.section-head', id: 'rz-blog-title', title: head_title, line: head_line, link_url: blogs['news'].url, link_text: head_link %}
-        {%- else -%}
         <div class="w-full text-center">
             <div class="rz-h1">{{ blogs['news'].title }}</div>
         </div>
-        {%- endif -%}
-        <div class="{% if home %}mt-12{% else %}mt-16{% endif %} grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-4">
             {% for article in blogs['news'].articles %}
                 {% if forloop.index == 4 %}
                     {% break %}
@@ -454,11 +421,9 @@
                 {% render 'component.blog-card', article: article, tag: 'h3' %}
             {% endfor %}
         </div>
-        {%- unless home -%}
         <div class="mt-4 w-full text-center">
             <a href="{{ blogs['news'].url }}" class="inline-flex items-center gap-2 mt-8 rz-link text-xl">{{ 'templates.homepage.showcase_12.see_blog_button' | t }}{% render 'icon-arrow-right', class: 'h-4 w-4 shrink-0' %}</a>
         </div>
-        {%- endunless -%}
     </div>
 </div>
 {%- endcapture -%}

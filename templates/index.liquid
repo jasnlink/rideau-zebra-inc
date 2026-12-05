@@ -99,9 +99,9 @@
 </div>
 
 
-{% comment %} Reviews right after the products, on a white band, with the link to Google beside the heading (approved 2026-11-26, 2026-12-05) {% endcomment %}
+{% comment %} Reviews right after the products, on a white band (approved 2026-11-26) {% endcomment %}
 <div class="bg-surface-white rz-gradient-surface-white">
-    {% render 'component.reviews', home: true %}
+    {% render 'component.reviews' %}
 </div>
 
 <div class="bg-surface-100">
@@ -111,12 +111,12 @@
 </div>
 
 {% comment %} ── 3. How to order — 3-step process ── {% endcomment %}
-{% render 'component.how-to-order', home: true, after: true %}
+{% render 'component.how-to-order', after: true %}
 
 {% comment %} ── 4. Featured project ── {% endcomment %}
 <div class="bg-surface-white">
     <div class="rz-container rz-section-gap">
-        {% render 'component.featured-project', home: true %}
+        {% render 'component.featured-project' %}
     </div>
 </div>
 
@@ -132,7 +132,7 @@
 </div>
 
 {% comment %} ── 5. FAQ section ── {% endcomment %}
-{% render 'component.faq', home: true %}
+{% render 'component.faq' %}
 
 {% comment %} ── 6. Product Overview section ── {% endcomment %}
 {% section 'product-overview' %}

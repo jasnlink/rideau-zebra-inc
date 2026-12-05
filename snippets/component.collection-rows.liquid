@@ -2,7 +2,8 @@
   The home page's "Shop by need": one carousel per need, the catalogue's five (approved 2026-11-26 as one row per
   collection; folded into "Our products" 2026-12-05; back by need, owner 2026-12-05: "just another angle to sell our
   products"). Each row: the need's name (catalogue.needs.*.label) and "See all N", then a cover slide (its photo,
-  colour dots, the need's hint and the "From" price) and its products as the usual product cards. The track is CSS
+  colour dots, the need's hint and the "From" price) and its products as the usual product cards. The rows' names are
+  the headings you see, the same as the kinds in "Our products"; "Shop by need" is for screen readers only. The track is CSS
   scroll-snap, so it swipes and scrolls with the keyboard on its own; src/js/rz-ui/collection-rows.js adds the arrows
   and the progress bar, and hides them when a row fits. A need collection with no products gets no row.
   Usage: {% render 'component.collection-rows' %}
@@ -13,14 +14,12 @@
   assign tok_n = '{n' | append: '}'
   assign tok_name = '{name' | append: '}'
   assign tok_price = '{price' | append: '}'
-  assign head_title = 'templates.homepage.shop_by_need.title' | t
-  assign head_line = 'templates.homepage.shop_by_need.line' | t
 -%}
 <section class="overflow-x-clip" aria-labelledby="needs-title">
     <div class="rz-container pt-16 lg:pt-24">
-        {% render 'component.section-head', id: 'needs-title', title: head_title, line: head_line %}
+        <h2 id="needs-title" class="sr-only">{{ 'templates.homepage.shop_by_need.title' | t }}</h2>
 
-        <div class="mt-12 flex flex-col gap-16 lg:gap-24">
+        <div class="flex flex-col gap-16 lg:gap-24">
             {%- for h in row_handles -%}
                 {%- assign need = need_ids[forloop.index0] -%}
                 {%- assign c = collections[h] -%}

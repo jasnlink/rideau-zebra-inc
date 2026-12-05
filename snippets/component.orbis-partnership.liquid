@@ -2,8 +2,6 @@
   ============================================================
   Orbis Partnership — explains Rideau Zebra's support of Orbis Canada.
   Include on product pages and homepage after the Featured Project section.
-  Params: home (boolean) — the home page's section heading (component.section-head, the overline as its title) with
-          the title as an inside heading and the numbers at rz-h2; elsewhere the overline, title and rz-h1 numbers stay.
   ============================================================
 {% endcomment %}
 
@@ -11,19 +9,10 @@
 
 <div class="rz-section-gap bg-surface-white rz-gradient-surface-white">
     <div class="rz-container">
-        {%- if home -%}
-            {%- assign head_title = 'sections.orbis_partnership.overline' | t -%}
-            {%- assign head_line = 'sections.orbis_partnership.line' | t -%}
-            {% render 'component.section-head', id: 'rz-partners-title', title: head_title, line: head_line %}
-        {%- endif -%}
-        <div class="{% if home %}mt-12 {% endif %}grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
-                {%- if home -%}
-                    <h3 class="rz-h2">{{ 'sections.orbis_partnership.title' | t }}</h3>
-                {%- else -%}
-                    <p class="rz-overline text-content-secondary">{{ 'sections.orbis_partnership.overline' | t }}</p>
-                    <h2 class="rz-h2 mt-2">{{ 'sections.orbis_partnership.title' | t }}</h2>
-                {%- endif -%}
+                <p class="rz-overline text-content-secondary">{{ 'sections.orbis_partnership.overline' | t }}</p>
+                <h2 class="rz-h2 mt-2">{{ 'sections.orbis_partnership.title' | t }}</h2>
                 <p class="mt-4 text-content-secondary leading-relaxed max-w-prose">
                     {{ 'sections.orbis_partnership.description_paragraph_1' | t }}
                 </p>
@@ -48,7 +37,7 @@
                 {%- capture value_key %}sections.orbis_partnership.stat_{{ n }}_value{% endcapture -%}
                 {%- capture label_key %}sections.orbis_partnership.stat_{{ n }}_label{% endcapture %}
                 <div class="text-center">
-                    <div class="{% if home %}rz-h2{% else %}rz-h1{% endif %} text-content">{{ value_key | t }}</div>
+                    <div class="rz-h1 text-content">{{ value_key | t }}</div>
                     <p class="mt-1 text-sm text-content-secondary">{{ label_key | t }}</p>
                 </div>
             {%- endfor %}

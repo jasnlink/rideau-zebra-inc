@@ -1,6 +1,7 @@
 {%- comment -%}
   "Shop by room" as approved (2026-11-26, canvas Main): the four room collections
-  as photo tiles (photo, dark gradient, serif name, "N blinds" with an arrow), right after the reviews (the carousels it came before are folded into
+  as photo tiles (photo, dark gradient, serif name, "N blinds" with an arrow), headed like the Shop by need rows above
+  it (rz-h2, no line), right after the reviews (the carousels it came before are folded into
   "Our products", 2026-12-05). Four across on desktop, two by two on phones. Same rooms and names as the shop menu
   (rz-shop-menu-groups); the photos are the canvas's: the Slumber White bedroom, the theme's wide living room, the Snow
   White home office and the theme's zebra over a glass door (the room collections have no image of their own).
@@ -10,9 +11,7 @@
   assign room_ids = 'bedroom,living,office,patio' | split: ','
 -%}
 <section class="rz-container pt-16 lg:pt-24" aria-labelledby="rooms-title">
-    {%- assign head_title = 'templates.homepage.shop_by_room.title' | t -%}
-    {%- assign head_line = 'templates.homepage.shop_by_room.line' | t -%}
-    {% render 'component.section-head', id: 'rooms-title', title: head_title, line: head_line %}
+    <h2 id="rooms-title" class="rz-h2">{{ 'templates.homepage.shop_by_room.title' | t }}</h2>
     <ul class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 list-none">
         {%- for id in room_ids -%}
             {%- assign c = collections[room_handles[forloop.index0]] -%}

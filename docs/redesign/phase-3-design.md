@@ -48,10 +48,12 @@ When they reverse something, replace its line. The dated sections below keep the
   1 / 2 / 3 columns). Kinds with one product share the last row. The "Shop by type" carousels are folded into it and
   gone from the page, with their second payments band; kinds are never mixed side by side (2026-12-05; replaces "One
   carousel per collection").
-- One heading system from "Our products" down: a section heading is `component.section-head` (rz-h1 48 / 30, a rule
-  above, left-aligned, sentence case, one grey line, an optional link on the right); a heading inside a section is
-  rz-h2 (36 / 24); items are rz-h4 (24 / 18). The photo stories sit under "Why zebra blinds". Banners (hero, video
-  banners, the brand bands, "Ready to start?") keep their own centred style (2026-12-05).
+- The product rows share one heading: every kind in Our products, every Shop by need carousel and "Shop by room" is
+  an rz-h2 (36 / 24) on the left, with "See all N" on the right where there is a collection. There is no visible
+  "Our products" or "Shop by need" heading or line: the products are evident (owner, 2026-12-05); both stay as
+  screen-reader headings. Every other section (reviews, the 3 steps, featured project, FAQ, What sets us apart,
+  Orbis, the photo stories, the blog) keeps its original centred heading with no added line, in Title Case in
+  English, as on product pages (2026-12-05; replaces "One heading system from Our products down").
 - Product card titles are rz-h4 everywhere, so a group's name is never smaller than its cards' titles (2026-12-05).
 - "Shop by need" after the reviews: one carousel per need, the catalogue's five (Sleep in, Daylight with privacy,
   Windows you can't reach, A bright, airy room, Under $150), each with a cover slide and square cards with the colour
@@ -966,3 +968,18 @@ unchanged.
 - Checked at 1440 × 900 and 375 × 667 on every screen: start, inside or outside, the three guided steps, which window,
   done, the pros' gate and "Enter your measurements". The reviewer's "blank step" was Shopify's preview bar covering the
   button on the preview link; shoppers never see that bar.
+
+## Home: one heading for the product rows, the other sections as they were (2026-12-05)
+
+The owner on the heading system: "when i said to do the titles properly, and reconcile with the bottom, i meant the
+carousels etc. now you added a title to each of the sections that were already fine without a title desc. also
+still seems to serve no purpose to have a products title and desc when the products are evident".
+
+- Undone: `component.section-head` (deleted) and the `home: true` modes of the reviews, how to order, featured project,
+  FAQ, Orbis and the overview section ("Why zebra blinds" is gone, the stories are rz-h1 again, the blog's link is back
+  under the cards). Their English titles are back in Title Case; the lines written for them are removed in both
+  languages. "See all articles" stays (it was "See the rest").
+- Kept: the 3 steps' "Choose your blinds ↑" back to `#blinds` and "After you order" on the home page; product card
+  titles at rz-h4.
+- Our products and Shop by need open straight on their rows; Shop by room's heading is the rows' size, with no line.
+

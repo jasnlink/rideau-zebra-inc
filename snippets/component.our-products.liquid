@@ -6,7 +6,8 @@
   folded into it (owner, 2026-12-05): each kind is stacked full width in the carousels' order, with the carousel
   row's heading (its name at rz-h2, its one line, "See all N"), then its products as the approved card (square photo,
   colour chip), 1 / 2 / 3 columns. Kinds with a single product share one row at the end, each with its own heading
-  (a CSS subgrid lines their cards up). The section heading is the home page's (rz-h1 plus one line).
+  (a CSS subgrid lines their cards up). No visible section heading: the products speak for themselves (owner,
+  2026-12-05), so "Our products" is for screen readers only and each kind's name is the first heading you see.
 {%- endcomment -%}
 {%- liquid
   assign order = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains,outdoor,frontpage' | split: ','
@@ -46,11 +47,9 @@
   assign shown = 0
 -%}
 <section id="blinds" class="rz-container rz-section-gap-sm" aria-labelledby="our-blinds-title">
-    {%- assign head_title = 'templates.homepage.our_products.title' | t -%}
-    {%- assign head_line = 'templates.homepage.our_products.line' | t -%}
-    {% render 'component.section-head', id: 'our-blinds-title', title: head_title, line: head_line %}
+    <h2 id="our-blinds-title" class="sr-only">{{ 'templates.homepage.our_products.title' | t }}</h2>
 
-    <div class="mt-12 flex flex-col gap-16 lg:gap-24">
+    <div class="flex flex-col gap-16 lg:gap-24">
         {%- comment -%} Kinds with two or more products, each full width {%- endcomment -%}
         {%- for g in groups -%}
             {%- liquid

@@ -2,21 +2,13 @@
     Customer reviews section.
     Displays Google reviews + client testimonials.
     5.0 average (all 5-star); the count comes from snippets/reviews-count.liquid.
-    Params: home (boolean) — the home page's section heading (component.section-head: left, with a rule and the
-            link to Google); elsewhere the centred title stays.
 {% endcomment %}
 
 <div id="reviews">
     <div class="rz-container rz-section-gap">
-        <div{% unless home %} class="text-center"{% endunless %}>
-            {%- if home -%}
-                {%- assign head_title = 'products.reviews.title' | t -%}
-                {%- assign head_link = 'products.reviews.google_link' | t -%}
-                {% render 'component.section-head', id: 'rz-reviews-title', title: head_title, link_url: 'https://www.google.com/search?q=Rideau+Zebra', link_text: head_link %}
-            {%- else -%}
-                <h2 class="rz-h1">{{ 'products.reviews.title' | t }}</h2>
-            {%- endif -%}
-            <div class="mt-4 flex items-center{% unless home %} justify-center{% endunless %} gap-2">
+        <div class="text-center">
+            <h2 class="rz-h1">{{ 'products.reviews.title' | t }}</h2>
+            <div class="mt-4 flex items-center justify-center gap-2">
                 {%- capture review_count -%}{% render 'reviews-count' %}{%- endcapture -%}
                 {% assign review_count = review_count | strip | plus: 0 %}
                 {% assign review_label = 'products.reviews.review_count' | t: count: review_count %}
