@@ -2086,10 +2086,11 @@
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout."
     },
     "reviews": {
-      "title": "What Our Customers Say",
+      "title": "What our customers say",
       "subtitle": "Verified Google Reviews",
       "source": "Google Review",
-      "review_count": "{{ count }} reviews"
+      "review_count": "{{ count }} reviews",
+      "google_link": "Read all reviews on Google"
     },
     "modal": {
       "label": "Media gallery"
@@ -2177,7 +2178,7 @@
         "title": "Accepted Payments"
       },
       "how_to_order": {
-        "title": "3 Easy Steps. That’s It.",
+        "title": "3 easy steps. That’s it.",
         "step_label": "Step {{ step }}",
         "step_1": {
           "title": "Pick your color",
@@ -2190,16 +2191,18 @@
         "step_3": {
           "title": "We do the rest",
           "description": "We call or email you to confirm the details, then make your blinds and deliver them to your door, ready to install."
-        }
+        },
+        "line": "From picking a color to blinds at your door."
       },
       "partners": {
         "title": "We are mentioned by"
       },
       "featured_project": {
-        "overline": "Featured Project",
-        "title": "Zebra Blinds for FM 103.3 Studio",
+        "overline": "Featured project",
+        "title": "Zebra blinds for the FM 103.3 studio",
         "description": "We outfitted FM 103.3’s broadcast studios with custom zebra blinds — improving acoustics and giving the space a clean, modern look.",
-        "cta": "View Project"
+        "cta": "View Project",
+        "line": "One of our installations, start to finish."
       },
       "showcase": {
         "title": "Elevate your space with a contemporary new look.",
@@ -2293,12 +2296,30 @@
       "showcase_12": {
         "title": "Our articles on zebra blinds",
         "read_button": "Read",
-        "see_blog_button": "See the rest"
+        "see_blog_button": "See all articles",
+        "line": "Guides and projects from our team."
       },
       "showcase_13": {
         "title": "We’re passionate about transforming every space into a more beautiful and comfortable place to live.",
         "button": "Read our mission",
         "sub": "Rideau Zebra Inc."
+      },
+      "our_products": {
+        "title": "Our products",
+        "line": "Blinds and curtains made to measure. Pick a color, enter your width and see your price.",
+        "more": "More products"
+      },
+      "shop_by_room": {
+        "title": "Shop by room",
+        "line": "Start from the room. We’ll show the blinds that suit it.",
+        "count": {
+          "one": "{{ count }} blind",
+          "other": "{{ count }} blinds"
+        }
+      },
+      "why_zebra": {
+        "title": "Why zebra blinds",
+        "line": "How they work, how they look and how to look after them."
       }
     },
     "search": {
@@ -2368,7 +2389,7 @@
   "sections": {
     "orbis_partnership": {
       "overline": "Our partners",
-      "title": "We Support Orbis Canada",
+      "title": "We support Orbis Canada",
       "learn_more": "Learn more about Orbis Canada",
       "description_paragraph_1": "Orbis Canada is a global nonprofit that works with their local partners to train eye care providers, strengthen health facilities, tackle barriers to access, and support sight-saving, life-changing eye care in communities where it\u2019s often out of reach.",
       "description_paragraph_2": "1.1 billion people worldwide live with vision loss, but 90% is actually treatable or preventable. Every order you place with Rideau Zebra supports Orbis Canada\u2019s mission to create a world where everyone, everywhere can access the eye care they need to thrive.",
@@ -2378,7 +2399,8 @@
       "stat_2_value": "38,000+",
       "stat_2_label": "trainings for eye care professionals",
       "stat_3_value": "72,000+",
-      "stat_3_label": "pairs of glasses prescribed worldwide"
+      "stat_3_label": "pairs of glasses prescribed worldwide",
+      "line": "Every order you place supports Orbis Canada."
     },
     "header": {
       "top_bar_1_html": "Enjoy 5% off on your first order with code: <strong>ZEBRA5<\/strong>",
@@ -2749,7 +2771,7 @@
           "answer": "Most orders ship within a few business days, and we email you the tracking when they do. Shipping is free across Canada, except to some remote areas; orders to the U.S. ship at Canada Post rates. Local delivery in our electric vehicle is free, and so is pickup in Montreal or Longueuil, by appointment."
         }
       },
-      "title": "Frequently Asked Questions",
+      "title": "Frequently asked questions",
       "items": {
         "1": {
           "question": "How long does delivery take?",
@@ -2785,7 +2807,8 @@
           "question": "Do you offer motorized blinds?",
           "answer": "Yes. We carry motorized zebra blinds with remote control operation. They\u2019re ideal for hard-to-reach windows and smart home setups."
         }
-      }
+      },
+      "line": "The questions we hear most, answered."
     }
   },
   "item": {

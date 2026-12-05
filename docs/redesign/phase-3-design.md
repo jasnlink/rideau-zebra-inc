@@ -31,9 +31,18 @@ When they reverse something, replace its line. The dated sections below keep the
   it's ready or on its way, with tracking when it ships. "1 to 2 weeks" is gone everywhere (2026-11-29).
 
 **Home**
-- A small hero with only the headline, then the "Our blinds" grid right away (2026-11-25).
+- A small hero with only the headline, then the product section right away (2026-11-25).
 - The conversion order in "Conversion order and polish", with Shop by room after the reviews (2026-11-26).
-- One carousel per collection, in place of the shop-by-type tiles (2026-11-26).
+- "Our products" shows every frontpage product with nothing to click, stacked by kind, full width, in the carousels'
+  order: each kind has its name (rz-h2), its one line and "See all N", then its cards (square photo, colour chip,
+  1 / 2 / 3 columns). Kinds with one product share the last row. The "Shop by type" carousels are folded into it and
+  gone from the page, with their second payments band; kinds are never mixed side by side (2026-12-05; replaces "One
+  carousel per collection").
+- One heading system from "Our products" down: a section heading is `component.section-head` (rz-h1 48 / 30, a rule
+  above, left-aligned, sentence case, one grey line, an optional link on the right); a heading inside a section is
+  rz-h2 (36 / 24); items are rz-h4 (24 / 18). The photo stories sit under "Why zebra blinds". Banners (hero, video
+  banners, the brand bands, "Ready to start?") keep their own centred style (2026-12-05).
+- Product card titles are rz-h4 everywhere, so a group's name is never smaller than its cards' titles (2026-12-05).
 - Payment logos sit on the brand band, not as a loose row (2026-11-26).
 
 **Collection**
@@ -822,3 +831,23 @@ The owner wants every photo laid out on desktop, not behind a viewer to click th
 strip, and then a two-column grid, were tried and dropped. Desktop keeps the live layout: all six media (five photos
 and the video) stacked full size down the left with the theme's 8 px gap, scrolling beside the steps. Phones and
 tablets keep the swipe carousel with six thumbnails; the video's thumbnail has a play mark.
+
+## Home: "Our products" and one heading system (approved 2026-12-05)
+
+The owner asked for every product on the home page, then for "small inner sections to slightly separate them". A
+bento of mixed kinds was rejected ("unacceptable, rethink this"). What was approved, and built into
+`templates/index.liquid`:
+
+- `component.our-products`: the kinds stacked as described in the Settled list. Names and lines come from
+  `catalogue.groups.*`; leftovers in the frontpage collection fall under "More products".
+- `component.section-head` heads every section from "Our products" to the blog. The shared components take
+  `home: true` (`component.reviews`, `component.how-to-order`, `component.featured-project`, `component.faq`,
+  `component.orbis-partnership`); `sections/product-overview.liquid` switches on `request.page_type == 'index'`.
+  Product pages and the About page keep their centred headings.
+- The reviews put "Read all reviews on Google" beside the heading (the URL is still a Google search until the
+  business profile link is known). Featured project and Orbis turn their overlines into the section heading and
+  their titles into inside headings. The Orbis numbers drop to rz-h2. The blog's link moves up beside its heading.
+- New copy, in English and French: the lines under each section heading, "Our products", "Shop by room", "Why zebra
+  blinds", "Read all reviews on Google". English titles went to sentence case in the locale, so product pages read
+  "What our customers say" too. The blog's own title ("Expert Advice and Ideas for Your Space") is store data, still
+  in Title Case.

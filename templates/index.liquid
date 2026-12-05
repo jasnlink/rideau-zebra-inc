@@ -80,50 +80,11 @@
         </div>
     </div>
 
-    {%- assign homepage_collection = collections['frontpage'] -%}
-
-    {% comment %} ── Product type groups ── {% endcomment %}
-    {% render 'component.product-type-groups', products: homepage_collection.products %}
-
-    {% comment %} ── Uncategorized products ── {% endcomment %}
-    {% assign uncategorized_count = 0 %}
-    {% for product in homepage_collection.products %}
-        {% assign has_known_type = false %}
-        {% for tag in product.tags %}
-            {% if tag == 'product-type:zebra-blinds' or tag == 'product-type:curtains' or tag == 'product-type:opaque-blinds' %}
-                {% assign has_known_type = true %}
-                {% break %}
-            {% endif %}
-        {% endfor %}
-        {% unless has_known_type %}
-            {% assign uncategorized_count = uncategorized_count | plus: 1 %}
-        {% endunless %}
-    {% endfor %}
-
-    {% if uncategorized_count > 0 %}
-        <div class="rz-container rz-section-gap-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-8">
-                {% for product in homepage_collection.products %}
-                    {% assign has_known_type = false %}
-                    {% for tag in product.tags %}
-                        {% if tag == 'product-type:zebra-blinds' or tag == 'product-type:curtains' or tag == 'product-type:opaque-blinds' %}
-                            {% assign has_known_type = true %}
-                            {% break %}
-                        {% endif %}
-                    {% endfor %}
-                    {% unless has_known_type %}
-                        {% render 'product-card', product: product %}
-                    {% endunless %}
-                {% endfor %}
-            </div>
-        </div>
-    {% endif %}
+    {% comment %} ── Our products: every frontpage product, stacked by kind (approved 2026-12-05; the "Shop by type" carousels are folded in) ── {% endcomment %}
+    {% render 'component.our-products' %}
 </div>
 
-{% comment %} ── Shop by type: one carousel per collection (white band between the grey product band and the brand band) ── {% endcomment %}
-{% render 'component.collection-rows' %}
-
-{% comment %} ── 2. Payments Accepted band ── {% endcomment %}
+{% comment %} Accepted payments, right under the first prices (approved 2026-11-26) {% endcomment %}
 <div class="bg-brand-700 rz-gradient-brand">
     <div class="mx-auto py-6 lg:py-6">
         <div class="flex flex-col gap-y-2 sm:gap-y-6 lg:flex-row items-center justify-center gap-x-4">
@@ -137,13 +98,23 @@
     </div>
 </div>
 
+
+{% comment %} Reviews right after the products, on a white band, with the link to Google beside the heading (approved 2026-11-26, 2026-12-05) {% endcomment %}
+<div class="bg-surface-white rz-gradient-surface-white">
+    {% render 'component.reviews', home: true %}
+</div>
+
+<div class="bg-surface-100">
+{% render 'component.shop-by-room' %}
+</div>
+
 {% comment %} ── 3. How to order — 3-step process ── {% endcomment %}
-{% render 'component.how-to-order' %}
+{% render 'component.how-to-order', home: true %}
 
 {% comment %} ── 4. Featured project ── {% endcomment %}
 <div class="bg-surface-white">
     <div class="rz-container rz-section-gap">
-        {% render 'component.featured-project' %}
+        {% render 'component.featured-project', home: true %}
     </div>
 </div>
 
@@ -159,8 +130,7 @@
 </div>
 
 {% comment %} ── 5. FAQ section ── {% endcomment %}
-{% render 'component.reviews' %}
-{% render 'component.faq' %}
+{% render 'component.faq', home: true %}
 
 {% comment %} ── 6. Product Overview section ── {% endcomment %}
 {% section 'product-overview' %}

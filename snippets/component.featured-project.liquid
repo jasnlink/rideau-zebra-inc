@@ -1,11 +1,18 @@
 {%- comment -%}
   Featured project (the FM 103.3 studio): photo beside overline, title, text and a secondary button.
   Params: heading  'h2' (default) or 'h3' when it sits under another section title
+          home     true on the home page: the overline becomes the section heading (component.section-head) and
+                   the project name an inside heading (h3 at rz-h2)
   Usage:  {% render 'component.featured-project' %}
 {%- endcomment -%}
 {%- assign heading_tag = heading | default: 'h2' -%}
 {%- assign featured_article = articles['news/custom-zebra-blinds-installations-rideau-zebra-elevates-fm-103-3s-studios'] -%}
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+{%- if home -%}
+    {%- assign head_title = 'templates.homepage.featured_project.overline' | t -%}
+    {%- assign head_line = 'templates.homepage.featured_project.line' | t -%}
+    {% render 'component.section-head', id: 'rz-project-title', title: head_title, line: head_line %}
+{%- endif -%}
+<div class="{% if home %}mt-12 {% endif %}grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
     <div class="overflow-hidden rounded-md">
         <img
             src="{{ featured_article.image | image_url: width: 900 }}"
@@ -18,8 +25,12 @@
         />
     </div>
     <div>
-        <span class="rz-overline text-content-secondary">{{ 'templates.homepage.featured_project.overline' | t }}</span>
-        <{{ heading_tag }} class="mt-4 rz-h2">{{ 'templates.homepage.featured_project.title' | t }}</{{ heading_tag }}>
+        {%- if home -%}
+            <h3 class="rz-h2">{{ 'templates.homepage.featured_project.title' | t }}</h3>
+        {%- else -%}
+            <span class="rz-overline text-content-secondary">{{ 'templates.homepage.featured_project.overline' | t }}</span>
+            <{{ heading_tag }} class="mt-4 rz-h2">{{ 'templates.homepage.featured_project.title' | t }}</{{ heading_tag }}>
+        {%- endif -%}
         <p class="mt-6 text-content-secondary leading-relaxed">{{ 'templates.homepage.featured_project.description' | t }}</p>
         <a href="{{ featured_article.url }}" class="inline-block mt-8 rz-btn-md rz-btn-secondary" title="{{ featured_article.title }}">{{ 'templates.homepage.featured_project.cta' | t }}</a>
     </div>

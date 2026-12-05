@@ -5,6 +5,8 @@
 
   Parameters:
     blinds (boolean) — include blinds-specific FAQ items after the general ones
+    home (boolean) — the home page's section heading (component.section-head: left, with a rule and one line); the
+                     questions line up under it instead of sitting centred
     item (boolean) — item pages (templates/product.item.liquid): the general group only, with the delivery
                      question answered for items (components.faq.item.delivery: ships in days, not made to measure)
 
@@ -16,8 +18,14 @@
 
 <div class="bg-surface-white rz-gradient-surface-white">
     <div class="rz-container rz-section-gap text-content">
-        <h2 class="rz-h1 text-center">{{ 'components.faq.title' | t }}</h2>
-        <div class="mt-16 lg:mt-20 max-w-3xl mx-auto">
+        {%- if home -%}
+            {%- assign head_title = 'components.faq.title' | t -%}
+            {%- assign head_line = 'components.faq.line' | t -%}
+            {% render 'component.section-head', id: 'rz-faq-title', title: head_title, line: head_line %}
+        {%- else -%}
+            <h2 class="rz-h1 text-center">{{ 'components.faq.title' | t }}</h2>
+        {%- endif -%}
+        <div class="{% if home %}mt-12 max-w-3xl{% else %}mt-16 lg:mt-20 max-w-3xl mx-auto{% endif %}">
             {%- assign faq_groups = 'items' -%}
             {%- if blinds and item != true -%}{%- assign faq_groups = 'items,blinds' -%}{%- endif -%}
             {%- assign faq_groups = faq_groups | split: ',' -%}

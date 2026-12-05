@@ -1,0 +1,54 @@
+{%- comment -%}
+  The colour chip on a product card's photo (approved 2026-11-26, docs/redesign/phase-3-design.md "Colour chip on every
+  product card"): bottom-left, a white chip with a 28 px square of the fabric (a content-tertiary edge, so whites
+  stand out from the chip) and the colour name. aria-hidden: the title already names the colour.
+  The name is the end of the title after " - ", so it matches the product's own name in both languages. The fabric is
+  the store's swatch image when the colour fields belong to this colour; otherwise the product's own close-up of the
+  fabric (three products carry Snow White's fields under another name; three have none).
+  Params: product, dot (true: only the fabric, as a round dot, for the collection covers)
+{%- endcomment -%}
+{%- liquid
+  assign chip_name = ''
+  assign parts = product.title | split: ' - '
+  if parts.size > 1
+    assign chip_name = parts.last | strip
+  elsif product.handle contains 'silken-white'
+    if request.locale.iso_code == 'fr'
+      assign chip_name = 'Blanc soyeux'
+    else
+      assign chip_name = 'Silken White'
+    endif
+  endif
+
+  assign fields_match = false
+  assign ck = product.metafields.custom.color_key_name.value
+  if ck != blank
+    assign ck_key = 'products.product.cordless_zebra_blinds.color_selector.options.' | append: ck
+    assign ck_name = ck_key | t | downcase
+    assign chip_dc = chip_name | downcase
+    if ck_name == chip_dc
+      assign fields_match = true
+    endif
+  endif
+
+  if fields_match and product.metafields.custom_filters.texture != blank
+    assign fabric = product.metafields.custom_filters.texture | image_url: width: 64, height: 64, crop: 'center'
+  else
+    assign close_up = 0
+    if product.handle contains 'silver-birch'
+      assign close_up = 2
+    elsif product.handle contains 'simply-white'
+      assign close_up = 3
+    elsif product.handle contains 'swan-white'
+      assign close_up = 4
+    elsif product.handle contains 'dove-white'
+      assign close_up = 3
+    endif
+    assign fabric = product.images[close_up] | default: product.featured_image | image_url: width: 64, height: 64, crop: 'center'
+  endif
+-%}
+{%- if dot -%}
+<span class="block h-5 w-5 rounded-full ring-2 ring-surface-white/80" style="background: url('{{ fabric }}') center / cover no-repeat, #e7e5e3"></span>
+{%- elsif chip_name != blank -%}
+<span class="pointer-events-none absolute left-3 bottom-3 inline-flex items-center gap-2 rounded-md bg-surface-white/[0.92] py-1.5 pl-1.5 pr-3 text-sm font-medium leading-tight text-content shadow-sm" aria-hidden="true"><span class="block h-7 w-7 shrink-0 rounded border border-content-tertiary" style="background: url('{{ fabric }}') center / cover no-repeat, #e7e5e3"></span>{{ chip_name }}</span>
+{%- endif -%}

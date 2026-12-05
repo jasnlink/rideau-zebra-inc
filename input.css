@@ -611,6 +611,10 @@
         padding-right: calc(50vw - 50%);
         scroll-padding-inline: 0;
     }
+    /* The arrows and bar carry `hidden` when the row fits; their `flex` class would otherwise show them anyway */
+    [data-rz-row-controls][hidden] {
+        display: none;
+    }
     .rz-row-slide {
         @apply w-[80%] sm:w-[300px] lg:w-[376px] shrink-0;
     }

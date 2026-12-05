@@ -1965,6 +1965,12 @@ html[data-units="in"] .u-cm {
   scroll-padding-inline: 0;
 }
 
+/* The arrows and bar carry `hidden` when the row fits; their `flex` class would otherwise show them anyway */
+
+[data-rz-row-controls][hidden] {
+  display: none;
+}
+
 .rz-row-slide {
   width: 80%;
   flex-shrink: 0;
@@ -2107,6 +2113,10 @@ html[data-units="in"] .u-cm {
   bottom: 0px;
 }
 
+.bottom-3 {
+  bottom: 0.75rem;
+}
+
 .bottom-full {
   bottom: 100%;
 }
@@ -2129,6 +2139,10 @@ html[data-units="in"] .u-cm {
 
 .left-1\/2 {
   left: 50%;
+}
+
+.left-3 {
+  left: 0.75rem;
 }
 
 .left-4 {
@@ -2392,6 +2406,10 @@ html[data-units="in"] .u-cm {
 
 .mb-10 {
   margin-bottom: 2.5rem;
+}
+
+.mb-12 {
+  margin-bottom: 3rem;
 }
 
 .mb-16 {
@@ -2682,6 +2700,10 @@ html[data-units="in"] .u-cm {
 
 .aspect-\[4\/3\] {
   aspect-ratio: 4/3;
+}
+
+.aspect-\[4\/5\] {
+  aspect-ratio: 4/5;
 }
 
 .aspect-\[6\/5\] {
@@ -3896,6 +3918,10 @@ html[data-units="in"] .u-cm {
   row-gap: 3rem;
 }
 
+.gap-y-16 {
+  row-gap: 4rem;
+}
+
 .gap-y-2 {
   row-gap: 0.5rem;
 }
@@ -4614,6 +4640,10 @@ html[data-units="in"] .u-cm {
   background-color: rgb(255 255 255 / 0.85);
 }
 
+.bg-surface-white\/\[0\.92\] {
+  background-color: rgb(255 255 255 / 0.92);
+}
+
 .bg-transparent {
   background-color: transparent;
 }
@@ -4680,6 +4710,10 @@ html[data-units="in"] .u-cm {
   --tw-gradient-from-position: 35%;
 }
 
+.from-40\% {
+  --tw-gradient-from-position: 40%;
+}
+
 .via-content\/40 {
   --tw-gradient-to: rgb(28 25 23 / 0)  var(--tw-gradient-to-position);
   --tw-gradient-stops: var(--tw-gradient-from), rgb(28 25 23 / 0.4) var(--tw-gradient-via-position), var(--tw-gradient-to);
@@ -4687,6 +4721,10 @@ html[data-units="in"] .u-cm {
 
 .to-brand-700\/90 {
   --tw-gradient-to: rgb(67 56 202 / 0.9) var(--tw-gradient-to-position);
+}
+
+.to-content\/70 {
+  --tw-gradient-to: rgb(28 25 23 / 0.7) var(--tw-gradient-to-position);
 }
 
 .to-content\/75 {
@@ -4833,6 +4871,16 @@ html[data-units="in"] .u-cm {
 .object-scale-down {
   -o-object-fit: scale-down;
      object-fit: scale-down;
+}
+
+.object-center {
+  -o-object-position: center;
+     object-position: center;
+}
+
+.object-right {
+  -o-object-position: right;
+     object-position: right;
 }
 
 .\!p-0 {
@@ -5093,6 +5141,10 @@ html[data-units="in"] .u-cm {
 
 .pl-1 {
   padding-left: 0.25rem;
+}
+
+.pl-1\.5 {
+  padding-left: 0.375rem;
 }
 
 .pl-2 {
@@ -7025,6 +7077,10 @@ html[data-rz-drawer-open] shopify-chat {
     grid-column: span 2 / span 2;
   }
 
+  .sm\:row-span-2 {
+    grid-row: span 2 / span 2;
+  }
+
   .sm\:-mx-8 {
     margin-left: -2rem;
     margin-right: -2rem;
@@ -7118,6 +7174,10 @@ html[data-rz-drawer-open] shopify-chat {
 
   .sm\:grid-cols-\[minmax\(0\2c 1\.1fr\)_minmax\(0\2c 1fr\)\] {
     grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  }
+
+  .sm\:grid-rows-subgrid {
+    grid-template-rows: subgrid;
   }
 
   .sm\:flex-row {
@@ -7384,6 +7444,10 @@ html[data-rz-drawer-open] shopify-chat {
     margin-top: -0.25rem;
   }
 
+  .lg\:mb-16 {
+    margin-bottom: 4rem;
+  }
+
   .lg\:ml-auto {
     margin-left: auto;
   }
@@ -7615,6 +7679,10 @@ html[data-rz-drawer-open] shopify-chat {
     row-gap: 0px;
   }
 
+  .lg\:gap-y-24 {
+    row-gap: 6rem;
+  }
+
   .lg\:gap-y-4 {
     row-gap: 1rem;
   }
@@ -7625,6 +7693,10 @@ html[data-rz-drawer-open] shopify-chat {
 
   .lg\:whitespace-nowrap {
     white-space: nowrap;
+  }
+
+  .lg\:p-4 {
+    padding: 1rem;
   }
 
   .lg\:px-0 {
@@ -7681,6 +7753,10 @@ html[data-rz-drawer-open] shopify-chat {
     padding-top: 2.5rem;
   }
 
+  .lg\:pt-12 {
+    padding-top: 3rem;
+  }
+
   .lg\:pt-24 {
     padding-top: 6rem;
   }
@@ -7699,6 +7775,11 @@ html[data-rz-drawer-open] shopify-chat {
 
   .lg\:text-left {
     text-align: left;
+  }
+
+  .lg\:text-2xl {
+    font-size: 1.5rem;
+    line-height: 2rem;
   }
 
   .lg\:text-3xl {
@@ -7832,4 +7913,21 @@ html[data-rz-drawer-open] shopify-chat {
 
 .\[\&_iframe\]\:opacity-0 iframe {
   opacity: 0;
+}
+
+.\[\&_img\]\:h-full img {
+  height: 100%;
+}
+
+.\[\&_img\]\:object-cover img {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.\[\&_picture\]\:block picture {
+  display: block;
+}
+
+.\[\&_picture\]\:h-full picture {
+  height: 100%;
 }

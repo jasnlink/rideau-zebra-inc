@@ -48,8 +48,8 @@
     }
 </script>
 <div>
-    <a href="{{ product.url }}" data-rz-product-hover="{{ product.handle }}" class="block rounded-md overflow-hidden">
-        <div class="bg-surface-200 transition-[height] duration-200 ease-in-out" data-rz-product-container="{{ product.handle }}">
+    <a href="{{ product.url }}" data-rz-product-hover="{{ product.handle }}" class="relative block rounded-md overflow-hidden">
+        <div class="bg-surface-200 transition-[height] duration-200 ease-in-out{% if square %} aspect-square overflow-hidden [&_img]:h-full [&_img]:object-cover [&_picture]:block [&_picture]:h-full{% endif %}" data-rz-product-container="{{ product.handle }}">
             <picture data-rz-product-primary="{{ product.handle }}">
                 <source srcset="{{ product.featured_image | image_url: width: 800 }}" media="(min-width:1536px)" />
                 <source srcset="{{ product.featured_image | image_url: width: 800 }}" media="(min-width:1280px)" />
@@ -71,11 +71,12 @@
                 </picture>
             {% endif %}
         </div>
+        {%- if chip -%}{% render 'rz-colour-chip', product: product %}{%- endif -%}
     </a>
     <div class="pt-4 pb-5">
         <div>
             <a href="{{ product.url }}" class="block">
-                <span class="rz-h3 mt-4">{{ product.title }}</span>
+                <span class="rz-h4 mt-4">{{ product.title }}</span>
             </a>
         </div>
         <div class="mt-1.5">

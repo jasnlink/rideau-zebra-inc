@@ -1,0 +1,17 @@
+{%- comment -%}
+  The home page's section heading (tier 1 of its heading system, approved 2026-12-05: section rz-h1 48 / 30, inside
+  a section rz-h2 36 / 24, items rz-h4 24 / 18; banners keep their own style). A rule above, the title on the left in
+  sentence case, one grey line saying what the section is for, and an optional link on the right.
+  Params: id, title, line (optional), link_url and link_text (optional), class (optional, on the wrapper)
+{%- endcomment -%}
+<div class="border-t border-content-tertiary pt-10 lg:pt-12 {{ class }}">
+    <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div class="min-w-0">
+            <h2 id="{{ id }}" class="rz-h1">{{ title }}</h2>
+            {%- if line != blank -%}<p class="mt-3 text-lg text-content-secondary leading-relaxed max-w-3xl">{{ line }}</p>{%- endif -%}
+        </div>
+        {%- if link_url != blank -%}
+            <a href="{{ link_url }}" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ link_text }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}</a>
+        {%- endif -%}
+    </div>
+</div>

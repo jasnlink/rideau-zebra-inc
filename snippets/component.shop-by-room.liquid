@@ -1,0 +1,50 @@
+{%- comment -%}
+  "Shop by room" as approved (2026-11-26, canvas Main): the four room collections
+  as photo tiles (photo, dark gradient, serif name, "N blinds" with an arrow), right after the reviews (the carousels it came before are folded into
+  "Our products", 2026-12-05). Four across on desktop, two by two on phones. Same rooms and names as the shop menu
+  (rz-shop-menu-groups); the photos are the canvas's: the Slumber White bedroom, the theme's wide living room, the Snow
+  White home office and the theme's zebra over a glass door (the room collections have no image of their own).
+{%- endcomment -%}
+{%- liquid
+  assign room_handles = 'bedroom-blinds,living-room-blinds,home-office-blinds,patio-door-blinds' | split: ','
+  assign room_ids = 'bedroom,living,office,patio' | split: ','
+-%}
+<section class="rz-container pt-16 lg:pt-24" aria-labelledby="rooms-title">
+    {%- assign head_title = 'templates.homepage.shop_by_room.title' | t -%}
+    {%- assign head_line = 'templates.homepage.shop_by_room.line' | t -%}
+    {% render 'component.section-head', id: 'rooms-title', title: head_title, line: head_line %}
+    <ul class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-4 list-none">
+        {%- for id in room_ids -%}
+            {%- assign c = collections[room_handles[forloop.index0]] -%}
+            {%- if c == blank or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
+            {%- assign label_key = 'catalogue.rooms.' | append: id | append: '.label' -%}
+            {%- liquid
+              assign img = nil
+              assign asset_img = nil
+              assign pos = 'object-center'
+              case id
+                when 'bedroom'
+                  assign img = all_products['cordless-blackout-zebra-blinds-for-bedroom-swan-white'].featured_image
+                when 'living'
+                  assign asset_img = 'product-showcase-wide-3.jpg'
+                  assign pos = 'object-right'
+                when 'office'
+                  assign img = all_products['cordless-window-zebra-blinds-white'].featured_image
+                when 'patio'
+                  assign asset_img = 'product-showcase-1.jpg'
+              endcase
+              if img == nil and asset_img == nil
+                assign img = c.image | default: c.products.first.featured_image
+              endif
+            -%}
+            <li>
+                <a href="{{ c.url }}" class="group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-md bg-content-secondary p-3 lg:p-4 text-content-inverse no-underline">
+                    {%- if asset_img -%}<img src="{{ asset_img | asset_img_url: '900x' }}" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover {{ pos }} transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none">{%- elsif img -%}{{ img | image_url: width: 600 | image_tag: alt: '', loading: 'lazy', widths: '300, 450, 600', sizes: '(min-width: 1024px) 300px, 50vw', class: 'absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none' }}{%- endif -%}
+                    <span class="absolute inset-0 bg-gradient-to-b from-transparent from-40% to-content/70" aria-hidden="true"></span>
+                    <span class="relative font-serif font-bold text-xl lg:text-2xl leading-tight">{{ label_key | t }}</span>
+                    <span class="relative mt-0.5 inline-flex items-center gap-1.5 text-[13px]">{{ 'templates.homepage.shop_by_room.count' | t: count: c.products_count }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}</span>
+                </a>
+            </li>
+        {%- endfor -%}
+    </ul>
+</section>

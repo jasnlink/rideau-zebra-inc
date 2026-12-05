@@ -1,0 +1,138 @@
+{%- comment -%}
+  "Our products": the home page's one product section (approved 2026-12-05). Every frontpage product (the owner
+  asked for all of them, the curtain and the camping chair included), by kind, with nothing to click to see them.
+
+  The approved grid ("Our blinds", 2026-11-26, docs/redesign/phase-3-design.md) and the "Shop by type" carousels are
+  folded into it (owner, 2026-12-05): each kind is stacked full width in the carousels' order, with the carousel
+  row's heading (its name at rz-h2, its one line, "See all N"), then its products as the approved card (square photo,
+  colour chip), 1 / 2 / 3 columns. Kinds with a single product share one row at the end, each with its own heading
+  (a CSS subgrid lines their cards up). The section heading is the home page's (rz-h1 plus one line).
+{%- endcomment -%}
+{%- liquid
+  assign order = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains,outdoor,frontpage' | split: ','
+  assign front = collections['frontpage'].products | map: 'handle' | join: ','
+  assign front = ',' | append: front | append: ','
+  assign tok_n = '{n' | append: '}'
+
+  comment
+    Pass 1: which frontpage products each kind shows (a product shows once, in its first kind), as "handle#,a,b,|…"
+  endcomment
+  assign done = ','
+  assign plan = ''
+  assign singles = 0
+  for h in order
+    assign mine = ','
+    assign n = 0
+    for product in collections[h].products
+      assign key = ',' | append: product.handle | append: ','
+      unless front contains key
+        continue
+      endunless
+      if done contains key
+        continue
+      endif
+      assign done = done | append: product.handle | append: ','
+      assign mine = mine | append: product.handle | append: ','
+      assign n = n | plus: 1
+    endfor
+    if n > 0
+      assign plan = plan | append: h | append: '#' | append: mine | append: '|'
+      if n == 1
+        assign singles = singles | plus: 1
+      endif
+    endif
+  endfor
+  assign groups = plan | split: '|'
+  assign shown = 0
+-%}
+<section id="blinds" class="rz-container rz-section-gap-sm" aria-labelledby="our-blinds-title">
+    {%- assign head_title = 'templates.homepage.our_products.title' | t -%}
+    {%- assign head_line = 'templates.homepage.our_products.line' | t -%}
+    {% render 'component.section-head', id: 'our-blinds-title', title: head_title, line: head_line %}
+
+    <div class="mt-12 flex flex-col gap-16 lg:gap-24">
+        {%- comment -%} Kinds with two or more products, each full width {%- endcomment -%}
+        {%- for g in groups -%}
+            {%- liquid
+              assign parts = g | split: '#'
+              assign h = parts[0]
+              assign mine = parts[1]
+              assign n = mine | remove_first: ',' | split: ',' | size
+              if n < 2
+                continue
+              endif
+              assign c = collections[h]
+              assign name = 'catalogue.groups.' | append: h | append: '.name' | t
+              assign line = 'catalogue.groups.' | append: h | append: '.line' | t
+            -%}
+            <div role="group" aria-labelledby="ours-{{ h }}">
+                <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+                    <div class="min-w-0">
+                        <h3 id="ours-{{ h }}" class="rz-h2">{{ name }}</h3>
+                        <p class="mt-2 text-lg text-content-secondary leading-relaxed">{{ line }}</p>
+                    </div>
+                    <a href="{{ c.url }}" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'templates.homepage.shop_by_type.see_all' | t | replace: tok_n, c.products_count }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}</a>
+                </div>
+                <ul class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 list-none">
+                    {%- for product in c.products -%}
+                        {%- liquid
+                          assign key = ',' | append: product.handle | append: ','
+                          unless mine contains key
+                            continue
+                          endunless
+                          assign shown = shown | plus: 1
+                        -%}
+                        <li>{% if shown <= 3 %}{% render 'product-card', product: product, chip: true, square: true, eager: true %}{% else %}{% render 'product-card', product: product, chip: true, square: true %}{% endif %}</li>
+                    {%- endfor -%}
+                </ul>
+            </div>
+        {%- endfor -%}
+
+        {%- comment -%} Kinds with one product share a row; each column is a subgrid (heading row, card row) {%- endcomment -%}
+        {%- if singles > 0 -%}
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-16 lg:gap-y-24">
+                {%- for g in groups -%}
+                    {%- liquid
+                      assign parts = g | split: '#'
+                      assign h = parts[0]
+                      assign mine = parts[1]
+                      assign n = mine | remove_first: ',' | split: ',' | size
+                      if n != 1
+                        continue
+                      endif
+                      if h == 'frontpage'
+                        assign c = nil
+                        assign name = 'templates.homepage.our_products.more' | t
+                        assign line = ''
+                      else
+                        assign c = collections[h]
+                        assign name = 'catalogue.groups.' | append: h | append: '.name' | t
+                        assign line = 'catalogue.groups.' | append: h | append: '.line' | t
+                      endif
+                    -%}
+                    <div class="sm:grid sm:grid-rows-subgrid sm:row-span-2 gap-y-8 min-w-0" role="group" aria-labelledby="ours-{{ h }}">
+                        <div>
+                            <h3 id="ours-{{ h }}" class="rz-h2 text-balance">{{ name }}</h3>
+                            {%- if line != blank -%}<p class="mt-2 text-lg text-content-secondary leading-relaxed">{{ line }}</p>{%- endif -%}
+                            {%- if c and c.products_count > 1 -%}
+                                <a href="{{ c.url }}" class="mt-3 rz-link font-semibold inline-flex items-center gap-1.5">{{ 'templates.homepage.shop_by_type.see_all' | t | replace: tok_n, c.products_count }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0' %}</a>
+                            {%- endif -%}
+                        </div>
+                        <ul class="mt-8 sm:mt-0 list-none">
+                            {%- for product in collections[h].products -%}
+                                {%- liquid
+                                  assign key = ',' | append: product.handle | append: ','
+                                  unless mine contains key
+                                    continue
+                                  endunless
+                                  assign shown = shown | plus: 1
+                                -%}
+                                <li>{% render 'product-card', product: product, chip: true, square: true %}</li>
+                            {%- endfor -%}
+                        </ul>
+                    </div>
+                {%- endfor -%}
+            </div>
+        {%- endif -%}
+    </div>
+</section>

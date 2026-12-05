@@ -2091,7 +2091,8 @@
       "title": "Ce que disent nos clients",
       "subtitle": "Avis Google vérifiés",
       "source": "Avis Google",
-      "review_count": "{{ count }} avis"
+      "review_count": "{{ count }} avis",
+      "google_link": "Lire tous les avis sur Google"
     },
     "modal": {
       "label": "Galerie multimédia"
@@ -2195,7 +2196,8 @@
         "step_3": {
           "title": "On s’occupe du reste",
           "description": "On vous appelle ou on vous écrit pour confirmer les détails, puis on fabrique vos stores et on les livre chez vous, prêts à installer."
-        }
+        },
+        "line": "Du choix de la couleur jusqu’aux stores livrés à votre porte."
       },
       "partners": {
         "title": "Ils parlent de nous"
@@ -2204,7 +2206,8 @@
         "overline": "Projet en vedette",
         "title": "Stores zébrés pour le studio FM 103.3",
         "description": "Nous avons équipé les studios de FM 103.3 de stores zébrés sur mesure. Ils améliorent l’acoustique et donnent aux lieux une allure moderne et épurée.",
-        "cta": "Voir le projet"
+        "cta": "Voir le projet",
+        "line": "Une de nos installations, du début à la fin."
       },
       "showcase": {
         "title": "Rehaussez votre espace avec une allure contemporaine.",
@@ -2298,12 +2301,30 @@
       "showcase_12": {
         "title": "Nos articles sur les stores zébrés",
         "read_button": "Lire",
-        "see_blog_button": "Voir tous les articles"
+        "see_blog_button": "Voir tous les articles",
+        "line": "Des guides et des projets de notre équipe."
       },
       "showcase_13": {
         "title": "Notre passion\u00a0: rendre chaque pièce plus belle et plus confortable à vivre.",
         "button": "Lire notre mission",
         "sub": "Rideau Zebra Inc."
+      },
+      "our_products": {
+        "title": "Nos produits",
+        "line": "Des stores et des rideaux sur mesure. Choisissez une couleur, inscrivez votre largeur et voyez votre prix.",
+        "more": "Autres produits"
+      },
+      "shop_by_room": {
+        "title": "Choisir par pièce",
+        "line": "Partez de la pièce. On vous montre les stores qui lui conviennent.",
+        "count": {
+          "one": "{{ count }} store",
+          "other": "{{ count }} stores"
+        }
+      },
+      "why_zebra": {
+        "title": "Pourquoi des stores zébrés",
+        "line": "Leur fonctionnement, leur allure et leur entretien."
       }
     },
     "search": {
@@ -2385,7 +2406,8 @@
       "stat_2_value": "38\u00a0000+",
       "stat_2_label": "formations de professionnels des soins oculaires",
       "stat_3_value": "72\u00a0000+",
-      "stat_3_label": "paires de lunettes prescrites dans le monde"
+      "stat_3_label": "paires de lunettes prescrites dans le monde",
+      "line": "Chacune de vos commandes soutient Orbis Canada."
     },
     "header": {
       "top_bar_1_html": "Profitez de 5\u00a0% de rabais sur votre première commande avec le code\u00a0: <strong>ZEBRA5</strong>",
@@ -2792,7 +2814,8 @@
           "question": "Offrez-vous des stores motorisés?",
           "answer": "Oui. Nous offrons des stores zébrés motorisés avec télécommande. Ils sont idéaux pour les fenêtres difficiles d’accès et les maisons intelligentes."
         }
-      }
+      },
+      "line": "Les réponses aux questions qu’on nous pose le plus souvent."
     }
   },
   "item": {
