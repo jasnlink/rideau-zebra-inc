@@ -25,6 +25,8 @@ When they reverse something, replace its line. The dated sections below keep the
 - Every product photo that opens a blind switches to the blind's second photo (open/closed) on hover: product cards,
   the compare cards and the other-colour tiles. No zoom on top of it (owner, 2026-12-05).
 - The shop menu slides down as it opens and lifts away as it closes (2026-12-05).
+- Measuring panel: on phones and tablets the next-step bar floats at the bottom the whole time; on desktop the button
+  follows the screen's last line instead of sitting at the bottom of the window (owner, 2026-12-05).
 - The footer carries the site's structure: Shop, By room and What you need, Help, Advice (the blog's guides), Company
   and Policies, with the phone, email and showroom line above them (owner, 2026-12-05: "all 3 and any other thing").
 - Header: "Catalog" opens the shop menu, with by room, by need and the collections (2026-11-26).
@@ -952,3 +954,15 @@ unchanged.
   Any page, collection, article or product that doesn't exist is left out. Footer links stay plain, without arrows, as
   before. Not added: an order lookup (the store has no customer accounts), the showroom addresses (Longueuil's isn't on
   the site), an accessories link (the collection is empty), a warranty page (the warranty lives in the Terms).
+
+### Measuring panel: the next step, floating on phones, under the form on desktop (2026-12-05)
+
+- `snippets/rz-measure-drawer.liquid`: the foot (`data-measure-foot`) now sits inside the scrolling area
+  (`data-measure-body`), after the screen's column. Below 1024 px it is `sticky bottom-0`, frosted white with an
+  upward shadow like the product page's bar, and the screen scrolls under it (`scroll-pb-28` keeps a focused field
+  clear of it); a short screen still has it at the bottom, as the column grows to fill the panel. From 1024 px it is in
+  the flow, 32 px under the screen's last line, with room below.
+- Guided steps (room at the top, width, height) keep their Next under the answer on desktop, as before.
+- Checked at 1440 × 900 and 375 × 667 on every screen: start, inside or outside, the three guided steps, which window,
+  done, the pros' gate and "Enter your measurements". The reviewer's "blank step" was Shopify's preview bar covering the
+  button on the preview link; shoppers never see that bar.

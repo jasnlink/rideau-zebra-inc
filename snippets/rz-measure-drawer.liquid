@@ -21,8 +21,16 @@
                 <p data-measure-window class="mt-4 text-xs font-semibold tracking-widest uppercase text-brand-600 empty:hidden"></p>
             </div>
         </div>
-        <div data-measure-body class="grow overflow-y-auto px-4 sm:px-8 pt-3 pb-6"><div data-measure-col class="mx-auto w-full"></div></div>
-        <div data-measure-foot class="shrink-0 px-4 sm:px-8 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] border-t border-content/10"><div data-measure-foot-col class="mx-auto w-full"></div></div>
+        {%- comment -%}
+          The screen, then its next step (owner, 2026-12-05). The foot sits inside the scrolling area: on phones and tablets
+          it floats at the bottom of the panel the whole time (sticky, frosted, like the product page's bar), with the
+          screen scrolling under it; on desktop it follows the screen's last line, so the button is right under the form
+          rather than at the bottom of a tall window. Guided steps show their Next under the answer on desktop instead.
+        {%- endcomment -%}
+        <div data-measure-body class="grow overflow-y-auto flex flex-col lg:block scroll-pb-28 lg:scroll-pb-0">
+            <div class="grow px-4 sm:px-8 pt-3 pb-6"><div data-measure-col class="mx-auto w-full"></div></div>
+            <div data-measure-foot class="sticky bottom-0 z-10 px-4 sm:px-8 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] border-t border-content-light bg-surface-white/95 backdrop-blur shadow-[0_-8px_16px_-12px_rgba(28,25,23,0.35)] lg:static lg:z-auto lg:border-0 lg:bg-transparent lg:backdrop-blur-none lg:shadow-none lg:pt-2 lg:pb-16"><div data-measure-foot-col class="mx-auto w-full"></div></div>
+        </div>
     </div>
 {% endcapture %}
 {%- assign measure_label = 'measure.ready.title' | t -%}
