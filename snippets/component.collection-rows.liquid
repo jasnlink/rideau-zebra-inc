@@ -1,31 +1,33 @@
 {%- comment -%}
-  The home page's "Shop by type": one row per collection (approved 2026-11-26, docs/redesign/phase-3-design.md).
-  Each row: the collection's name and "See all N", then a cover slide (its photo, colour dots, one-line purpose and
-  "From" price) and its products as the usual product cards. The track is CSS scroll-snap, so it swipes and scrolls
-  with the keyboard on its own; src/js/rz-ui/collection-rows.js adds the arrows and the progress bar, and hides them
-  when a row fits. The collections are the catalogue's; one with no products gets no row.
+  The home page's "Shop by need": one carousel per need, the catalogue's five (approved 2026-11-26 as one row per
+  collection; folded into "Our products" 2026-12-05; back by need, owner 2026-12-05: "just another angle to sell our
+  products"). Each row: the need's name (catalogue.needs.*.label) and "See all N", then a cover slide (its photo,
+  colour dots, the need's hint and the "From" price) and its products as the usual product cards. The track is CSS
+  scroll-snap, so it swipes and scrolls with the keyboard on its own; src/js/rz-ui/collection-rows.js adds the arrows
+  and the progress bar, and hides them when a row fits. A need collection with no products gets no row.
   Usage: {% render 'component.collection-rows' %}
 {%- endcomment -%}
 {%- liquid
-  assign row_handles = 'zebra-blinds-light-filtering,zebra-blinds-motorized,zebra-blinds-blackout,roller-shades-blackout,zebra-blinds-premium,curtains' | split: ','
+  assign need_ids = 'sleep,privacy,reach,bright,budget' | split: ','
+  assign row_handles = 'blackout-blinds,daylight-privacy-blinds,zebra-blinds-motorized,bright-airy-rooms,blinds-under-150' | split: ','
   assign tok_n = '{n' | append: '}'
   assign tok_name = '{name' | append: '}'
   assign tok_price = '{price' | append: '}'
+  assign head_title = 'templates.homepage.shop_by_need.title' | t
+  assign head_line = 'templates.homepage.shop_by_need.line' | t
 -%}
-<section class="bg-surface-white overflow-x-clip" aria-labelledby="shop-by-type">
-    <div class="rz-container rz-section-gap">
-        <div class="border-t border-content-tertiary pt-8">
-            <h2 id="shop-by-type" class="rz-overline text-content-secondary">{{ 'templates.homepage.shop_by_type.title' | t }}</h2>
-            <p class="mt-2 text-content-secondary leading-relaxed max-w-xl">{{ 'templates.homepage.shop_by_type.line' | t }}</p>
-        </div>
+<section class="overflow-x-clip" aria-labelledby="needs-title">
+    <div class="rz-container pt-16 lg:pt-24">
+        {% render 'component.section-head', id: 'needs-title', title: head_title, line: head_line %}
 
         <div class="mt-12 flex flex-col gap-16 lg:gap-24">
             {%- for h in row_handles -%}
+                {%- assign need = need_ids[forloop.index0] -%}
                 {%- assign c = collections[h] -%}
                 {%- if c == blank or c.products_count == 0 -%}{%- continue -%}{%- endif -%}
                 {%- liquid
-                  assign name = 'catalogue.groups.' | append: h | append: '.name' | t
-                  assign line = 'catalogue.groups.' | append: h | append: '.line' | t
+                  assign name = 'catalogue.needs.' | append: need | append: '.label' | t
+                  assign line = 'catalogue.needs.' | append: need | append: '.hint' | t
                   assign cover = c.image | default: c.products.first.featured_image
                   assign from_cents = nil
                   for p in c.products limit: 50
@@ -69,7 +71,7 @@
                             </a>
                         </li>
                         {%- for p in c.products limit: 12 -%}
-                            <li data-rz-row-slide class="rz-row-slide snap-start">{% render 'product-card', product: p %}</li>
+                            <li data-rz-row-slide class="rz-row-slide snap-start">{% render 'product-card', product: p, chip: true, square: true %}</li>
                         {%- endfor -%}
                     </ul>
 

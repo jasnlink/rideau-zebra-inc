@@ -2085,7 +2085,10 @@
       "include_taxes": "Taxes incluses.",
       "shipping_policy_html": "<a href=\"{{ link }}\">Frais d’expédition</a> calculés au paiement.",
       "choose_options": "Choisir des options",
-      "choose_product_options": "Choisir des options pour {{ product_name }}"
+      "choose_product_options": "Choisir des options pour {{ product_name }}",
+      "calendar_loading": "Chargement du calendrier…",
+      "calendar_failed": "Le calendrier ne s’est pas chargé ici.",
+      "calendar_open": "Ouvrir le calendrier dans un nouvel onglet"
     },
     "reviews": {
       "title": "Ce que disent nos clients",
@@ -2325,6 +2328,10 @@
       "why_zebra": {
         "title": "Pourquoi des stores zébrés",
         "line": "Leur fonctionnement, leur allure et leur entretien."
+      },
+      "shop_by_need": {
+        "title": "Choisir par besoin",
+        "line": "Partez de ce que la fenêtre demande. On vous montre les stores qui y répondent."
       }
     },
     "search": {

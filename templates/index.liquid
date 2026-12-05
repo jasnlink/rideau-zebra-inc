@@ -105,11 +105,13 @@
 </div>
 
 <div class="bg-surface-100">
+{% comment %} Shop by need: one carousel per need, the catalogue's five (back 2026-12-05, by need rather than by type) {% endcomment %}
+{% render 'component.collection-rows' %}
 {% render 'component.shop-by-room' %}
 </div>
 
 {% comment %} ── 3. How to order — 3-step process ── {% endcomment %}
-{% render 'component.how-to-order', home: true %}
+{% render 'component.how-to-order', home: true, after: true %}
 
 {% comment %} ── 4. Featured project ── {% endcomment %}
 <div class="bg-surface-white">

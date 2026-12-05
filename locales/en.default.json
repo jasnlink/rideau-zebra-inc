@@ -2083,7 +2083,10 @@
       "xr_button": "View in your space",
       "xr_button_label": "View in your space, loads item in augmented reality window",
       "include_taxes": "Tax included.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout."
+      "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "calendar_loading": "Loading the calendar…",
+      "calendar_failed": "The calendar didn’t load here.",
+      "calendar_open": "Open the calendar in a new tab"
     },
     "reviews": {
       "title": "What our customers say",
@@ -2320,6 +2323,10 @@
       "why_zebra": {
         "title": "Why zebra blinds",
         "line": "How they work, how they look and how to look after them."
+      },
+      "shop_by_need": {
+        "title": "Shop by need",
+        "line": "Start from what the window needs. We’ll show the blinds that do it."
       }
     },
     "search": {

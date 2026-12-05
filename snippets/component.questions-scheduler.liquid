@@ -1,16 +1,31 @@
 {%- comment -%} Params: heading (optional: 'h2' when the card is a section of its own, as on the catalogue) {%- endcomment -%}
+{%- comment -%}
+  The booking page. Google Calendar's appointment schedule link (calendar.google.com/calendar/appointments/...) shows
+  as a frame; a Calendly link uses Calendly's widget. Change the call booking here only.
+{%- endcomment -%}
+{%- assign booking_url = 'https://calendly.com/lucie-xie/15min?hide_gdpr_banner=1' -%}
 <div class="rz-card bg-content-light rz-gradient-surface-card p-8 max-w-2xl mx-auto" data-rz-scheduler>
     {%- if heading == 'h2' -%}<h2 class="rz-h4 text-center" id="rz-help-title">{{ 'products.product.looking_for_more_1' | t }}</h2>{%- else -%}<h3 class="rz-h4 text-center">{{ 'products.product.looking_for_more_1' | t }}</h3>{%- endif -%}
     <p class="mt-3 text-center text-content-secondary">{{ 'products.product.looking_for_more_2' | t }}</p>
-    <a href="#rz-calendly-embed" class="mt-6 block w-full rz-btn-md rz-btn-primary text-center">{{ 'products.product.plan_a_meeting' | t }}</a>
+    <a href="#rz-calendar-embed" class="mt-6 block w-full rz-btn-md rz-btn-primary text-center">{{ 'products.product.plan_a_meeting' | t }}</a>
     <p class="mt-3 text-center rz-caption">{{ 'products.product.plan_a_meeting_sub' | t }}</p>
     <div class="mt-6 rz-divider-light pt-6">
         {%- comment -%}
-          The calendar's own height is held from the start (Calendly draws 1154px tall at phone width, 1090px in the
-          desktop card), and the grey placeholder stays over it until the calendar is ready, so nothing below the
-          card moves while it loads. On phones it runs out to the card's edges, as Calendly needs 320px.
+          The calendar loads as the card comes into view and then opens: the box grows from the loading line to the
+          calendar's height slowly (900ms), so the page below moves gently rather than jumping (owner, 2026-12-05: no
+          big grey placeholder held in advance). Google Calendar's booking page is a plain frame at a set height;
+          Calendly reports its own height, and the box follows it. On phones it runs out to the card's edges.
         {%- endcomment -%}
-        <div id="rz-calendly-embed" data-rz-calendly-container class="rz-skeleton -mx-8 sm:mx-0 h-[1154px] sm:h-[1090px] [&_iframe]:opacity-0 [&_.calendly-spinner]:hidden"></div>
+        <div data-rz-calendar data-url="{{ booking_url }}" class="relative -mx-8 sm:mx-0 h-12 overflow-hidden transition-[height] duration-[900ms] ease-in-out motion-reduce:transition-none">
+            <p data-rz-calendar-status class="absolute inset-x-0 top-0 h-12 flex [&[hidden]]:hidden items-center justify-center gap-2 text-content-secondary transition-opacity duration-300" role="status">
+                <span class="rz-spin h-4 w-4 rounded-full border-2 border-content-tertiary border-t-content" aria-hidden="true"></span>{{ 'products.product.calendar_loading' | t }}
+            </p>
+            <p data-rz-calendar-failed class="absolute inset-x-0 top-0 h-12 flex [&[hidden]]:hidden flex-wrap items-center justify-center gap-x-2 text-content-secondary" hidden>
+                {{ 'products.product.calendar_failed' | t }}
+                <a href="{{ booking_url }}" target="_blank" rel="noopener" class="rz-link font-semibold inline-flex items-center gap-1.5">{{ 'products.product.calendar_open' | t }}{% render 'icon-arrow-right', class: 'h-3.5 w-3.5 shrink-0 -rotate-45' %}</a>
+            </p>
+            <div id="rz-calendar-embed" data-rz-calendar-frame class="opacity-0 transition-opacity duration-500"></div>
+        </div>
     </div>
     <div class="mt-6 text-center rz-divider-light pt-6">
         <span class="text-content-secondary">{{ 'products.product.prefer_text' | t }}</span>
@@ -19,84 +34,119 @@
 </div>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    var scheduler = document.querySelector('[data-rz-scheduler]');
-    if (!scheduler) return;
+    document.querySelectorAll('[data-rz-scheduler]').forEach(function(scheduler) {
+        var box = scheduler.querySelector('[data-rz-calendar]');
+        if (!box) return;
+        var frameHolder = box.querySelector('[data-rz-calendar-frame]');
+        var status = box.querySelector('[data-rz-calendar-status]');
+        var failed = box.querySelector('[data-rz-calendar-failed]');
+        var url = box.getAttribute('data-url');
+        var isGoogle = url.indexOf('calendar.google.com') !== -1;
+        var loaded = false;
+        var opened = false;
 
-    var container = scheduler.querySelector('[data-rz-calendly-container]');
-    var loaded = false;
+        // Google's booking page doesn't report its height: phones get a taller frame, as its days stack there.
+        function googleHeight() { return window.matchMedia('(min-width: 640px)').matches ? 640 : 760; }
 
-    function loadCalendly() {
-        if (loaded) return;
-        loaded = true;
+        function setHeight(h) { box.style.height = Math.ceil(h) + 'px'; }
 
-        // Lazy-load Calendly CSS
-        var link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = 'https://assets.calendly.com/assets/external/widget.css';
-        document.head.appendChild(link);
+        function open(h) {
+            setHeight(h);
+            if (opened) return;
+            opened = true;
+            failed.hidden = true;
+            status.classList.add('opacity-0');
+            frameHolder.classList.remove('opacity-0');
+            box.removeAttribute('aria-busy');
+            setTimeout(function() { status.hidden = true; }, 300);
+        }
 
-        // Lazy-load Calendly JS then init inline widget
-        var script = document.createElement('script');
-        script.src = 'https://assets.calendly.com/assets/external/widget.js';
-        script.onload = function() {
-            Calendly.initInlineWidget({
-                url: 'https://calendly.com/lucie-xie/15min?hide_gdpr_banner=1',
-                parentElement: container,
-                resize: false
-            });
-            // The height is ours to set: while it loads, Calendly reports a few pixels (26px, then 2px), then about
-            // 26px short of its height, before settling. Following those would fold the card up and drop it open
-            // again, so only calendar-sized reports (from 400px) count, and for the first 2s the card only grows.
-            // After that it follows the calendar as people pick a day and a time.
-            var frame = container.querySelector('iframe');
-            var shown = false;
-            var settledAt = 0;
-            var show = function() {
-                if (shown) return;
-                shown = true;
-                container.classList.remove('rz-skeleton', '[&_iframe]:opacity-0');
-                container.classList.add('rz-fade-in');
+        function fail() {
+            if (opened) return;
+            status.hidden = true;
+            failed.hidden = false;
+        }
+
+        function load() {
+            if (loaded) return;
+            loaded = true;
+            box.setAttribute('aria-busy', 'true');
+            var giveUp = setTimeout(fail, 15000);
+
+            if (isGoogle) {
+                var frame = document.createElement('iframe');
+                frame.src = url + (url.indexOf('?') === -1 ? '?' : '&') + 'gv=true';
+                frame.title = scheduler.querySelector('a[href="#rz-calendar-embed"]').textContent.trim();
+                frame.className = 'block w-full border-0';
+                frame.style.height = googleHeight() + 'px';
+                frame.addEventListener('load', function() {
+                    clearTimeout(giveUp);
+                    // A moment for the page inside to draw before the box opens onto it
+                    setTimeout(function() { open(googleHeight()); }, 250);
+                }, { once: true });
+                frameHolder.appendChild(frame);
+                window.addEventListener('resize', function() {
+                    if (!opened) return;
+                    frame.style.height = googleHeight() + 'px';
+                    setHeight(googleHeight());
+                });
+                return;
+            }
+
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://assets.calendly.com/assets/external/widget.css';
+            document.head.appendChild(link);
+            // Calendly draws inside a calendar-sized frame; the box hides it until it reports its height
+            frameHolder.style.height = '1100px';
+            var script = document.createElement('script');
+            script.src = 'https://assets.calendly.com/assets/external/widget.js';
+            script.onload = function() {
+                Calendly.initInlineWidget({ url: url, parentElement: frameHolder, resize: false });
+                var frame = frameHolder.querySelector('iframe');
+                // If it has loaded but never reports a calendar-sized height, it opens at Calendly's usual height
+                var usual = function() { return window.matchMedia('(min-width: 640px)').matches ? 1090 : 1154; };
+                if (frame) frame.addEventListener('load', function() {
+                    clearTimeout(giveUp);
+                    setTimeout(function() { if (!opened) open(usual()); }, 4000);
+                }, { once: true });
+                // Calendly reports a few pixels while it loads (26px, then 2px), so only calendar-sized reports count;
+                // the first one opens the box, later ones (picking a day, a time) let it follow.
+                window.addEventListener('message', function(e) {
+                    if (!frame || e.source !== frame.contentWindow || !e.data || e.data.event !== 'calendly.page_height') return;
+                    var h = parseFloat(e.data.payload && e.data.payload.height);
+                    if (!(h >= 400)) return;
+                    clearTimeout(giveUp);
+                    frameHolder.style.height = Math.ceil(h) + 'px';
+                    open(h);
+                });
             };
-            window.addEventListener('message', function(e) {
-                if (!frame || e.source !== frame.contentWindow || !e.data || e.data.event !== 'calendly.page_height') return;
-                var h = parseFloat(e.data.payload && e.data.payload.height);
-                if (!(h >= 400)) return;
-                if (!settledAt) settledAt = Date.now() + 2000;
-                if (Date.now() < settledAt) h = Math.max(h, container.getBoundingClientRect().height);
-                container.style.height = Math.ceil(h) + 'px';
-                show();
-            });
-            // A little after the calendar's page has loaded, it shows anyway: the held height fits it.
-            if (frame) frame.addEventListener('load', function() { setTimeout(show, 1500); }, { once: true });
-            setTimeout(show, 10000);
-        };
-        script.onerror = function() { container.classList.remove('rz-skeleton', 'h-[1154px]', 'sm:h-[1090px]'); };
-        document.head.appendChild(script);
-    }
+            script.onerror = function() { clearTimeout(giveUp); fail(); };
+            document.head.appendChild(script);
+        }
 
-    // Load well before the card comes into view, so it is usually ready by the time it is seen
-    if ('IntersectionObserver' in window) {
-        var observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    loadCalendly();
+        // Load as the card comes into view; the box opens once the calendar is ready
+        if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(function(entries) {
+                if (entries.some(function(entry) { return entry.isIntersecting; })) {
+                    load();
                     observer.disconnect();
                 }
-            });
-        }, { rootMargin: '0px 0px 800px 0px' });
-        observer.observe(scheduler);
-    } else {
-        loadCalendly();
-    }
+            }, { rootMargin: '0px 0px 200px 0px' });
+            observer.observe(box);
+        } else {
+            load();
+        }
 
-    // CTA button also triggers load + scrolls to embed
-    var cta = scheduler.querySelector('a[href="#rz-calendly-embed"]');
-    if (cta) {
-        cta.addEventListener('click', function(e) {
-            e.preventDefault();
-            loadCalendly();
-            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-    }
+        // The button loads it at once and scrolls to it
+        var cta = scheduler.querySelector('a[href="#rz-calendar-embed"]');
+        if (cta) {
+            cta.addEventListener('click', function(e) {
+                e.preventDefault();
+                load();
+                box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        }
+    });
 });
 </script>

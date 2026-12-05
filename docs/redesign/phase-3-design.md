@@ -26,6 +26,9 @@ When they reverse something, replace its line. The dated sections below keep the
 - Pages that end on a call to action end on one: "Ready to start?", a line on measuring, Measure a window and See the
   blinds (`component.cta-statement`). The separate "Discover our selection today / Shop now" is gone (2026-12-04).
 - Free shipping across Canada, and free pickup in Montreal or Longueuil (2026-11-27).
+- The booking calendar loads as its card comes into view and opens slowly (the box grows over 900ms), with no large
+  placeholder held in advance; while it loads, one line says so, and if it fails, a link opens it in a new tab
+  (owner, 2026-12-05). It moves from Calendly to Google Calendar's booking page.
 - Timing: no calendar dates anywhere (the process isn't standard enough for one). Every surface says "Most orders
   arrive within 3 weeks", that we call or email to confirm the details when an order comes in, and that we email when
   it's ready or on its way, with tracking when it ships. "1 to 2 weeks" is gone everywhere (2026-11-29).
@@ -43,6 +46,11 @@ When they reverse something, replace its line. The dated sections below keep the
   rz-h2 (36 / 24); items are rz-h4 (24 / 18). The photo stories sit under "Why zebra blinds". Banners (hero, video
   banners, the brand bands, "Ready to start?") keep their own centred style (2026-12-05).
 - Product card titles are rz-h4 everywhere, so a group's name is never smaller than its cards' titles (2026-12-05).
+- "Shop by need" after the reviews: one carousel per need, the catalogue's five (Sleep in, Daylight with privacy,
+  Windows you can't reach, A bright, airy room, Under $150), each with a cover slide and square cards with the colour
+  chip; then Shop by room. The carousels came back by need, not by type (owner, 2026-12-05: "just another angle to sell
+  our products").
+- "After you order" under the home page's 3 steps too, with "Choose your blinds ↑" back to Our products (2026-12-05).
 - Payment logos sit on the brand band, not as a loose row (2026-11-26).
 
 **Collection**
@@ -878,3 +886,19 @@ unchanged.
 - Color chips now read French titles, which put an en dash before the color name; chips show on French cards too.
 - **For the owner:** the French copy for these sections and the one-line descriptions of each color are proposed, not
   yet approved. Slate Gray's store photo looks almost the same as Snow White's (the same room, a light blind).
+
+## Home: Shop by need and After you order; the calendar opens gently (2026-12-05)
+
+- `component.collection-rows` is now "Shop by need": the catalogue's five need collections (`blackout-blinds`,
+  `daylight-privacy-blinds`, `zebra-blinds-motorized`, `bright-airy-rooms`, `blinds-under-150`), named with
+  `catalogue.needs.*.label`, the hint on the cover slide, the home section heading (`component.section-head`). It sits
+  on the grey band with Shop by room. The cards are square with the colour chip, as in Our products. The payments band
+  that once followed the carousels stays gone: the one under Our products is enough.
+- `component.how-to-order` with `home: true, after: true` shows "After you order" on the home page, linking up to
+  `#blinds`.
+- `component.questions-scheduler`: the old way held Calendly's full height (1,154 / 1,090 px) as a grey placeholder
+  from the start. Now the box is one loading line (48 px) until the calendar is ready, then grows to its height over
+  900ms (instant with reduced motion). The booking link is one `assign` at the top of the snippet: a Google Calendar
+  appointment link shows as a frame (640 px tall on desktop, 760 on phones, as it doesn't report its height); a
+  Calendly link keeps Calendly's widget and follows its height reports. **Waiting for:** the owner's Google Calendar
+  booking link.
